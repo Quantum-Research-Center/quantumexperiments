@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asymmetric SRV states · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=melvin-asymmetric-entanglement">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Target states · research trajectory</div>
+<h1>Asymmetric SRV states</h1>
+<p class="claim">Computer search yields setups for many asymmetrically entangled high-dimensional multipartite states.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">The claim is that computer search finds setups for many asymmetrically entangled multipartite states, such as Schmidt-rank vectors (4,2,2) or (10,6,5), which exist only when both particle number and dimension exceed 2. These states form a richer class than GHZ and W and were mostly unexplored experimentally.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2013</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Huber and de Vicente introduced Schmidt-rank vectors, which show that multipartite high-dimensional entanglement can be asymmetric across parties.</p>
+<div class="src">M. Huber, J. I. de Vicente (2013). <a href="https://arxiv.org/abs/1210.6876" target="_blank" rel="noopener"><i>The structure of multidimensional entanglement in multipartite systems</i></a>. Phys. Rev. Lett. 110, 030501 (2013)</div>
+</div></li>
+<li>
+<div class="yr">2016</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>MELVIN found many setups for asymmetric Schmidt-rank-vector states, some differing only in tunable components so that one setup moves continuously between classes. It flagged the Master-Slave-Slave configuration as unexplored.</p>
+<div class="src">Krenn, Malik, Fickler, Lapkiewicz, Zeilinger (2016). <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener"><i>Automated Search for new Quantum Experiments</i></a>. Phys. Rev. Lett. 116, 090405 (2016) · arXiv:1509.02749</div>
+</div></li>
+<li>
+<div class="yr">2018</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>A projective-simulation reinforcement-learning agent, rewarded for target Schmidt-rank-vector classes, learned shorter setups, transferred from (3,3,2) to (3,3,3) states and found more distinct experiments.</p>
+<div class="src">Melnikov, Poulsen Nautrup, Krenn, Dunjko, Tiersch, Zeilinger, Briegel (2018). <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener"><i>Active learning machine learns to create new quantum experiments</i></a>. PNAS 115(6), 1221-1226 (2018)</div>
+</div></li>
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>QEG III settled which three-particle Schmidt-rank-vector states can be made with pair sources and identified non-producible ones. The physical properties of Master-Slave-Slave asymmetric entanglement remain unexplored.</p>
+<div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Schmidt-rank-vector classes such as (4,2,2) or (10,6,5) exist only when both particle number and dimension exceed 2; MELVIN found many setups for such asymmetric states, some differing only in tunable components allowing continuous transitions between classes.</dd></div>
+<div><dt>What is not</dt><dd>Properties of &#x27;Master-Slave-Slave&#x27; asymmetric entanglement are flagged as &#x27;yet unexplored&#x27; and worth future study.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;a vast variety of experiments for asymmetrically entangled quantum states&quot;; &quot;This Master-Slave-Slave configuration is one of the yet unexplored features&quot; (Abstract; Example 1)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>A study of what asymmetric (Master-Slave-Slave) entanglement enables, or its experimental demonstration beyond small classes, would extend this node.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="melvin-high-dim-ghz.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>3-dim GHZ setup</span></a></li>
+<li><a href="ps-agent-rl-design.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>RL agent design</span></a></li>
+<li><a href="theseus-benchmark-speedup.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Orders-of-magnitude speed-up</span></a></li>
+<li><a href="qeg3-srv-classification.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>SRV producibility criterion</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Krenn, Malik, Fickler, Lapkiewicz, Zeilinger (2016). <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener"><i>Automated Search for new Quantum Experiments</i></a>. Phys. Rev. Lett. 116, 090405 (2016) · arXiv:1509.02749</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

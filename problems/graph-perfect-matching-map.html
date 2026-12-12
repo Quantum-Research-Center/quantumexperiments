@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment-graph bijection · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=graph-perfect-matching-map">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Representations · research trajectory</div>
+<h1>Experiment-graph bijection</h1>
+<p class="claim">Each path-identity setup corresponds to an undirected graph and vice versa.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">The claim is that every path-identity setup corresponds to an undirected graph, and every undirected graph to a setup: paths are vertices, crystals are edges, and each n-fold coincidence term is a perfect matching. This bridge lets graph theory answer questions about which entangled photonic states can be built, and it underlies the later computer-design tools.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2017</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>Krenn, Gu and Zeilinger introduced the correspondence and showed the post-selected state is a coherent superposition of perfect matchings, with multigraphs and coloured edges encoding modes. They used it to analyse which GHZ states such setups can make.</p>
+<div class="src">Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</div>
+</div></li>
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>QEG II added complex edge weights so the map covers all linear-optical setups with probabilistic pair sources, including interference between perfect matchings, and linked the output to the hafnian.</p>
+<div class="src">Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</div>
+</div></li>
+<li>
+<div class="yr">2020</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>The map was extended to hypergraphs, where each hyperedge is a probabilistic n-photon source and coincidences are hypergraph perfect matchings.</p>
+<div class="src">Gu, Chen, Krenn (2020). <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener"><i>Quantum Experiments and Hypergraphs: Multi-Photon Sources for Quantum Interference, Quantum Computation and Quantum Entanglement</i></a>. arXiv:2003.01910</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>THESEUS turned the map into a design algorithm by optimising edge weights of edge-coloured graphs and pruning them, showing the representation is usable at scale for automated design.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · Established</div>
+<p>A silicon chip with about 2,500 components was built directly on the graph picture and measured distributions proportional to |hafnian|^2 of graph adjacency matrices.</p>
+<div class="src">Bao, Fu, Pramanik, Mao, Chi, et al., Wang (2023). <a href="https://doi.org/10.1038/s41566-023-01187-z" target="_blank" rel="noopener"><i>Very-large-scale integrated quantum graph photonics</i></a>. Nat. Photon. 17, 573-581 (2023)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>Modelling sources as full squeeze operators showed that at high gain the sources no longer commute, so the simple graph picture holds only in the low-gain, post-selected regime. The correspondence itself is unchanged within that regime.</p>
+<div class="src">Ruiz-Gonzalez, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener"><i>Automated experimental design for high-probability entanglement generation</i></a>. arXiv:2605.02721 (preprint)</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Optical paths are vertices, crystals are edges; an n-fold coincidence is a perfect matching, so the post-selected state is a coherent superposition of perfect matchings. Multigraphs/coloured edges encode mode numbers.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;each of these setups corresponds to an undirected graph, and every undirected graph corresponds to an experimental setup. Every term ... corresponds to a perfect matching&quot; (Abstract)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>The map is settled for low-gain post-selected setups. Open directions are a graph-like formalism for the high-gain, non-commuting regime and for several photons per path.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="path-identity-entanglement.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Entanglement by path identity</span></a></li>
+<li><a href="complex-weight-graphs.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Complex weights = interference</span></a></li>
+<li><a href="hypergraph-map.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Hypergraph-experiment map</span></a></li>
+<li><a href="design-by-graph-search.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Design as matching search</span></a></li>
+<li><a href="pytheus-graph-framework-generalized.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Extended graph formalism</span></a></li>
+<li><a href="ghz-disjoint-pm-limit.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Disjoint-PM GHZ limit</span></a></li>
+<li><a href="complex-weights-resource.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Complex weights as resource</span></a></li>
+<li><a href="dreaming-pm-strategies.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Learned PM strategies</span></a></li>
+<li><a href="direct-design-cost-explodes.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Design cost explosion</span></a></li>
+<li><a href="highprob-ordering-breaks-graphs.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Non-commuting sources</span></a></li>
+<li><a href="theseus-graph-representation.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Weighted coloured graphs</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

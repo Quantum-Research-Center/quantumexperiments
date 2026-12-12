@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding via minimal graphs · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=theseus-interpretable-minimal-graphs">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Extracted concepts · research trajectory</div>
+<h1>Understanding via minimal graphs</h1>
+<p class="claim">Minimal graphs let humans extract concepts and generalize solutions without computation.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">Minimal graphs from THESEUS were small enough that humans could see the concept behind a solution and generalise it to any size without further computation. This is the claim that automated design can yield understanding, not just setups.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2016</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>MELVIN&#x27;s setups used techniques that were hard to understand, motivating design methods that produce interpretable outputs.</p>
+<div class="src">Krenn, Malik, Fickler, Lapkiewicz, Zeilinger (2016). <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener"><i>Automated Search for new Quantum Experiments</i></a>. Phys. Rev. Lett. 116, 090405 (2016) · arXiv:1509.02749</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>Using de Regt&#x27;s criterion of understanding, the authors generalised the GHZ and heralded-Bell solutions to arbitrary size, for example writing down a 50-dimensional heralded Bell state directly. Whether this route generalises to other domains was left as future work.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2022</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>Analysis of PyTheus minimal graphs yielded the Halo concept, which was used by hand to build arbitrary-dimension GHZ states with ancillas, swapping and gates.</p>
+<div class="src">Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</div>
+</div></li>
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>Deep dreaming offered a different interpretability route, reading construction strategies from neural networks rather than from minimal graphs.</p>
+<div class="src">Jaouni, Arlt, Ruiz-Gonzalez, Karimi, Gu, Krenn (2024). <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener"><i>Deep quantum graph dreaming: deciphering neural network insights into quantum experiments</i></a>. Mach. Learn.: Sci. Technol. 5, 015029 (2024)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>Meta-design produced human-readable programs that generate whole state families, a related form of generalisation, but did not test the minimal-graph claim itself.</p>
+<div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Interpreted through de Regt&#x27;s criterion, minimal topologies make it possible to generalize the GHZ and heralded-Bell concepts to arbitrary size (e.g. writing a 50-dim heralded Bell state directly), offering scalability beyond what classical optimization reaches directly.</dd></div>
+<div><dt>What is not</dt><dd>Whether this route to understanding generalizes to other physics domains is proposed as future work.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;we can write down the solution for a 50-dimensional Bell state immediately&quot; (Sec. II E)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>The claim rests on examples. A systematic study of how often minimal graphs lead to generalisable concepts, or use in another physics domain, would move it.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="melvin-unintuitive-techniques.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Unintuitive techniques</span></a></li>
+<li><a href="ps-rediscovers-parity-sorter.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Gadget rediscovery</span></a></li>
+<li><a href="theseus-heralded-states.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Heralded Bell/GHZ</span></a></li>
+<li><a href="halo-concept.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Halo concept</span></a></li>
+<li><a href="dreaming-pm-strategies.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Learned PM strategies</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

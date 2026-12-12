@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo as hyperedge · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=halo-hyperedge-representation">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Representations · research trajectory</div>
+<h1>Halo as hyperedge</h1>
+<p class="claim">Halo subgraphs can be abstracted as hyperedges in a hypergraph representation.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">The claim is that Halo subgraphs, made of ordinary pair sources and ancillas, can be abstracted as hyperedges, so designs can be done in a hypergraph picture and translated back to ordinary setups. This would make the advantages of multi-photon sources available with pair sources.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2020</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>The hypergraph paper modelled genuine n-photon sources as hyperedges and showed they give GHZ dimensions beyond the pair-source limit.</p>
+<div class="src">Gu, Chen, Krenn (2020). <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener"><i>Quantum Experiments and Hypergraphs: Multi-Photon Sources for Quantum Interference, Quantum Computation and Quantum Entanglement</i></a>. arXiv:2003.01910</div>
+</div></li>
+<li>
+<div class="yr">2022</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>Arlt, Ruiz-Gonzalez and Krenn showed each Halo acts as an effective hyperedge under post-selection and that hypergraph designs translate deterministically back to graphs and setups. Exploring the consequences of multiparticle emitters with Halos was posed rather than done.</p>
+<div class="src">Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>Li and Liu showed that genuine fixed r&gt;=3 sources reach unbounded GHZ dimension, sharpening what a hyperedge offers. Whether Halo-built hyperedges, with their ancillas and post-selection, reproduce such results has not been worked out.</p>
+<div class="src">Li, Liu (2026). <a href="https://arxiv.org/abs/2611.32673" target="_blank" rel="noopener"><i>Unbounded GHZ dimension from fixed-order multiphoton sources</i></a>. arXiv:2611.32673 (preprint)</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Each Halo stands for a hyperedge (multi-particle emitter); hypergraph designs can be deterministically translated back to ordinary graphs and then to setups.</dd></div>
+<div><dt>What is not</dt><dd>Consequences of genuine multiparticle emitters, previously explored in hypergraph work, can now be explored with Halos; this is posed rather than done.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;a Halo-subgraph constructed from regular edges can also be represented by hyperedges&quot; (Concept Extraction)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>Systematically translating hypergraph results, such as unbounded GHZ dimension, into Halo-based setups with resource counts would test this claim.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="theseus-graph-representation.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Weighted coloured graphs</span></a></li>
+<li><a href="theseus-circuit-generalization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Beyond photonics</span></a></li>
+<li><a href="halo-concept.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Halo concept</span></a></li>
+<li><a href="hypergraph-map.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Hypergraph-experiment map</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

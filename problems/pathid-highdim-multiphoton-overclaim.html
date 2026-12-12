@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n-1 dimension claim corrected · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=pathid-highdim-multiphoton-overclaim">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; complexity · research trajectory</div>
+<h1>n-1 dimension claim corrected</h1>
+<p class="claim">Path-identity scaling to n photons in d=n-1 dimensions was later corrected.</p>
+<div class="meta-row"><span class="st st-refuted"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-4.0,-4.0L4.0,4.0M4.0,-4.0L-4.0,4.0" style="stroke:var(--ink);fill:none" stroke-width="1.8"/></svg> No-go</span><span class="hint">Shown impossible, or the naive statement is false.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">Entanglement by path identity suggested that stacking more layers of crystals would give n-photon states entangled in d = n-1 dimensions. This node records that the general scaling claim did not survive: for six photons the natural construction produces an unwanted extra term. It matters because it marks where intuition about adding crystals stops working for high-dimensional GHZ states.</p></section>
+<section><h2>Trajectory</h2>
+<p class="path"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span> <span class="arr">→</span> <span class="st st-refuted"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-4.0,-4.0L4.0,4.0M4.0,-4.0L-4.0,4.0" style="stroke:var(--ink);fill:none" stroke-width="1.8"/></svg> No-go</span></p>
+<ol class="traj">
+<li>
+<div class="yr">2017</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>The path-identity paper gave schemes for GHZ, W and high-dimensional GHZ states and stated that adding layers allows arbitrary n-photon states entangled in d = n-1 dimensions. The 4-photon 3-dimensional GHZ construction was the explicit example behind this extrapolation.</p>
+<div class="src">Krenn, Hochrainer, Lahiri, Zeilinger (2017). <a href="https://arxiv.org/abs/1610.00642" target="_blank" rel="noopener"><i>Entanglement by Path Identity</i></a>. Phys. Rev. Lett. 118, 080401 (2017) · arXiv:1610.00642</div>
+</div></li>
+<li>
+<div class="yr">2017</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-4.0,-4.0L4.0,4.0M4.0,-4.0L-4.0,4.0" style="stroke:var(--ink);fill:none" stroke-width="1.8"/></svg></div>
+<div class="body">
+<div class="stage">Setback · No-go</div>
+<p>Mapping crystal setups to graphs, QEG I computed the 6-photon 3-layer generalization and found an extra Maverick term, so the output is not a high-dimensional GHZ state. The paper states this contradicts what some of the authors wrote earlier, while confirming the 4-photon 3-dimensional GHZ state.</p>
+<div class="src">Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</div>
+</div></li>
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-4.0,-4.0L4.0,4.0M4.0,-4.0L-4.0,4.0" style="stroke:var(--ink);fill:none" stroke-width="1.8"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · No-go</div>
+<p>QEG III restated that the 4-photon 3-dimensional GHZ state is the only high-dimensional GHZ state that can be made this way, closing off the n-1 dimension scaling for pair sources without ancillas.</p>
+<div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Path identity proposed &quot;arbitrary n-photon states entangled in d = n-1 dimensions&quot; by adding layers. QEG I showed the natural 6-photon 3-layer generalization yields an extra Maverick term, contrary to what was written earlier; the 4-photon 3-dim GHZ still holds.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>pathid: &quot;That allows for the creation of arbitrary n-photon states entangled in d = n − 1 dimensions&quot;; QEG I: &quot;in contrast to what some of us wrote in [8], the resulting state is not a high-dimensional GHZ state&quot;</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>The correction itself is settled. What remains is the broader question of which high-dimensional states larger networks can make, tracked by the Krenn-Gu conjecture and the ancilla-based constructions.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="qeg1-ghz-dimension-limit.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>GHZ d&gt;2 only at n=4</span></a></li>
+<li><a href="maverick-terms.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Maverick terms</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Krenn, Hochrainer, Lahiri, Zeilinger (2017). <a href="https://arxiv.org/abs/1610.00642" target="_blank" rel="noopener"><i>Entanglement by Path Identity</i></a>. Phys. Rev. Lett. 118, 080401 (2017) · arXiv:1610.00642</li>
+<li>Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

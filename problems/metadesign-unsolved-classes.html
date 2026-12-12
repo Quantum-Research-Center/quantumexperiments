@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsolved state families · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=metadesign-unsolved-classes">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Target states · research trajectory</div>
+<h1>Unsolved state families</h1>
+<p class="claim">Dicke, AKLT, Dyck, Motzkin photonic families lack verified general constructions.</p>
+<div class="meta-row"><span class="st st-partial"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg> Partial</span><span class="hint">Settled in some cases only.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">The node tracks the photonic state families for which meta-design did not find verified general constructions, including Dicke, AKLT, Dyck and Motzkin states. It records whether the failures come from model limits or from physics, which matters for knowing which families can be built at all.</p></section>
+<section><h2>Trajectory</h2>
+<p class="path"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span> <span class="arr">→</span> <span class="st st-partial"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg> Partial</span></p>
+<ol class="traj">
+<li>
+<div class="yr">2023</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>PyTheus had found small fixed-size setups for AKLT, Dyck, Motzkin and other families, without general rules.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Open</div>
+<p>Meta-design solved 6 of 20 classes; of the rest, 6 matched the first states but extrapolated differently and 8 failed even for small N. It noted that a GHZ3d x GHZ3d state is not achievable with six particles without ancillas, and that failures may reflect model limits or physics.</p>
+<div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Partial</div>
+<p>Kang et al. gave a heralded linear-optical scheme for arbitrary Dicke states, providing a general-N Dicke construction outside meta-design.</p>
+<div class="src">Kang, Kim, Munro, Chin, Huh (2026). <a href="https://arxiv.org/abs/2512.20881" target="_blank" rel="noopener"><i>Heralded Linear Optical Generation of Dicke States</i></a>. New J. Phys. 28, 054501 (2026) · arXiv:2512.20881</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Partial</div>
+<p>Herrman gave explicit graph families with auxiliary vertices that provably produce Dicke states. AKLT, Dyck and Motzkin still lack verified general constructions, and ancilla-free Dicke remains open.</p>
+<div class="src">Herrman (2026). <a href="https://arxiv.org/abs/2609.22564" target="_blank" rel="noopener"><i>Generating Dicke State Graphs</i></a>. arXiv:2609.22564 (preprint)</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>14 of 20 classes were not solved: 6 match the first three states but extrapolate differently (e.g. Dyck 1), 8 fail even within N&lt;=2. GHZ3d x GHZ3d is not achievable at six particles without ancillas. Update (Dec 2026): General-N photonic Dicke constructions now exist: a heralded linear-optical scheme (Kang et al. 2026) and explicit graph families with proofs, using auxiliary modes (Herrman 2026).</dd></div>
+<div><dt>What is not</dt><dd>AKLT, Dyck and Motzkin families still lack verified general constructions; ancilla-free Dicke and whether the meta-design failures reflect model limits or physics remain unknown.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;could be either too complex for the model ... or generalizations cannot exist at all for physical reasons&quot;; &quot;GHZ3d x GHZ3d state is not achievable in the six-particle case without additional ancillary photons&quot;</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>A verified general construction for AKLT, Dyck or Motzkin states, or a proof that none exists without ancillas, would move this node.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="metadesign-new-generalizations.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>New family constructions</span></a></li>
+<li><a href="qeg3-w-dicke-constructions.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>W and Dicke constructions</span></a></li>
+<li><a href="full-classification-open.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Full producibility classification</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</li>
+<li>Kang, Kim, Munro, Chin, Huh (2026). <a href="https://arxiv.org/abs/2512.20881" target="_blank" rel="noopener"><i>Heralded Linear Optical Generation of Dicke States</i></a>. New J. Phys. 28, 054501 (2026) · arXiv:2512.20881</li>
+<li>Herrman (2026). <a href="https://arxiv.org/abs/2609.22564" target="_blank" rel="noopener"><i>Generating Dicke State Graphs</i></a>. arXiv:2609.22564 (preprint)</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRV producibility criterion · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=qeg3-srv-classification">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; complexity · research trajectory</div>
+<h1>SRV producibility criterion</h1>
+<p class="claim">A graph criterion decides which 3-particle SRV states pair sources can make.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">Schmidt-rank vectors (SRV) classify how much high-dimensional entanglement each party of a multipartite state carries. This node is a graph-based criterion that decides which three-particle SRV states pair sources can produce without extra particles. It answered cases that computer search had left open.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2013</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Huber and de Vicente introduced the Schmidt-rank-vector structure of multipartite high-dimensional entanglement, the classification later used as a target for optical searches.</p>
+<div class="src">M. Huber, J. I. de Vicente (2013). <a href="https://arxiv.org/abs/1210.6876" target="_blank" rel="noopener"><i>The structure of multidimensional entanglement in multipartite systems</i></a>. Phys. Rev. Lett. 110, 030501</div>
+</div></li>
+<li>
+<div class="yr">2016</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>MELVIN searched for setups producing many asymmetric SRV states and found 51 realizable setups, but could not settle whether certain SRV classes are achievable at all.</p>
+<div class="src">Krenn, Malik, Fickler, Lapkiewicz, Zeilinger (2016). <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener"><i>Automated Search for new Quantum Experiments</i></a>. Phys. Rev. Lett. 116, 090405 (2016) · arXiv:1509.02749</div>
+</div></li>
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>QEG III proved that SRV(A,B,C) is producible without extra particles if 1+min(1+(A-B),C)+min(1+(A-C),B-1) &gt;= A, so SRV(6,3,3) is possible and SRV(6,3,2) is not. The paper states this answers a question open for three years.</p>
+<div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</div>
+</div></li>
+<li>
+<div class="yr">2020</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>The hypergraph paper showed that with attenuated-laser single photons plus SPDC pairs the SRV results carry over when p1^2 &lt;&lt; p2, extending the criterion beyond pure pair sources.</p>
+<div class="src">Gu, Chen, Krenn (2020). <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener"><i>Quantum Experiments and Hypergraphs: Multi-Photon Sources for Quantum Interference, Quantum Computation and Quantum Entanglement</i></a>. arXiv:2003.01910</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>An SRV(A,B,C) state is producible (no extra particles) if 1+min(1+(A-B),C)+min(1+(A-C),B-1) &gt;= A; e.g. SRV(6,3,3) yes, SRV(6,3,2) no. This settled cases Melvin left open for 3 years.</dd></div>
+<div><dt>What is not</dt><dd>Realising these setups with linear optics rather than path identity is open.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;This finally answers a question that has been open for 3 years&quot; (main text); condition in Fig. 11 caption</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>Realizing the producible SRV setups with standard linear optics rather than path identity, and extending the criterion to more parties, remain open.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="melvin-random-toolbox-search.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>MELVIN random search</span></a></li>
+<li><a href="qeg1-ghz-dimension-limit.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>GHZ d&gt;2 only at n=4</span></a></li>
+<li><a href="qeg3-ame-not-producible.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>AME states limits</span></a></li>
+<li><a href="hypergraph-w-ghz-odd.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>1+2-photon source designs</span></a></li>
+<li><a href="full-classification-open.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Full producibility classification</span></a></li>
+<li><a href="melvin-asymmetric-entanglement.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Asymmetric SRV states</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</li>
+<li>Gu, Chen, Krenn (2020). <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener"><i>Quantum Experiments and Hypergraphs: Multi-Photon Sources for Quantum Interference, Quantum Computation and Quantum Entanglement</i></a>. arXiv:2003.01910</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

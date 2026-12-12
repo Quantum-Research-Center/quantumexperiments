@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders-of-magnitude speed-up · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=theseus-benchmark-speedup">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms · research trajectory</div>
+<h1>Orders-of-magnitude speed-up</h1>
+<p class="claim">THESEUS outperforms earlier design algorithms by factors of 600 up to 10^8.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">THESEUS was benchmarked against earlier design algorithms and found more solutions far faster, with speed-ups from about 600 to 10^8. This established gradient-based graph optimisation as the standard approach.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2016</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>The MELVIN topological search found 51 SRV setups in about 150 CPU hours, setting the baseline.</p>
+<div class="src">Krenn, Malik, Fickler, Lapkiewicz, Zeilinger (2016). <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener"><i>Automated Search for new Quantum Experiments</i></a>. Phys. Rev. Lett. 116, 090405 (2016) · arXiv:1509.02749</div>
+</div></li>
+<li>
+<div class="yr">2018</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>The RL agent provided a second baseline on SRV classes.</p>
+<div class="src">Melnikov, Poulsen Nautrup, Krenn, Dunjko, Tiersch, Zeilinger, Briegel (2018). <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener"><i>Active learning machine learns to create new quantum experiments</i></a>. PNAS 115(6), 1221-1226 (2018)</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>On the 81 linear-optics SRV classes, THESEUS found 76 in 2 hours versus 51 in 150 CPU hours for topological search and 17 for RL. A high-dimensional CNOT was found in 1 CPU second versus 150,000 CPU hours before, a speed-up of about 10^8.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>PyTheus reported a further factor of almost five on SRV(8,5,3), continuing the trend.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>On the 81 linear-optics SRV classes, THESEUS found 76 in 2 h vs 51 in 150 CPU h (topological search) and 17 (RL); a high-dim CNOT found in 1 CPU s vs 150,000 CPU h before.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;THESEUS discovers 76 different states within 2 h&quot;; &quot;speed-up of a factor 10^8&quot; (Sec. II C)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>The benchmark result is settled. Comparable benchmarks against newer learning-based designers such as meta-design have not been reported.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="melvin-asymmetric-entanglement.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Asymmetric SRV states</span></a></li>
+<li><a href="ps-agent-rl-design.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>RL agent design</span></a></li>
+<li><a href="reachability-entanglement-classes.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Reachable state space</span></a></li>
+<li><a href="theseus-graph-optimization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>THESEUS optimization</span></a></li>
+<li><a href="melvin-random-toolbox-search.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>MELVIN random search</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

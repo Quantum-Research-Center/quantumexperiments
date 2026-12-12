@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fidelity-probability tradeoff · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=highprob-fidelity-probability-tradeoff">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; complexity · research trajectory</div>
+<h1>Fidelity-probability tradeoff</h1>
+<p class="claim">Beyond low gain, SPDC experiments face a fidelity versus success-probability tradeoff.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">Low-gain models of SPDC treat each source as emitting at most one pair, which hides how rarely the experiment succeeds. This node claims that with full squeeze-operator models, raising the pump increases success probability but lowers fidelity through multi-pair terms. It changes how designs should be scored.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2021</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>THESEUS already showed a low-gain version of the tradeoff: approximate 6-photon GHZ designs reach fidelity 1 - O(w^4) only at count rate O(w^2).</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>Modelling SPDC sources as full squeeze operators in the Fock basis, the paper showed that higher pump power raises success probability while multi-pair terms reduce fidelity, and stated that this tradeoff is often ignored. An optimizer over source orderings and squeezing then found setups that beat earlier proposals on both axes for several targets.</p>
+<div class="src">Ruiz-Gonzalez, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener"><i>Automated experimental design for high-probability entanglement generation</i></a>. arXiv:2605.02721 (preprint)</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Treating SPDC as full squeeze operators shows that raising the pump increases success probability but lowers fidelity via multi-pair terms; the low-gain picture hides how unlikely successful detection is.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;In pursuit of fidelity, the probability of successful entanglement generation can become extremely small, a tradeoff often ignored&quot; (Abstract); Fig. 1c</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>Experimental tests of the predicted fidelity-probability curves would move this claim, as would independent theoretical confirmation.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="pytheus-outlook-probability.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Beyond fidelity targets</span></a></li>
+<li><a href="highprob-improved-setups.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Better W/Bell/N00N setups</span></a></li>
+<li><a href="highprob-multipair-resource.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Multi-pair as resource</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Ruiz-Gonzalez, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener"><i>Automated experimental design for high-probability entanglement generation</i></a>. arXiv:2605.02721 (preprint)</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

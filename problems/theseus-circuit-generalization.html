@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond photonics · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=theseus-circuit-generalization">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Representations · research trajectory</div>
+<h1>Beyond photonics</h1>
+<p class="claim">The graph framework could design gate-based quantum circuits and non-photonic systems.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">The claim is that the graph framework, read through Klyshko&#x27;s advanced-wave picture, could design gate-based quantum circuits and non-photonic systems. If so, the fast graph-design methods would transfer beyond photonic state preparation.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>THESEUS showed a layered graph that reproduces a three-qubit GHZ circuit through joined perfect matchings, reading edges as information transfer. Full circuit design, hybrid electron-photon systems and metrology targets were left for future work.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2022</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>Halo building blocks were used to construct CNOT(2,2^k) gates and 2^k-dimensional entanglement swapping by hand, a step toward gate design within the graph picture, though still photonic.</p>
+<div class="src">Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>PyTheus brought measurements, communication (via Choi-Jamiolkowski) and multi-photon gates into one graph formalism, but noted that translating to photonic graph states for MBQC is unknown.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>Meta-design with language models generated programs for whole classes of setups and reported that the idea also transfers to circuits and graph states. A demonstration of the graph framework designing non-photonic gate-based circuits is still missing.</p>
+<div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Via Klyshko&#x27;s advanced-wave picture, edges can be read as information transfer; a layered graph example reproduces a 3-qubit GHZ circuit through joined perfect matchings. Hypergraphs could describe multi-excitation sources.</dd></div>
+<div><dt>What is not</dt><dd>Full application to circuit design, hybrid electron-photon systems, metrology targets is left for future work.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;This representation can be used for designing nonphotonic gate-based quantum circuits using THESEUS&quot; (Fig. 6; Sec. III)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>A worked example where the graph framework designs a non-photonic or hybrid circuit and is checked independently would move this node.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="theseus-graph-representation.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Weighted coloured graphs</span></a></li>
+<li><a href="halo-hyperedge-representation.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Halo as hyperedge</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

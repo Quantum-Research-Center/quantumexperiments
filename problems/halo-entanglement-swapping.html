@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High-dim swapping · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=halo-entanglement-swapping">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms · research trajectory</div>
+<h1>High-dim swapping</h1>
+<p class="claim">Halos give 2^k-dimensional entanglement swapping using 2^k ancillary photons.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">Using Halos, the authors constructed entanglement swapping in 2^k dimensions with 2^k ancillary photons. High-dimensional swapping is needed to distribute high-dimensional entanglement in networks.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2019</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>QEG II described qubit entanglement swapping as a graph operation and suggested extending the picture to high-dimensional Bell-state measurements.</p>
+<div class="src">Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</div>
+</div></li>
+<li>
+<div class="yr">2022</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>The ancilla subgraph of a 2-dimensional swapping solution from PyTheus was recognised as two emulated two-particle emitters; iterating it gives 2^k-dimensional swapping between particles without a common source. General constructions for multi-particle swapping were suggested but not given.</p>
+<div class="src">Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>PyTheus includes communication tasks among its targets, but no experiment implementing the Halo swapping scheme has been reported.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>A pytheus 2-dim swapping solution&#x27;s ancilla subgraph emulates two two-particle emitters; iterating it yields 2^k-dimensional swapping between particles without a common source.</dd></div>
+<div><dt>What is not</dt><dd>General constructions for multi-particle entanglement swapping are suggested, not given.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;we can construct a 2^k-dimensional entanglement swapping experiment using 2^k ancillary particles&quot; (HALO For Quantum Communication)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>An experiment for 4-dimensional swapping with this scheme, or a multi-particle generalisation, would move the node.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="halo-concept.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Halo concept</span></a></li>
+<li><a href="halo-cnot-gates.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>CNOT(2,2^k) via Halo</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

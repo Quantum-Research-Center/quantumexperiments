@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New family constructions · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=metadesign-new-generalizations">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Target states · research trajectory</div>
+<h1>New family constructions</h1>
+<p class="claim">Meta-design found general-N setups for spin-1/2 blockade and Majumdar-Ghosh states.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">The claim is that a language model trained to write setup-generating programs found general-N constructions for spin-1/2 blockade states and Majumdar-Ghosh ground states, which were previously unknown. Rules for whole families, rather than single setups, are what experimental groups can scale.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2023</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>PyTheus had found setups for these states only at small fixed sizes.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>Arlt et al. trained a transformer on 56 million synthetic examples to write construct_setup(N) programs. It found general rules for spin-1/2 blockade and Majumdar-Ghosh states, rediscovered GHZ, W and Bell-pair rules, and verified the new ones numerically for larger N, without an analytic proof for all N.</p>
+<div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Two previously unknown general constructions: spin-1/2 states with no neighbouring spin-ups (Rydberg-blockade-like) and Majumdar-Ghosh ground states; GHZ, W, 2d and 3d Bell-pair rules were rediscovered. Verified numerically for larger N.</dd></div>
+<div><dt>What is not</dt><dd>No analytic proof for all N is given; experimental realization pending.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;two of the six classes our method solves were previously unknown&quot; (Results); &quot;Our model rediscovered all four meta-solutions&quot;</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>An analytic proof that the generated rules work for all N, or an experiment at a size beyond the training examples, would move this node.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="pytheus-condensed-matter-states.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Quantum-simulation states</span></a></li>
+<li><a href="metadesign-code-generalization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Meta-design via code</span></a></li>
+<li><a href="metadesign-unsolved-classes.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Unsolved state families</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High-gain scaling open · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=highprob-open-design-rules">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; complexity · research trajectory</div>
+<h1>High-gain scaling open</h1>
+<p class="claim">Scalable simulation and topology design rules for high-gain experiments remain open.</p>
+<div class="meta-row"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span><span class="hint">Posed as an unresolved question.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">Graph rules for experiment design rely on the low-gain picture, where sources commute. This node records that at high gain there are neither scalable simulation methods nor design principles for experiment topology. Without them, high-probability designs rely on numerical search.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2017</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>QEG I gave design rules through perfect matchings, valid only when each source emits at most one pair and sources commute.</p>
+<div class="src">Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Meta-design produced human-readable programs that generalize low-gain designs across sizes, an example of the design rules that the high-gain regime lacks.</p>
+<div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Open</div>
+<p>The high-probability paper found that the Hilbert space grows exponentially, the Gaussian formalism cannot model arbitrary Fock inputs, and ordering search lacks global optimality guarantees. It called for new simulation techniques and rigorous topology design rules that include linear optics, losses and platform constraints.</p>
+<div class="src">Ruiz-Gonzalez, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener"><i>Automated experimental design for high-probability entanglement generation</i></a>. arXiv:2605.02721 (preprint)</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Hilbert space grows exponentially; Gaussian formalism cannot model arbitrary Fock inputs and hafnian extraction is costly; ordering search lacks global-optimality guarantees.</dd></div>
+<div><dt>What is not</dt><dd>Need new simulation techniques, graph-theory-like design principles for the non-commuting regime, and inclusion of linear optics, losses and platform constraints.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;Theoretical intuition or rigorous design rules for the experiments&#x27; topology are much needed&quot;; &quot;may require new simulation techniques&quot; (Discussion)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>A graph-like design principle for non-commuting high-gain sources, or a scalable simulation method, would move this node.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="highprob-ordering-breaks-graphs.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Non-commuting sources</span></a></li>
+<li><a href="direct-design-cost-explodes.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Design cost explosion</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Ruiz-Gonzalez, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener"><i>Automated experimental design for high-probability entanglement generation</i></a>. arXiv:2605.02721 (preprint)</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

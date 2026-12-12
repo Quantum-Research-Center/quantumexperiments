@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta-design via code · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=metadesign-code-generalization">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms · research trajectory</div>
+<h1>Meta-design via code</h1>
+<p class="claim">A transformer can write programs generating experiments for whole state families.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">Instead of designing one experiment per state, a transformer writes a program that generates experiments for a whole family of states of any size. This addresses the cost of designing each instance separately and gives readable, generalisable solutions.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2021</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>THESEUS showed humans could generalise minimal graphs to arbitrary size by hand, the step meta-design aims to automate.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>PyTheus provided the graph representation used to define experiments in the synthetic training data.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>A 133M-parameter transformer trained on 56M synthetic pairs (three states to a Python construct_setup(N) program) solved 6 of 20 target classes with correct extrapolation beyond N=0,1,2, without further optimisation: 4 rediscoveries (GHZ, W, 2d and 3d Bell pairs) and 2 new (spin-1/2 Rydberg-blockade and Majumdar-Ghosh states). Published in Nature Machine Intelligence.</p>
+<div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Trained on 56M synthetic pairs (three states -&gt; Python construct_setup(N)), a 133M-parameter transformer outputs readable code; 6 of 20 target classes are solved with correct extrapolation beyond N=0,1,2 without further optimization.</dd></div>
+<div><dt>What is not</dt><dd>Continuous parameters, data efficiency and scaling laws for symbolic outputs remain open.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;6 out of 20 cases&quot; (Fig. 3); &quot;generates entire families of experiments&quot; (Abstract)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>Solving more of the 20 classes and handling continuous parameters would extend the result.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="metadesign-new-generalizations.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>New family constructions</span></a></li>
+<li><a href="metadesign-open-questions.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Meta-design open problems</span></a></li>
+<li><a href="pytheus-topological-optimization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Topological optimization</span></a></li>
+<li><a href="direct-design-cost-explodes.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Design cost explosion</span></a></li>
+<li><a href="metadesign-circuits-graphstates.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Circuits &amp; graph states</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MELVIN random search · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=melvin-random-toolbox-search">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms · research trajectory</div>
+<h1>MELVIN random search</h1>
+<p class="claim">Random toolbox search with symbolic simulation finds novel quantum optics setups.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">MELVIN designed quantum optics experiments by randomly assembling optical elements from a toolbox, computing the output state symbolically, and keeping setups that met user criteria. It was an early demonstration that computers can find new entangled-state experiments, but random search scales poorly.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2016</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>MELVIN randomly arranged elements such as beam splitters, holograms, Dove prisms and OAM parity sorters, checked criteria such as Schmidt-rank vector and maximal entanglement, then simplified and reported hits. In about 150 hours on a notebook it found 51 setups for genuinely different entangled states, including the first realisable 3-dimensional GHZ state.</p>
+<div class="src">Krenn, Malik, Fickler, Lapkiewicz, Zeilinger (2016). <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener"><i>Automated Search for new Quantum Experiments</i></a>. Phys. Rev. Lett. 116, 090405 (2016) · arXiv:1509.02749</div>
+</div></li>
+<li>
+<div class="yr">2018</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>A projective-simulation learning agent was compared against automated random search and found more distinct interesting experiments, addressing the poor scaling of the random approach.</p>
+<div class="src">Melnikov, Poulsen Nautrup, Krenn, Dunjko, Tiersch, Zeilinger, Briegel (2018). <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener"><i>Active learning machine learns to create new quantum experiments</i></a>. PNAS 115(6), 1221-1226 (2018)</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>THESEUS found 76 of the 81 linear-optics SRV classes in 2 hours, compared with 51 in 150 CPU hours for the topological search, showing the gain from replacing random assembly by continuous optimisation.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>PyTheus, the open-source successor, replaced random toolbox assembly as the standard design tool while keeping the goal of finding novel setups.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>MELVIN randomly assembles setups from a toolbox, computes the output state symbolically, checks user criteria (e.g. Schmidt-rank vector, maximal entanglement), then simplifies and reports hits. In ~150 h on a notebook it found 51 setups for genuinely different entangled states.</dd></div>
+<div><dt>What is not</dt><dd>Random search scales poorly (~10^15 to 10^22 configurations); proposed improvements include evolutionary, RL, entropy-based methods as improvements.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;assembles new experiments by arranging elements randomly&quot;; &quot;finds 51 experiments for states that are entangled in genuinely different ways&quot; (Algorithm; Example 1)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>The method is established and superseded for speed. Its legacy question is whether search spaces of 10^15 to 10^22 configurations can be explored with guarantees rather than heuristics.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="pathid-computer-inspired.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Computer-inspired concept</span></a></li>
+<li><a href="qeg3-srv-classification.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>SRV producibility criterion</span></a></li>
+<li><a href="design-by-graph-search.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Design as matching search</span></a></li>
+<li><a href="melvin-toolbox-learning.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Toolbox learning speed-up</span></a></li>
+<li><a href="ps-agent-rl-design.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>RL agent design</span></a></li>
+<li><a href="theseus-graph-optimization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>THESEUS optimization</span></a></li>
+<li><a href="theseus-benchmark-speedup.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Orders-of-magnitude speed-up</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Krenn, Malik, Fickler, Lapkiewicz, Zeilinger (2016). <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener"><i>Automated Search for new Quantum Experiments</i></a>. Phys. Rev. Lett. 116, 090405 (2016) · arXiv:1509.02749</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

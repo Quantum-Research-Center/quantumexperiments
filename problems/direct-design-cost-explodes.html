@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design cost explosion · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=direct-design-cost-explodes">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; complexity · research trajectory</div>
+<h1>Design cost explosion</h1>
+<p class="claim">Direct per-target optimization cost grows super-exponentially with photon number.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">Designing an experiment by optimizing graph weights for each target requires evaluating hafnian-like sums repeatedly. This node shows that the cost of one loss evaluation grows super-exponentially with photon number, which motivates design methods that generalize across sizes.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2017</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>QEG I showed that computing the output state of a crystal network is #P-complete, which sets the cost of each evaluation inside a design loop.</p>
+<div class="src">Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>THESEUS made per-target gradient optimization of graph weights practical and much faster than earlier search, but still needs a new optimization for every target and size.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>The meta-design paper estimated one loss evaluation at about k^N (N/2)(N-1)!! FLOP, from 486 for N = 4 to about 2x10^19 for N = 20 with k = 3, with parameters growing as k^2 N(N-1)/2. Generated programs that output setups for whole state classes avoid re-optimizing for each size.</p>
+<div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Moving beyond low gain, the high-probability design paper noted that the Fock-space Hilbert space grows exponentially and hafnian extraction is costly, adding cost on top of the low-gain estimate.</p>
+<div class="src">Ruiz-Gonzalez, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener"><i>Automated experimental design for high-probability entanglement generation</i></a>. arXiv:2605.02721 (preprint)</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Computing one loss evaluation scales ~ k^N (N/2)(N-1)!! FLOP (hafnian, #P-hard): 486 for N=4 to ~2x10^19 for N=20 (k=3); parameter count grows as k^2 N(N-1)/2. Meta-solutions avoid re-optimizing for each size.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;computation of a Hafnian is #P-hard&quot; (Suppl. Sec. 1); &quot;N = 20 -&gt; 2*10^19&quot;</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>The scaling is settled. Progress depends on methods that avoid per-target optimization, such as meta-design.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="metadesign-code-generalization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Meta-design via code</span></a></li>
+<li><a href="graph-perfect-matching-map.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Experiment-graph bijection</span></a></li>
+<li><a href="highprob-open-design-rules.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>High-gain scaling open</span></a></li>
+<li><a href="qeg1-state-computation-sharp-p.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Output state is #P-complete</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approximate 6-photon GHZ · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=theseus-approx-6photon-ghz">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Target states · research trajectory</div>
+<h1>Approximate 6-photon GHZ</h1>
+<p class="claim">Six-photon 3-dim GHZ states reachable with fidelity arbitrarily close to one.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">The claim is that six-photon, three-dimensional GHZ states can be reached with fidelity arbitrarily close to one, by suppressing unwanted terms with small edge weights, at the cost of count rate. This matters because perfect high-dimensional GHZ states from pair sources and post-selection are restricted by graph theory.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2017</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>QEG I found that perfect-matching graphs give three-dimensional GHZ states only for four photons, the restriction later called the Krenn-Gu conjecture, which THESEUS set out to circumvent.</p>
+<div class="src">Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>THESEUS found a graph where fidelity scales as 1 - O(omega^4) while the count rate scales as O(omega^2), described as the first example circumventing the no-go, and generalised it to more photons and dimensions.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2022</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>Using Halo subgraphs, Arlt, Ruiz-Gonzalez and Krenn constructed an exact six-photon three-dimensional GHZ state with two ancillas, so perfect fidelity is possible with extra resources.</p>
+<div class="src">Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>PyTheus added further computer-designed high-dimensional GHZ setups that rely on ancilla photons.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>A Lean 4 proof merged in November 2026, not human-reviewed, states that no monochromatic graph exists for even N&gt;=6 and D&gt;=3. Its N=6, D=3 case would rule out a perfect-fidelity ancilla-free graph, leaving the fidelity vs count-rate trade-off as the price of avoiding ancillas.</p>
+<div class="src">rrajasek95 (GitHub) (2026). <a href="https://github.com/google-deepmind/formal-conjectures/pull/6627" target="_blank" rel="noopener"><i>The Krenn-Gu conjecture for all even N &gt;= 6 and D &gt;= 3 (Lean 4 proof)</i></a>. google-deepmind/formal-conjectures PR #6627, merged 30 Nov 2026 (machine-checked, not human-reviewed)</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Perfect high-dim GHZ via pair sources and post-selection is limited by a graph no-go; THESEUS circumvents it by suppressing unwanted terms with small weights, F ≈ 1 − O(ω^4) at count rate C ≈ O(ω^2), and generalizes to more photons and dimensions. Update (Dec 2026): The N=6, D=3 case of the Nov 2026 Lean proof (not yet human-reviewed) would rule out a perfect-fidelity ancilla-free graph.</dd></div>
+<div><dt>What is not</dt><dd>The trade-off between fidelity and count rate is inherent; no perfect-fidelity solution without extra resources.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;THESEUS finds a solution where the fidelity scales with F ≈ 1 − O(ω^4)&quot; (Fig. 3 caption); &quot;first example that circumvents the no-go theorem&quot; (Sec. II D 1)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>A human-reviewed proof of the N=6, D=3 case and an experimental test of the approximate scheme would settle what the trade-off costs in practice.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="melvin-high-dim-ghz.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>3-dim GHZ setup</span></a></li>
+<li><a href="krenn-gu-conjecture.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Krenn-Gu conjecture</span></a></li>
+<li><a href="halo-ghz-arbitrary-dimension.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>GHZ any dimension (ancillas)</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

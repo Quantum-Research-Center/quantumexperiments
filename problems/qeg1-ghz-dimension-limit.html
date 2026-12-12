@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GHZ d&gt;2 only at n=4 · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=qeg1-ghz-dimension-limit">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; complexity · research trajectory</div>
+<h1>GHZ d&gt;2 only at n=4</h1>
+<p class="claim">Unweighted crystal graphs give 3-dim GHZ only for four photons.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">In the graph picture of crystal networks, a GHZ state needs all perfect matchings of the graph to be disjoint. This node is the proof that, without interference between terms, three-dimensional GHZ states are possible only for four photons, and larger photon numbers allow only two dimensions. It is the first rigorous limit on what pair sources with post-selection can build.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2017</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>QEG I gave a constructive proof that arbitrary n-photon 2-dimensional GHZ states can be built, while 3-dimensional GHZ states exist only for n = 4; for n &gt; 4 extra Maverick terms appear. The proof covers graphs whose perfect matchings are disjoint, i.e. no cancellation between terms.</p>
+<div class="src">Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</div>
+</div></li>
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>QEG II added complex edge weights so that perfect matchings can interfere and extended the GHZ restriction to linear-optics setups with pair sources, showing that a 4-photon 3-dimensional multiport scheme leaves a surviving Maverick term.</p>
+<div class="src">Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</div>
+</div></li>
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · Established</div>
+<p>QEG III used the result constructively and stated that the 4-photon 3-dimensional GHZ state is the only high-dimensional GHZ state realizable this way, giving explicit setups for the allowed cases.</p>
+<div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</div>
+</div></li>
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>The sparse-graph paper treats the weighted generalization, where cancellation is allowed, as the open Krenn-Gu conjecture and proves it for connectivity at most two and maximum degree three. The unweighted disjoint-matching limit stays the established base case.</p>
+<div class="src">Chandran, Gajjala, Illickan (2024). <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener"><i>Krenn-Gu conjecture for sparse graphs</i></a>. MFCS 2024, LIPIcs 306, 41 (2024) · arXiv:2407.00303</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>GHZ states need graphs whose perfect matchings are all disjoint. A constructive proof shows arbitrary n-photon 2-dim GHZ is possible, 3-dim only for n=4; for n&gt;4 only d=2 without extra Maverick terms.</dd></div>
+<div><dt>What is not</dt><dd>The proof concerns graphs with disjoint perfect matchings (no cancellation); later work adds complex weights where terms can interfere.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;a 4-photon 3-dimensional GHZ state can be created, while for n &gt; 4, GHZ states can only be created with d = 2&quot; (Fig. 2 caption); QEG III: &quot;|GHZ43&gt; is the only high-dimensional GHZ state which can be experimentally implemented in this way&quot;</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>The disjoint-matching statement is settled. The open part is whether weights with destructive interference can beat it, which is the Krenn-Gu conjecture and its unreviewed 2026 Lean proof.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="pathid-highdim-multiphoton-overclaim.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path d="M-3.2,-3.2L3.2,3.2M3.2,-3.2L-3.2,3.2" style="stroke:var(--ink);fill:none" stroke-width="1.8"/></svg><span>n-1 dimension claim corrected</span></a></li>
+<li><a href="maverick-terms.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Maverick terms</span></a></li>
+<li><a href="qeg2-ghz-restriction-linear-optics.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>GHZ limit in linear optics</span></a></li>
+<li><a href="hypergraph-ghz-dimension.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>n&gt;=3 sources beat GHZ limit</span></a></li>
+<li><a href="qeg3-srv-classification.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>SRV producibility criterion</span></a></li>
+<li><a href="pytheus-hd-ghz-setups.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>High-dim GHZ setups</span></a></li>
+<li><a href="krenn-gu-conjecture.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Krenn-Gu conjecture</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</li>
+<li>Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

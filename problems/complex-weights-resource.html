@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complex weights as resource · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=complex-weights-resource">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; complexity · research trajectory</div>
+<h1>Complex weights as resource</h1>
+<p class="claim">Some 4-qubit states need golden-ratio or complex weights to be generated.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">Edge weights in experiment graphs encode pump amplitudes and phases. This node claims that some simple 4-qubit states need golden-ratio real weights or complex weights, so weight choice is a design resource. It matters for which phases and amplitudes an experiment must control.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2019</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>QEG II introduced complex edge weights so that perfect matchings can cancel, making weights part of the design space.</p>
+<div class="src">Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>Scanning all 65535 4-qubit states with coefficients in {0,1}, PyTheus found that +-1 weights suffice for most, but a family of 64 states such as |0011&gt;+|0100&gt;+|0111&gt;+|1000&gt; needs golden-ratio real weights or an alternative complex-weighted graph with fewer edges.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>For high-dimensional GHZ states the 2026 no-go showed that complex weights do not help for even N &gt;= 4 with D &gt;= N, marking a case where weights are not enough. No general characterization of weight requirements followed.</p>
+<div class="src">Krenn, Firsching, Tsoukalas, Gajjala, Gu, Chaudhuri (2026). <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener"><i>A Tensor-Algebraic No-Go Theorem for High-Dimensional Photonic Greenberger-Horne-Zeilinger States Discovered with AlphaProof Nexus</i></a>. arXiv:2611.26300 (preprint)</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Scanning all 65535 4-qubit states with coefficients in {0,1}, ±1 weights suffice for most, but some (e.g. |0011&gt;+|0100&gt;+|0111&gt;+|1000&gt;, family of 64) need golden-ratio real weights or an alternative complex-weighted graph with fewer edges.</dd></div>
+<div><dt>What is not</dt><dd>A general characterization of which states require complex or irrational weights is not given.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;Graphs with ±1 weights suffice to produce most of the states&quot;; &quot;the weights to produce the state (29) make use of the Golden Ratio&quot; (Sec. 4.1.5)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>A general characterization of which states require complex or irrational weights is still missing.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="graph-perfect-matching-map.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Experiment-graph bijection</span></a></li>
+<li><a href="complex-weight-graphs.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Complex weights = interference</span></a></li>
+<li><a href="krenn-gu-conjecture.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Krenn-Gu conjecture</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

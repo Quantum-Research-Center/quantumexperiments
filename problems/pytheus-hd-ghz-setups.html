@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High-dim GHZ setups · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=pytheus-hd-ghz-setups">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Target states · research trajectory</div>
+<h1>High-dim GHZ setups</h1>
+<p class="claim">PyTheus found setups for high-dimensional multi-photon GHZ states beyond experiments.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">The claim is that PyTheus found computer-designed setups, with ancilla photons, for GHZ states in dimensions and particle numbers never realised: three particles in d=4,5,6, four particles in d=4 and five particles in d=3,4. These targets probe how far linear optics can go in high-dimensional multipartite entanglement.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2018</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Erhard et al. demonstrated a three-dimensional GHZ state with linear optics, the only high-dimensional GHZ state realised in that way when PyTheus appeared.</p>
+<div class="src">M. Erhard, M. Malik, M. Krenn, A. Zeilinger (2018). <a href="https://arxiv.org/abs/1708.03881" target="_blank" rel="noopener"><i>Experimental GHZ Entanglement beyond Qubits</i></a>. Nat. Photon. 12, 759-764 (2018)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>PyTheus reported graphs, using ancilla photons, for three-particle GHZ in d=4,5,6, four-particle d=4 (asymptotic and exact) and five-particle GHZ in d=3,4. None was realised experimentally.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>Chandran, Gajjala and Illickan proved the Krenn-Gu conjecture for sparse graphs (connectivity at most 2, cubic graphs), constraining what ancilla-free graphs can do.</p>
+<div class="src">Chandran, Gajjala, Illickan (2024). <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener"><i>Krenn-Gu conjecture for sparse graphs</i></a>. MFCS 2024, LIPIcs 306, 41 (2024) · arXiv:2407.00303</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>A 2026 preprint proved no complex-weighted monochromatic graph exists for even N&gt;=4 when D&gt;=N, consistent with ancillas being needed for targets such as four-particle d=4 GHZ.</p>
+<div class="src">Krenn, Firsching, Tsoukalas, Gajjala, Gu, Chaudhuri (2026). <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener"><i>A Tensor-Algebraic No-Go Theorem for High-Dimensional Photonic Greenberger-Horne-Zeilinger States Discovered with AlphaProof Nexus</i></a>. arXiv:2611.26300 (preprint)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>A machine-checked but not human-reviewed Lean 4 proof covers all even N&gt;=6 and D&gt;=3 for monochromatic graphs. These results bound ancilla-free designs; the PyTheus setups remain unrealised proposals.</p>
+<div class="src">rrajasek95 (GitHub) (2026). <a href="https://github.com/google-deepmind/formal-conjectures/pull/6627" target="_blank" rel="noopener"><i>The Krenn-Gu conjecture for all even N &gt;= 6 and D &gt;= 3 (Lean 4 proof)</i></a>. google-deepmind/formal-conjectures PR #6627, merged 30 Nov 2026 (machine-checked, not human-reviewed)</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Computer-designed graphs (with ancilla photons) were found for 3-particle GHZ in d=4,5,6, 4-particle d=4 (asymptotic and exact solutions) and 5-particle GHZ in d=3,4; experimentally only |GHZ&gt;_{3,3} had been demonstrated with linear optics.</dd></div>
+<div><dt>What is not</dt><dd>These are proposals, not experimentally realized; whether a general high-dimensional GHZ construction without ancillas exists is not settled here.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;3-particle GHZ state for 4, 5 and 6 dimensions&quot;, &quot;5-particle GHZ state for 3 and 4 dimensions&quot; (Sec. 4.1.1); &quot;only the three-particle three-dimensional GHZ state has been demonstrated with linear optics&quot;</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>An experiment for any of these setups, or a general high-dimensional GHZ construction with explicit ancilla cost, would move this node.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="ghz-disjoint-pm-limit.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Disjoint-PM GHZ limit</span></a></li>
+<li><a href="qeg1-ghz-dimension-limit.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>GHZ d&gt;2 only at n=4</span></a></li>
+<li><a href="krenn-gu-conjecture.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Krenn-Gu conjecture</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

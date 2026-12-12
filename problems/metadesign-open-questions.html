@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta-design open problems · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=metadesign-open-questions">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms · research trajectory</div>
+<h1>Meta-design open problems</h1>
+<p class="claim">Continuous parameters, data efficiency and symbolic scaling laws remain open for meta-design.</p>
+<div class="meta-row"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span><span class="hint">Posed as an unresolved question.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">Meta-design works with special numbers and cheap synthetic data. How to handle arbitrary continuous parameters, how to train when examples are expensive, and how neural scaling laws apply to symbolic outputs are open.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Open</div>
+<p>The approach restricts to integers and values like sqrt2, relies on cheap synthetic data, and a fine-tuned Llama-3 8B did not beat the from-scratch model. The authors named automatic generation of arbitrary numbers, data efficiency and scaling laws for symbolic outputs as open questions.</p>
+<div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Open</div>
+<p>No later work in the map addresses these questions.</p>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Current approach restricts to special numbers (integers, sqrt2) and relies on cheap synthetic data; a fine-tuned Llama-3 8B did not beat the from-scratch model.</dd></div>
+<div><dt>What is not</dt><dd>How to generate arbitrary numbers, train when examples are expensive, and how neural scaling laws apply to symbolic outputs.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;It would be interesting to develop a method that can automatically create arbitrary numbers&quot;; &quot;not well understood how the neural scaling law ... translates&quot; (Discussion)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>A method that outputs arbitrary numeric parameters, or a measured scaling law for code-generating models in this setting, would move the node.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="metadesign-code-generalization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Meta-design via code</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

@@ -152,7 +152,7 @@ footer{padding-block:20px 36px;color:var(--muted);font-size:12px;border-top:1px 
 
 <section class="idx">
   <h2>Browse every node</h2>
-  <p class="hint" style="margin:0">Grouped by branch. Selecting one opens it on the map.</p>
+  <p class="hint" style="margin:0">Grouped by branch. Selecting one opens it on the map. Each node also has a <a href="problems/index.html" style="color:var(--accent)">research trajectory page</a>.</p>
   <div class="cols" id="cols"></div>
 </section>
 
@@ -289,6 +289,7 @@ function openNode(id){
     ${c.unknown?`<div><dt>What is not</dt><dd>${esc(c.unknown)}</dd></div>`:""}
     ${c.evidence?`<div><dt>Evidence</dt><dd><blockquote>${esc(c.evidence)}</blockquote></dd></div>`:""}
     <div><dt>Source</dt><dd>${(c.papers||[]).map(k=>{const p=paperBy[k];if(!p)return"";return `${esc(p.authors)} (${p.year}). <i>${esc(p.title)}</i>. ${esc(p.venue||"")} ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">link</a>`:""}`}).join("<br>")}</dd></div>
+    <div><dt>Research trajectory</dt><dd><a href="problems/${encodeURIComponent(c.id)}.html">How this was posed, developed and where it stands →</a></dd></div>
     ${rel.length?`<div><dt>Connects to</dt><dd class="chips">${rel.map(r=>`<button class="chip" data-id="${r}">${markSvg(byId[r].status,4)} ${esc(byId[r].label)}</button>`).join("")}</dd></div>`:""}
    </dl>`;
   sh.querySelector(".close").onclick=closeSheet;
@@ -339,6 +340,7 @@ const tl=document.getElementById("timeline");
 });
 tl.querySelectorAll("button[data-p]").forEach(b=>b.onclick=()=>{psel.value=b.dataset.p;applyFilter();document.getElementById("stage").scrollIntoView({behavior:"smooth",block:"center"})});
 renderTrail(); applyFilter();
+{const q=new URLSearchParams(location.search).get("node"); if(q&&byId[q]) openNode(q);}
 </script>
 </body>
 </html>

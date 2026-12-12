@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learned PM strategies · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=dreaming-pm-strategies">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Extracted concepts · research trajectory</div>
+<h1>Learned PM strategies</h1>
+<p class="claim">Dreaming reveals networks build target perfect matchings and cancel unwanted ones.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">Following the dreaming process step by step shows how a network constructs a target: it builds perfect matchings for the wanted terms and cancels unwanted ones by shrinking edges or adding negative perfect matchings. This links neural network behaviour to the perfect-matching rules used by human designers.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2019</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Complex weights allow destructive interference between perfect matchings, the mechanism the networks were later seen to use.</p>
+<div class="src">Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</div>
+</div></li>
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>The network created perfect matchings for wanted kets with weights summing to 1 and removed unwanted terms by shrinking edges or adding negative, disjoint perfect matchings. For separability targets it removed a term, then added separable terms. Whether these strategies generalise to larger graphs was not shown.</p>
+<div class="src">Jaouni, Arlt, Ruiz-Gonzalez, Karimi, Gu, Krenn (2024). <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener"><i>Deep quantum graph dreaming: deciphering neural network insights into quantum experiments</i></a>. Mach. Learn.: Sci. Technol. 5, 015029 (2024)</div>
+</div></li>
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>No later work in the map tests these strategies on larger graphs or turns them into new design rules.</p>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>The network creates perfect matchings for wanted kets with weights summing to 1, and removes unwanted terms by shrinking edge weights or adding negative, disjoint PMs (destructive interference); for separability it removes a term then adds separable terms.</dd></div>
+<div><dt>What is not</dt><dd>Whether these strategies generalize to larger graphs or new design rules is not shown.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;the network attempts to construct perfect matchings (PMs) of terms which positively contribute&quot;; &quot;introducing negative, disjoint perfect matchings&quot; (Fig. 4)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>Finding the same strategies in larger graphs, or extracting a new design rule from them, would move the node.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="pytheus-topological-optimization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Topological optimization</span></a></li>
+<li><a href="dreaming-exceeds-training-distribution.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Deep dreaming generates graphs</span></a></li>
+<li><a href="graph-perfect-matching-map.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Experiment-graph bijection</span></a></li>
+<li><a href="dreaming-layer-complexity.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Layer-wise complexity</span></a></li>
+<li><a href="theseus-interpretable-minimal-graphs.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Understanding via minimal graphs</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Jaouni, Arlt, Ruiz-Gonzalez, Karimi, Gu, Krenn (2024). <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener"><i>Deep quantum graph dreaming: deciphering neural network insights into quantum experiments</i></a>. Mach. Learn.: Sci. Technol. 5, 015029 (2024)</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

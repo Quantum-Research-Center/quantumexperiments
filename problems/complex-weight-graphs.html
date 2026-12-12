@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complex weights = interference · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=complex-weight-graphs">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Representations · research trajectory</div>
+<h1>Complex weights = interference</h1>
+<p class="claim">Complex-weighted graphs describe all linear-optics experiments with probabilistic pair sources.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">The claim is that every linear-optical setup with probabilistic pair sources maps to an undirected graph with complex edge weights, where weights carry pump amplitude and phase so that perfect matchings can cancel. This extends the graph method from crystal networks to general linear optics and explains multiphoton interference in graph terms.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>Gu, Erhard, Zeilinger and Krenn introduced complex weights and showed that phase shifters, beam splitters and mode changes act as graph operations. They identified multiphoton frustrated pair creation and showed that computing outputs is #P-hard via the hafnian.</p>
+<div class="src">Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>THESEUS used complex-weighted, edge-coloured graphs as the variables of a gradient-based optimiser, showing that the representation supports automated design of setups.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · Established</div>
+<p>Feng et al. observed multiphoton frustrated interference on a silicon chip: tuning a phase enhanced or suppressed the four-photon rate, as predicted by interference between perfect matchings.</p>
+<div class="src">Feng, Ren et al. (2023). <a href="https://arxiv.org/abs/2103.14277" target="_blank" rel="noopener"><i>On-chip quantum interference between the origins of a multi-photon state</i></a>. Optica 10(1), 105 (2023) · arXiv:2103.14277</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · Established</div>
+<p>A bulk-optics experiment showed four-photon interference controlled by the phase on a photon that is never detected, consistent with complex-weighted matchings interfering.</p>
+<div class="src">Qian, Wang, Chen, Hou, Krenn, Zhu, Ma (2023). <a href="https://doi.org/10.1038/s41467-023-37228-y" target="_blank" rel="noopener"><i>Multiphoton non-local quantum interference controlled by an undetected photon</i></a>. Nat. Commun. 14, 1480 (2023)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>A programmable chip built on the graph picture measured distributions proportional to |hafnian|^2 of graph adjacency matrices, tying the complex-weight description to measured data.</p>
+<div class="src">Bao, Fu, Pramanik, Mao, Chi, et al., Wang (2023). <a href="https://doi.org/10.1038/s41566-023-01187-z" target="_blank" rel="noopener"><i>Very-large-scale integrated quantum graph photonics</i></a>. Nat. Photon. 17, 573-581 (2023)</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Edge weights carry pump amplitude and phase, so perfect matchings can cancel. Phase shifters, beam splitters and mode changes are graph operations, so every such setup maps to an undirected complex-weighted graph.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;introducing complex weights in graphs naturally leads to quantum interference&quot; (Abstract); &quot;every linear optical setup with probabilistic photon pair sources corresponds to an undirected graph with complex weights&quot;</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>The description is established within the low-gain regime. Extending it to high-gain sources, where sources stop commuting, is the natural next step.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="graph-perfect-matching-map.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Experiment-graph bijection</span></a></li>
+<li><a href="qeg1-extensions-open.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Proposed graph extensions</span></a></li>
+<li><a href="graph-to-setup-without-path-id.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Graphs without path identity?</span></a></li>
+<li><a href="multiphoton-frustrated-pair-creation.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Multiphoton frustrated creation</span></a></li>
+<li><a href="graph-entanglement-swapping.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Protocols as graphs</span></a></li>
+<li><a href="complex-weights-resource.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Complex weights as resource</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

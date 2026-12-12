@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krenn-Gu conjecture · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=krenn-gu-conjecture">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; complexity · research trajectory</div>
+<h1>Krenn-Gu conjecture</h1>
+<p class="claim">No GHZ graph on more than four vertices has dimension above two.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">The Krenn-Gu conjecture states that no GHZ graph on more than four vertices has dimension above two, even with complex weights, bichromatic edges and multi-edges. Physically, no pair-source post-selected linear-optics experiment without extra resources could make a GHZ state with d &gt; 2 and n &gt; 4 at perfect fidelity. It is the central limit of the graph framework; an AI-assisted Lean proof appeared in November 2026 and awaits human review.</p></section>
+<section><h2>Trajectory</h2>
+<p class="path"><span class="st st-conjectured"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg> Conjectured</span> <span class="arr">→</span> <span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span></p>
+<ol class="traj">
+<li>
+<div class="yr">2017</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Conjectured</div>
+<p>QEG I proved the GHZ limit for graphs with disjoint perfect matchings. The fully weighted case, where terms can cancel, was left open and became the Krenn-Gu conjecture.</p>
+<div class="src">Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · Conjectured</div>
+<p>THESEUS found only approximate 6-photon high-dimensional GHZ designs, with fidelity approaching one as some weights shrink, consistent with no perfect ancilla-free solution existing.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2022</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg></div>
+<div class="body">
+<div class="stage">Development · Conjectured</div>
+<p>Chandran and Gajjala characterized graphs with matching index 1 or 2 under valid edge colourings, gave a fast algorithm for the matching index and settled the conjecture for a subclass of graphs.</p>
+<div class="src">L. S. Chandran, R. Gajjala (2022). <a href="https://arxiv.org/abs/2202.05562" target="_blank" rel="noopener"><i>Edge-coloured graphs with only monochromatic perfect matchings and their connection to quantum physics</i></a>. arXiv:2202.05562</div>
+</div></li>
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg></div>
+<div class="body">
+<div class="stage">Development · Conjectured</div>
+<p>The sparse-graph paper stated the conjecture as mu(G) &lt;= 2 for |V(G)| &gt; 4, noted K4 with dimension 3 is the only known graph of matching index at least 3 despite large searches, and proved it for connectivity at most two and maximum degree three.</p>
+<div class="src">Chandran, Gajjala, Illickan (2024). <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener"><i>Krenn-Gu conjecture for sparse graphs</i></a>. MFCS 2024, LIPIcs 306, 41 (2024) · arXiv:2407.00303</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg></div>
+<div class="body">
+<div class="stage">Development · Conjectured</div>
+<p>An AI-assisted Lean proof search gave a no-go for complex-weighted GHZ graphs for all even N &gt;= 4 with D &gt;= N, plus a short human-readable 4-vertex proof, covering a large part of the parameter range.</p>
+<div class="src">Krenn, Firsching, Tsoukalas, Gajjala, Gu, Chaudhuri (2026). <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener"><i>A Tensor-Algebraic No-Go Theorem for High-Dimensional Photonic Greenberger-Horne-Zeilinger States Discovered with AlphaProof Nexus</i></a>. arXiv:2611.26300 (preprint)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>A machine-checked Lean 4 proof covering all even N &gt;= 6 and D &gt;= 3, the full conjecture, was merged into DeepMind&#x27;s formal-conjectures repository on 30 Nov 2026. It has not been reviewed by a human expert or peer-reviewed, and no paper explains it.</p>
+<div class="src">rrajasek95 (GitHub) (2026). <a href="https://github.com/google-deepmind/formal-conjectures/pull/6627" target="_blank" rel="noopener"><i>The Krenn-Gu conjecture for all even N &gt;= 6 and D &gt;= 3 (Lean 4 proof)</i></a>. google-deepmind/formal-conjectures PR #6627, merged 30 Nov 2026 (machine-checked, not human-reviewed)</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>Equivalent to: no pair-source post-selected linear-optics experiment makes a GHZ state with d &gt; 2 and n &gt; 4 photons at perfect fidelity without extra resources. K4 with dimension 3 is the only known graph with matching index ≥ 3 despite large computational searches. Update (Dec 2026): A machine-checked Lean 4 proof covering all even N&gt;=6 and D&gt;=3, the full conjecture, was merged into DeepMind&#x27;s formal-conjectures repository on 30 Nov 2026. Separately, Krenn et al. (2026) prove no complex-weighted GHZ graph exists for even N&gt;=4 with D&gt;=N.</dd></div>
+<div><dt>What is not</dt><dd>The Lean proof is AI-assisted and has not been reviewed by a human expert or peer-reviewed, and no paper interprets it; its physical meaning is not yet understood.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;Conjecture 6. If |V(G)| &gt; 4, then µ(G) ≤ 2&quot;; &quot;this is the only (up to an isomorphism) known graph of the matching index at least 3&quot; (Sec. 1.1)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>Human review of the Lean proof and a readable paper explaining its argument would move this node to established; its physical interpretation is still to be worked out.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="melvin-high-dim-ghz.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>3-dim GHZ setup</span></a></li>
+<li><a href="reachability-entanglement-classes.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Reachable state space</span></a></li>
+<li><a href="theseus-graph-representation.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Weighted coloured graphs</span></a></li>
+<li><a href="theseus-approx-6photon-ghz.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Approximate 6-photon GHZ</span></a></li>
+<li><a href="kg-connectivity-2.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Proved: connectivity ≤ 2</span></a></li>
+<li><a href="kg-cubic-graphs.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Cubic graphs proved</span></a></li>
+<li><a href="kg-minimal-counterexample.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Counterexample is 4-connected</span></a></li>
+<li><a href="kg-restricted-cases.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Restricted-case results</span></a></li>
+<li><a href="halo-ghz-arbitrary-dimension.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>GHZ any dimension (ancillas)</span></a></li>
+<li><a href="ghz44-needs-ancilla.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path d="M-3.2,-3.2L3.2,3.2M3.2,-3.2L-3.2,3.2" style="stroke:var(--ink);fill:none" stroke-width="1.8"/></svg><span>GHZ(4,4) needs ancillas</span></a></li>
+<li><a href="qeg1-ghz-dimension-limit.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>GHZ d&gt;2 only at n=4</span></a></li>
+<li><a href="ghz-disjoint-pm-limit.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Disjoint-PM GHZ limit</span></a></li>
+<li><a href="qeg2-ghz-restriction-linear-optics.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>GHZ limit in linear optics</span></a></li>
+<li><a href="hypergraph-ghz-dimension.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>n&gt;=3 sources beat GHZ limit</span></a></li>
+<li><a href="pytheus-hd-ghz-setups.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>High-dim GHZ setups</span></a></li>
+<li><a href="complex-weights-resource.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Complex weights as resource</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Chandran, Gajjala, Illickan (2024). <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener"><i>Krenn-Gu conjecture for sparse graphs</i></a>. MFCS 2024, LIPIcs 306, 41 (2024) · arXiv:2407.00303</li>
+<li>rrajasek95 (GitHub) (2026). <a href="https://github.com/google-deepmind/formal-conjectures/pull/6627" target="_blank" rel="noopener"><i>The Krenn-Gu conjecture for all even N &gt;= 6 and D &gt;= 3 (Lean 4 proof)</i></a>. google-deepmind/formal-conjectures PR #6627, merged 30 Nov 2026 (machine-checked, not human-reviewed)</li>
+<li>Krenn, Firsching, Tsoukalas, Gajjala, Gu, Chaudhuri (2026). <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener"><i>A Tensor-Algebraic No-Go Theorem for High-Dimensional Photonic Greenberger-Horne-Zeilinger States Discovered with AlphaProof Nexus</i></a>. arXiv:2611.26300 (preprint)</li>
+<li>Chandran, Gajjala (2026). <a href="https://arxiv.org/abs/2610.22190" target="_blank" rel="noopener"><i>Connectivity Bounds for GHZ Graphs</i></a>. arXiv:2610.22190 (to appear in FSTTCS 2026)</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>

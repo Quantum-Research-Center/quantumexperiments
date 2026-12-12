@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL agent design · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../index.html?node=ps-agent-rl-design">← Show on the map</a><a href="index.html">All problems</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms · research trajectory</div>
+<h1>RL agent design</h1>
+<p class="claim">A reinforcement-learning agent learns to design high-dimensional entanglement experiments efficiently.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+</header><main class="wrap page">
+<section><h2>The question</h2><p class="lede">A reinforcement-learning agent based on projective simulation learned to design experiments for high-dimensional entangled states by placing optical elements one at a time. It showed that learning, not just search, could make experiment design more efficient and transferable.</p></section>
+<section><h2>Trajectory</h2>
+<ol class="traj">
+<li>
+<div class="yr">2012</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Briegel and De las Cuevas introduced projective simulation, a learning agent based on random walks through a network of memory clips, which is the model used later for experiment design.</p>
+<div class="src">H. J. Briegel, G. De las Cuevas (2012). <a href="https://arxiv.org/abs/1104.3787" target="_blank" rel="noopener"><i>Projective simulation for artificial intelligence</i></a>. Sci. Rep. 2, 400 (2012)</div>
+</div></li>
+<li>
+<div class="yr">2018</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>A PS agent rewarded for target SRV classes converged to the shortest (length-4) setups for (3,3,2) states and, after that training, quickly learned (3,3,3) states. Without prior training it made no significant progress on (3,3,3) in 6x10^4 experiments.</p>
+<div class="src">Melnikov, Poulsen Nautrup, Krenn, Dunjko, Tiersch, Zeilinger, Briegel (2018). <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener"><i>Active learning machine learns to create new quantum experiments</i></a>. PNAS 115(6), 1221-1226 (2018)</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>In a benchmark on SRV classes, THESEUS found 76 classes where the RL approach found 17, showing gradient-based graph optimisation outperformed this RL approach on that task.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+</ol></section>
+<section><h2>Where it stands</h2><dl class="facts">
+<div><dt>What is known</dt><dd>A projective-simulation agent places elements sequentially and is rewarded for target SRV classes. It converges to the shortest (length-4) (3,3,2) setups and, after (3,3,2) training, quickly learns (3,3,3); without prior training it makes no significant progress on (3,3,3) in 6x10^4 experiments.</dd></div>
+<div><dt>What is not</dt><dd>Whether more advanced RL (generalization, meta-learning) yields further improvement is posed as a prospect.</dd></div>
+<div><dt>Evidence</dt><dd><blockquote>&quot;the agent without previous training on (3, 3, 2) states does not show any significant progress in constructing a (3, 3, 3) experiment&quot; (Designing Short Experiments)</blockquote></dd></div>
+</dl></section>
+<section><h2>What would move it next</h2><p>The result is established. Whether more advanced RL with generalisation or meta-learning gives further gains was posed as a prospect and remains untested.</p></section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="melvin-random-toolbox-search.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>MELVIN random search</span></a></li>
+<li><a href="melvin-asymmetric-entanglement.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Asymmetric SRV states</span></a></li>
+<li><a href="ps-action-composition.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>PS beats random search</span></a></li>
+<li><a href="theseus-benchmark-speedup.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Orders-of-magnitude speed-up</span></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Melnikov, Poulsen Nautrup, Krenn, Dunjko, Tiersch, Zeilinger, Briegel (2018). <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener"><i>Active learning machine learns to create new quantum experiments</i></a>. PNAS 115(6), 1221-1226 (2018)</li>
+</ul></section>
+</main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
+</body>
+</html>
