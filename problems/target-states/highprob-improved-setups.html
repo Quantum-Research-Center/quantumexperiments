@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Better W/Bell/N00N setups · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=highprob-improved-setups">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Target states</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Target states</div>
+<h1>Better W/Bell/N00N setups</h1>
+<p class="claim">Optimized path-identity setups outperform prior W, heralded Bell and N00N proposals.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The claim is that optimising path-identity setups with high-gain source models gives designs that beat earlier proposals for a postselected 4-qubit W state, a heralded Bell state and N=3,4 N00N states on the fidelity vs success-probability front. Higher success probability is a main obstacle to scaling photonic entanglement.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>New designs for a postselected 4-qubit W state, a heralded Bell state with 4 ancilla detectors, and N=3,4 N00N states beat recomputed baselines on the fidelity-probability Pareto front, using extra sources and phases for destructive interference. Update (Dec 2026): For heralded NOON states, a non-graph gradient search over interferometers with number-resolving heralds reported about 500% (NOON8) and 1440% (NOON9) gains over the best prior schemes (Armezzani et al. 2026, preprint).</p>
+<blockquote>&quot;The experiments presented outperform previous proposals for widely used states, including heralded Bell states, W states, and NOON states&quot; (Abstract)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2019</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>QEG III gave graph constructions for W states, among the baselines a better W design would be compared against.</p>
+<div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>THESEUS proposed heralded Bell states via cancellation of heralded vacuum terms, a low-gain baseline for heralded designs.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>The high-gain optimiser found a postselected 4-qubit W state, a heralded Bell state with four ancilla detectors and N=3,4 N00N states that beat recomputed baselines, using extra sources and phases for destructive interference. Only small systems were studied, without losses or detector inefficiency.</p>
+<div class="src">Ruiz-Gonzalez, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener"><i>Automated experimental design for high-probability entanglement generation</i></a>. arXiv:2605.02721 (preprint)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>A separate route, gradient search over multiport interferometers with photon-number-resolving heralds, found a &#x27;modular comb&#x27; family of heralded NOON schemes, reporting about 500% higher success for NOON8 and 1440% for NOON9 than the best earlier schemes. It sets a stronger NOON baseline for path-identity designs to beat.</p>
+<div class="src">Armezzani, Lualdi, Gu, Kwiat, Krenn (2026). <a href="https://arxiv.org/abs/2607.25501" target="_blank" rel="noopener"><i>Automated discovery of high-probability heralded schemes for path-entangled states</i></a>. arXiv:2607.25501 (preprint)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Small systems only; losses, detector inefficiency and experimental realization not yet included.</p>
+<p class="note"><span class="lbl">What would move it</span> Including losses and detector inefficiency, and an experimental realisation of one design, would test the advantage.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The advantage over earlier proposals must be shown to survive losses and detector inefficiency, then confirmed in one experiment; the designs are preprint claims for small systems only.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Re-evaluate the Pareto fronts with losses included</h3><span class=kind>Computation</span></div>
+<p>Add loss, detector inefficiency and non-number-resolving detectors to the high-gain models and recompute the fidelity versus probability fronts for W, heralded Bell and NOON designs against the baselines. If the new designs stay ahead, the preprint&#x27;s claim becomes practically meaningful.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026); <a href="https://arxiv.org/abs/2610.00750" target="_blank" rel="noopener">esQueranto simulator</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Benchmark path-identity NOON against modular comb schemes</h3><span class=kind>Computation</span></div>
+<p>Run the path-identity optimiser on NOON states at N = 5 to 9 and compare with the gradient-found modular comb interferometer schemes on the same footing. This would show whether path identity can match the stronger NOON baseline reported in 2026.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026); <a href="https://arxiv.org/abs/2607.25501" target="_blank" rel="noopener">High-probability heralded NOON</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Demonstrate the heralded Bell design with four ancilla detectors</h3><span class=kind>Experiment</span></div>
+<p>Build the optimised heralded Bell setup and measure heralding rate and fidelity at several pump powers, comparing with a recomputed baseline built on the same hardware. An observed improvement would be the first experimental confirmation of the high-gain approach.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Scale the optimiser to larger W and Dicke states</h3><span class=kind>Computation</span></div>
+<p>Extend the high-gain optimisation to 5- and 6-qubit W and Dicke states, using surrogates to manage the cost, and compare with QEG III and 2026 Dicke constructions. This would show whether the advantage persists beyond small systems.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026); <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener">Polynomial neural surrogates</a> (2026)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../limits-and-complexity/highprob-fidelity-probability-tradeoff.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Fidelity-probability tradeoff</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../extracted-concepts/highprob-multipair-resource.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Multi-pair as resource</span><small>Extracted concepts</small></a></li>
+<li><a href="../target-states/qeg3-w-dicke-constructions.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>W and Dicke constructions</span><small>Target states</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Ruiz-Gonzalez, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener"><i>Automated experimental design for high-probability entanglement generation</i></a>. arXiv:2605.02721 (preprint)</li>
+<li>Armezzani, Lualdi, Gu, Kwiat, Krenn (2026). <a href="https://arxiv.org/abs/2607.25501" target="_blank" rel="noopener"><i>Automated discovery of high-probability heralded schemes for path-entangled states</i></a>. arXiv:2607.25501 (preprint)</li>
+<li>Armezzani, Jaouni, Lindgren, Arlt, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2610.00750" target="_blank" rel="noopener"><i>esQueranto: Differentiable Structured Quantum Light for Automated Scientific Discovery</i></a>. arXiv:2610.00750 (preprint)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

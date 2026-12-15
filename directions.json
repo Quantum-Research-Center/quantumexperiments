@@ -1,0 +1,2943 @@
+{
+ "path-identity-entanglement": {
+  "summary": "The principle is experimentally settled, so the best effort goes into a proper multiphoton temporal-coherence theory and into larger path-identity experiments, such as a W state or a GHZ state with more than four photons.",
+  "directions": [
+   {
+    "title": "Develop a temporal-coherence theory for multiphoton path identity",
+    "text": "Extend the induced-coherence analysis from two crystals to N crystals with finite pump coherence, spectral and timing mismatch between sources, and derive how the visibility of each perfect-matching term degrades. Progress would be closed-form or numerically validated tolerance budgets (delay, bandwidth, pump coherence length) for four- and six-photon setups, which the original proposal explicitly left open.",
+    "kind": "theory",
+    "builds_on": [
+     "pathid2017",
+     "qian2023"
+    ]
+   },
+   {
+    "title": "Demonstrate a four-photon W state by path identity",
+    "text": "Implement the four-photon W-state scheme from the original proposal, either in bulk optics or on a silicon chip similar to the on-chip GHZ work, and characterise it with state tomography or W-specific witnesses. No path-identity W state has been reported, so a measured fidelity clearly above the separable bound would close an obvious experimental gap.",
+    "kind": "experiment",
+    "builds_on": [
+     "pathid2017",
+     "chen2024ghzchip"
+    ]
+   },
+   {
+    "title": "Compare path identity with other indistinguishability-based entanglement schemes",
+    "text": "Write down a common formalism (for example, a mode-indistinguishability or which-source-information measure) that covers path identity, postselected entanglement from beam-splitter bunching, and polarisation erasure, and compare their resource counts and success probabilities for GHZ and W targets. The result would settle the second open question in the original paper and clarify when path identity actually saves resources.",
+    "kind": "synthesis",
+    "builds_on": [
+     "pathid2017",
+     "qeg2-2019"
+    ]
+   },
+   {
+    "title": "Extend unentangled-photon Bell tests to more parties",
+    "text": "Use the frustrated-interference platform behind the four-photon Bell violation to test a multipartite inequality such as Mermin on a six-photon path-identity GHZ state, with careful accounting of the post-selection loophole. A significant violation would show the principle scales beyond four photons and would sharpen what the post-selection assumption allows one to conclude.",
+    "kind": "experiment",
+    "builds_on": [
+     "wang2025bell",
+     "qian2023"
+    ]
+   }
+  ]
+ },
+ "pathid-arbitrary-2photon-highdim": {
+  "summary": "The most useful next step is an experiment beyond d = 3 with a deliberately non-maximally entangled or mixed target, paired with a scaling analysis of the fidelity limits reported in 2025.",
+  "directions": [
+   {
+    "title": "Demonstrate a four- or five-dimensional path-identity state",
+    "text": "Extend the coherently pumped, dimension-by-dimension OAM setup of Kysela et al. to d = 4 or 5 crystals with mode shifters between them, and certify the Schmidt number by state tomography or a dimension witness. A certified Schmidt number above 3 would show the sequential scheme scales beyond the only dimension demonstrated so far.",
+    "kind": "experiment",
+    "builds_on": [
+     "kysela2020",
+     "pathid2017"
+    ]
+   },
+   {
+    "title": "Prepare a tunable non-maximally entangled qutrit state",
+    "text": "Use unequal pump powers on the three crystals of a d = 3 setup to target a chosen Schmidt spectrum, for example (0.6, 0.3, 0.1), and compare the reconstructed Schmidt coefficients with the pump-power prediction of the 2017 scheme. Agreement within error bars would confirm the amplitude-tuning part of the claim, which has never been tested.",
+    "kind": "experiment",
+    "builds_on": [
+     "pathid2017",
+     "kysela2020"
+    ]
+   },
+   {
+    "title": "Derive how fidelity limits scale with dimension",
+    "text": "Model the d-crystal cascade with realistic mode overlap, pump-shaping and alignment errors, extending the analysis of Bernecker et al., and obtain fidelity as an explicit function of d and of per-layer error. A closed-form or tightly fitted scaling law would tell experimentalists the largest d worth attempting and whether the limits are technical or intrinsic to path identity.",
+    "kind": "theory",
+    "builds_on": [
+     "bernecker2025",
+     "pathid2017"
+    ]
+   },
+   {
+    "title": "Test mixed-state generation through partial pump coherence",
+    "text": "Deliberately reduce pump coherence between crystals (for example by adding a variable delay or phase noise on one pump arm) and measure how the purity and entanglement of the two-photon state change. Matching a predicted purity curve would establish the mixed-state part of the claim experimentally.",
+    "kind": "experiment",
+    "builds_on": [
+     "pathid2017",
+     "kysela2020"
+    ]
+   }
+  ]
+ },
+ "pathid-multiphoton-ghz-w": {
+  "summary": "Effort is best spent on the first experimental W state by path identity, using the recent high-gain W design, and on a GHZ state beyond four photons from separable pairs.",
+  "directions": [
+   {
+    "title": "Realise a four-photon W state from separable pairs",
+    "text": "Build the postselected 4-qubit W design found by Ruiz-Gonzalez, Krenn and Gu, either on a silicon chip with coherently pumped micro-ring sources or in bulk optics, and measure W fidelity and the characteristic W witness. Any W fidelity clearly above the GHZ-type bound would be the first W state made by path identity, which is currently missing.",
+    "kind": "experiment",
+    "builds_on": [
+     "highprob2026",
+     "pathid2017"
+    ]
+   },
+   {
+    "title": "Scale on-chip path-identity GHZ to six photons",
+    "text": "Extend the four-source chip of Chen et al. to six coherently pumped sources and quantify how much of the result relies on parity sorting versus pure path identity. A six-photon GHZ fidelity above 0.5 would show the larger-n schemes are not just proposals.",
+    "kind": "experiment",
+    "builds_on": [
+     "chen2024ghzchip",
+     "bao2023boya"
+    ]
+   },
+   {
+    "title": "Compare pure and hybrid path-identity GHZ schemes",
+    "text": "Simulate, with the same loss and multipair-emission model, the original 2017 n-photon GHZ scheme and the parity-sorter hybrid used on chip, and compute fidelity and rate versus n. This would clarify whether the hybrid is a necessary compromise or whether the pure scheme is competitive at larger n.",
+    "kind": "computation",
+    "builds_on": [
+     "pathid2017",
+     "chen2024ghzchip"
+    ]
+   },
+   {
+    "title": "Test a remote never-interacting GHZ design experimentally",
+    "text": "Pick the smallest PyTheus design that distributes GHZ entanglement across two sites with photons that never interact and estimate its rate with realistic sources. A demonstration, even at four photons, would test the 2025 proposals, which are so far only designs.",
+    "kind": "experiment",
+    "builds_on": [
+     "arlt-neverint2025"
+    ]
+   }
+  ]
+ },
+ "pathid-highdim-multiphoton-overclaim": {
+  "summary": "The correction is settled; the useful work is mapping which modified layered constructions (with ancillas, multi-photon sources or approximate weights) recover the intended n-photon, d=n-1 scaling, and documenting the lesson for design intuition.",
+  "directions": [
+   {
+    "title": "Recover n-1 dimensional scaling with Halo-type ancillas",
+    "text": "Take the layered path-identity construction and replace the missing disjoint matchings with ancilla-based effective multi-photon emitters as in Halo, then count the ancillas needed per added photon and dimension. A closed-form ancilla cost for GHZ with n photons in d=n-1 dimensions would turn the retracted claim into a correct, resource-qualified statement.",
+    "kind": "theory",
+    "builds_on": [
+     "halo2022",
+     "pathid2017"
+    ]
+   },
+   {
+    "title": "Quantify the Maverick term in layered constructions",
+    "text": "For the natural 6-, 8- and 10-photon layered generalizations, compute the output state with PyTheus and report the weight of the Maverick terms relative to the GHZ terms under the best weight choice. This gives an explicit measure of how far the original scaling claim misses and whether the approximate THESEUS route with small weights scales gracefully.",
+    "kind": "computation",
+    "builds_on": [
+     "qeg1-2017",
+     "theseus2021"
+    ]
+   },
+   {
+    "title": "Check the layered scheme with three-photon sources",
+    "text": "Re-express the layered construction as a hypergraph where some crystals emit photon triplets, and test whether disjoint perfect matchings with d=n-1 then exist for n=6 and 8. A positive construction would show which source type the original intuition implicitly assumed.",
+    "kind": "theory",
+    "builds_on": [
+     "hypergraph2020"
+    ]
+   },
+   {
+    "title": "Write a reference list of retracted design heuristics",
+    "text": "Collect this case together with other graph-level corrections into a short checklist of intuitions about adding crystals that fail beyond four photons, each with the graph argument behind it. This helps automated and human designers avoid re-deriving the same overclaim.",
+    "kind": "synthesis",
+    "builds_on": [
+     "qeg1-2017",
+     "qeg3-2019"
+    ]
+   }
+  ]
+ },
+ "pathid-computer-inspired": {
+  "summary": "The history is settled; the useful work is turning the one-off act of reading a technique out of search output into a repeatable, partly automated procedure and testing it on newer design tools.",
+  "directions": [
+   {
+    "title": "Build a pipeline that mines recurring subgraphs from solutions",
+    "text": "Collect the published PyTheus solution graphs and newer search outputs, then run frequent-subgraph mining on them to list motifs that recur across unrelated targets. Check whether the miner recovers path identity and Halo without being told about them; recovering both known concepts would show that concept extraction can be partly automated.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "halo2022"
+    ]
+   },
+   {
+    "title": "Reanalyse MELVIN-era setups with the graph mapping",
+    "text": "Translate the published MELVIN setups into graphs and record which features beyond overlapping crystal paths are shared by most solutions. Any recurring structure that is not explained by path identity or known gadgets would be a candidate for a second technique missed in 2017.",
+    "kind": "synthesis",
+    "builds_on": [
+     "melvin2016",
+     "qeg1-2017"
+    ]
+   },
+   {
+    "title": "Compare concept yield across search methods",
+    "text": "Catalogue every general technique credited to inspection of algorithm output (path identity, parity sorter variants, Halo, analytic NOON families) and record which search method, representation and human analysis step produced each. A comparison table would show whether minimal-graph optimizers, learning agents or language-model meta-design are more likely to yield transferable techniques, which is currently argued only from single cases.",
+    "kind": "synthesis",
+    "builds_on": [
+     "mahmoudi-noon2026",
+     "melnikov2018"
+    ]
+   },
+   {
+    "title": "Ask meta-design models to output named techniques",
+    "text": "Use the readable programs produced by language-model meta-design and check whether they reuse the same construction across different state families, which would be a technique rather than a setup. A model whose code for several unrelated families shares a nontrivial subroutine would give a machine-side analogue of the path-identity discovery.",
+    "kind": "computation",
+    "builds_on": [
+     "metadesign2026"
+    ]
+   }
+  ]
+ },
+ "pathid-other-platforms": {
+  "summary": "The most promising route is a concrete proposal in superconducting circuits or atomic ensembles where two pair-creation processes share an output mode, followed by a two-source induced-coherence demonstration before any multiparty state.",
+  "directions": [
+   {
+    "title": "Propose path identity with parametric pair creation in superconducting circuits",
+    "text": "Model two Josephson parametric processes that emit microwave photon pairs into shared resonator or waveguide modes, coherently driven by a common pump, and compute when which-source information vanishes. A worked Hamiltonian model predicting induced coherence or a two-mode entangled state, with realistic loss and thermal noise, would be the first concrete non-optical instance of this node.",
+    "kind": "theory",
+    "builds_on": [
+     "pathid2017",
+     "qeg2-2019"
+    ]
+   },
+   {
+    "title": "Identify the minimal platform requirements for path identity",
+    "text": "Abstract the two ingredients of the principle (coherent superposition of pair origins and indistinguishable output modes) into conditions on a generic bosonic or spin system, and check which platforms (atoms with four-wave mixing, trapped-ion motional modes, cavities) satisfy them. The outcome would be a short list of feasible platforms with the specific obstacle for each, which turns the open question into testable proposals.",
+    "kind": "synthesis",
+    "builds_on": [
+     "pathid2017"
+    ]
+   },
+   {
+    "title": "Test whether the graph mapping survives for non-photonic excitations",
+    "text": "For a candidate platform such as phonon or magnon pair creation, check whether the vertex-as-mode, edge-as-source picture and the perfect-matching expansion still hold, including statistics, losses and non-commuting sources. A positive answer would let PyTheus-style design be reused unchanged; a negative one would state precisely which assumption fails.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg2-2019",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Demonstrate two-source induced coherence in atomic ensembles",
+    "text": "Use two cold-atom or warm-vapour four-wave-mixing sources pumped coherently and align one output mode of each, then measure single-mode interference visibility as a function of mode overlap. This is the atomic analogue of the 1991 optical precursor and would be the necessary first experimental step before multiparty path-identity states in matter-based systems.",
+    "kind": "experiment",
+    "builds_on": [
+     "pathid2017"
+    ]
+   }
+  ]
+ },
+ "graph-perfect-matching-map": {
+  "summary": "The map is settled for low-gain post-selected setups; the most valuable work is extending it to high-gain non-commuting sources and several photons per path, and quantifying when the low-gain picture remains accurate.",
+  "directions": [
+   {
+    "title": "Quantify the validity range of the low-gain graph picture",
+    "text": "Compare perfect-matching predictions with full squeeze-operator simulations for standard GHZ and W graphs while increasing gain, and extract the gain at which fidelity predictions deviate by a set tolerance. A simple error bound in terms of gain and graph structure would tell experimentalists when the graph map can be trusted.",
+    "kind": "computation",
+    "builds_on": [
+     "qeg1-2017",
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Derive leading-order multi-pair corrections as graph objects",
+    "text": "Expand the full multimode squeezing state to next order in gain and express the extra terms (double emissions, non-commuting cross terms) as combinatorial objects on the same graph, for example matchings with repeated edges. A correct correction term, checked against numerics, would be the first step toward a graph formalism beyond the low-gain regime.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg2-2019",
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Benchmark the map on a programmable graph chip with noise",
+    "text": "Use a large programmable chip of the kind that measured |hafnian|^2 distributions to test predictions for graphs with designed destructive interference, and include detector inefficiency and distinguishability in the model. Agreement on interference-heavy graphs, not only on permanent-like sampling, would strengthen the experimental basis of the bijection.",
+    "kind": "experiment",
+    "builds_on": [
+     "bao2023boya",
+     "feng2023"
+    ]
+   },
+   {
+    "title": "Catalogue graph-theoretic invariants with clear physical meaning",
+    "text": "Collect results that translate graph properties (matching index, connectivity, disjoint perfect matchings) into producibility statements, using recent GHZ-dimension and connectivity bounds as examples. A unified table of graph invariant versus physical consequence would make the map more usable and highlight which invariants still lack an interpretation.",
+    "kind": "synthesis",
+    "builds_on": [
+     "chandran-gajjala-q2024",
+     "connectivity-ghz2026"
+    ]
+   }
+  ]
+ },
+ "qeg1-ghz-dimension-limit": {
+  "summary": "The disjoint-matching limit is settled; the main effort is in how it extends: confirming the weighted case through human review of the 2026 Lean proof, and quantifying what ancillas or approximate designs cost to beat it.",
+  "directions": [
+   {
+    "title": "Derive minimal ancilla counts for 3-dim GHZ beyond four photons",
+    "text": "Use the Halo effective-emitter picture and PyTheus searches to find the smallest number of ancilla photons that gives exact 3-dimensional GHZ for n=6, 8, 10, and try to prove matching lower bounds from the disjoint-matching argument. Tight ancilla counts would turn the no-go into a quantitative resource statement.",
+    "kind": "theory",
+    "builds_on": [
+     "halo2022",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Connect the unweighted proof to the weighted no-go",
+    "text": "Check whether the constructive QEG I argument can be extended to the integer-weight or real-positive cases already covered by other results, and then compare it with the structure of the 2026 tensor-algebraic proof. A unified human-readable proof spanning the unweighted and weighted cases would make the full limit easier to teach and verify.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg1-2017",
+     "krenn-nogo2026"
+    ]
+   },
+   {
+    "title": "Demonstrate the 4-photon 3-dimensional GHZ state on chip",
+    "text": "Implement the K4 three-dimensional GHZ graph on an integrated graph-photonics platform with programmable pump phases, measuring GHZ fidelity and comparing it with the predicted absence of extra terms. Achieving it would confirm the only allowed high-dimensional ancilla-free case experimentally.",
+    "kind": "experiment",
+    "builds_on": [
+     "bao2023boya",
+     "chen2024ghzchip"
+    ]
+   }
+  ]
+ },
+ "maverick-terms": {
+  "summary": "Maverick terms are understood; the effort should go into quantifying how far they can be cancelled or suppressed with each extra resource, which ties directly to the Krenn-Gu question.",
+  "directions": [
+   {
+    "title": "Classify graphs where all Maverick terms cancel exactly",
+    "text": "For small vertex counts, enumerate complex-weighted graphs and use Groebner-basis or SAT methods to decide when every cross-layer matching can be cancelled while keeping the target terms. A complete table for six and eight vertices would give independent evidence alongside the Lean Krenn-Gu proof, which is machine-checked but not yet human-reviewed.",
+    "kind": "computation",
+    "builds_on": [
+     "krenngu2024",
+     "rajasekaran-kg2026"
+    ]
+   },
+   {
+    "title": "Bound residual Maverick weight for approximate designs",
+    "text": "Derive a lower bound on the total weight of uncancelled Maverick terms as a function of count rate for pair-source GHZ designs, generalising the F about 1 - O(w^4) trade-off seen in THESEUS. A tight bound would tell experimenters the best fidelity reachable at a given rate without ancillas.",
+    "kind": "theory",
+    "builds_on": [
+     "theseus2021",
+     "qeg2-2019"
+    ]
+   },
+   {
+    "title": "Count Maverick terms suppressed by each ancilla type",
+    "text": "Compare how ancillary photons, Halo subgraphs and genuine three-photon sources remove Maverick terms for the same targets, such as 4-dimensional four-photon GHZ. Measuring the number of extra sources and detectors needed per cancelled term would rank resources by cost.",
+    "kind": "computation",
+    "builds_on": [
+     "halo2022",
+     "hypergraph2020"
+    ]
+   },
+   {
+    "title": "Measure Maverick contributions in an on-chip graph source",
+    "text": "On a programmable graph photonics chip, prepare a graph with non-disjoint perfect matchings and measure the populations of the extra terms as edge phases are tuned. Agreement with the predicted interference between matchings would validate cancellation strategies under realistic loss and distinguishability.",
+    "kind": "experiment",
+    "builds_on": [
+     "bao2023boya",
+     "chen2024ghzchip"
+    ]
+   }
+  ]
+ },
+ "qeg1-state-computation-sharp-p": {
+  "summary": "The hardness is established; the most promising effort is in exploiting structure (sparsity, bounded treewidth, symmetry) for fast exact evaluation in design loops, and in clarifying links to Gaussian BosonSampling hardness.",
+  "directions": [
+   {
+    "title": "Identify tractable graph classes for design loops",
+    "text": "Characterize experiment graphs whose weighted perfect-matching sums are polynomial (planar, bounded treewidth, low connectivity) and measure how often PyTheus solutions fall in these classes. If most useful designs are tractable, design software could switch to exact fast algorithms in those regions.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg1-2017",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Formalize the reduction to Gaussian BosonSampling hardness",
+    "text": "Write out a precise reduction showing when sampling post-selected crystal-network coincidences is as hard as Gaussian BosonSampling, stating the assumptions on gain and post-selection. This would settle the link to linear-optics complexity classes that QEG I left open.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg2-2019"
+    ]
+   },
+   {
+    "title": "Benchmark approximate hafnian estimators for fidelity losses",
+    "text": "Test randomized or surrogate estimators of weighted matching sums inside the THESEUS loss on known targets and compare designs found with exact and approximate losses. If approximate losses still find correct topologies, design can scale beyond the photon numbers where exact evaluation is feasible.",
+    "kind": "computation",
+    "builds_on": [
+     "theseus2021",
+     "pnn-surrogate2026"
+    ]
+   }
+  ]
+ },
+ "qeg1-extensions-open": {
+  "summary": "Weighted graphs and hypergraphs are done; the remaining effort should target a theory of graph merging through non-destructive or general measurements, and a matching theory for several photons per arm.",
+  "directions": [
+   {
+    "title": "Formalise graph merging under general projective measurements",
+    "text": "Define a graph operation for merging two graphs through an arbitrary multi-photon projective measurement, generalising the 3-dimensional Bell-measurement example, and characterise which new state classes it reaches. Showing that merging enlarges the set of producible states beyond single-graph constructions, or proving it does not, would settle the first open item of QEG I.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg1-2017",
+     "qeg2-2019"
+    ]
+   },
+   {
+    "title": "Search for non-destructive merges with PyTheus ancilla graphs",
+    "text": "Use PyTheus to optimise ancilla subgraphs that herald a successful merge without consuming the merged photons, treating the merge as a gate-like transformation with virtual input vertices. Any found scheme that merges two GHZ graphs into a larger one with a heralded signal would be a concrete instance of the non-destructive merging asked for.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "halo2022"
+    ]
+   },
+   {
+    "title": "Develop n-factorisation descriptions for several photons per arm",
+    "text": "Replace perfect matchings by k-factors or degree-constrained subgraphs and test whether their weighted sum reproduces amplitudes of terms with k photons per path in simple crystal networks. Agreement with direct Fock-space calculation for small cases would open the n-factorisation route named in QEG I.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg1-2017",
+     "hypergraph2020"
+    ]
+   }
+  ]
+ },
+ "complex-weight-graphs": {
+  "summary": "The description is established at low gain; the most useful next steps are characterising which states need complex or irrational weights, and building a complex-weight picture that survives high gain and loss.",
+  "directions": [
+   {
+    "title": "Characterise which states require complex or irrational weights",
+    "text": "Extend the exhaustive 4-qubit scan that found golden-ratio-weight cases to 5 and 6 qubits, and look for an algebraic criterion (for example, solvability of the perfect-matching polynomial system over the reals or rationals) that predicts when complex weights are needed. A proved criterion, even for a restricted family, would turn the observed cases into a theorem.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg2-2019",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Add loss and distinguishability to complex-weighted graphs",
+    "text": "Model partial distinguishability and loss as modifications of edge weights or as extra vertices, and test whether frustrated-interference visibilities observed on chip and in bulk optics are reproduced. A model that quantitatively fits the existing four-photon interference data would make the representation usable for realistic design.",
+    "kind": "computation",
+    "builds_on": [
+     "feng2023",
+     "qian2023"
+    ]
+   },
+   {
+    "title": "Demonstrate a design whose output depends on matching cancellation",
+    "text": "Pick a PyTheus solution in which two or more perfect matchings must cancel to suppress unwanted terms, and implement it on a reconfigurable chip, scanning the relevant phase. Observing the predicted suppression and recovery would test the interference mechanism in a setting beyond simple frustrated pair creation.",
+    "kind": "experiment",
+    "builds_on": [
+     "bao2023boya",
+     "pytheus2023"
+    ]
+   }
+  ]
+ },
+ "multiphoton-frustrated-pair-creation": {
+  "summary": "The effect is observed with four photons; the most promising next steps are scaling to six or more photons and using the interference as a controllable switch inside integrated state generators.",
+  "directions": [
+   {
+    "title": "Observe six-photon frustrated interference on chip",
+    "text": "Extend the four-source silicon experiment to six or more sources coherently pumped, using the graph picture to choose layouts where six-fold rates depend on a phase while lower-order rates stay flat. A visibility well above the classical baseline at six photons would show the effect scales beyond the first demonstration.",
+    "kind": "experiment",
+    "builds_on": [
+     "feng2023",
+     "bao2023boya"
+    ]
+   },
+   {
+    "title": "Model visibility loss from distinguishability and multipair noise",
+    "text": "Compute the expected four- and six-fold visibilities including partial distinguishability, loss and multi-pair emission with full squeeze-operator models. This would say which imperfection limits current experiments and how visibility should fall with photon number, giving a target for the next experiment.",
+    "kind": "theory",
+    "builds_on": [
+     "highprob2026",
+     "qeg2-2019"
+    ]
+   },
+   {
+    "title": "Use frustrated interference as a programmable state switch",
+    "text": "Design a source where one phase setting enables a target multiphoton state and another suppresses it, and test this as a fast on-off switch for state generation on chip. Demonstrating clean switching between two designed outputs would turn the effect from a curiosity into a building block.",
+    "kind": "experiment",
+    "builds_on": [
+     "feng2023",
+     "qian2023"
+    ]
+   },
+   {
+    "title": "Clarify the Bell test with unentangled photons",
+    "text": "Analyse which loopholes and assumptions apply to the 2025 Bell violation from frustrated interference, including post-selection and the role of path-identity indistinguishability. A clear statement of what is and is not ruled out would settle how the result should be interpreted as nonlocality.",
+    "kind": "theory",
+    "builds_on": [
+     "wang2025bell",
+     "qian2023"
+    ]
+   }
+  ]
+ },
+ "crystal-network-sampling": {
+  "summary": "The physical hafnian mapping has been shown on chip; the missing piece is a noise-aware analysis and experiment showing the claimed count-rate advantage holds under multipair emission, loss and distinguishability at classically hard sizes.",
+  "directions": [
+   {
+    "title": "Model count rates with realistic noise",
+    "text": "Simulate crystal-network sampling with full squeeze operators, loss and partial distinguishability, and recompute the predicted 350x and 25,000x count-rate gains over Scattershot BosonSampling. The result would say whether the advantage survives at realistic gain or was an artifact of the low-gain picture.",
+    "kind": "computation",
+    "builds_on": [
+     "qeg2-2019",
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Scale the graph-photonics chip toward a hard regime",
+    "text": "Using the silicon graph-photonics architecture, increase the number of sources and detected photons and test outputs against classical hafnian samplers, recording the size at which exact verification becomes impractical. This would be the first test of hardness rather than just the mapping.",
+    "kind": "experiment",
+    "builds_on": [
+     "bao2023boya"
+    ]
+   },
+   {
+    "title": "Develop verification tests for crystal-network samplers",
+    "text": "Adapt Gaussian BosonSampling validation methods (marginal tests, comparison against thermal and distinguishable-photon models) to post-selected crystal networks. Accepted tests are needed before any advantage claim from this architecture can be evaluated.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg2-2019"
+    ]
+   }
+  ]
+ },
+ "qeg2-ghz-restriction-linear-optics": {
+  "summary": "The restriction is established for pair sources with post-selection; effort is best spent on scoping exactly which added resources (feed-forward, deterministic or multi-photon sources, heralding) lie outside the graph mapping and break it.",
+  "directions": [
+   {
+    "title": "Test whether heralded feed-forward breaks the restriction",
+    "text": "Extend the complex-weighted graph mapping with a classical feed-forward step conditioned on ancilla detections, and check whether a 4-photon or 6-photon 3-dimensional GHZ state can then be produced exactly. A positive example would show feed-forward lies outside the restriction; a proof of the opposite would extend the no-go.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg2-2019",
+     "halo2022"
+    ]
+   },
+   {
+    "title": "Classify which multiport schemes map to sparse graphs",
+    "text": "Map published GHZ multiport schemes to their QEG II graphs and record connectivity and degree, then check them against the structural Krenn-Gu results. This makes clear which known linear-optics proposals were already ruled out by the sparse-graph theorems.",
+    "kind": "synthesis",
+    "builds_on": [
+     "qeg2-2019",
+     "krenngu2024"
+    ]
+   },
+   {
+    "title": "Check the restriction under high-gain operation",
+    "text": "Simulate the 4-photon 3-dimensional multiport scheme at finite gain, where the graph mapping breaks down, and test whether multi-pair contributions can cancel the Maverick term under heralding. This would settle whether the restriction is specific to the low-gain regime.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026"
+    ]
+   }
+  ]
+ },
+ "graph-to-setup-without-path-id": {
+  "summary": "The best near-term handle is to settle small cases: compile low-vertex weighted graphs into bulk linear optics without coherent multi-crystal pumping, or find an invariant showing some graph's state cannot be reached that way.",
+  "directions": [
+   {
+    "title": "Exhaustively compile all small weighted graphs",
+    "text": "Enumerate weighted graphs on 4 and 6 vertices with small edge-weight alphabets and, for each, search for a setup made of independent pair sources, beam splitters, phase shifters and postselection that reproduces the graph's perfect-matching state, using an optimiser over linear-optical unitaries. A complete table of compilable and non-compilable cases would either suggest a general compilation rule or isolate a candidate counterexample.",
+    "kind": "computation",
+    "builds_on": [
+     "qeg2-2019",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Seek an invariant separating path identity from linear optics",
+    "text": "Look for a quantity, such as a rank or symmetry condition on the postselected amplitude tensor, that is preserved by independent pair sources followed by a fixed linear-optical network but violated by states that need path identification. A proof that one specific weighted graph violates it would answer the open question in the negative.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg2-2019",
+     "pathid2017"
+    ]
+   },
+   {
+    "title": "Give linear-optics constructions for QEG III families",
+    "text": "Take the GHZ, W and Dicke graph constructions of QEG III, which the paper itself flags as lacking a linear-optics realisation, and derive explicit setups with independent sources and multiport interferometers for the smallest instances. Constructive answers for whole families would show which graph structures are compilable and narrow the general question.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg3-2019"
+    ]
+   },
+   {
+    "title": "Clarify the role of coherent pumping on chips",
+    "text": "Write a careful comparison of integrated graph-photonics experiments, which pump many sources coherently, with the strict no-path-identity setting, stating exactly which resource assumption each experiment uses. This would make clear which existing demonstrations bear on the question and which do not.",
+    "kind": "synthesis",
+    "builds_on": [
+     "bao2023boya",
+     "feng2023"
+    ]
+   }
+  ]
+ },
+ "escape-graph-restrictions": {
+  "summary": "The most promising effort is building a formalism that includes feed-forward and deterministic emitters, then using it to find a concrete target that provably beats a graph no-go, with high-gain and multi-photon sources as candidate routes.",
+  "directions": [
+   {
+    "title": "Extend graph mappings to include feed-forward",
+    "text": "Define a graph or circuit formalism in which a subset of detector outcomes conditions later optical operations, and compute what it gives for the 6-photon 3-dimensional GHZ target. A rigorous model would make the open question precise and testable.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg2-2019",
+     "hypergraph2020"
+    ]
+   },
+   {
+    "title": "Model deterministic quantum-dot emitters in the graph picture",
+    "text": "Represent deterministic single-photon or photon-pair emitters as new vertex or hyperedge types and check whether their perfect-matching structure differs from post-selected SPDC. Showing a GHZ dimension above the graph limit with such emitters would identify a physical escape route.",
+    "kind": "theory",
+    "builds_on": [
+     "hypergraph2020"
+    ]
+   },
+   {
+    "title": "Search the high-gain regime for no-go-beating designs",
+    "text": "Run the ordering-and-squeezing optimizer from the high-probability work on the 6-photon 3-dimensional GHZ target and check whether fidelity can exceed the ancilla-free low-gain limit. A clear positive result would show high gain is outside the graph formalism in a useful sense.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026",
+     "esqueranto2026"
+    ]
+   },
+   {
+    "title": "Demonstrate a multi-photon-source escape experimentally",
+    "text": "Use a three-photon source in a path-identity arrangement to produce a GHZ state with dimension above the pair-source limit for its photon number. This would be the first experimental crossing of a graph no-go with extra resources.",
+    "kind": "experiment",
+    "builds_on": [
+     "hypergraph2020",
+     "li-liu2026"
+    ]
+   }
+  ]
+ },
+ "multi-photon-per-path-open": {
+  "summary": "The question is open; the most promising attack is a combinatorial formula for amplitudes with several photons per mode (loop-hafnian or multigraph matchings), checked against the existing numerical Fock-space models.",
+  "directions": [
+   {
+    "title": "Express multi-photon-per-path amplitudes as multigraph matching sums",
+    "text": "Starting from the Gaussian-state expansion, write the amplitude of a Fock outcome with n_i photons in path i as a weighted count of subgraphs where vertex i has degree n_i, relating it to the hafnian of a matrix with repeated rows and columns. Verifying the formula against direct simulation for small crystal networks would settle the core question of this node.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg2-2019",
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Derive N00N-state constructions from degree-constrained graphs",
+    "text": "Use the new matching description to find graphs whose only degree-N terms put all photons in one of two paths, and compare with the analytic N00N families recently extracted from machine-found graphs. Recovering known N00N schemes from the combinatorics would be a strong check; finding new ones would show the formalism is useful.",
+    "kind": "theory",
+    "builds_on": [
+     "mahmoudi-noon2026",
+     "armezzani-noon2026"
+    ]
+   },
+   {
+    "title": "Build a numerical benchmark set for multi-photon terms",
+    "text": "Use full squeeze-operator or differentiable structured-light simulations to compute amplitudes with repeated photons per path for a library of small graphs, and publish them as a test set. This would let any proposed graph formula be checked quickly and reveal where the perfect-matching picture fails.",
+    "kind": "computation",
+    "builds_on": [
+     "esqueranto2026",
+     "highprob2026"
+    ]
+   }
+  ]
+ },
+ "graph-entanglement-swapping": {
+  "summary": "Swapping fits the graph picture; the open target named in the original work, a graph treatment of high-dimensional and multi-particle Bell-state measurements, is where effort should go.",
+  "directions": [
+   {
+    "title": "Draw high-dimensional Bell-state measurements as graph operations",
+    "text": "Write the linear-optics high-dimensional Bell-state measurements, including those using ancillary photons, as graph operations with virtual vertices and derive which outcome patterns survive. A general rule for which d-dimensional Bell outcomes can be heralded with a given number of ancillas would close the gap left in QEG II.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg2-2019",
+     "theseus2021"
+    ]
+   },
+   {
+    "title": "Search for multi-particle swapping schemes with PyTheus",
+    "text": "Pose GHZ-type swapping between several parties without a common source as a PyTheus target and extract minimal graphs. Generalisable patterns would supply the multi-particle constructions that the Halo work suggested but did not give.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "halo2022"
+    ]
+   },
+   {
+    "title": "Compare path-identity teleportation with Bell-measurement swapping",
+    "text": "For fixed tasks such as distributing a Bell pair over two links, compare resource counts, success probability and noise sensitivity of path-identity or path-erasure teleportation against standard swapping. Since the gate results are a recent claim, an independent check of their resource advantage would be valuable.",
+    "kind": "computation",
+    "builds_on": [
+     "arlt-gates2025",
+     "qeg2-2019"
+    ]
+   },
+   {
+    "title": "Demonstrate graph-designed swapping on an integrated chip",
+    "text": "Implement the eight-matching swapping graph on a programmable graph photonics chip and measure the swapped correlations against the predicted cancellations. A clean demonstration would show the graph tool predicts protocol behaviour, not only static states.",
+    "kind": "experiment",
+    "builds_on": [
+     "bao2023boya",
+     "qeg2-2019"
+    ]
+   }
+  ]
+ },
+ "qeg3-w-dicke-constructions": {
+  "summary": "The most valuable work is independent verification of the QEG III W and Dicke graph families against the 2026 Dicke constructions, and an experiment beyond four photons built from one of these recipes.",
+  "directions": [
+   {
+    "title": "Verify the book-graph and complete-graph families symbolically",
+    "text": "Compute the perfect-matching state of the Oliver_n book graphs and joined K_{n-m}, K_m graphs symbolically for general n, or numerically up to n around 10, including the pump-power weights claimed to equalise amplitudes. A clean proof or a counterexample would move the node from claimed to established or refuted.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg3-2019"
+    ]
+   },
+   {
+    "title": "Compare QEG III Dicke graphs with 2026 constructions",
+    "text": "Put the QEG III joined-complete-graph Dicke setups side by side with Herrman's auxiliary-vertex families and the heralded scheme of Kang et al., counting sources, photons, ancillas and success probability per n. The result would show which construction is cheapest for each n and whether QEG III's postselected recipes are superseded.",
+    "kind": "synthesis",
+    "builds_on": [
+     "dicke-graphs2026",
+     "heralded-dicke2026"
+    ]
+   },
+   {
+    "title": "Re-optimise W and Dicke graphs at high gain",
+    "text": "Feed the analytic QEG III graphs as starting points to a high-gain optimiser that includes multipair emission, and check how their fidelity versus probability compares to the optimised 4-qubit W setup. This would show whether the analytic families remain useful once realistic source models are used.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026",
+     "qeg3-2019"
+    ]
+   },
+   {
+    "title": "Build a five- or six-photon Dicke state from a recipe",
+    "text": "Implement the smallest nontrivial complete-graph Dicke construction, for example D_4^2 or D_6^3, with coherently pumped sources and measure fidelity against the target Dicke state. Success would be the first experimental test of these graph recipes.",
+    "kind": "experiment",
+    "builds_on": [
+     "qeg3-2019"
+    ]
+   }
+  ]
+ },
+ "qeg3-srv-classification": {
+  "summary": "The three-party criterion is established; the promising effort is extending it to four or more parties, to setups with ancillas, and realizing the predicted producible states with standard linear optics.",
+  "directions": [
+   {
+    "title": "Extend the SRV criterion to four parties",
+    "text": "Generalize the QEG III graph argument to Schmidt-rank vectors of four-particle states, using PyTheus to test candidate conditions on small cases. A proved four-party criterion would extend the only full classification result beyond three particles.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg3-2019",
+     "arlt-neverint2025"
+    ]
+   },
+   {
+    "title": "Translate producible SRV graphs into linear-optics setups",
+    "text": "Convert the QEG III path-identity designs for borderline cases such as SRV(6,3,3) into beam-splitter and multiport setups via the QEG II mapping, and estimate count rates. This addresses the open question of realization outside path identity.",
+    "kind": "computation",
+    "builds_on": [
+     "qeg3-2019",
+     "qeg2-2019"
+    ]
+   },
+   {
+    "title": "Find the ancilla cost of non-producible SRV states",
+    "text": "For SRV classes excluded by the criterion, such as SRV(6,3,2), search with PyTheus for designs with ancilla photons and record the minimal number. This turns the no-go side of the criterion into a resource count.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "halo2022"
+    ]
+   },
+   {
+    "title": "Produce a borderline SRV state experimentally",
+    "text": "Build SRV(6,3,3) or a similar boundary case with OAM path-identity sources and verify its Schmidt ranks. An experiment would confirm the criterion at its edge.",
+    "kind": "experiment",
+    "builds_on": [
+     "kysela2020",
+     "bernecker2025"
+    ]
+   }
+  ]
+ },
+ "qeg3-ame-not-producible": {
+  "summary": "The ancilla-free no-go is established; effort should go into explicit ancilla-based designs for AME(3,3) and AME(4,d), lower bounds on ancillas needed, and an experiment for the producible AME(3,2) case.",
+  "directions": [
+   {
+    "title": "Design AME(3,3) with Halo effective emitters",
+    "text": "Use the Halo construction and PyTheus to find a graph with ancilla photons that produces AME(3,3), then minimize the ancilla count. An exact design would show how much extra resource this no-go actually costs.",
+    "kind": "computation",
+    "builds_on": [
+     "halo2022",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Prove lower bounds on ancillas for AME states",
+    "text": "Extend the disjoint-matching counting argument to graphs with ancilla vertices and derive the minimum number of ancillas compatible with AME(3,3) and AME(4,d). Matching an explicit design would close this family.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg3-2019"
+    ]
+   },
+   {
+    "title": "Realize heralded AME(3,2) with path identity",
+    "text": "Implement the four-vertex graph with trigger for AME(3,2) using SPDC crystals and measure the state's reduced density matrices across all bipartitions. This would be a first demonstration of the producible member of the family.",
+    "kind": "experiment",
+    "builds_on": [
+     "qeg3-2019",
+     "feng2023"
+    ]
+   }
+  ]
+ },
+ "full-classification-open": {
+  "summary": "A full classification is far off; the most promising effort is producibility criteria for specific families (graph states, more SRV classes), invariants beyond GHZ dimension, and systematic computer catalogues that expose boundary cases.",
+  "directions": [
+   {
+    "title": "Classify producible graph states for MBQC",
+    "text": "Determine which small graph states (up to about 8 qubits) are producible by pair sources with post-selection, using exhaustive PyTheus searches plus perfect-matching arguments for the failures. A classification for this family would answer a question explicitly raised as open.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "qeg3-2019"
+    ]
+   },
+   {
+    "title": "Generalize connectivity bounds beyond GHZ states",
+    "text": "Adapt the local sparsification and connectivity techniques used for GHZ dimension to bound other target properties, such as Schmidt-rank vectors or number of terms with prescribed structure. This would give the first structural constraints on general targets, not just GHZ.",
+    "kind": "theory",
+    "builds_on": [
+     "chandran-gajjala-q2024",
+     "connectivity-ghz2026"
+    ]
+   },
+   {
+    "title": "Build a catalogue of decided and undecided targets",
+    "text": "Compile all small targets (for example 4-qubit states with simple coefficients) into a table marked producible, not producible, or undecided, citing the design or no-go for each. The undecided entries would be a concrete problem list for theorists.",
+    "kind": "synthesis",
+    "builds_on": [
+     "pytheus2023",
+     "arlt-neverint2025"
+    ]
+   }
+  ]
+ },
+ "physical-meaning-nonproducibility": {
+  "summary": "The best chance lies in testing whether some computable entanglement quantity or operational task separates the known producible and non-producible states, now that resource dependence is well mapped.",
+  "directions": [
+   {
+    "title": "Test entanglement measures against the known producibility table",
+    "text": "Compute entanglement of formation, geometric measure, Schmidt-rank vectors and tensor rank for every state whose producibility with pair sources is settled (GHZ, W, Dicke, SRV, AME examples). A measure that separates the two classes, or a proof that none of the standard ones can, would answer or sharpen the question raised in QEG III.",
+    "kind": "computation",
+    "builds_on": [
+     "qeg3-2019",
+     "chandran-gajjala-q2024"
+    ]
+   },
+   {
+    "title": "Relate non-producibility to tensor rank of the matching polynomial",
+    "text": "Study whether the tensor-algebraic no-go for high-dimensional GHZ can be read as a statement about the tensor rank or border rank of states reachable by perfect matchings. Linking producibility to a known algebraic invariant of the state would give a state-intrinsic explanation rather than a graph-specific one.",
+    "kind": "theory",
+    "builds_on": [
+     "krenn-nogo2026",
+     "qeg3-2019"
+    ]
+   },
+   {
+    "title": "Explain why three-photon sources lift the GHZ cap",
+    "text": "Use the fixed-order source result, a preprint, to identify which property of a multi-photon source removes the dimension bound that holds for two-photon sources. An operational statement of what pair sources lack would turn the resource dependence into a physical explanation.",
+    "kind": "theory",
+    "builds_on": [
+     "li-liu2026",
+     "hypergraph2020"
+    ]
+   },
+   {
+    "title": "Interpret the Lean Krenn-Gu proof physically",
+    "text": "Read the machine-checked Lean proof, which has not been human-reviewed, and extract its key lemmas in human terms, looking for an interference or counting argument with physical meaning. A human-readable route through the proof would both validate it and possibly expose the physical reason for the GHZ limit.",
+    "kind": "synthesis",
+    "builds_on": [
+     "rajasekaran-kg2026",
+     "krenngu2024"
+    ]
+   }
+  ]
+ },
+ "hypergraph-map": {
+  "summary": "The map is established; the best effort is a worked hypergraph model of cascaded SPDC including its time ordering, and a precise link (or clear separation) between experiment hypergraphs and hypergraph states.",
+  "directions": [
+   {
+    "title": "Model cascaded SPDC as a weighted hyperedge",
+    "text": "Derive the three-photon output of cascaded down-conversion, including the intermediate photon and spectral correlations, and check whether it reduces to a single complex-weighted 3-hyperedge or needs extra structure. A clear yes or no, with the conditions under which the reduction holds, answers the open question posed in the hypergraph paper.",
+    "kind": "theory",
+    "builds_on": [
+     "hypergraph2020"
+    ]
+   },
+   {
+    "title": "Clarify the relation to hypergraph states",
+    "text": "Compare hypergraph perfect-matching states with hypergraph states defined by multi-qubit controlled-Z gates, and determine which hypergraph states are producible by matching-based setups for small vertex numbers. A small classification table would settle whether the shared name reflects a real correspondence.",
+    "kind": "synthesis",
+    "builds_on": [
+     "hypergraph2020",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Verify the unbounded GHZ-dimension construction independently",
+    "text": "Reimplement the 2026 preprint construction for fixed r>=3 sources, check the claimed disjoint perfect matchings by computer for growing sizes, and compute source counts per GHZ dimension. Since the result is an unrefereed preprint, an independent check, plus resource scaling, would make it usable for the hypergraph map.",
+    "kind": "computation",
+    "builds_on": [
+     "li-liu2026",
+     "hypergraph2020"
+    ]
+   },
+   {
+    "title": "Prove the conjectured OEIS link for two-source dimensions",
+    "text": "Attack the unproved link between the maximum GHZ dimension sequence for two-source hypergraphs and OEIS A001700 with a counting argument on disjoint hypergraph perfect matchings. A proof, or a counterexample from exhaustive search at the next size, would close a concrete question attached to this map.",
+    "kind": "theory",
+    "builds_on": [
+     "hypergraph2020"
+    ]
+   }
+  ]
+ },
+ "hypergraph-ghz-dimension": {
+  "summary": "The constructions are settled; the open effort lies in proving or refuting the proposed OEIS A001700 link, securing refereed versions of the 2026 results, and finding a physical three-photon source to use them.",
+  "directions": [
+   {
+    "title": "Prove or refute the OEIS A001700 connection",
+    "text": "Compute the maximum GHZ dimension for the two-source (mixed pair and triple source) hypergraph setting for as many vertex counts as feasible with exact search, and attempt a combinatorial proof matching the central binomial sequence. Either a proof or the first disagreeing term would close the question left open in 2020.",
+    "kind": "theory",
+    "builds_on": [
+     "hypergraph2020"
+    ]
+   },
+   {
+    "title": "Independently check the unbounded-dimension preprint",
+    "text": "Reconstruct the Li and Liu argument that fixed r >= 3 sources reach arbitrarily large GHZ dimension and verify their explicit hypergraph families numerically at small sizes. Since it is an unrefereed preprint, an independent check, ideally a formalised one, would let the node rely on it.",
+    "kind": "theory",
+    "builds_on": [
+     "li-liu2026",
+     "hypergraph2020"
+    ]
+   },
+   {
+    "title": "Map hyperedge advantages onto Halo-style ancilla resources",
+    "text": "For each hypergraph GHZ construction, find the minimal pair-source plus ancilla graph that emulates its hyperedges using Halo subgraphs, and tabulate the ancilla cost per hyperedge. This would quantify how much of the three-photon source advantage is reachable with existing pair sources.",
+    "kind": "computation",
+    "builds_on": [
+     "halo2022",
+     "hypergraph2020"
+    ]
+   },
+   {
+    "title": "Assess realistic three-photon sources for hyperedges",
+    "text": "Survey cascaded or direct three-photon generation rates and estimate the count rate of the smallest hypergraph GHZ beyond the pair limit, for example 4-dimensional 6-photon. A rate estimate shows whether the hypergraph advantage is experimentally relevant now or only in principle.",
+    "kind": "synthesis",
+    "builds_on": [
+     "hypergraph2020"
+    ]
+   }
+  ]
+ },
+ "hypergraph-w-ghz-odd": {
+  "summary": "The constructions are theoretical claims; the most useful step is an attenuated-laser plus SPDC experiment for a three-photon GHZ or W state that checks the predicted p1 p2 scaling and Maverick-term suppression.",
+  "directions": [
+   {
+    "title": "Build a three-photon GHZ from laser and SPDC",
+    "text": "Combine an attenuated laser pulse as a single-photon hyperedge with one SPDC pair source following the hypergraph design, and measure three-fold coincidences and state fidelity while varying the laser attenuation. Observing a rate scaling with p1 p2 and fidelity that holds when p1^2 is much smaller than p2 would confirm the claim experimentally.",
+    "kind": "experiment",
+    "builds_on": [
+     "hypergraph2020"
+    ]
+   },
+   {
+    "title": "Model multi-photon noise from coherent and squeezed sources",
+    "text": "Replace the low-order probability picture with full coherent-state and squeeze-operator models and compute fidelity and success probability of the odd-photon GHZ, W and 3-dimensional GHZ designs as functions of mean photon numbers. This would give quantitative operating windows rather than the inequality conditions p1^2 << p2 and p1^3 << p1 p2.",
+    "kind": "computation",
+    "builds_on": [
+     "hypergraph2020",
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Search mixed-source designs systematically in PyTheus",
+    "text": "Use PyTheus's single-photon source option to search for odd-photon GHZ, W and Schmidt-rank-vector targets with mixed sources, and compare the resulting graphs with the hand-made hypergraph constructions. Finding smaller or higher-probability designs, or confirming the hand-made ones are minimal, would sharpen the claim.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "hypergraph2020"
+    ]
+   }
+  ]
+ },
+ "hypergraph-pm-np-complete": {
+  "summary": "The NP-completeness is established; the useful next step is turning it into a concrete hypergraph sampling protocol with a hardness argument, and checking which multi-photon-source instances are tractable in practice.",
+  "directions": [
+   {
+    "title": "Define a hypergraph sampling protocol with hardness",
+    "text": "Specify a sampling task from post-selected multi-photon-source networks and relate output probabilities to weighted hypergraph matching sums, then argue hardness under standard conjectures. This would test the suggestion that the classical difficulty supports a quantum-advantage proposal.",
+    "kind": "theory",
+    "builds_on": [
+     "hypergraph2020"
+    ]
+   },
+   {
+    "title": "Find tractable hypergraph classes for design",
+    "text": "Identify restrictions (few triplet sources, bounded overlap) where deciding perfect-matching existence is polynomial, and check whether useful designs such as high-dimensional GHZ hypergraphs fall in them. This tells designers when hypergraph searches remain feasible.",
+    "kind": "theory",
+    "builds_on": [
+     "hypergraph2020",
+     "li-liu2026"
+    ]
+   },
+   {
+    "title": "Benchmark SAT solvers on hypergraph setup design",
+    "text": "Encode the existence of an N-fold coincidence and of target-state matchings as SAT instances and measure solver time against hypergraph size. This would show how far the NP-completeness limits practical design.",
+    "kind": "computation",
+    "builds_on": [
+     "hypergraph2020"
+    ]
+   }
+  ]
+ },
+ "design-by-graph-search": {
+  "summary": "The reduction is settled, so effort is best spent on scaling it: structural theorems that rule out graph classes, and faster search methods whose outputs remain exactly verified.",
+  "directions": [
+   {
+    "title": "Benchmark generative and surrogate searchers on shared targets",
+    "text": "Run the bottom-up generative model, the polynomial neural surrogate and standard PyTheus optimisation on the same GHZ, W, Dicke and SRV targets for 6 to 10 photons, recording time, graph size and exact verified fidelity. A common benchmark would show which approach actually scales, since both 2026 methods are recent claims tested mainly by their authors.",
+    "kind": "computation",
+    "builds_on": [
+     "grinch2026",
+     "pnn-surrogate2026"
+    ]
+   },
+   {
+    "title": "Turn non-existence results into search certificates",
+    "text": "Use the reduction in the negative direction: for small targets with restricted resources, exhaustively prove that no (hyper)graph has the required perfect matchings, for example with integer programming or SAT on edge supports. Such certificates would show for specific targets that no setup with those resources exists, rather than that the optimiser failed.",
+    "kind": "computation",
+    "builds_on": [
+     "hypergraph2020",
+     "qeg3-2019"
+    ]
+   },
+   {
+    "title": "Exploit structure to avoid hafnian evaluations",
+    "text": "Identify target classes, such as states with high symmetry or bounded-treewidth graphs, where the perfect-matching sum can be computed in polynomial time, and build search routines restricted to them. Provable speedups for these classes would push exact graph search to larger photon numbers.",
+    "kind": "theory",
+    "builds_on": [
+     "qeg2-2019",
+     "dicke-graphs2026"
+    ]
+   }
+  ]
+ },
+ "cross-crystal-special-case": {
+  "summary": "This node is settled; its value is as a teaching and benchmarking reference, so effort is best spent using the two-crystal source to calibrate and extend path-identity sources.",
+  "directions": [
+   {
+    "title": "Use the two-crystal source as a calibration standard",
+    "text": "Characterise the coherence and indistinguishability of a standard cross-crystal source and use the measured visibility to predict the performance of larger path-identity setups built from the same crystals. Good agreement would make the simple source a practical benchmark before building multi-crystal experiments.",
+    "kind": "experiment",
+    "builds_on": [
+     "pathid2017",
+     "kysela2020"
+    ]
+   },
+   {
+    "title": "Map common polarization sources onto the graph picture",
+    "text": "Write other widely used entangled-pair sources, such as Sagnac and sandwich configurations, as two-vertex coloured graphs and check which are path-identity instances. A single table would unify lab sources under one description and help teach the general method.",
+    "kind": "synthesis",
+    "builds_on": [
+     "qeg1-2017",
+     "pathid2017"
+    ]
+   },
+   {
+    "title": "Extend the cross-crystal layout to qutrit sources",
+    "text": "Stack three coherently pumped crystals with mode shifters so the simplest path-identity source produces two-photon qutrit entanglement, and compare the fidelity limits with those predicted for sequential crystals. This connects the textbook source to the high-dimensional path-identity results.",
+    "kind": "experiment",
+    "builds_on": [
+     "kysela2020",
+     "bernecker2025"
+    ]
+   }
+  ]
+ },
+ "melvin-random-toolbox-search": {
+  "summary": "The method is superseded for speed; the remaining value is as a baseline and as a source of questions about exploring huge discrete setup spaces with guarantees.",
+  "directions": [
+   {
+    "title": "Re-run MELVIN tasks with modern optimisers as baseline",
+    "text": "Reproduce the original SRV discovery task with a reimplemented random toolbox search and compare it against graph optimisation and learning methods under equal compute, reporting distinct classes found per CPU hour. This would give a reproducible baseline that later designers can be measured against.",
+    "kind": "computation",
+    "builds_on": [
+     "melvin2016",
+     "theseus2021"
+    ]
+   },
+   {
+    "title": "Map toolbox setups onto graphs for exact coverage",
+    "text": "Translate MELVIN-style bulk-optics setups into the graph picture and use graph symmetry reduction to count how many distinct output states the 10^15 to 10^22 configurations actually produce. Showing that the effective space is far smaller would explain why random search worked at all and suggest exhaustive enumeration for small cases.",
+    "kind": "theory",
+    "builds_on": [
+     "melvin2016",
+     "qeg1-2017"
+    ]
+   },
+   {
+    "title": "Add coverage estimates to random setup search",
+    "text": "Use capture-recapture or similar statistics on the hits of repeated random runs to estimate how many distinct target classes remain undiscovered at a given setup length. This would provide a stopping criterion and a rough guarantee that random search currently lacks.",
+    "kind": "computation",
+    "builds_on": [
+     "melvin2016"
+    ]
+   }
+  ]
+ },
+ "melvin-high-dim-ghz": {
+  "summary": "The design is settled and was realised in 2018; the promising effort is moving past the (3,3,3) case to four-particle or four-dimensional GHZ experiments using later computer designs.",
+  "directions": [
+   {
+    "title": "Realise a four-particle three-dimensional GHZ experiment",
+    "text": "Choose the most resource-efficient design from THESEUS or PyTheus for a four-photon GHZ state in d = 3 and build it with OAM or path encoding, heralded where possible. A certified genuine four-partite three-dimensional GHZ would be the first step beyond the MELVIN target.",
+    "kind": "experiment",
+    "builds_on": [
+     "theseus2021",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Re-evaluate the MELVIN setup with modern loss models",
+    "text": "Simulate the original MELVIN heralded (3,3,3) design with multipair emission, detector efficiency and OAM sorter crosstalk, and compare to graph-based designs for the same state. This would identify which design is best for a repeat experiment with improved fidelity.",
+    "kind": "computation",
+    "builds_on": [
+     "melvin2016",
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Extend the parity-sorter idea to higher dimensions",
+    "text": "Generalise the OAM parity sorter plus hologram shift motif to a d = 4 three-photon GHZ target and test it in simulation, checking against the 2026 no-go for ancilla-free graphs at D >= N. A working generalisation, or a clear reason it fails, would show how far MELVIN's toolbox reaches.",
+    "kind": "theory",
+    "builds_on": [
+     "melvin2016",
+     "krenn-nogo2026"
+    ]
+   }
+  ]
+ },
+ "melvin-asymmetric-entanglement": {
+  "summary": "Most promising is characterising what Master-Slave-Slave asymmetric entanglement is useful for, then demonstrating one asymmetric Schmidt-rank-vector class such as (4,2,2) experimentally.",
+  "directions": [
+   {
+    "title": "Identify tasks that exploit Master-Slave-Slave entanglement",
+    "text": "Study (4,2,2)-type states for tasks such as asymmetric secret sharing or layered communication, comparing performance with GHZ states of the same total dimension. A task where the asymmetric class strictly outperforms would answer the question flagged as unexplored in 2016.",
+    "kind": "theory",
+    "builds_on": [
+     "melvin2016",
+     "qeg3-2019"
+    ]
+   },
+   {
+    "title": "Demonstrate a (4,2,2) state across three sites",
+    "text": "Implement the PyTheus never-interacting SRV(4,2,2) design or a MELVIN setup for (4,2,2) and certify the Schmidt-rank vector with dimension witnesses for each bipartition. This would be the first experimental test beyond small symmetric classes.",
+    "kind": "experiment",
+    "builds_on": [
+     "arlt-neverint2025",
+     "melvin2016"
+    ]
+   },
+   {
+    "title": "Map continuous transitions between Schmidt-rank-vector classes",
+    "text": "Using MELVIN setups that differ only in tunable components, compute entanglement measures along the tuning path and locate where the Schmidt-rank vector changes. Such maps would show how robust each class is to imperfections and guide which classes are realistic experimental targets.",
+    "kind": "computation",
+    "builds_on": [
+     "melvin2016"
+    ]
+   },
+   {
+    "title": "Benchmark modern optimisers on asymmetric targets",
+    "text": "Run PyTheus, Grinch and the RL agent of Melnikov et al. on a set of asymmetric targets like (3,3,2), (4,2,2) and (5,3,3), recording setup size and success rate. A common benchmark would reveal which method finds the smallest designs and which classes remain hard.",
+    "kind": "computation",
+    "builds_on": [
+     "melnikov2018",
+     "grinch2026"
+    ]
+   }
+  ]
+ },
+ "melvin-unintuitive-techniques": {
+  "summary": "The existence of such techniques is settled; progress lies in systematically explaining each MELVIN trick with modern graph tools and in automating extraction of concepts from solution sets.",
+  "directions": [
+   {
+    "title": "Explain the unmixed-path trick with perfect matchings",
+    "text": "Map the 50 of 51 MELVIN setups that leave one crystal path unmixed onto graphs and show which perfect matchings the choice removes. A general statement of when leaving a path unmixed suppresses double-pair terms would turn the observation into a design rule.",
+    "kind": "theory",
+    "builds_on": [
+     "melvin2016",
+     "qeg1-2017"
+    ]
+   },
+   {
+    "title": "Rerun MELVIN targets with minimal-graph optimizers",
+    "text": "Solve the original MELVIN OAM targets with PyTheus and compare the minimal graphs to MELVIN setups. If the same asymmetric features appear, they are structural requirements; if not, they were artefacts of the toolbox search.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "melvin2016"
+    ]
+   },
+   {
+    "title": "Test beam splitters as filters in modern designs",
+    "text": "Check whether the use of beam splitters as 50 percent filters still appears in high-probability designs using full squeeze-operator models. Finding that it disappears once multi-pair emission is modelled would show it was a post-selection artefact rather than a useful technique.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026",
+     "melvin2016"
+    ]
+   },
+   {
+    "title": "Automate concept extraction on toolbox search output",
+    "text": "Apply motif mining or clustering to large sets of generated setups and test whether the method recovers the known MELVIN techniques as recurring components. Recovering them would provide a baseline for automatic concept extraction, which remains open.",
+    "kind": "computation",
+    "builds_on": [
+     "melnikov2018",
+     "grinch2026"
+    ]
+   }
+  ]
+ },
+ "melvin-toolbox-learning": {
+  "summary": "The speed-up is established; the open and promising direction is automatic extraction and reuse of building blocks, such as Halo-like ancilla subgraphs, inside gradient-based graph optimisers.",
+  "directions": [
+   {
+    "title": "Mine reusable subgraphs from PyTheus solution sets",
+    "text": "Apply frequent-subgraph mining to the published PyTheus designs to find recurring ancilla subgraphs, and test whether the Halo emitter appears automatically. Recovering Halo without human inspection would show that building-block learning can be automated in the graph setting.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "halo2022"
+    ]
+   },
+   {
+    "title": "Seed graph optimisation with learned building blocks",
+    "text": "Initialise PyTheus searches with mined subgraphs as fixed or prioritised components and measure the reduction in time to find GHZ, swapping or gate designs at larger sizes. A clear speed-up over complete-graph initialisation would carry MELVIN's tenfold result into continuous optimisers.",
+    "kind": "computation",
+    "builds_on": [
+     "melvin2016",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Explain the learning speed-up through setup compositionality",
+    "text": "Analyse the cyclic-transformation tasks from MELVIN to quantify how often solutions decompose into previously found sub-setups, relating the speed-up to the depth of reusable structure. This would say for which targets toolbox learning should help and for which it should not.",
+    "kind": "theory",
+    "builds_on": [
+     "melvin2016",
+     "melnikov2018"
+    ]
+   }
+  ]
+ },
+ "ps-agent-rl-design": {
+  "summary": "The result is established but was outperformed by graph optimisation; the promising open question is whether modern RL with transfer or meta-learning can act on graphs and beat that benchmark.",
+  "directions": [
+   {
+    "title": "Train RL agents directly on graph edge actions",
+    "text": "Recast experiment design as an agent adding or removing weighted edges in the PyTheus graph representation, with reward given by verified fidelity, and evaluate on the 81 SRV classes used in the THESEUS benchmark. Matching or exceeding the 76 classes found by THESEUS would revive RL as a competitive design method.",
+    "kind": "computation",
+    "builds_on": [
+     "melnikov2018",
+     "theseus2021"
+    ]
+   },
+   {
+    "title": "Test meta-learning across SRV target families",
+    "text": "Train a single agent on a curriculum of SRV classes and measure how many episodes it needs on unseen classes, generalising the (3,3,2) to (3,3,3) transfer seen with projective simulation. A systematic transfer curve would test the prospect the original paper posed but did not examine.",
+    "kind": "computation",
+    "builds_on": [
+     "melnikov2018"
+    ]
+   },
+   {
+    "title": "Compare projective simulation with deep RL baselines",
+    "text": "Reimplement the original bulk-optics environment and compare the PS agent with standard deep RL methods under equal experiment budgets. This would separate the benefit of the PS model's interpretable memory from the benefit of learning in general.",
+    "kind": "computation",
+    "builds_on": [
+     "melnikov2018"
+    ]
+   }
+  ]
+ },
+ "ps-action-composition": {
+  "summary": "Settled for setup lengths 6 to 12; the useful next step is testing whether the maze-like clustered-space explanation holds for other targets, longer setups and graph-based representations.",
+  "directions": [
+   {
+    "title": "Measure clustering of interesting setups directly",
+    "text": "Sample the space of setups at lengths 6 to 16, label interesting ones, and compute graph-distance statistics between them to test whether they form clusters as the authors proposed. Confirming or refuting the clustered-space picture would explain when learning beats random search.",
+    "kind": "computation",
+    "builds_on": [
+     "melnikov2018"
+    ]
+   },
+   {
+    "title": "Repeat the comparison for new target criteria",
+    "text": "Run PS with and without action composition against random search on targets other than SRV classes, for example gates or W-type states. Similar gains would show the result is not specific to the original reward.",
+    "kind": "computation",
+    "builds_on": [
+     "melnikov2018",
+     "melvin2016"
+    ]
+   },
+   {
+    "title": "Relate composite clips to graph building blocks",
+    "text": "Translate the composite clips the agent stored into the graph picture and check whether they correspond to known structures such as Halo-like subgraphs. Such a correspondence would link RL action composition to building blocks found by later optimisers.",
+    "kind": "synthesis",
+    "builds_on": [
+     "melnikov2018",
+     "halo2022"
+    ]
+   }
+  ]
+ },
+ "ps-rediscovers-parity-sorter": {
+  "summary": "Rediscovery is settled; the promising direction is making gadget extraction from learning agents systematic and checking whether newer generative designers rediscover the same components.",
+  "directions": [
+   {
+    "title": "Automate gadget extraction from agent memory networks",
+    "text": "Rank composite actions in a projective-simulation agent by weight and frequency, then cluster them by their action on input modes to list gadgets automatically. If the procedure finds the parity sorter and shift-and-mix gadget without manual inspection, gadget extraction becomes reproducible.",
+    "kind": "computation",
+    "builds_on": [
+     "melnikov2018"
+    ]
+   },
+   {
+    "title": "Check whether generative designers rediscover parity sorters",
+    "text": "Train a discrete generative model for bottom-up setup design on high-dimensional OAM targets and examine whether parity-sorter-like components appear in its outputs. Agreement across very different learners would suggest these gadgets are near-necessary for the targets.",
+    "kind": "computation",
+    "builds_on": [
+     "grinch2026",
+     "melnikov2018"
+    ]
+   },
+   {
+    "title": "Characterise the nonlocal parity sorter experimentally",
+    "text": "Build the nonlocal parity sorter found by the agent and measure its sorting fidelity using the Klyshko picture as a guide. An experiment would confirm that the agent's gadget is practical and not only formally equivalent.",
+    "kind": "experiment",
+    "builds_on": [
+     "melnikov2018",
+     "kysela2020"
+    ]
+   }
+  ]
+ },
+ "reachability-entanglement-classes": {
+  "summary": "The best effort is combining no-go theorems with systematic searches to map reachable versus excluded classes for fixed resources, starting with 4- and 5-qubit SLOCC and SRV families.",
+  "directions": [
+   {
+    "title": "Map reachable SRV classes for four parties",
+    "text": "Run exhaustive or near-exhaustive PyTheus searches over four-party SRV classes with fixed photon and ancilla budgets, and pair each failure with a graph argument where possible. This would produce the first reachability map beyond three parties.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "melnikov2018"
+    ]
+   },
+   {
+    "title": "Use no-go results to prune learning agents",
+    "text": "Feed graph no-go results such as the Krenn-Gu bounds into PS or reinforcement-learning agents as hard constraints and compare discovery efficiency. This would show whether theory narrows the search to genuinely reachable classes.",
+    "kind": "computation",
+    "builds_on": [
+     "melnikov2018",
+     "krenngu2024"
+    ]
+   },
+   {
+    "title": "Characterize reachability for 5-qubit entanglement families",
+    "text": "Extend the PyTheus result for all nine 4-qubit SLOCC classes to selected 5-qubit families and record which require ancillas. This is a tractable next step toward a resource-dependent reachability map.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023"
+    ]
+   }
+  ]
+ },
+ "theseus-graph-representation": {
+  "summary": "The representation is established; the most promising work is adding realistic constraints (loss, count rate, gain) to the weight function and developing the hybrid and circuit extensions that were only proposed.",
+  "directions": [
+   {
+    "title": "Add count-rate and loss terms to the weight function",
+    "text": "Include detector efficiency, source brightness and multi-pair noise in the graph objective, then rerun known THESEUS targets to see how optimal topologies change. Designs that stay high-fidelity under realistic constraints would show the representation supports experiment-ready output, which the original work proposed but did not demonstrate.",
+    "kind": "computation",
+    "builds_on": [
+     "theseus2021",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Develop a hybrid matter-photon graph representation",
+    "text": "Introduce vertices for matter qubits (quantum dots or atoms emitting single photons) with appropriate edge rules, and check that the perfect-matching expansion still gives the correct state for small examples. A working small example, checked against a direct calculation, would develop one of the extensions THESEUS left as a proposal.",
+    "kind": "theory",
+    "builds_on": [
+     "theseus2021",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Use learned surrogates to scale graph optimisation",
+    "text": "Train polynomial or neural surrogates of the weight function and use them to optimise larger edge-coloured graphs than direct fidelity evaluation allows, verifying final candidates exactly. Finding verified solutions for targets beyond current PyTheus reach would show the representation scales with better optimisers. The surrogate work cited is a preprint.",
+    "kind": "computation",
+    "builds_on": [
+     "pnn-surrogate2026",
+     "dreaming2024"
+    ]
+   }
+  ]
+ },
+ "theseus-graph-optimization": {
+  "summary": "The method is established; the most valuable work is adding hardware losses and efficiencies to the objective, and obtaining certificates that pruned graphs are actually minimal.",
+  "directions": [
+   {
+    "title": "Add detector and loss models to the objective",
+    "text": "Extend the fidelity loss with source brightness, transmission and detector efficiency for a specific platform, and rerun pruning on standard targets. Showing that the resulting minimal graphs differ from fidelity-only designs, and are closer to buildable, would realise the constraint extension proposed in the original paper beyond the 2026 success-probability work.",
+    "kind": "computation",
+    "builds_on": [
+     "theseus2021",
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Certify minimality of pruned graphs",
+    "text": "For targets up to about 8 vertices, check whether any graph with fewer edges reaches the fidelity threshold, using exhaustive enumeration of supports or integer programming. A table of certified-minimal versus non-minimal outputs would quantify how often greedy pruning misses the optimum.",
+    "kind": "computation",
+    "builds_on": [
+     "theseus2021",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Validate surrogate-accelerated designs at larger sizes",
+    "text": "Independently reproduce the polynomial neural surrogate speed-up and test whether a surrogate trained at one graph size transfers to larger ones, verifying every design with exact PyTheus evaluation. This would determine whether the claimed speed-up, currently a 2026 result trained per graph size, scales.",
+    "kind": "computation",
+    "builds_on": [
+     "pnn-surrogate2026"
+    ]
+   }
+  ]
+ },
+ "theseus-benchmark-speedup": {
+  "summary": "The benchmark is settled; the gap is a common, openly specified benchmark that also includes newer generative, surrogate and meta-design methods.",
+  "directions": [
+   {
+    "title": "Publish an open benchmark suite for experiment design",
+    "text": "Package the 81 linear-optics SRV classes, the high-dimensional CNOT and later GHZ, W and Dicke targets with fixed resource limits, verification code and compute-reporting rules. A shared suite would make future speed-up claims directly comparable rather than measured against different baselines.",
+    "kind": "synthesis",
+    "builds_on": [
+     "theseus2021",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Benchmark meta-design and generative models against THESEUS",
+    "text": "Evaluate meta-design programs, bottom-up generative models and surrogate search on the SRV classes and gate targets under equal compute, counting classes found and verified fidelity. This fills the gap noted in the node outlook that no such comparison has been reported.",
+    "kind": "computation",
+    "builds_on": [
+     "metadesign2026",
+     "grinch2026"
+    ]
+   },
+   {
+    "title": "Find the remaining five SRV classes or rule them out",
+    "text": "Target the five linear-optics SRV classes THESEUS did not find with longer runs, different initialisations or larger ancilla budgets, and where none is found try to prove infeasibility with the given resources. Either result would complete the benchmark.",
+    "kind": "computation",
+    "builds_on": [
+     "theseus2021",
+     "melvin2016"
+    ]
+   }
+  ]
+ },
+ "theseus-approx-6photon-ghz": {
+  "summary": "The key steps are a human-reviewed proof of the N = 6, D = 3 no-go (currently only machine-checked in Lean) and an experimental test of the approximate scheme to see what the fidelity versus rate trade-off costs in practice.",
+  "directions": [
+   {
+    "title": "Write a human-readable proof for N = 6, D = 3",
+    "text": "Extract the N = 6, D = 3 case from the Lean 4 proof, which is machine-checked but not human-reviewed, and write a short self-contained argument, possibly adapting the tensor-algebraic 4-vertex proof. A refereed proof would confirm that approximation or ancillas are unavoidable here.",
+    "kind": "theory",
+    "builds_on": [
+     "rajasekaran-kg2026",
+     "krenn-nogo2026"
+    ]
+   },
+   {
+    "title": "Bound the best fidelity-rate trade-off without ancillas",
+    "text": "Treat the six-photon three-dimensional GHZ problem as an optimisation over all ancilla-free graphs and derive or numerically map the Pareto front of fidelity versus count rate, checking whether 1 - O(omega^4) at rate O(omega^2) is optimal. A proven lower bound on the trade-off would turn an observation into a theorem.",
+    "kind": "theory",
+    "builds_on": [
+     "theseus2021",
+     "grinch2026"
+    ]
+   },
+   {
+    "title": "Test the approximate scheme in a six-photon experiment",
+    "text": "Build the THESEUS graph with tunable weak edges and measure GHZ fidelity and six-fold rate at two or three settings of the small weight. Seeing fidelity rise as rate falls in the predicted way would test whether the trade-off survives multipair emission and losses.",
+    "kind": "experiment",
+    "builds_on": [
+     "theseus2021"
+    ]
+   },
+   {
+    "title": "Compare approximate and exact Halo solutions under losses",
+    "text": "Simulate the THESEUS approximate graph and the two-ancilla Halo exact graph under the same realistic noise model and compare achievable fidelity at a fixed count rate. This shows when the ancilla cost of exactness is worth paying.",
+    "kind": "computation",
+    "builds_on": [
+     "halo2022",
+     "theseus2021"
+    ]
+   }
+  ]
+ },
+ "theseus-heralded-states": {
+  "summary": "The most promising effort is a loss-aware redesign and first experiment of a heralded three-dimensional Bell state, using the vacuum-cancellation idea plus the high-gain optimiser's improved heralded Bell design.",
+  "directions": [
+   {
+    "title": "Redesign heralded 3D Bell setups with losses included",
+    "text": "Re-optimise the THESEUS 8-photon heralded Bell setup with a high-gain, lossy model including detector inefficiency and non-number-resolving detectors, for example in esQueranto. A design whose heralded fidelity stays above 2/3 at realistic efficiencies would be ready to build.",
+    "kind": "computation",
+    "builds_on": [
+     "theseus2021",
+     "esqueranto2026"
+    ]
+   },
+   {
+    "title": "Demonstrate destructive interference of the heralded vacuum",
+    "text": "As a stepping stone, build only the two vacuum-heralding subgraphs with opposite sign and show the heralded vacuum rate suppressed as the relative phase is tuned. This tests the central mechanism, analogous to the frustrated-interference experiments already done with four photons.",
+    "kind": "experiment",
+    "builds_on": [
+     "theseus2021",
+     "feng2023"
+    ]
+   },
+   {
+    "title": "Produce a heralded qutrit Bell state experimentally",
+    "text": "Implement the full 8-photon, 4-pair design, or an improved version, on a chip with many coherently pumped sources and certify a heralded three-dimensional Bell state by tomography. This would be the first experimental realisation of the node's proposals.",
+    "kind": "experiment",
+    "builds_on": [
+     "theseus2021",
+     "bao2023boya"
+    ]
+   },
+   {
+    "title": "Extract minimal heralded GHZ building blocks",
+    "text": "Analyse the 10-photon heralded GHZ setup in Halo terms to isolate the reusable ancilla subgraphs and test whether they compose into heralded GHZ states of higher dimension. A general recipe with explicit resource counts would replace one-off solutions.",
+    "kind": "theory",
+    "builds_on": [
+     "halo2022",
+     "theseus2021"
+    ]
+   }
+  ]
+ },
+ "theseus-high-dim-cnot": {
+  "summary": "The designs are proposals; the clearest progress would come from a proof of resource optimality for small gates or an experimental implementation of a graph-designed high-dimensional CNOT.",
+  "directions": [
+   {
+    "title": "Prove ancilla lower bounds for the 3-dimensional CNOT",
+    "text": "Use the graph formalism to show that no graph with fewer than four ancilla photons implements a 3-dimensional CNOT with heralding, for example by exhaustive search over small graphs with virtual input vertices combined with a perfect-matching counting argument. A matching lower bound would establish the 2026 design as optimal.",
+    "kind": "theory",
+    "builds_on": [
+     "arlt-gates2025",
+     "theseus2021"
+    ]
+   },
+   {
+    "title": "Design an experiment for the graph-found qubit-qutrit CNOT",
+    "text": "Translate the smallest graph-designed high-dimensional controlled gate into a concrete path- or OAM-encoded layout, model realistic source and detector efficiencies, and estimate the achievable process fidelity and rate. A credible blueprint is the step needed before any laboratory test of these gates.",
+    "kind": "experiment",
+    "builds_on": [
+     "arlt-gates2025"
+    ]
+   },
+   {
+    "title": "Optimise gate designs for success probability",
+    "text": "Apply the joint fidelity and success-probability objective with full squeeze operators to the CNOT, Toffoli and Fredkin graph designs. This would show how much the heralding rate of these proposed gates can be improved and which ones are realistic.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026",
+     "arlt-gates2025"
+    ]
+   }
+  ]
+ },
+ "theseus-interpretable-minimal-graphs": {
+  "summary": "The claim rests on examples such as GHZ, heralded Bell and NOON families; the most useful effort is a systematic study of how often minimal graphs yield generalisable concepts.",
+  "directions": [
+   {
+    "title": "Measure how often minimal graphs generalise to arbitrary size",
+    "text": "Run PyTheus on a fixed benchmark of state families at small sizes, then attempt to extrapolate each minimal graph by hand or by symbolic regression and verify at larger sizes. The fraction of families that generalise would turn the example-based claim into a measured rate.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "mahmoudi-noon2026"
+    ]
+   },
+   {
+    "title": "Compare minimal graphs with meta-design code outputs",
+    "text": "For families solved both by minimal-graph optimisation and by language-model meta-design, compare whether the human-derived generalisation and the generated program are the same construction. Agreement would support minimal graphs as a route to understanding; disagreement would show multiple valid concepts.",
+    "kind": "synthesis",
+    "builds_on": [
+     "metadesign2026",
+     "theseus2021"
+    ]
+   },
+   {
+    "title": "Check whether minimality can hide better constructions",
+    "text": "Look for targets where the L1-pruned minimal graph generalises poorly but a slightly larger graph has a clear pattern, using fidelity and count rate as criteria. Such cases would clarify when minimality helps interpretability and when it misleads.",
+    "kind": "computation",
+    "builds_on": [
+     "theseus2021",
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Apply minimal-graph interpretation outside photonics",
+    "text": "Transfer the sparsify-then-interpret workflow to another graph-based design problem, such as superconducting circuit or spin-network state preparation, and test whether humans extract general rules. This directly addresses the future work proposed in the THESEUS paper.",
+    "kind": "theory",
+    "builds_on": [
+     "theseus2021"
+    ]
+   }
+  ]
+ },
+ "theseus-circuit-generalization": {
+  "summary": "The claim lacks a worked example; the key effort is to design a non-photonic gate-based circuit with the graph framework and verify it independently against a standard circuit simulator.",
+  "directions": [
+   {
+    "title": "Design a non-photonic circuit with the graph framework",
+    "text": "Formalise the layered-graph reading of circuits through Klyshko's advanced-wave picture, use it to optimise a target such as a 4- or 5-qubit graph state or small error-correction encoder, and translate the result into a gate sequence. Checking the circuit independently in a standard simulator would be the missing demonstration for this claim.",
+    "kind": "computation",
+    "builds_on": [
+     "theseus2021",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Define the exact translation rules from graphs to gates",
+    "text": "State precisely which layered edge-coloured graphs correspond to which gate circuits, and prove the correspondence preserves output states, including how post-selection maps to circuit success probability. A rigorous dictionary would turn the GHZ example into a general method, or show its limits.",
+    "kind": "theory",
+    "builds_on": [
+     "theseus2021"
+    ]
+   },
+   {
+    "title": "Compare graph-based and program-based circuit design",
+    "text": "Run the graph framework and the language-model meta-design approach on the same circuit and graph-state families, comparing gate counts, generality and verification effort. This would show which route actually transfers beyond photonics, since the meta-design transfer to circuits is reported but not benchmarked against graphs.",
+    "kind": "synthesis",
+    "builds_on": [
+     "metadesign2026",
+     "theseus2021"
+    ]
+   }
+  ]
+ },
+ "krenn-gu-conjecture": {
+  "summary": "With a machine-checked but unreviewed Lean proof for even N>=6, D>=3 and a preprint covering D>=N, the main work is human review, a readable paper, checking the formal statement matches the physics, and extending to broader settings.",
+  "directions": [
+   {
+    "title": "Audit the Lean statement against the conjecture",
+    "text": "Check that the formal definitions in the merged formal-conjectures proof (multi-edges, bichromatic edges, complex weights, matching index) match the conjecture as stated in the sparse-graph paper and the physical linear-optics model. The November 2026 Lean 4 proof is machine-checked but not human-reviewed and has no paper. A written audit is the first step before the claim can be treated as established.",
+    "kind": "theory",
+    "builds_on": [
+     "rajasekaran-kg2026",
+     "krenngu2024"
+    ]
+   },
+   {
+    "title": "Write a human-readable proof from the Lean argument",
+    "text": "Extract the main lemmas of the Lean 4 proof, compare them with the tensor-algebraic approach of the arXiv:2611.26300 preprint for D>=N, and write a paper-length argument that experts can referee. A refereed readable proof would move the node from claimed to established.",
+    "kind": "theory",
+    "builds_on": [
+     "rajasekaran-kg2026",
+     "krenn-nogo2026"
+    ]
+   },
+   {
+    "title": "Extend the no-go to approximate and ancilla settings",
+    "text": "State and attack quantitative versions: bound the best GHZ fidelity reachable at fixed count rate without ancillas, and the minimal ancilla count for exact GHZ with d>2, n>4. These cover the full linear-optics setting that the exact graph statement leaves open.",
+    "kind": "theory",
+    "builds_on": [
+     "theseus2021",
+     "halo2022"
+    ]
+   },
+   {
+    "title": "Interpret the proof physically",
+    "text": "Identify what invariant of the experiment the proof uses and test whether it corresponds to an operational quantity, for example a constraint on interference patterns measurable in a four- or six-photon experiment. This addresses the open question of the physical meaning of the limit.",
+    "kind": "synthesis",
+    "builds_on": [
+     "krenn-nogo2026",
+     "qeg2-2019"
+    ]
+   }
+  ]
+ },
+ "kg-restricted-cases": {
+  "summary": "The best effort is tightening the restricted bounds (no bichromatic edges, connectivity, integer weights) to the conjectured value 2, and finding short analytical proofs for small cases such as Mantey's 4-vertex result, while the general Lean proof awaits review.",
+  "directions": [
+   {
+    "title": "Find an analytical proof of Mantey's bound",
+    "text": "Use the short human-readable N=4, D>=4 argument as a template to prove mu<=3 for four vertices without Groebner bases. An analytical proof would remove the main computer-algebra dependency in the restricted results.",
+    "kind": "theory",
+    "builds_on": [
+     "krenn-nogo2026",
+     "krenngu2024"
+    ]
+   },
+   {
+    "title": "Close the 8-vertex gap without bichromatic edges",
+    "text": "Extend the SAT encoding that gave dimension at most 3 for 8 vertices to prove dimension 2, adding symmetry breaking and the 4-connectivity requirement for minimal counterexamples. A tight 8-vertex result would be an independent check on the Lean proof in this regime.",
+    "kind": "computation",
+    "builds_on": [
+     "krenngu2024"
+    ]
+   },
+   {
+    "title": "Tighten the n/sqrt(2) and connectivity bounds",
+    "text": "Combine local sparsification with the vertex-connectivity bound 2^(kappa-1)+C(kappa,2) to see whether a bound independent of n follows for the no-bichromatic-edge case. A constant bound would be a strong human-proved partial result toward the conjecture.",
+    "kind": "theory",
+    "builds_on": [
+     "chandran-gajjala-q2024",
+     "connectivity-ghz2026"
+    ]
+   },
+   {
+    "title": "Cross-check restricted cases against the Lean proof",
+    "text": "Specialize the unreviewed Lean 4 proof to integer weights and positive real weights and confirm it reproduces the known restricted results (Bogdanov case, D=2 for integer weights). Agreement on known cases is a cheap consistency check while human review is pending.",
+    "kind": "computation",
+    "builds_on": [
+     "rajasekaran-kg2026",
+     "krenn-nogo2026"
+    ]
+   }
+  ]
+ },
+ "kg-connectivity-2": {
+  "summary": "The theorem is established; promising work is extending the connectivity approach to larger kappa toward the conjectured bound, and using it as a readable, human-checked special case against which to validate the Lean proof.",
+  "directions": [
+   {
+    "title": "Push the connectivity argument to kappa equals three",
+    "text": "Attempt to sharpen the 2^(kappa-1)+C(kappa,2) bound at kappa=3 to the conjectured value 2 by combining the cut reduction with case analysis on 3-vertex separators. This would extend the human-proved territory of the conjecture.",
+    "kind": "theory",
+    "builds_on": [
+     "krenngu2024",
+     "connectivity-ghz2026"
+    ]
+   },
+   {
+    "title": "Formalize Theorem 9 in Lean",
+    "text": "Write a Lean 4 formalization of the kappa<=2 proof using the same definitions as the formal-conjectures statement. This provides an independent check that the formal definitions match the published theorem.",
+    "kind": "computation",
+    "builds_on": [
+     "krenngu2024",
+     "rajasekaran-kg2026"
+    ]
+   },
+   {
+    "title": "Translate low connectivity into a setup design rule",
+    "text": "State in experimental terms what kappa<=2 means for crystal and multiport layouts, for example setups that separate into blocks sharing at most two photon paths, and list known designs affected. This gives experimenters a quick rule for ruling out high-dimensional GHZ designs.",
+    "kind": "synthesis",
+    "builds_on": [
+     "krenngu2024",
+     "qeg2-2019"
+    ]
+   }
+  ]
+ },
+ "kg-minimal-counterexample": {
+  "summary": "The reduction is established; effort is best spent on bypassing the 4-vertex-cut obstruction, which would give a human proof independent of the unreviewed Lean result, and on using 4-connectivity to focus counterexample searches.",
+  "directions": [
+   {
+    "title": "Bypass the 4-vertex-cut obstruction",
+    "text": "Design a reduction for 4-vertex cuts that tracks when new edges share a perfect matching, for example by allowing weighted multi-edges or using the g-GHZ generalization from the scaling lemma. Success would resolve the conjecture by a human-readable route.",
+    "kind": "theory",
+    "builds_on": [
+     "krenngu2024"
+    ]
+   },
+   {
+    "title": "Search 4-connected graphs for near-counterexamples",
+    "text": "Run optimizations over 4-connected graphs on 6 to 10 vertices with complex weights and bichromatic edges, recording the best achievable fidelity for 3-dimensional GHZ. Persistent fidelity gaps would support the Lean result independently; a near-perfect solution would flag a problem.",
+    "kind": "computation",
+    "builds_on": [
+     "krenngu2024",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Compare the reduction with the Lean proof structure",
+    "text": "Check whether the merged Lean 4 proof uses a reduction to dense graphs or a different invariant, and document how it relates to the 4-connectivity result. This helps reviewers and would show whether the reduction approach is still needed.",
+    "kind": "synthesis",
+    "builds_on": [
+     "rajasekaran-kg2026",
+     "krenngu2024"
+    ]
+   }
+  ]
+ },
+ "kg-cubic-graphs": {
+  "summary": "The open case is whether min-degree-3 graphs on more than four vertices can reach dimension 3; a direct human proof would settle it independently of the unreviewed Lean result and tighten Theorem 12.",
+  "directions": [
+   {
+    "title": "Prove dimension 2 for minimum degree three",
+    "text": "Attack Theorem 12's gap directly by refining the reduction to K4, using the new analytical 4-vertex argument instead of Mantey's theorem. A proof that minimum degree 3 implies mu<=2 on more than four vertices would close this node without relying on the Lean proof.",
+    "kind": "theory",
+    "builds_on": [
+     "krenngu2024",
+     "krenn-nogo2026"
+    ]
+   },
+   {
+    "title": "Extend the max-degree result to degree four",
+    "text": "Test whether the method behind Theorem 11 handles maximum degree 4, starting with 4-regular graphs on 6 and 8 vertices checked exhaustively by computer. This probes how far local degree arguments reach toward the dense 4-connected case.",
+    "kind": "theory",
+    "builds_on": [
+     "krenngu2024"
+    ]
+   },
+   {
+    "title": "Exhaustively check small min-degree-3 graphs",
+    "text": "Enumerate all graphs with minimum degree 3 on 6 and 8 vertices and use algebraic or SAT methods with complex weights to confirm dimension 3 is impossible. This is an independent computational check of the case the unreviewed Lean proof claims.",
+    "kind": "computation",
+    "builds_on": [
+     "krenngu2024",
+     "rajasekaran-kg2026"
+    ]
+   }
+  ]
+ },
+ "kg-guides-computer-search": {
+  "summary": "Everything hinges on human review of the unreviewed Lean proof; until then, connectivity and degree bounds can be built into searches as pruning rules and tested for the speed they save.",
+  "directions": [
+   {
+    "title": "Review and audit the Lean Krenn-Gu proof",
+    "text": "Have graph theorists check that the Lean statement faithfully formalises the conjecture for even N >= 6 and D >= 3, and extract a human-readable proof outline. Confirmation would settle the node, since the machine-checked proof merged in November 2026 has not been reviewed by a human expert.",
+    "kind": "theory",
+    "builds_on": [
+     "rajasekaran-kg2026",
+     "krenngu2024"
+    ]
+   },
+   {
+    "title": "Build structural pruning into PyTheus GHZ searches",
+    "text": "Add filters that skip graphs with vertex connectivity at most 3 or maximum degree 3, plus the 2026 connectivity and degree bounds, and measure how much of the search space and run time is removed for high-dimensional GHZ targets. This turns the structural results into a practical tool independent of how the full conjecture resolves.",
+    "kind": "computation",
+    "builds_on": [
+     "krenngu2024",
+     "connectivity-ghz2026"
+    ]
+   },
+   {
+    "title": "Cross-check the proof with exhaustive small-graph search",
+    "text": "Exhaustively search all 4-connected graphs on 6 and 8 vertices with small weight alphabets for GHZ dimension above 2. Finding none is consistent with the Lean result; finding one would show an error in the formalisation.",
+    "kind": "computation",
+    "builds_on": [
+     "connectivity-ghz2026",
+     "rajasekaran-kg2026"
+    ]
+   }
+  ]
+ },
+ "halo-concept": {
+  "summary": "Halo is a human-extracted concept with no experiment yet; the clearest steps are an experimental four-photon Halo and a systematic catalogue of larger Halos.",
+  "directions": [
+   {
+    "title": "Demonstrate a four-photon Halo emitter experimentally",
+    "text": "Build the four-photon Halo subgraph on a programmable graph chip or in bulk with coherently pumped sources and verify that, under full post-selection, it emits four correlated photons or none. Observing the predicted cancellation of cross-terms would be the first experimental Halo.",
+    "kind": "experiment",
+    "builds_on": [
+     "halo2022",
+     "feng2023"
+    ]
+   },
+   {
+    "title": "Catalogue the Halo zoo by systematic search",
+    "text": "Search for ancillary subgraphs that emulate n-photon emitters for n up to eight, with constraints on ancilla number, and classify them by structure and success probability. A complete small-n catalogue would characterise the zoo hinted at by the six- and eight-photon examples.",
+    "kind": "computation",
+    "builds_on": [
+     "halo2022",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Translate hypergraph designs into Halo graphs",
+    "text": "Take hypergraph designs that beat pair-source limits, such as larger GHZ dimension, and replace each hyperedge by a Halo to obtain ordinary graphs. Computing their success probability would show the real cost of emulating multiphoton sources, which the Halo paper posed but did not do.",
+    "kind": "computation",
+    "builds_on": [
+     "hypergraph2020",
+     "li-liu2026"
+    ]
+   },
+   {
+    "title": "Model Halo performance with multi-pair emission",
+    "text": "Simulate Halo emitters with full squeeze-operator SPDC including multi-pair noise and loss to find the pump regime where the emulation still works. This would tell experimenters whether a Halo is feasible at realistic rates.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026",
+     "halo2022"
+    ]
+   }
+  ]
+ },
+ "ghz44-needs-ancilla": {
+  "summary": "The ancilla-free no-go is settled; the open work is experimental realization of the ancilla-assisted design and finding the minimal ancilla count and best count rate for 4-photon 4-dimensional GHZ.",
+  "directions": [
+   {
+    "title": "Prove the minimal ancilla count for GHZ(4,4)",
+    "text": "Check whether the four-ancilla PyTheus solution is minimal by searching designs with two ancillas and proving a lower bound from matching arguments. A tight count would complete the resource picture for this state.",
+    "kind": "theory",
+    "builds_on": [
+     "halo2022",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Realize ancilla-assisted GHZ(4,4) with OAM",
+    "text": "Implement the 12-perfect-matching design using OAM path-identity sources and measure GHZ fidelity and count rate. This would be the first experiment showing ancillas lift a proven no-go.",
+    "kind": "experiment",
+    "builds_on": [
+     "halo2022",
+     "bernecker2025"
+    ]
+   },
+   {
+    "title": "Optimize count rate versus fidelity at finite gain",
+    "text": "Simulate the ancilla design with full squeeze-operator sources and loss, comparing exact and asymptotic solutions on the fidelity-probability front. This tells experimenters which design to build.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026",
+     "pytheus2023"
+    ]
+   }
+  ]
+ },
+ "halo-hyperedge-representation": {
+  "summary": "The claim should be tested by systematically translating hypergraph results, such as larger GHZ dimensions, into Halo-based pair-source setups with explicit ancilla and probability costs.",
+  "directions": [
+   {
+    "title": "Translate hypergraph GHZ constructions into Halo setups",
+    "text": "Take the 10-dimensional 6-photon GHZ hypergraph and replace each hyperedge by a Halo subgraph, then simulate the full pair-source graph to check fidelity and count ancillas and success probability. A working translation would test the claim directly and give a concrete resource cost for beating the pair-source GHZ limit with ancillas.",
+    "kind": "computation",
+    "builds_on": [
+     "halo2022",
+     "hypergraph2020"
+    ]
+   },
+   {
+    "title": "Prove when Halo substitution preserves hypergraph amplitudes",
+    "text": "Characterise conditions under which replacing hyperedges by Halos introduces no unwanted cross-terms between different Halos sharing vertices, and derive how weights and phases must be set. A proof of a general substitution rule would make the hypergraph-to-graph translation deterministic, as claimed.",
+    "kind": "theory",
+    "builds_on": [
+     "halo2022",
+     "hypergraph2020"
+    ]
+   },
+   {
+    "title": "Catalogue six- and eight-photon Halos as higher hyperedges",
+    "text": "Search with PyTheus for Halos emitting six and eight correlated photons, and classify them by ancilla count and effective hyperedge weight. A catalogue would let designers map r-uniform hypergraph results, including the unbounded-dimension preprint, onto pair-source setups.",
+    "kind": "computation",
+    "builds_on": [
+     "halo2022",
+     "li-liu2026"
+    ]
+   }
+  ]
+ },
+ "halo-ghz-arbitrary-dimension": {
+  "summary": "The clear gap is a count-rate and resource analysis of the Halo constructions, followed by an experiment for the four-photon d = 4 case, which the 2026 no-go shows needs ancillas.",
+  "directions": [
+   {
+    "title": "Analyse count rate and resources of Halo GHZ families",
+    "text": "Compute, for four-photon GHZ in dimension d built from d Halo copies, how the number of sources, ancillas and the postselected rate scale with d, and do the same for the 6+2n photon family. Explicit scaling laws are the missing piece flagged since 2022.",
+    "kind": "computation",
+    "builds_on": [
+     "halo2022"
+    ]
+   },
+   {
+    "title": "Prove ancilla lower bounds for four-photon d = 4 GHZ",
+    "text": "Starting from the 2026 no-go for D >= N without ancillas, determine the minimum number of ancilla photons needed for a four-photon d = 4 GHZ graph and check whether the Halo and PyTheus solutions meet it. A tight bound would show whether the Halo construction is optimal.",
+    "kind": "theory",
+    "builds_on": [
+     "krenn-nogo2026",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Build a four-photon four-dimensional GHZ with ancillas",
+    "text": "Choose the cheapest exact ancilla-based design among Halo and PyTheus solutions and attempt it on an integrated many-source chip. Certifying genuine four-partite four-dimensional entanglement would be a first and test the construction.",
+    "kind": "experiment",
+    "builds_on": [
+     "halo2022",
+     "bao2023boya"
+    ]
+   },
+   {
+    "title": "Check the AME(4,3) application concretely",
+    "text": "Construct an explicit graph for an AME(4,3) state using Halo subgraphs and verify it numerically, since the 2022 paper mentions the application without full detail. A verified setup would extend Halos from GHZ to absolutely maximally entangled states.",
+    "kind": "computation",
+    "builds_on": [
+     "halo2022"
+    ]
+   }
+  ]
+ },
+ "halo-entanglement-swapping": {
+  "summary": "The scheme is a theoretical claim; the most promising steps are a 4-dimensional swapping experiment proposal with realistic rates and an explicit multi-particle generalisation.",
+  "directions": [
+   {
+    "title": "Propose a 4-dimensional Halo swapping experiment",
+    "text": "Work out the k=2 case with four ancillary photons as a concrete path- or OAM-encoded setup, including realistic SPDC multi-pair noise and detector efficiency, and estimate the expected six-fold or higher coincidence rate. A feasible blueprint would be the first step towards testing the scheme.",
+    "kind": "experiment",
+    "builds_on": [
+     "halo2022",
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Construct multi-particle swapping from Halo emitters",
+    "text": "Use the six- and eight-photon emitter Halos to design swapping that creates GHZ-type entanglement between three or more particles without a common source, and verify the designs numerically in PyTheus. This would give the general construction the paper suggests but does not provide.",
+    "kind": "theory",
+    "builds_on": [
+     "halo2022",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Search for cheaper non-power-of-two swapping",
+    "text": "Run PyTheus for 3- and 5-dimensional entanglement swapping and compare ancilla counts with the 2^k scheme. Designs using fewer ancillas would show whether the Halo construction is resource-optimal or only convenient.",
+    "kind": "computation",
+    "builds_on": [
+     "halo2022",
+     "pytheus2023"
+    ]
+   }
+  ]
+ },
+ "halo-cnot-gates": {
+  "summary": "The Halo rule covers only CNOT(2,2^k) and the 2026 CNOT(3,3) is one computer-found case; turning such cases into a general CNOT(D1,D2) construction is the most promising effort.",
+  "directions": [
+   {
+    "title": "Generalise the computer-found CNOT(3,3) into a family",
+    "text": "Analyse the four-ancilla CNOT(3,3) and the 3- and 4-dimensional-target CNOTs to identify their ancilla building blocks, then try to compose them into CNOT(3,D) and CNOT(D1,D2) designs, checked numerically in PyTheus. A verified general rule would answer the main open question of the node.",
+    "kind": "theory",
+    "builds_on": [
+     "arlt-gates2025",
+     "halo2022"
+    ]
+   },
+   {
+    "title": "Use meta-design to find gate construction programs",
+    "text": "Train or prompt a code-generating model with small CNOT(2,D) and CNOT(3,D) graph solutions and ask it for a program constructing the gate for arbitrary D. A program whose outputs are verified for larger D would be an automated route to the general construction.",
+    "kind": "computation",
+    "builds_on": [
+     "metadesign2026",
+     "arlt-gates2025"
+    ]
+   },
+   {
+    "title": "Bound ancilla counts for CNOT(2,2^k)",
+    "text": "Search for CNOT(2,4) and CNOT(2,8) designs with fewer than 4k ancillas, and try to prove lower bounds for small k from perfect-matching constraints. This would quantify how far the Halo rule is from resource-optimal.",
+    "kind": "computation",
+    "builds_on": [
+     "halo2022",
+     "theseus2021"
+    ]
+   }
+  ]
+ },
+ "pytheus-graph-framework-generalized": {
+  "summary": "The formalism is established; the most valuable open extensions are an explicit translation to MBQC photonic graph states and a version valid beyond the low-gain approximation.",
+  "directions": [
+   {
+    "title": "Translate correlation graphs into MBQC graph states",
+    "text": "For small cases, determine which perfect-matching correlation graphs produce states locally equivalent to given MBQC graph states, and look for a rule connecting the two graph types. A rule even for linear clusters or small 2D clusters would address the explicitly stated unknown of PyTheus.",
+    "kind": "theory",
+    "builds_on": [
+     "pytheus2023",
+     "qeg3-2019"
+    ]
+   },
+   {
+    "title": "Search PyTheus for small cluster-state resources",
+    "text": "Run PyTheus with targets equal to 4- to 6-qubit linear and box cluster states, with and without ancillas, and record minimal resources. Concrete solutions would give data for the translation question and show whether MBQC resources are producible in this framework.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Extend the formalism to high-gain sources",
+    "text": "Combine the PyTheus objective with full squeeze-operator or differentiable structured-light simulation so that the same task types (heralded states, gates, communication) can be optimised at high gain. Showing that known PyTheus solutions can be re-optimised to higher success probability at fixed fidelity would extend the formalism's scope.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026",
+     "esqueranto2026"
+    ]
+   },
+   {
+    "title": "Realise a PyTheus-designed gate experimentally",
+    "text": "Choose a small computer-found non-local gate, such as a qubit CNOT or Toffoli from recent PyTheus searches, and implement it on chip or in bulk optics with process tomography. An experimental gate fidelity would test the gate part of the generalised formalism, which so far has no realisation.",
+    "kind": "experiment",
+    "builds_on": [
+     "arlt-gates2025",
+     "pytheus2023"
+    ]
+   }
+  ]
+ },
+ "pytheus-topological-optimization": {
+  "summary": "As a method this is settled; the most promising open work is giving guarantees of minimality or global optimality, at least for small graphs, and testing how often current outputs fall short.",
+  "directions": [
+   {
+    "title": "Measure the optimality gap on small targets",
+    "text": "For targets with up to about 8 vertices, compare PyTheus outputs with exhaustively enumerated minimal edge supports that reach the same fidelity. Knowing how often and by how much pruning misses the minimum would quantify the lack of guarantee stated in the paper.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Replace greedy pruning with branch-and-bound",
+    "text": "Formulate edge selection as a mixed-integer problem with continuous weights and solve it with branch-and-bound or relaxation bounds for moderate sizes. Certified-minimal solutions for even a subset of the 100 published targets would be a clear improvement.",
+    "kind": "theory",
+    "builds_on": [
+     "pytheus2023",
+     "theseus2021"
+    ]
+   },
+   {
+    "title": "Compare pruning with bottom-up graph growth",
+    "text": "Run PyTheus pruning and the bottom-up generative approach on the same targets and compare final graph sizes and run times. This tests whether top-down pruning or edge-by-edge growth finds smaller graphs more reliably.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "grinch2026"
+    ]
+   }
+  ]
+ },
+ "pytheus-hd-ghz-setups": {
+  "summary": "Effort should go to realising the smallest of these setups, such as three-particle d = 4 GHZ, and to a general high-dimensional GHZ construction with an explicit ancilla cost, now that ancilla-free graphs are largely ruled out.",
+  "directions": [
+   {
+    "title": "Realise a three-particle four-dimensional GHZ state",
+    "text": "Build the PyTheus three-particle d = 4 setup with ancillas and certify the Schmidt-rank vector (4,4,4) with a fidelity-based witness. It is the smallest step beyond the only experimentally realised high-dimensional GHZ state and would validate the catalogue.",
+    "kind": "experiment",
+    "builds_on": [
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Derive general-N, general-d GHZ graphs with ancilla cost",
+    "text": "Generalise the PyTheus solutions analytically, as was done for NOON graphs, into families for N particles in d dimensions and count ancillas as a function of N and d. A closed-form family would replace individual numerical proposals and connect to the Halo constructions.",
+    "kind": "theory",
+    "builds_on": [
+     "pytheus2023",
+     "mahmoudi-noon2026"
+    ]
+   },
+   {
+    "title": "Search for ancilla-free odd-N high-dimensional GHZ graphs",
+    "text": "The Lean and tensor-algebraic no-go results cover even N only; run exhaustive or surrogate-accelerated searches for odd N (with the usual vertex-addition reductions) to test whether any ancilla-free three- or five-particle d >= 3 graph exists. A found graph or a reduction to the even case would sharpen what PyTheus ancillas are needed for.",
+    "kind": "computation",
+    "builds_on": [
+     "krenn-nogo2026",
+     "pnn-surrogate2026"
+    ]
+   },
+   {
+    "title": "Estimate rates of the proposed setups realistically",
+    "text": "Simulate each PyTheus high-dimensional GHZ setup with multipair emission, losses and detector efficiency to rank them by expected rate and fidelity. The ranking would tell experimental groups which proposal is actually reachable with current sources.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "esqueranto2026"
+    ]
+   }
+  ]
+ },
+ "ghz-disjoint-pm-limit": {
+  "summary": "The combinatorial fact is settled; useful work is extending it to counting results (how many disjoint matchings graphs of given size can have) and quantifying the cost of asymptotic and ancilla workarounds.",
+  "directions": [
+   {
+    "title": "Characterize graphs with k disjoint perfect matchings",
+    "text": "Describe which graphs on n vertices have exactly k pairwise disjoint perfect matchings and no others, for k=2,3, extending the matching-index characterizations. This sharpens the combinatorial core of all GHZ limits.",
+    "kind": "theory",
+    "builds_on": [
+     "chandran-gajjala-q2024",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Bound fidelity of asymptotic 6-photon 3-dimensional GHZ",
+    "text": "Prove that the fidelity 1-O(w^4) at count rate O(w^2) tradeoff found by THESEUS is optimal for ancilla-free graphs, or find a better scaling. This would make the approximate workaround quantitative.",
+    "kind": "theory",
+    "builds_on": [
+     "theseus2021"
+    ]
+   },
+   {
+    "title": "Compare ancilla families for 3-dimensional GHZ",
+    "text": "Compute count rates for the Halo family GHZ(3, 6+2n) and alternative PyTheus designs under realistic gain and loss. This identifies the most practical way around the limit for experiments.",
+    "kind": "computation",
+    "builds_on": [
+     "halo2022",
+     "highprob2026"
+    ]
+   }
+  ]
+ },
+ "pytheus-state-catalogue": {
+  "summary": "The most promising effort is turning numerical catalogue entries into general-N analytic families, as was done for NOON states, and experimentally realising a few small entries such as a code logical state.",
+  "directions": [
+   {
+    "title": "Derive general-N rules for code logical states",
+    "text": "Study the PyTheus graphs for the 5-, 7- and 9-qubit logical zero states and the [[4,1,2]] logical Bell state to find structure that extends to code families, following the NOON analysis that recovered closed-form weights from stored solutions. A verified family for, say, Shor-type codes would add a scalable entry to the catalogue.",
+    "kind": "theory",
+    "builds_on": [
+     "pytheus2023",
+     "mahmoudi-noon2026"
+    ]
+   },
+   {
+    "title": "Prepare a four-qubit SLOCC representative experimentally",
+    "text": "Pick a catalogue representative outside the GHZ and W classes and build it with coherently pumped sources, verifying class membership with SLOCC invariants from tomography. This would be the first experimental use of the catalogue and tests the proposal under real noise.",
+    "kind": "experiment",
+    "builds_on": [
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Re-derive the catalogue with fast surrogates",
+    "text": "Use polynomial neural surrogates or Grinch to reproduce the catalogue entries and look for smaller graphs, recording edge and photon counts against the original solutions. Smaller or more varied graphs would make experiments easier and test whether PyTheus found near-minimal setups.",
+    "kind": "computation",
+    "builds_on": [
+     "pnn-surrogate2026",
+     "grinch2026"
+    ]
+   },
+   {
+    "title": "Explain catalogue graphs by perfect-matching structure",
+    "text": "Classify which catalogue entries reduce to known motifs (Halos, book graphs, complete graphs) and which do not. A map of unexplained entries would point to new concepts worth extracting.",
+    "kind": "synthesis",
+    "builds_on": [
+     "halo2022",
+     "pytheus2023"
+    ]
+   }
+  ]
+ },
+ "complex-weights-resource": {
+  "summary": "The best effort is a general criterion for when real, plus-minus-one, irrational or complex weights are required, starting from the 4-qubit scan, and checking which weight precision experiments actually need.",
+  "directions": [
+   {
+    "title": "Characterize states needing irrational or complex weights",
+    "text": "Treat weights as unknowns in polynomial systems of perfect-matching equations and use Groebner bases to determine, for each 4-qubit {0,1} target, the field (rationals, golden-ratio extension, complex) its solutions require. A general criterion would explain the 64-state family PyTheus found.",
+    "kind": "theory",
+    "builds_on": [
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Extend the weight scan to five qubits and qutrits",
+    "text": "Repeat the systematic scan for 5-qubit and small qutrit targets with simple coefficients and record weight types required. This tests whether the golden-ratio cases are isolated or common.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Test phase-sensitivity of golden-ratio designs",
+    "text": "Simulate how fidelity degrades with pump-amplitude and phase errors for designs needing golden-ratio weights versus complex alternatives with fewer edges. This decides which weight resource is easier to implement in practice.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "qeg2-2019"
+    ]
+   }
+  ]
+ },
+ "pytheus-condensed-matter-states": {
+  "summary": "The most promising effort is finding general constructions for AKLT, Dyck and Motzkin ground states, or showing why they need ancillas, and demonstrating one small instance such as a Majumdar-Ghosh state.",
+  "directions": [
+   {
+    "title": "Find a general-N AKLT photonic construction",
+    "text": "Use the matrix-product structure of the AKLT state to design graph gadgets per site (spin-1 as a qutrit from two virtual qubits) and check numerically whether they compose for growing N. A verified construction, or an obstruction tied to perfect-matching rules, would resolve the AKLT case.",
+    "kind": "theory",
+    "builds_on": [
+     "pytheus2023",
+     "metadesign2026"
+    ]
+   },
+   {
+    "title": "Demonstrate a small Majumdar-Ghosh ground state",
+    "text": "Build the smallest PyTheus or meta-design Majumdar-Ghosh setup and measure its energy expectation for the Majumdar-Ghosh Hamiltonian and its dimer correlations. Reaching the ground-state energy within error would be the first photonic test of these proposals.",
+    "kind": "experiment",
+    "builds_on": [
+     "pytheus2023",
+     "metadesign2026"
+    ]
+   },
+   {
+    "title": "Test Dyck and Motzkin scaling with ancilla photons",
+    "text": "Rerun PyTheus searches for Dyck and Motzkin states at the next sizes, allowing ancillas, and record how resources grow. If resources grow polynomially, attempt to extract a rule; if they explode, that suggests a physical rather than model limit.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Estimate what photonic simulation of these states adds",
+    "text": "Compare the photonic proposals with other platforms that prepare the same ground states, focusing on which observables (entanglement entropy, string order) photons could measure better. This would clarify whether the photonic route is worth an experiment.",
+    "kind": "synthesis",
+    "builds_on": [
+     "pytheus2023"
+    ]
+   }
+  ]
+ },
+ "pytheus-peres-counterexample-setup": {
+  "summary": "The decisive step is an experiment preparing the two-qutrit bound-entangled state and violating the Bell inequality with loss and noise accounted for; the Werner 0.683 to 0.697 gap is a separate mathematical problem.",
+  "directions": [
+   {
+    "title": "Analyse noise tolerance of the bound-entangled Bell violation",
+    "text": "Simulate the PyTheus graph with realistic losses, mode mismatch and multipair emission, and find the noise level at which the state stops being bound entangled or the Bell violation disappears. The resulting error budget decides whether an experiment is feasible.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "esqueranto2026"
+    ]
+   },
+   {
+    "title": "Prepare the bound-entangled state and violate the inequality",
+    "text": "Build the proposed two-qutrit setup, certify PPT and entanglement by tomography, and measure the Bell inequality with enough statistics for a several-sigma violation. A positive result would be an experimental falsification of the Peres conjecture.",
+    "kind": "experiment",
+    "builds_on": [
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Search for setups with larger violation margins",
+    "text": "Run PyTheus or a differentiable simulator with an objective that rewards both PPT-ness and Bell violation size, over other bound-entangled families. A setup with a larger margin would make the experiment more robust.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "esqueranto2026"
+    ]
+   },
+   {
+    "title": "Narrow the Werner-state locality gap",
+    "text": "Apply improved local-model constructions and Bell-inequality searches to two-qubit Werner states with alpha between 0.683 and 0.697. Shrinking or closing the gap would settle the mathematical question the PyTheus Werner proposal sits inside.",
+    "kind": "theory",
+    "builds_on": []
+   }
+  ]
+ },
+ "pytheus-outlook-probability": {
+  "summary": "Joint fidelity and success-probability optimisation now exists; the next step is to include detector, heralding and Bell-measurement efficiencies and to confirm a design experimentally.",
+  "directions": [
+   {
+    "title": "Add detector and heralding efficiencies to the loss",
+    "text": "Extend the squeeze-operator model with finite detector efficiency, dark counts and threshold detection, and reoptimise the heralded Bell, W and NOON designs. Showing which designs keep their advantage under realistic detection would address the main remaining gap listed in PyTheus.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Test a high-probability heralded design in the lab",
+    "text": "Build one of the improved heralded Bell or NOON designs and measure fidelity and heralding rate against the predicted tradeoff curve at several pump powers. Agreement would move the node toward established.",
+    "kind": "experiment",
+    "builds_on": [
+     "highprob2026",
+     "armezzani-noon2026"
+    ]
+   },
+   {
+    "title": "Optimise Bell-measurement efficiency for swapping designs",
+    "text": "Define a loss term for the success probability of Bell-state measurements and apply it to PyTheus communication targets such as entanglement swapping. This targets a specific item PyTheus listed as future work that the 2026 study did not address.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "halo2022"
+    ]
+   }
+  ]
+ },
+ "dreaming-exceeds-training-distribution": {
+  "summary": "The effect is shown only for 4-vertex qubit graphs; testing it on 6- and 8-vertex and higher-dimensional graphs, with exact verification of dreamed graphs, is where effort should go.",
+  "directions": [
+   {
+    "title": "Repeat dreaming on six- and eight-vertex graphs",
+    "text": "Generate training sets of larger graphs with property values capped below a threshold, train fidelity predictors, invert them, and verify dreamed graphs with exact perfect-matching evaluation. Consistently exceeding the training maximum at larger sizes would extend the claim beyond the preliminary 4-qubit result.",
+    "kind": "computation",
+    "builds_on": [
+     "dreaming2024",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Test regularisation proposed for dreaming",
+    "text": "Compare plain inversion with the alpha-norm and jitter regularisation the authors suggest, measuring the fraction of dreamed graphs that exceed the training bound once checked exactly. This would show whether the proposed fixes are needed for larger graphs.",
+    "kind": "computation",
+    "builds_on": [
+     "dreaming2024"
+    ]
+   },
+   {
+    "title": "Compare dreaming with direct optimisation",
+    "text": "Benchmark dreamed graphs against those found by PyTheus optimisation from random starts, in fidelity and time, for the same targets. If dreaming is not competitive, its value lies in interpretation rather than design, which would clarify the role of the method.",
+    "kind": "computation",
+    "builds_on": [
+     "dreaming2024",
+     "pytheus2023"
+    ]
+   }
+  ]
+ },
+ "dreaming-pm-strategies": {
+  "summary": "The strategies are seen only on four-vertex qubit graphs; the main effort should be testing them on larger graphs and turning them into explicit design rules.",
+  "directions": [
+   {
+    "title": "Repeat dreaming analysis on six- and eight-vertex graphs",
+    "text": "Train property predictors on six- and eight-vertex graphs, possibly using polynomial surrogates as models, and track perfect-matching evolution during dreaming. Seeing the same build-and-cancel strategies would show they are general rather than specific to small graphs.",
+    "kind": "computation",
+    "builds_on": [
+     "dreaming2024",
+     "pnn-surrogate2026"
+    ]
+   },
+   {
+    "title": "Turn the cancel-by-negative-matching strategy into a heuristic",
+    "text": "Encode the observed strategy (add negative disjoint perfect matchings to cancel unwanted terms) as an initialisation or move in a graph optimiser and compare convergence with PyTheus baselines. Faster or better solutions would show the dreamed strategy is a useful design rule.",
+    "kind": "computation",
+    "builds_on": [
+     "dreaming2024",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Compare dreamed strategies with human perfect-matching rules",
+    "text": "Systematically compare the network's construction steps with known human rules for GHZ, W and separable targets. Identifying any step not already known would be the first new design rule obtained from dreaming.",
+    "kind": "synthesis",
+    "builds_on": [
+     "qeg2-2019",
+     "dreaming2024"
+    ]
+   }
+  ]
+ },
+ "dreaming-layer-complexity": {
+  "summary": "The layer hierarchy is qualitative; progress requires quantitative probes linking individual neurons or layers to specific entanglement properties.",
+  "directions": [
+   {
+    "title": "Probe layers with linear classifiers for entanglement properties",
+    "text": "Train linear probes on each layer's activations to predict quantities such as concurrence, purity of reduced states and GHZ or W fidelity. A rising probe accuracy with depth would give a quantitative version of the claimed hierarchy.",
+    "kind": "computation",
+    "builds_on": [
+     "dreaming2024"
+    ]
+   },
+   {
+    "title": "Test whether the entropy pattern survives architecture changes",
+    "text": "Repeat the entropy-by-layer measurement with different widths, depths and graph-native architectures such as graph neural networks. If the pattern holds across models, it reflects the task; if not, it reflects the architecture.",
+    "kind": "computation",
+    "builds_on": [
+     "dreaming2024",
+     "pnn-surrogate2026"
+    ]
+   },
+   {
+    "title": "Disentangle multifaceted neurons with sparse dictionaries",
+    "text": "Apply sparse dictionary learning to layer activations to split multifaceted neurons into features, then dream on each feature. Features that map cleanly to single perfect matchings or entanglement properties would give a mechanistic link that is currently missing.",
+    "kind": "computation",
+    "builds_on": [
+     "dreaming2024"
+    ]
+   }
+  ]
+ },
+ "dreaming-open-scaling": {
+  "summary": "Scaling is open; the most direct attack combines dreaming with size-flexible learned surrogates and tests it on larger graphs and on measurement or communication targets.",
+  "directions": [
+   {
+    "title": "Dream with polynomial neural surrogates at eight vertices",
+    "text": "Use the polynomial surrogates trained at 4, 6 and 8 vertices as the network being inverted and test whether dreamed graphs reach high fidelity for GHZ and W targets. Success would be the first scaling of dreaming beyond four vertices; note the surrogate results are recent.",
+    "kind": "computation",
+    "builds_on": [
+     "pnn-surrogate2026",
+     "dreaming2024"
+    ]
+   },
+   {
+    "title": "Build a size-independent graph model for dreaming",
+    "text": "Train a graph neural network that accepts graphs of any vertex count and dimension and use it for dreaming across sizes. A single model that dreams correctly at sizes beyond its training set would address the need for one model per size.",
+    "kind": "computation",
+    "builds_on": [
+     "pnn-surrogate2026",
+     "grinch2026"
+    ]
+   },
+   {
+    "title": "Test the proposed regularisers on dreaming quality",
+    "text": "Implement alpha-norm and jitter regularisation and dreaming on input means, as proposed in the original paper, and measure their effect on reaching out-of-distribution targets. A clear improvement would make dreaming more reliable before scaling.",
+    "kind": "computation",
+    "builds_on": [
+     "dreaming2024"
+    ]
+   },
+   {
+    "title": "Dream graphs for measurement and communication tasks",
+    "text": "Train predictors for gate or Bell-measurement quality on graphs with virtual input vertices and dream toward high-quality devices. Working designs would extend dreaming beyond state creation, which the authors left open.",
+    "kind": "computation",
+    "builds_on": [
+     "theseus2021",
+     "arlt-gates2025"
+    ]
+   }
+  ]
+ },
+ "metadesign-code-generalization": {
+  "summary": "With 6 of 20 classes solved, the most promising effort is attacking the unsolved classes and proving the discovered programs correct for all N rather than only numerically.",
+  "directions": [
+   {
+    "title": "Prove generated programs correct for all N",
+    "text": "Take the two new constructions found by meta-design, for spin states without neighbouring spin-ups and Majumdar-Ghosh states, and prove by induction on N that the generated graphs produce the target state. Analytic proofs would upgrade numerically verified extrapolation to established results.",
+    "kind": "theory",
+    "builds_on": [
+     "metadesign2026",
+     "mahmoudi-noon2026"
+    ]
+   },
+   {
+    "title": "Add search-and-verify loops for unsolved classes",
+    "text": "For the 14 unsolved classes, sample many candidate programs from the model, execute them for N up to 5 or 6, and keep those verified exactly, possibly with local refinement. Raising the solved count above 6 of 20 with this procedure would show the limitation is sampling rather than the model.",
+    "kind": "computation",
+    "builds_on": [
+     "metadesign2026",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Test meta-design on high-probability and NOON families",
+    "text": "Give the model small solutions from high-probability heralded designs or NOON graph families and ask for general construction programs. Recovering known analytic families such as the NOON graphs would test whether meta-design extends to targets with more structured weights.",
+    "kind": "computation",
+    "builds_on": [
+     "metadesign2026",
+     "mahmoudi-noon2026"
+    ]
+   }
+  ]
+ },
+ "metadesign-new-generalizations": {
+  "summary": "The priority is an analytic proof that the generated blockade and Majumdar-Ghosh rules work for all N, plus an experiment at a size beyond the training examples.",
+  "directions": [
+   {
+    "title": "Prove the generated rules work for all N",
+    "text": "Take the construct_setup(N) programs for blockade and Majumdar-Ghosh states and prove by induction on N that the perfect-matching sum yields the target state with correct amplitudes. A proof would upgrade numerical verification into a theorem.",
+    "kind": "theory",
+    "builds_on": [
+     "metadesign2026"
+    ]
+   },
+   {
+    "title": "Verify generated rules at sizes beyond tested range",
+    "text": "Run the generated programs at the largest N where perfect-matching evaluation is feasible, using surrogates or optimised permanent-style algorithms, and confirm fidelity remains one. Failure at some N would show the rules extrapolate incorrectly; success adds confidence until a proof exists.",
+    "kind": "computation",
+    "builds_on": [
+     "metadesign2026",
+     "pnn-surrogate2026"
+    ]
+   },
+   {
+    "title": "Build a blockade state beyond training sizes",
+    "text": "Implement the generated setup for a spin-1/2 blockade state at an N larger than the examples the model saw and verify the absence of neighbouring up spins and the coherence across terms. This would test the rule physically.",
+    "kind": "experiment",
+    "builds_on": [
+     "metadesign2026"
+    ]
+   },
+   {
+    "title": "Compare resources against small-N PyTheus solutions",
+    "text": "For small N, compare the generated rules with the fixed-size PyTheus graphs in number of sources and photons. If the general rules are much costlier, that motivates searching for more efficient families.",
+    "kind": "computation",
+    "builds_on": [
+     "pytheus2023",
+     "metadesign2026"
+    ]
+   }
+  ]
+ },
+ "metadesign-unsolved-classes": {
+  "summary": "The key open question is whether failures for AKLT, Dyck and Motzkin reflect model limits or physics; targeted proofs of impossibility without ancillas or new ancilla-based constructions would settle it.",
+  "directions": [
+   {
+    "title": "Prove impossibility results for ancilla-free AKLT or Motzkin",
+    "text": "Adapt the perfect-matching counting arguments used for GHZ no-go results to Dyck, Motzkin or AKLT targets at small N to show no ancilla-free graph exists. A proof would show at least some meta-design failures reflect physics, not model limits.",
+    "kind": "theory",
+    "builds_on": [
+     "metadesign2026",
+     "krenn-nogo2026"
+    ]
+   },
+   {
+    "title": "Retry unsolved classes with ancilla-aware meta-design",
+    "text": "Retrain or prompt the meta-design model with examples that include ancilla photons, and check whether it finds general rules for the 14 unsolved classes. Success for any class would show the original failures were partly due to restricting resources.",
+    "kind": "computation",
+    "builds_on": [
+     "metadesign2026"
+    ]
+   },
+   {
+    "title": "Search for ancilla-free Dicke constructions",
+    "text": "The 2026 Dicke families need auxiliary modes or heralding; search exhaustively at small n for ancilla-free Dicke graphs or try to prove none exist, noting that checking Dicke production is coNP-complete in general. Either outcome settles the remaining Dicke question.",
+    "kind": "theory",
+    "builds_on": [
+     "dicke-graphs2026",
+     "heralded-dicke2026"
+    ]
+   },
+   {
+    "title": "Explain the GHZ3d x GHZ3d six-particle failure",
+    "text": "Relate the reported impossibility of GHZ3d x GHZ3d at six particles without ancillas to the monochromatic-graph no-go results and determine the minimal ancilla count. This would give one unsolved class a definitive answer.",
+    "kind": "theory",
+    "builds_on": [
+     "metadesign2026",
+     "rajasekaran-kg2026"
+    ]
+   }
+  ]
+ },
+ "direct-design-cost-explodes": {
+  "summary": "The scaling is settled; the best effort is in methods that avoid per-target hafnian-heavy optimization, such as meta-design programs, learned surrogates and generative models, and in benchmarking them at photon numbers where direct optimization fails.",
+  "directions": [
+   {
+    "title": "Benchmark surrogates against exact loss at scale",
+    "text": "Compare designs found with polynomial neural surrogates against exact optimization at N up to where exact evaluation remains possible, then test surrogate designs at larger N with sampled verification. This measures whether learned losses beat the cost growth.",
+    "kind": "computation",
+    "builds_on": [
+     "pnn-surrogate2026",
+     "theseus2021"
+    ]
+   },
+   {
+    "title": "Verify meta-designed programs at large N",
+    "text": "Run programs from meta-design for families like GHZ and W at N beyond direct optimization and verify output by exploiting the structure of the generated graphs. Success would show meta-design actually escapes the cost scaling.",
+    "kind": "computation",
+    "builds_on": [
+     "metadesign2026"
+    ]
+   },
+   {
+    "title": "Exploit graph structure to cut loss evaluation cost",
+    "text": "Restrict searches to sparse or low-treewidth graphs where matching sums are cheaper, and measure how much solution quality is lost. This gives a practical middle ground between full optimization and meta-design.",
+    "kind": "theory",
+    "builds_on": [
+     "metadesign2026",
+     "grinch2026"
+    ]
+   }
+  ]
+ },
+ "metadesign-circuits-graphstates": {
+  "summary": "The circuit and graph-state results are single-paper claims; verifying extrapolation at larger N and solving Dicke-type circuit classes are the clearest next steps.",
+  "directions": [
+   {
+    "title": "Verify graph-state codes beyond N=3",
+    "text": "Run the generated linear, ring and star graph-state programs for N up to 10 and check the output states exactly with a stabiliser simulator. Correctness at larger N would confirm the extrapolation reported only up to small sizes.",
+    "kind": "computation",
+    "builds_on": [
+     "metadesign2026"
+    ]
+   },
+   {
+    "title": "Solve Dicke circuits with known constructions as hints",
+    "text": "Add known Dicke-state preparation circuits for small N to training or prompts and test whether the model then outputs a general Dicke program. Success would show the unsolved classes need better data rather than a different method.",
+    "kind": "computation",
+    "builds_on": [
+     "metadesign2026",
+     "dicke-graphs2026"
+    ]
+   },
+   {
+    "title": "Reproduce the circuit results independently",
+    "text": "Retrain a model of comparable size on the published synthetic-data recipe and check whether the Bell, GHZ, AKLT and Majumdar-Ghosh circuit codes are found again. An independent reproduction is currently missing.",
+    "kind": "computation",
+    "builds_on": [
+     "metadesign2026"
+    ]
+   }
+  ]
+ },
+ "metadesign-open-questions": {
+  "summary": "The most promising attack is hybrid: let the model output symbolic structure with free parameters fitted numerically, and separately measure scaling laws on the existing synthetic data.",
+  "directions": [
+   {
+    "title": "Output programs with free parameters fitted numerically",
+    "text": "Let the model emit construction programs with symbolic placeholders for weights, then fit those placeholders with PyTheus-style optimisation for small N and check whether the fitted values follow a pattern. This would give a route to arbitrary numbers without having the language model generate them directly.",
+    "kind": "computation",
+    "builds_on": [
+     "metadesign2026",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Measure scaling laws for symbolic code generation",
+    "text": "Train models from a few million to a few hundred million parameters on fixed synthetic data and plot the fraction of exactly correct, extrapolating programs against model size and data. A measured curve would address the open question of how scaling laws apply to symbolic outputs.",
+    "kind": "computation",
+    "builds_on": [
+     "metadesign2026"
+    ]
+   },
+   {
+    "title": "Study data efficiency with expensive examples",
+    "text": "Restrict training to a small set of examples that need costly optimisation and test pretraining on cheap synthetic data followed by fine-tuning. Quantifying how many expensive examples are needed would address training when examples are not cheap.",
+    "kind": "computation",
+    "builds_on": [
+     "metadesign2026",
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Find why general-purpose LLMs did not help",
+    "text": "Compare the from-scratch model with fine-tuned general-purpose models of several sizes and tokenisations to identify why the fine-tuned Llama-3 8B did not do better. This would show whether pretrained language knowledge can help symbolic experiment design.",
+    "kind": "synthesis",
+    "builds_on": [
+     "metadesign2026"
+    ]
+   }
+  ]
+ },
+ "highprob-fidelity-probability-tradeoff": {
+  "summary": "The tradeoff is a recent single-paper claim; the most promising effort is independent theoretical confirmation and an experiment measuring fidelity versus pump power for a small path-identity setup.",
+  "directions": [
+   {
+    "title": "Measure the fidelity-probability curve experimentally",
+    "text": "Build a small path-identity setup such as a 4-qubit W or N=3 NOON design and record fidelity and success rate as pump power varies. Agreement with the predicted curve would confirm the claim.",
+    "kind": "experiment",
+    "builds_on": [
+     "highprob2026",
+     "feng2023"
+    ]
+   },
+   {
+    "title": "Derive analytic tradeoff bounds for simple targets",
+    "text": "Compute exact fidelity and probability for heralded Bell and NOON targets with squeeze-operator sources and derive an analytic Pareto front. An independent derivation would test the numerical claim.",
+    "kind": "theory",
+    "builds_on": [
+     "highprob2026",
+     "mahmoudi-noon2026"
+    ]
+   },
+   {
+    "title": "Add loss and detector models to the tradeoff",
+    "text": "Include loss, detector inefficiency and number-resolution limits in the simulation, for example with esQueranto, and see how the Pareto front moves. This tells whether the tradeoff persists in realistic conditions.",
+    "kind": "computation",
+    "builds_on": [
+     "esqueranto2026",
+     "highprob2026"
+    ]
+   }
+  ]
+ },
+ "highprob-ordering-breaks-graphs": {
+  "summary": "This preprint claim needs a graph-like formalism for non-commuting sources; the most promising starting points are perturbative commutator corrections and invariants that tell which source orderings are equivalent.",
+  "directions": [
+   {
+    "title": "Derive commutator corrections to the graph picture",
+    "text": "Use Baker-Campbell-Hausdorff expansions of products of two-mode squeeze operators on shared modes to write order-dependent corrections as extra graph terms at second and third order in gain. A correction that predicts how fidelity changes with ordering in small examples would be the first graph-like formalism for this regime.",
+    "kind": "theory",
+    "builds_on": [
+     "highprob2026",
+     "qeg2-2019"
+    ]
+   },
+   {
+    "title": "Classify equivalent orderings to shrink the search space",
+    "text": "Determine which source orderings give the same output (for example, sources on disjoint modes commute) and build a quotient over equivalent orderings, then measure the resulting search-space reduction on the paper's W, heralded Bell and N00N tasks. Fewer distinct orderings without losing the best solutions would turn an observation into a design rule.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Test ordering dependence in a two-crystal experiment",
+    "text": "Set up two high-gain sources sharing one mode and swap their order or pump-phase relation, measuring photon-number statistics against full squeeze-operator predictions and the commuting low-gain model. Observing the predicted ordering effect would confirm the claim experimentally, which the preprint does not do.",
+    "kind": "experiment",
+    "builds_on": [
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Compare Gaussian and Fock-space design tools at high gain",
+    "text": "Run the same high-gain design tasks with the squeeze-operator search, the differentiable esQueranto framework and the interferometer search for heralded N00N states, comparing found solutions, cost and treatment of ordering. A clear comparison would show which simulation approach to build a formalism on. All three works are recent preprints.",
+    "kind": "synthesis",
+    "builds_on": [
+     "esqueranto2026",
+     "armezzani-noon2026"
+    ]
+   }
+  ]
+ },
+ "highprob-improved-setups": {
+  "summary": "The advantage over earlier proposals must be shown to survive losses and detector inefficiency, then confirmed in one experiment; the designs are preprint claims for small systems only.",
+  "directions": [
+   {
+    "title": "Re-evaluate the Pareto fronts with losses included",
+    "text": "Add loss, detector inefficiency and non-number-resolving detectors to the high-gain models and recompute the fidelity versus probability fronts for W, heralded Bell and NOON designs against the baselines. If the new designs stay ahead, the preprint's claim becomes practically meaningful.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026",
+     "esqueranto2026"
+    ]
+   },
+   {
+    "title": "Benchmark path-identity NOON against modular comb schemes",
+    "text": "Run the path-identity optimiser on NOON states at N = 5 to 9 and compare with the gradient-found modular comb interferometer schemes on the same footing. This would show whether path identity can match the stronger NOON baseline reported in 2026.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026",
+     "armezzani-noon2026"
+    ]
+   },
+   {
+    "title": "Demonstrate the heralded Bell design with four ancilla detectors",
+    "text": "Build the optimised heralded Bell setup and measure heralding rate and fidelity at several pump powers, comparing with a recomputed baseline built on the same hardware. An observed improvement would be the first experimental confirmation of the high-gain approach.",
+    "kind": "experiment",
+    "builds_on": [
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Scale the optimiser to larger W and Dicke states",
+    "text": "Extend the high-gain optimisation to 5- and 6-qubit W and Dicke states, using surrogates to manage the cost, and compare with QEG III and 2026 Dicke constructions. This would show whether the advantage persists beyond small systems.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026",
+     "pnn-surrogate2026"
+    ]
+   }
+  ]
+ },
+ "highprob-multipair-resource": {
+  "summary": "This is an unrefereed preprint claim; the priority is independent reproduction and an experiment that measures the fidelity contribution from higher photon-number emissions.",
+  "directions": [
+   {
+    "title": "Reproduce the N=4 NOON fidelity decomposition independently",
+    "text": "Re-simulate the published N=4 NOON design with an independent Gaussian-state code and decompose fidelity by photon-number order. Confirming that more than a fifth of the fidelity comes from higher orders would support the preprint claim before experiments.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026",
+     "esqueranto2026"
+    ]
+   },
+   {
+    "title": "Measure higher-order contributions with number-resolving detectors",
+    "text": "Build a small ancilla-assisted source and use photon-number-resolving detection while scanning pump power to separate contributions from different emission orders. Seeing fidelity rise from multi-pair events at the predicted pump level would establish them as a resource experimentally.",
+    "kind": "experiment",
+    "builds_on": [
+     "highprob2026",
+     "armezzani-noon2026"
+    ]
+   },
+   {
+    "title": "Include loss and detector inefficiency in the analysis",
+    "text": "Repeat the decomposition with realistic loss and detector efficiency to find whether the multi-pair benefit survives. If it vanishes at realistic parameters, the claim's scope must be narrowed; if it survives, it guides practical design.",
+    "kind": "computation",
+    "builds_on": [
+     "highprob2026",
+     "esqueranto2026"
+    ]
+   },
+   {
+    "title": "Identify which ancilla structures convert multi-pair terms",
+    "text": "Compare designs across W, heralded Bell and NOON targets to find what graph or interferometer feature lets higher-order events project onto the target. A general criterion would be a first design rule for the high-gain regime, which is otherwise open.",
+    "kind": "theory",
+    "builds_on": [
+     "highprob2026",
+     "mahmoudi-noon2026"
+    ]
+   }
+  ]
+ },
+ "highprob-open-design-rules": {
+  "summary": "The most promising effort is developing scalable simulation for non-commuting high-gain sources and extracting simple design rules from optimized solutions, using the analytic NOON families as a first case.",
+  "directions": [
+   {
+    "title": "Extract design rules from high-gain NOON families",
+    "text": "Analyze optimized high-gain NOON and W setups to identify recurring motifs, building on the analytic Takagi-circuit NOON families, and state them as rules. Rules that predict new designs would fill the gap the high-probability paper names.",
+    "kind": "theory",
+    "builds_on": [
+     "mahmoudi-noon2026",
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Develop a truncated Gaussian-plus-Fock simulator",
+    "text": "Combine Gaussian covariance methods for sources with Fock truncation only near detectors, and benchmark speed against full Fock simulation. A faster simulator would enable designs beyond a few photons.",
+    "kind": "computation",
+    "builds_on": [
+     "esqueranto2026",
+     "highprob2026"
+    ]
+   },
+   {
+    "title": "Generalize graphs to non-commuting sources",
+    "text": "Propose a representation, for example ordered graphs or graphs with time-ordered edges, that captures source non-commutativity, and test it on cases where low-gain graphs fail. This would give the graph-like formalism the regime lacks.",
+    "kind": "theory",
+    "builds_on": [
+     "highprob2026",
+     "qeg1-2017"
+    ]
+   },
+   {
+    "title": "Use generative models to search source orderings",
+    "text": "Train a discrete generative model over source orderings and topologies to propose high-gain candidates and refine them with gradient search. This could handle the combinatorial ordering problem without guarantees but at scale.",
+    "kind": "computation",
+    "builds_on": [
+     "grinch2026",
+     "armezzani-noon2026"
+    ]
+   }
+  ]
+ }
+}

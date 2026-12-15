@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum-simulation states · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=pytheus-condensed-matter-states">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Target states</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Target states</div>
+<h1>Quantum-simulation states</h1>
+<p class="claim">Photonic setups proposed for condensed-matter ground states like Majumdar-Ghosh and AKLT.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The claim is that photonic setups can prepare small instances of condensed-matter ground states such as Majumdar-Ghosh, AKLT, Fredkin/Dyck-word, Motzkin and spin-1/2 blockade states. Such setups would let photonic experiments simulate and study these many-body states.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>PyTheus found small-system graphs for ground states of spin-1/2 wires (Rydberg-blockade-like), Majumdar-Ghosh, Fredkin/Dyck-word, Motzkin and AKLT models.</p>
+<blockquote>Sec. 4.5: &quot;Majumdar-Gosh&quot;, &quot;Dyck Words&quot;, &quot;Affleck-Kennedy-Lieb-Tasaki Model&quot;, &quot;Motzkin with three letters&quot;</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">1987</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Affleck, Kennedy, Lieb and Tasaki introduced valence-bond ground states for antiferromagnets, the AKLT model, one of the target families.</p>
+<div class="src">I. Affleck, T. Kennedy, E. H. Lieb, H. Tasaki (1987). <a href="https://doi.org/10.1103/PhysRevLett.59.799" target="_blank" rel="noopener"><i>Rigorous results on valence-bond ground states in antiferromagnets</i></a>. Phys. Rev. Lett. 59, 799 (1987)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>PyTheus found graphs for small fixed sizes of spin-1/2 blockade, Majumdar-Ghosh, Fredkin/Dyck-word, Motzkin and AKLT ground states, leaving general sizes open.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>Meta-design found general-N constructions for the spin-1/2 blockade and Majumdar-Ghosh states, verified numerically, but not for AKLT, Dyck or Motzkin.</p>
+<div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Only fixed small sizes were designed; general-size constructions were left open (partly answered later by meta-design).</p>
+<p class="note"><span class="lbl">What would move it</span> General constructions for AKLT, Dyck and Motzkin states, and an experiment for any of these small instances, would move this node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The most promising effort is finding general constructions for AKLT, Dyck and Motzkin ground states, or showing why they need ancillas, and demonstrating one small instance such as a Majumdar-Ghosh state.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Find a general-N AKLT photonic construction</h3><span class=kind>Theory</span></div>
+<p>Use the matrix-product structure of the AKLT state to design graph gadgets per site (spin-1 as a qutrit from two virtual qubits) and check numerically whether they compose for growing N. A verified construction, or an obstruction tied to perfect-matching rules, would resolve the AKLT case.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Demonstrate a small Majumdar-Ghosh ground state</h3><span class=kind>Experiment</span></div>
+<p>Build the smallest PyTheus or meta-design Majumdar-Ghosh setup and measure its energy expectation for the Majumdar-Ghosh Hamiltonian and its dimer correlations. Reaching the ground-state energy within error would be the first photonic test of these proposals.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Test Dyck and Motzkin scaling with ancilla photons</h3><span class=kind>Computation</span></div>
+<p>Rerun PyTheus searches for Dyck and Motzkin states at the next sizes, allowing ancillas, and record how resources grow. If resources grow polynomially, attempt to extract a rule; if they explode, that suggests a physical rather than model limit.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Estimate what photonic simulation of these states adds</h3><span class=kind>Synthesis</span></div>
+<p>Compare the photonic proposals with other platforms that prepare the same ground states, focusing on which observables (entanglement entropy, string order) photons could measure better. This would clarify whether the photonic route is worth an experiment.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../target-states/metadesign-new-generalizations.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>New family constructions</span><small>Target states</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

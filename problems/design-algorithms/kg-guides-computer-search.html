@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruning GHZ searches · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=kg-guides-computer-search">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Design algorithms</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms</div>
+<h1>Pruning GHZ searches</h1>
+<p class="claim">Structural results can prune computer searches for high-dimensional GHZ graphs.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Graph-theory results on the Krenn-Gu conjecture say where counterexamples cannot be, so computer searches for high-dimensional GHZ graphs can skip those graphs. This links mathematical proofs to practical design search.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Since counterexamples must be 4-connected and non-sparse, searches (e.g. PyTheus) can skip low-connectivity and max-degree-3 graphs. Update (Dec 2026): If the unreviewed Nov 2026 Lean proof of the conjecture holds, no 4-connected graph on more than 4 vertices exceeds dimension 2; 2026 connectivity and degree bounds further restrict the search.</p>
+<blockquote>&quot;Such information could be of great help in the search for GHZ graphs using existing tools like PyTheus&quot; (Abstract)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2023</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>PyTheus searched for high-dimensional GHZ designs by optimisation, the kind of search that structural results can prune.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>Chandran, Gajjala and Illickan proved the conjecture for graphs of vertex connectivity at most 2 and for max-degree-3 graphs, and showed minimal counterexamples are 4-connected. They noted this could help searches with tools like PyTheus.</p>
+<div class="src">Chandran, Gajjala, Illickan (2024). <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener"><i>Krenn-Gu conjecture for sparse graphs</i></a>. MFCS 2024, LIPIcs 306, 41 (2024) · arXiv:2407.00303</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>General bounds on GHZ dimension from vertex connectivity, edge connectivity and maximum degree further restricted where searches need to look.</p>
+<div class="src">Chandran, Gajjala (2026). <a href="https://arxiv.org/abs/2610.22190" target="_blank" rel="noopener"><i>Connectivity Bounds for GHZ Graphs</i></a>. arXiv:2610.22190 (to appear in FSTTCS 2026)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>A machine-checked Lean 4 proof of the conjecture for even N&gt;=6 and D&gt;=3 was merged on 30 Nov 2026 but has not been reviewed by a human expert. If it holds, no 4-connected graph on more than 4 vertices exceeds dimension 2.</p>
+<div class="src">rrajasek95 (GitHub) (2026). <a href="https://github.com/google-deepmind/formal-conjectures/pull/6627" target="_blank" rel="noopener"><i>The Krenn-Gu conjecture for all even N &gt;= 6 and D &gt;= 3 (Lean 4 proof)</i></a>. google-deepmind/formal-conjectures PR #6627, merged 30 Nov 2026 (machine-checked, not human-reviewed)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Whether 4-connected graphs on &gt;4 vertices exceed dimension 2 hinges on the not yet human-reviewed Lean proof.</p>
+<p class="note"><span class="lbl">What would move it</span> Human review of the Lean proof would settle whether any search for such graphs is needed at all.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">Everything hinges on human review of the unreviewed Lean proof; until then, connectivity and degree bounds can be built into searches as pruning rules and tested for the speed they save.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Review and audit the Lean Krenn-Gu proof</h3><span class=kind>Theory</span></div>
+<p>Have graph theorists check that the Lean statement faithfully formalises the conjecture for even N &gt;= 6 and D &gt;= 3, and extract a human-readable proof outline. Confirmation would settle the node, since the machine-checked proof merged in November 2026 has not been reviewed by a human expert.</p>
+<div class="src">Start from: <a href="https://github.com/google-deepmind/formal-conjectures/pull/6627" target="_blank" rel="noopener">Lean proof of Krenn-Gu</a> (2026); <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener">Krenn–Gu conjecture, sparse graphs</a> (2024)</div>
+</li>
+<li>
+<div class="dhead"><h3>Build structural pruning into PyTheus GHZ searches</h3><span class=kind>Computation</span></div>
+<p>Add filters that skip graphs with vertex connectivity at most 3 or maximum degree 3, plus the 2026 connectivity and degree bounds, and measure how much of the search space and run time is removed for high-dimensional GHZ targets. This turns the structural results into a practical tool independent of how the full conjecture resolves.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener">Krenn–Gu conjecture, sparse graphs</a> (2024); <a href="https://arxiv.org/abs/2610.22190" target="_blank" rel="noopener">Connectivity bounds for GHZ graphs</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Cross-check the proof with exhaustive small-graph search</h3><span class=kind>Computation</span></div>
+<p>Exhaustively search all 4-connected graphs on 6 and 8 vertices with small weight alphabets for GHZ dimension above 2. Finding none is consistent with the Lean result; finding one would show an error in the formalisation.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2610.22190" target="_blank" rel="noopener">Connectivity bounds for GHZ graphs</a> (2026); <a href="https://github.com/google-deepmind/formal-conjectures/pull/6627" target="_blank" rel="noopener">Lean proof of Krenn-Gu</a> (2026)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../limits-and-complexity/kg-minimal-counterexample.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Counterexample is 4-connected</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../design-algorithms/theseus-graph-optimization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>THESEUS optimization</span><small>Design algorithms</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Chandran, Gajjala, Illickan (2024). <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener"><i>Krenn-Gu conjecture for sparse graphs</i></a>. MFCS 2024, LIPIcs 306, 41 (2024) · arXiv:2407.00303</li>
+<li>Chandran, Gajjala (2026). <a href="https://arxiv.org/abs/2610.22190" target="_blank" rel="noopener"><i>Connectivity Bounds for GHZ Graphs</i></a>. arXiv:2610.22190 (to appear in FSTTCS 2026)</li>
+<li>rrajasek95 (GitHub) (2026). <a href="https://github.com/google-deepmind/formal-conjectures/pull/6627" target="_blank" rel="noopener"><i>The Krenn-Gu conjecture for all even N &gt;= 6 and D &gt;= 3 (Lean 4 proof)</i></a>. google-deepmind/formal-conjectures PR #6627, merged 30 Nov 2026 (machine-checked, not human-reviewed)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

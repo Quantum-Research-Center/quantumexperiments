@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Output state is #P-complete · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=qeg1-state-computation-sharp-p">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Limits &amp; complexity</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; complexity</div>
+<h1>Output state is #P-complete</h1>
+<p class="claim">Computing the output state of a crystal-network setup is #P-complete.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Each term of a crystal-network output state corresponds to a perfect matching of the experiment graph, so computing the state means summing perfect matchings. This node records that this task is #P-complete (permanent for bipartite graphs, hafnian in general). It sets the computational cost of simulating and designing such experiments.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Counting terms equals counting perfect matchings: the permanent for bipartite graphs and the hafnian for general graphs, with no known efficient deterministic approximation.</p>
+<blockquote>&quot;Calculating the final quantum state is in the complexity class #P-complete, thus cannot be done efficiently&quot; (Abstract)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">1979</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Valiant proved that computing the permanent of a 0-1 matrix is #P-complete, introducing the class #P. This is the hardness result that later transfers to counting perfect matchings in experiment graphs.</p>
+<div class="src">L. G. Valiant (1979). <a href="https://doi.org/10.1016/0304-3975(79)90044-6" target="_blank" rel="noopener"><i>The complexity of computing the permanent</i></a>. Theoretical Computer Science 8(2), 189-201</div>
+</div></li>
+<li>
+<div class="yr">2017</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>QEG I identified n-fold coincidence terms with perfect matchings and concluded that calculating the final quantum state is #P-complete, via the permanent for bipartite graphs and the hafnian for general graphs. It left open how to extract or approximate this count experimentally.</p>
+<div class="src">Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</div>
+</div></li>
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>QEG II extended the mapping to complex-weighted graphs covering all linear-optical pair-source setups and stated that computing outputs of crystal networks is #P-hard via the hafnian, linking the result to sampling-based quantum advantage.</p>
+<div class="src">Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · Established</div>
+<p>A programmable silicon graph-photonics chip measured output distributions proportional to |hafnian|^2 of graph adjacency matrices, showing that the hard quantity can be physically sampled rather than computed.</p>
+<div class="src">Bao, Fu, Pramanik, Mao, Chi, et al., Wang (2023). <a href="https://doi.org/10.1038/s41566-023-01187-z" target="_blank" rel="noopener"><i>Very-large-scale integrated quantum graph photonics</i></a>. Nat. Photon. 17, 573-581 (2023)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>The meta-design paper quantified the practical consequence: one loss evaluation needs hafnian-type computation whose cost grows from 486 FLOP at N = 4 to about 2x10^19 at N = 20, motivating design methods that avoid per-target optimization.</p>
+<div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>How to extract or approximate this count experimentally, and links to linear-optics complexity classes, were left open.</p>
+<p class="note"><span class="lbl">What would move it</span> The hardness result is settled. Open links are to linear-optics complexity classes and whether noisy hardware can sample these counts at a useful scale.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The hardness is established; the most promising effort is in exploiting structure (sparsity, bounded treewidth, symmetry) for fast exact evaluation in design loops, and in clarifying links to Gaussian BosonSampling hardness.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Identify tractable graph classes for design loops</h3><span class=kind>Theory</span></div>
+<p>Characterize experiment graphs whose weighted perfect-matching sums are polynomial (planar, bounded treewidth, low connectivity) and measure how often PyTheus solutions fall in these classes. If most useful designs are tractable, design software could switch to exact fast algorithms in those regions.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener">Quantum experiments &amp; graphs I</a> (2017); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Formalize the reduction to Gaussian BosonSampling hardness</h3><span class=kind>Theory</span></div>
+<p>Write out a precise reduction showing when sampling post-selected crystal-network coincidences is as hard as Gaussian BosonSampling, stating the assumptions on gain and post-selection. This would settle the link to linear-optics complexity classes that QEG I left open.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener">Quantum experiments &amp; graphs II</a> (2019)</div>
+</li>
+<li>
+<div class="dhead"><h3>Benchmark approximate hafnian estimators for fidelity losses</h3><span class=kind>Computation</span></div>
+<p>Test randomized or surrogate estimators of weighted matching sums inside the THESEUS loss on known targets and compare designs found with exact and approximate losses. If approximate losses still find correct topologies, design can scale beyond the photon numbers where exact evaluation is feasible.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener">THESEUS</a> (2021); <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener">Polynomial neural surrogates</a> (2026)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../limits-and-complexity/crystal-network-sampling.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Hafnian sampling via crystals</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../limits-and-complexity/hypergraph-pm-np-complete.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>NP-complete coincidence decision</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../limits-and-complexity/direct-design-cost-explodes.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Design cost explosion</span><small>Limits &amp; complexity</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</li>
+<li>Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

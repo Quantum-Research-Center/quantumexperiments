@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NP-complete coincidence decision · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=hypergraph-pm-np-complete">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Limits &amp; complexity</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; complexity</div>
+<h1>NP-complete coincidence decision</h1>
+<p class="claim">Deciding whether a multi-photon-source setup gives any N-fold coincidence is NP-complete.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">With multi-photon sources, experiments map to hypergraphs and coincidences correspond to hypergraph perfect matchings. This node shows that even deciding whether a setup gives any N-fold coincidence is NP-complete, unlike the polynomial graph case. It sets a computational barrier for designing multi-photon-source experiments.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Perfect-matching existence in k-uniform hypergraphs (k&gt;=3) is one of Karp&#x27;s NP-complete problems, unlike the polynomial graph case; computing outputs lies in #W[1].</p>
+<blockquote>&quot;deciding if a k-uniform hypergraph (k ≥ 3) contains a perfect matching is among the historic 21 NP-Complete Problems given by Karp&quot;; &quot;It might be possible to exploit this classical difficulty for new quantum supremacy&quot; (Sec. IV)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">1972</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Karp&#x27;s list of 21 NP-complete problems includes 3-dimensional matching, which underlies the NP-completeness of perfect matching in k-uniform hypergraphs with k &gt;= 3.</p>
+<div class="src">R. M. Karp (1972). <a href="https://doi.org/10.1007/978-1-4684-2001-2_9" target="_blank" rel="noopener"><i>Reducibility among Combinatorial Problems</i></a>. Complexity of Computer Computations (Plenum Press), pp. 85-103</div>
+</div></li>
+<li>
+<div class="yr">2017</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>QEG I mapped pair-source experiments to graphs, where deciding the existence of a perfect matching is polynomial but counting them is #P-complete.</p>
+<div class="src">Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</div>
+</div></li>
+<li>
+<div class="yr">2020</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>The hypergraph paper mapped multi-photon sources to hyperedges and noted that deciding whether a k-uniform hypergraph (k &gt;= 3) has a perfect matching is NP-complete, so deciding whether any N-fold coincidence occurs is NP-complete; computing outputs lies in #W[1]. It suggested this difficulty might support new quantum-advantage proposals.</p>
+<div class="src">Gu, Chen, Krenn (2020). <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener"><i>Quantum Experiments and Hypergraphs: Multi-Photon Sources for Quantum Interference, Quantum Computation and Quantum Entanglement</i></a>. arXiv:2003.01910</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Whether this gives a usable hypergraph BosonSampling or quantum-advantage protocol is proposed but open.</p>
+<p class="note"><span class="lbl">What would move it</span> A concrete hypergraph sampling protocol with a hardness argument, and sources good enough to implement it, are open.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The NP-completeness is established; the useful next step is turning it into a concrete hypergraph sampling protocol with a hardness argument, and checking which multi-photon-source instances are tractable in practice.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Define a hypergraph sampling protocol with hardness</h3><span class=kind>Theory</span></div>
+<p>Specify a sampling task from post-selected multi-photon-source networks and relate output probabilities to weighted hypergraph matching sums, then argue hardness under standard conjectures. This would test the suggestion that the classical difficulty supports a quantum-advantage proposal.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener">Quantum experiments &amp; hypergraphs</a> (2020)</div>
+</li>
+<li>
+<div class="dhead"><h3>Find tractable hypergraph classes for design</h3><span class=kind>Theory</span></div>
+<p>Identify restrictions (few triplet sources, bounded overlap) where deciding perfect-matching existence is polynomial, and check whether useful designs such as high-dimensional GHZ hypergraphs fall in them. This tells designers when hypergraph searches remain feasible.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener">Quantum experiments &amp; hypergraphs</a> (2020); <a href="https://arxiv.org/abs/2611.32673" target="_blank" rel="noopener">Unbounded GHZ from multiphoton sources</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Benchmark SAT solvers on hypergraph setup design</h3><span class=kind>Computation</span></div>
+<p>Encode the existence of an N-fold coincidence and of target-state matchings as SAT instances and measure solver time against hypergraph size. This would show how far the NP-completeness limits practical design.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener">Quantum experiments &amp; hypergraphs</a> (2020)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../limits-and-complexity/crystal-network-sampling.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Hafnian sampling via crystals</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../limits-and-complexity/qeg1-state-computation-sharp-p.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Output state is #P-complete</span><small>Limits &amp; complexity</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Gu, Chen, Krenn (2020). <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener"><i>Quantum Experiments and Hypergraphs: Multi-Photon Sources for Quantum Interference, Quantum Computation and Quantum Entanglement</i></a>. arXiv:2003.01910</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

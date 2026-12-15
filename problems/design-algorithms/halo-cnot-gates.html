@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNOT(2,2^k) via Halo · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=halo-cnot-gates">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Design algorithms</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms</div>
+<h1>CNOT(2,2^k) via Halo</h1>
+<p class="claim">Halo-based construction yields CNOT(2,2^k) gates using 4k ancillary photons.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Duplicating the ancilla graph of a qubit CNOT gives a CNOT where a qubit controls a 2^k-dimensional qudit, using 4k ancillary photons. This gives a clear design rule for high-dimensional photonic gates.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Duplicating a CNOT(2,2) ancilla graph gives a qubit controlling a 2^k-dimensional qudit; it is a clear design rule though not resource-optimal. Update (Dec 2026): PyTheus found a genuine 3-dimensional CNOT with four ancilla photons, CNOTs with 3- and 4-dimensional targets, and Toffoli, Fredkin and SWAP gates, all non-local via path identity (Arlt, Krenn, Gu, PRR 2026); these are proposals.</p>
+<blockquote>&quot;Iterating this procedure yields a general construction of CNOT(2, 2^k) gates&quot;; &quot;could also be taken to produce CNOT(3, D) gates&quot; (HALO for Quantum Computation)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2021</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>THESEUS designed qubit and high-dimensional CNOT gates with virtual input vertices, providing the type of solution Halo later explained.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2022</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>Iterating the CNOT(2,2) ancilla graph gave a general construction of CNOT(2,2^k) gates. The authors noted it is not resource-optimal and that the idea might give CNOT(3,D) gates, leaving that and general CNOT(D1,D2) open.</p>
+<div class="src">Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>The paper was published in 2025 without experimental realisation or extensions to other gate dimensions recorded in the map.</p>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>Arlt, Krenn and Gu reported PyTheus-designed non-local gates built on path identity: CNOTs with a qubit control and 2-, 3- and 4-dimensional targets, a genuine 3-dimensional CNOT with four ancilla photons instead of a six-photon entangled ancilla, and Toffoli and Fredkin gates. This answers the CNOT(3,D) question for D=3 by example, but no general rule or experiment exists yet.</p>
+<div class="src">Arlt, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2511.04648" target="_blank" rel="noopener"><i>Automated Discovery of Non-local Photonic Gates</i></a>. Phys. Rev. Research 8, L022031 (2026) · arXiv:2511.04648</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>General CNOT(D1,D2) rules, resource optimality and any experimental realisation are still open; the 2026 CNOT(3,3) is a single computer-found case, not a construction.</p>
+<p class="note"><span class="lbl">What would move it</span> A general construction for CNOT(D1,D2), a resource-optimality proof, or an experiment with one of the computer-found gates would move the node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The Halo rule covers only CNOT(2,2^k) and the 2026 CNOT(3,3) is one computer-found case; turning such cases into a general CNOT(D1,D2) construction is the most promising effort.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Generalise the computer-found CNOT(3,3) into a family</h3><span class=kind>Theory</span></div>
+<p>Analyse the four-ancilla CNOT(3,3) and the 3- and 4-dimensional-target CNOTs to identify their ancilla building blocks, then try to compose them into CNOT(3,D) and CNOT(D1,D2) designs, checked numerically in PyTheus. A verified general rule would answer the main open question of the node.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2511.04648" target="_blank" rel="noopener">Non-local photonic gates</a> (2026); <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022)</div>
+</li>
+<li>
+<div class="dhead"><h3>Use meta-design to find gate construction programs</h3><span class=kind>Computation</span></div>
+<p>Train or prompt a code-generating model with small CNOT(2,D) and CNOT(3,D) graph solutions and ask it for a program constructing the gate for arbitrary D. A program whose outputs are verified for larger D would be an automated route to the general construction.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026); <a href="https://arxiv.org/abs/2511.04648" target="_blank" rel="noopener">Non-local photonic gates</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Bound ancilla counts for CNOT(2,2^k)</h3><span class=kind>Computation</span></div>
+<p>Search for CNOT(2,4) and CNOT(2,8) designs with fewer than 4k ancillas, and try to prove lower bounds for small k from perfect-matching constraints. This would quantify how far the Halo rule is from resource-optimal.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022); <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener">THESEUS</a> (2021)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../design-algorithms/theseus-high-dim-cnot.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Graph-designed CNOT gates</span><small>Design algorithms</small></a></li>
+<li><a href="../design-algorithms/halo-entanglement-swapping.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>High-dim swapping</span><small>Design algorithms</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</li>
+<li>Arlt, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2511.04648" target="_blank" rel="noopener"><i>Automated Discovery of Non-local Photonic Gates</i></a>. Phys. Rev. Research 8, L022031 (2026) · arXiv:2511.04648</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

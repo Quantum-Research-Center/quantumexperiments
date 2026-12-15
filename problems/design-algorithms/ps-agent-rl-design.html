@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL agent design · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=ps-agent-rl-design">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Design algorithms</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms</div>
+<h1>RL agent design</h1>
+<p class="claim">A reinforcement-learning agent learns to design high-dimensional entanglement experiments efficiently.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">A reinforcement-learning agent based on projective simulation learned to design experiments for high-dimensional entangled states by placing optical elements one at a time. It showed that learning, not just search, could make experiment design more efficient and transferable.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>A projective-simulation agent places elements sequentially and is rewarded for target SRV classes. It converges to the shortest (length-4) (3,3,2) setups and, after (3,3,2) training, quickly learns (3,3,3); without prior training it makes no significant progress on (3,3,3) in 6x10^4 experiments.</p>
+<blockquote>&quot;the agent without previous training on (3, 3, 2) states does not show any significant progress in constructing a (3, 3, 3) experiment&quot; (Designing Short Experiments)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2012</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Briegel and De las Cuevas introduced projective simulation, a learning agent based on random walks through a network of memory clips, which is the model used later for experiment design.</p>
+<div class="src">H. J. Briegel, G. De las Cuevas (2012). <a href="https://arxiv.org/abs/1104.3787" target="_blank" rel="noopener"><i>Projective simulation for artificial intelligence</i></a>. Sci. Rep. 2, 400 (2012)</div>
+</div></li>
+<li>
+<div class="yr">2018</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>A PS agent rewarded for target SRV classes converged to the shortest (length-4) setups for (3,3,2) states and, after that training, quickly learned (3,3,3) states. Without prior training it made no significant progress on (3,3,3) in 6x10^4 experiments.</p>
+<div class="src">Melnikov, Poulsen Nautrup, Krenn, Dunjko, Tiersch, Zeilinger, Briegel (2018). <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener"><i>Active learning machine learns to create new quantum experiments</i></a>. PNAS 115(6), 1221-1226 (2018)</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>In a benchmark on SRV classes, THESEUS found 76 classes where the RL approach found 17, showing gradient-based graph optimisation outperformed this RL approach on that task.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Whether more advanced RL (generalization, meta-learning) yields further improvement is posed as a prospect.</p>
+<p class="note"><span class="lbl">What would move it</span> The result is established. Whether more advanced RL with generalisation or meta-learning gives further gains was posed as a prospect and remains untested.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The result is established but was outperformed by graph optimisation; the promising open question is whether modern RL with transfer or meta-learning can act on graphs and beat that benchmark.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Train RL agents directly on graph edge actions</h3><span class=kind>Computation</span></div>
+<p>Recast experiment design as an agent adding or removing weighted edges in the PyTheus graph representation, with reward given by verified fidelity, and evaluate on the 81 SRV classes used in the THESEUS benchmark. Matching or exceeding the 76 classes found by THESEUS would revive RL as a competitive design method.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener">Active-learning PS agent</a> (2018); <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener">THESEUS</a> (2021)</div>
+</li>
+<li>
+<div class="dhead"><h3>Test meta-learning across SRV target families</h3><span class=kind>Computation</span></div>
+<p>Train a single agent on a curriculum of SRV classes and measure how many episodes it needs on unseen classes, generalising the (3,3,2) to (3,3,3) transfer seen with projective simulation. A systematic transfer curve would test the prospect the original paper posed but did not examine.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener">Active-learning PS agent</a> (2018)</div>
+</li>
+<li>
+<div class="dhead"><h3>Compare projective simulation with deep RL baselines</h3><span class=kind>Computation</span></div>
+<p>Reimplement the original bulk-optics environment and compare the PS agent with standard deep RL methods under equal experiment budgets. This would separate the benefit of the PS model&#x27;s interpretable memory from the benefit of learning in general.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener">Active-learning PS agent</a> (2018)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../design-algorithms/melvin-random-toolbox-search.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>MELVIN random search</span><small>Design algorithms</small></a></li>
+<li><a href="../target-states/melvin-asymmetric-entanglement.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Asymmetric SRV states</span><small>Target states</small></a></li>
+<li><a href="../design-algorithms/ps-action-composition.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>PS beats random search</span><small>Design algorithms</small></a></li>
+<li><a href="../design-algorithms/theseus-benchmark-speedup.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Orders-of-magnitude speed-up</span><small>Design algorithms</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Melnikov, Poulsen Nautrup, Krenn, Dunjko, Tiersch, Zeilinger, Briegel (2018). <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener"><i>Active learning machine learns to create new quantum experiments</i></a>. PNAS 115(6), 1221-1226 (2018)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

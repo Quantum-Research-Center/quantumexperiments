@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THESEUS optimization · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=theseus-graph-optimization">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Design algorithms</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms</div>
+<h1>THESEUS optimization</h1>
+<p class="claim">Continuous weight optimization plus edge pruning yields minimal interpretable experiment graphs.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">THESEUS starts from a complete graph, optimises continuous edge weights to maximise fidelity with a target state, and repeatedly removes small-weight edges. The result is a minimal graph that can be read as an experiment, which made automated design both faster and interpretable.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Starting from a complete graph, BFGS minimizes a fidelity loss with L1 regularization; small-weight edges are iteratively removed while fidelity stays above threshold, giving a minimal topology.</p>
+<blockquote>&quot;one edge of the graph is removed, and the optimization continues with the smaller graph&quot; (Fig. 2 caption; Sec. II B)</blockquote>
+<h3>How it got here</h3>
+<p class="path"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span> <span class="arr">→</span> <span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span> <span class="arr">→</span> <span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span></p>
+<ol class="traj">
+<li>
+<div class="yr">2019</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Complex-weighted graphs were shown to describe linear-optical experiments with probabilistic pair sources, giving a continuous parameter space to optimise.</p>
+<div class="src">Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>THESEUS minimised a fidelity loss with L1 regularisation using BFGS and iteratively removed one small-weight edge at a time while fidelity stayed above a threshold, ending in a minimal topology. Adding count-rate and other experimental constraints to the loss was proposed but not demonstrated.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>PyTheus reimplemented the approach as an open-source package, extended it to more targets, and reported it as almost five times faster than Theseus on SRV(8,5,3).</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>Chaurasiya and Gu replaced the exact graph-to-state map with a polynomial neural surrogate during the search, cutting 8-photon GHZ design time from about 2755 s to about 6 s with all designs verified in PyTheus. The surrogate is trained per graph size.</p>
+<div class="src">Chaurasiya, Gu (2026). <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener"><i>Polynomial neural surrogates for designing photonic quantum experiments</i></a>. arXiv:2610.06032 (preprint)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>A 2026 preprint added success probability to the objective and modelled full squeeze operators, a partial realisation of the extra constraints proposed in the original paper.</p>
+<div class="src">Ruiz-Gonzalez, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener"><i>Automated experimental design for high-probability entanglement generation</i></a>. arXiv:2605.02721 (preprint)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Count-rate and other experimental constraints could be added to the loss; proposed, not demonstrated.</p>
+<p class="note"><span class="lbl">What would move it</span> The method is established. Remaining work is adding hardware constraints and efficiencies to the loss and obtaining guarantees of minimality.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The method is established; the most valuable work is adding hardware losses and efficiencies to the objective, and obtaining certificates that pruned graphs are actually minimal.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Add detector and loss models to the objective</h3><span class=kind>Computation</span></div>
+<p>Extend the fidelity loss with source brightness, transmission and detector efficiency for a specific platform, and rerun pruning on standard targets. Showing that the resulting minimal graphs differ from fidelity-only designs, and are closer to buildable, would realise the constraint extension proposed in the original paper beyond the 2026 success-probability work.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener">THESEUS</a> (2021); <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Certify minimality of pruned graphs</h3><span class=kind>Computation</span></div>
+<p>For targets up to about 8 vertices, check whether any graph with fewer edges reaches the fidelity threshold, using exhaustive enumeration of supports or integer programming. A table of certified-minimal versus non-minimal outputs would quantify how often greedy pruning misses the optimum.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener">THESEUS</a> (2021); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Validate surrogate-accelerated designs at larger sizes</h3><span class=kind>Computation</span></div>
+<p>Independently reproduce the polynomial neural surrogate speed-up and test whether a surrogate trained at one graph size transfers to larger ones, verifying every design with exact PyTheus evaluation. This would determine whether the claimed speed-up, currently a 2026 result trained per graph size, scales.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener">Polynomial neural surrogates</a> (2026)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../design-algorithms/melvin-random-toolbox-search.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>MELVIN random search</span><small>Design algorithms</small></a></li>
+<li><a href="../representations/theseus-graph-representation.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Weighted coloured graphs</span><small>Representations</small></a></li>
+<li><a href="../design-algorithms/theseus-benchmark-speedup.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Orders-of-magnitude speed-up</span><small>Design algorithms</small></a></li>
+<li><a href="../extracted-concepts/halo-concept.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Halo concept</span><small>Extracted concepts</small></a></li>
+<li><a href="../design-algorithms/kg-guides-computer-search.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Pruning GHZ searches</span><small>Design algorithms</small></a></li>
+<li><a href="../representations/pytheus-graph-framework-generalized.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Extended graph formalism</span><small>Representations</small></a></li>
+<li><a href="../design-algorithms/pytheus-topological-optimization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Topological optimization</span><small>Design algorithms</small></a></li>
+<li><a href="../design-algorithms/design-by-graph-search.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Design as matching search</span><small>Design algorithms</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</li>
+<li>Chaurasiya, Gu (2026). <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener"><i>Polynomial neural surrogates for designing photonic quantum experiments</i></a>. arXiv:2610.06032 (preprint)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

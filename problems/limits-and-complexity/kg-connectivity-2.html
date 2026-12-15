@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proved: connectivity ≤ 2 · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=kg-connectivity-2">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Limits &amp; complexity</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; complexity</div>
+<h1>Proved: connectivity ≤ 2</h1>
+<p class="claim">Krenn-Gu conjecture proved for all graphs of vertex connectivity at most two.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">This node is the first proof of the Krenn-Gu conjecture in the fully general setting with bichromatic edges, multi-edges and complex weights, for a structural graph class. Graphs that can be split by removing at most two vertices cannot give GHZ dimension above two.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>First result in the fully general setting with bichromatic edges and multi-edges: κ(G) ≤ 2 implies µ(G) ≤ 2.</p>
+<blockquote>&quot;Theorem 9. For a graph G, if κ(G) ≤ 2, then µ(G) ≤ 2&quot; (Sec. 1.3, Sec. 2)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2022</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Chandran and Gajjala&#x27;s earlier work characterized graphs with matching index 1 or 2 and settled the conjecture for a subclass, setting up the structural approach.</p>
+<div class="src">L. S. Chandran, R. Gajjala (2022). <a href="https://arxiv.org/abs/2202.05562" target="_blank" rel="noopener"><i>Edge-coloured graphs with only monochromatic perfect matchings and their connection to quantum physics</i></a>. arXiv:2202.05562</div>
+</div></li>
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>Theorem 9 of the sparse-graph paper proves that vertex connectivity kappa(G) &lt;= 2 implies mu(G) &lt;= 2, the first result in the fully general setting.</p>
+<div class="src">Chandran, Gajjala, Illickan (2024). <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener"><i>Krenn-Gu conjecture for sparse graphs</i></a>. MFCS 2024, LIPIcs 306, 41 (2024) · arXiv:2407.00303</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Connectivity Bounds for GHZ Graphs generalized the connectivity approach, bounding GHZ dimension for any vertex connectivity kappa by 2^(kappa-1)+C(kappa,2).</p>
+<div class="src">Chandran, Gajjala (2026). <a href="https://arxiv.org/abs/2610.22190" target="_blank" rel="noopener"><i>Connectivity Bounds for GHZ Graphs</i></a>. arXiv:2610.22190 (to appear in FSTTCS 2026)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p class="note"><span class="lbl">What would move it</span> The theorem is settled. If the 2026 Lean proof of the full conjecture is confirmed it would subsume this case.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The theorem is established; promising work is extending the connectivity approach to larger kappa toward the conjectured bound, and using it as a readable, human-checked special case against which to validate the Lean proof.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Push the connectivity argument to kappa equals three</h3><span class=kind>Theory</span></div>
+<p>Attempt to sharpen the 2^(kappa-1)+C(kappa,2) bound at kappa=3 to the conjectured value 2 by combining the cut reduction with case analysis on 3-vertex separators. This would extend the human-proved territory of the conjecture.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener">Krenn–Gu conjecture, sparse graphs</a> (2024); <a href="https://arxiv.org/abs/2610.22190" target="_blank" rel="noopener">Connectivity bounds for GHZ graphs</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Formalize Theorem 9 in Lean</h3><span class=kind>Computation</span></div>
+<p>Write a Lean 4 formalization of the kappa&lt;=2 proof using the same definitions as the formal-conjectures statement. This provides an independent check that the formal definitions match the published theorem.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener">Krenn–Gu conjecture, sparse graphs</a> (2024); <a href="https://github.com/google-deepmind/formal-conjectures/pull/6627" target="_blank" rel="noopener">Lean proof of Krenn-Gu</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Translate low connectivity into a setup design rule</h3><span class=kind>Synthesis</span></div>
+<p>State in experimental terms what kappa&lt;=2 means for crystal and multiport layouts, for example setups that separate into blocks sharing at most two photon paths, and list known designs affected. This gives experimenters a quick rule for ruling out high-dimensional GHZ designs.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener">Krenn–Gu conjecture, sparse graphs</a> (2024); <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener">Quantum experiments &amp; graphs II</a> (2019)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../limits-and-complexity/krenn-gu-conjecture.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Krenn-Gu conjecture</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../limits-and-complexity/kg-minimal-counterexample.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Counterexample is 4-connected</span><small>Limits &amp; complexity</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Chandran, Gajjala, Illickan (2024). <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener"><i>Krenn-Gu conjecture for sparse graphs</i></a>. MFCS 2024, LIPIcs 306, 41 (2024) · arXiv:2407.00303</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

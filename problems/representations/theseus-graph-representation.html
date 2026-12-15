@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted coloured graphs · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=theseus-graph-representation">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Representations</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Representations</div>
+<h1>Weighted coloured graphs</h1>
+<p class="claim">Weighted edge-coloured graphs encode a broad class of quantum optics experiments.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The claim is that weighted, edge-coloured graphs encode a broad class of quantum optics experiments, with a weight function writing the state, fidelity or other objectives directly in terms of edge weights. This turns experiment design into a continuous optimisation that a computer can run quickly and a human can read.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Vertices are paths/detectors, edges are pair sources with mode colours and complex weights; the post-selected state is a superposition of perfect matchings, and a weight function writes the state, fidelity or other objectives directly in edge weights. Covers post-selected, heralded and non-post-selected states and transformations.</p>
+<blockquote>&quot;We introduce a graph-based representation of quantum optical experiments that can be interpreted and used algorithmically&quot; (Abstract; Fig. 1)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2017</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>QEG I established that path-identity setups are graphs whose perfect matchings give the post-selected state, the basis on which THESEUS builds.</p>
+<div class="src">Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>THESEUS encoded experiments as graphs with mode colours and complex weights, covering post-selected, heralded and non-post-selected states and transformations. It proposed hypergraph, hybrid matter-photon and gate-based extensions without developing them fully.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2022</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Analysis of solutions in this representation yielded the Halo building block, an ancillary subgraph that acts as a hyperedge, which partly develops the proposed hypergraph extension.</p>
+<div class="src">Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>PyTheus extended the representation to single-photon sources, mixed states, photon-number entanglement, measurements, communication and gates, and released it as open-source code.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Neural networks trained on small two-colour quantum graphs were inverted to generate graphs beyond the training data, revealing perfect-matching-based strategies within the same representation.</p>
+<div class="src">Jaouni, Arlt, Ruiz-Gonzalez, Karimi, Gu, Krenn (2024). <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener"><i>Deep quantum graph dreaming: deciphering neural network insights into quantum experiments</i></a>. Mach. Learn.: Sci. Technol. 5, 015029 (2024)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>High-gain modelling showed that source ordering matters when sources share modes, so the graph representation is tied to the low-gain regime. Hybrid matter-photon and gate-based extensions are still not fully developed.</p>
+<div class="src">Ruiz-Gonzalez, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener"><i>Automated experimental design for high-probability entanglement generation</i></a>. arXiv:2605.02721 (preprint)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Extensions to hypergraphs (multi-excitation), hybrid matter-photon systems and gate-based circuits are proposed, not fully developed.</p>
+<p class="note"><span class="lbl">What would move it</span> A graph-like formalism for high-gain sources, and worked hybrid or circuit applications, would broaden the representation.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The representation is established; the most promising work is adding realistic constraints (loss, count rate, gain) to the weight function and developing the hybrid and circuit extensions that were only proposed.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Add count-rate and loss terms to the weight function</h3><span class=kind>Computation</span></div>
+<p>Include detector efficiency, source brightness and multi-pair noise in the graph objective, then rerun known THESEUS targets to see how optimal topologies change. Designs that stay high-fidelity under realistic constraints would show the representation supports experiment-ready output, which the original work proposed but did not demonstrate.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener">THESEUS</a> (2021); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Develop a hybrid matter-photon graph representation</h3><span class=kind>Theory</span></div>
+<p>Introduce vertices for matter qubits (quantum dots or atoms emitting single photons) with appropriate edge rules, and check that the perfect-matching expansion still gives the correct state for small examples. A working small example, checked against a direct calculation, would develop one of the extensions THESEUS left as a proposal.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener">THESEUS</a> (2021); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Use learned surrogates to scale graph optimisation</h3><span class=kind>Computation</span></div>
+<p>Train polynomial or neural surrogates of the weight function and use them to optimise larger edge-coloured graphs than direct fidelity evaluation allows, verifying final candidates exactly. Finding verified solutions for targets beyond current PyTheus reach would show the representation scales with better optimisers. The surrogate work cited is a preprint.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener">Polynomial neural surrogates</a> (2026); <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener">Deep quantum graph dreaming</a> (2024)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../limits-and-complexity/krenn-gu-conjecture.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Krenn-Gu conjecture</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../representations/theseus-circuit-generalization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Beyond photonics</span><small>Representations</small></a></li>
+<li><a href="../representations/halo-hyperedge-representation.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Halo as hyperedge</span><small>Representations</small></a></li>
+<li><a href="../design-algorithms/theseus-graph-optimization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>THESEUS optimization</span><small>Design algorithms</small></a></li>
+<li><a href="../design-algorithms/theseus-high-dim-cnot.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Graph-designed CNOT gates</span><small>Design algorithms</small></a></li>
+<li><a href="../representations/graph-perfect-matching-map.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Experiment-graph bijection</span><small>Representations</small></a></li>
+<li><a href="../representations/pytheus-graph-framework-generalized.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Extended graph formalism</span><small>Representations</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

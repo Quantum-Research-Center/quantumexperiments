@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1+2-photon source designs · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=hypergraph-w-ghz-odd">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Design algorithms</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms</div>
+<h1>1+2-photon source designs</h1>
+<p class="claim">Mixing single-photon and pair sources gives odd-photon GHZ, W and 3-dim GHZ.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Combining attenuated-laser single photons with SPDC pairs allows odd-photon GHZ and W states and a 3-dimensional 3-particle GHZ state. This matters because pair sources alone naturally give even photon numbers and lower success probabilities.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Attenuated-laser single photons plus SPDC pairs give odd m GHZ and W states with probability p1 p2 instead of p2^2, and SRV results carry over if p1^2 &lt;&lt; p2. A 3-dim 3-particle GHZ has a Maverick term suppressed if p1^3 &lt;&lt; p1 p2.</p>
+<blockquote>&quot;we can obtain the expected quantum state with probability p1 p2&quot;; &quot;one can make the Maverick term in a sufficiently low probability or negligible&quot; (Sec. III A)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2019</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>QEG III gave pair-source constructions for W and Dicke states and classified 3-particle Schmidt-rank-vector states, the baseline the hypergraph results build on.</p>
+<div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</div>
+</div></li>
+<li>
+<div class="yr">2020</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>Treating each source as a hyperedge, the paper showed that one single photon plus pair sources give odd-m GHZ and W states with probability p1 p2 rather than p2^2, and that SRV results carry over if p1^2 &lt;&lt; p2. A 3-dimensional 3-particle GHZ design has a Maverick term that is suppressed when p1^3 &lt;&lt; p1 p2.</p>
+<div class="src">Gu, Chen, Krenn (2020). <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener"><i>Quantum Experiments and Hypergraphs: Multi-Photon Sources for Quantum Interference, Quantum Computation and Quantum Entanglement</i></a>. arXiv:2003.01910</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>PyTheus added single-photon sources to its graph optimisation, making such mixed-source designs searchable automatically, but the specific hypergraph constructions were not tested experimentally.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p class="note"><span class="lbl">What would move it</span> The constructions remain theoretical. An experiment combining an attenuated laser with SPDC to make an odd-photon GHZ or W state, with the predicted Maverick suppression, would move the node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The constructions are theoretical claims; the most useful step is an attenuated-laser plus SPDC experiment for a three-photon GHZ or W state that checks the predicted p1 p2 scaling and Maverick-term suppression.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Build a three-photon GHZ from laser and SPDC</h3><span class=kind>Experiment</span></div>
+<p>Combine an attenuated laser pulse as a single-photon hyperedge with one SPDC pair source following the hypergraph design, and measure three-fold coincidences and state fidelity while varying the laser attenuation. Observing a rate scaling with p1 p2 and fidelity that holds when p1^2 is much smaller than p2 would confirm the claim experimentally.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener">Quantum experiments &amp; hypergraphs</a> (2020)</div>
+</li>
+<li>
+<div class="dhead"><h3>Model multi-photon noise from coherent and squeezed sources</h3><span class=kind>Computation</span></div>
+<p>Replace the low-order probability picture with full coherent-state and squeeze-operator models and compute fidelity and success probability of the odd-photon GHZ, W and 3-dimensional GHZ designs as functions of mean photon numbers. This would give quantitative operating windows rather than the inequality conditions p1^2 &lt;&lt; p2 and p1^3 &lt;&lt; p1 p2.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener">Quantum experiments &amp; hypergraphs</a> (2020); <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Search mixed-source designs systematically in PyTheus</h3><span class=kind>Computation</span></div>
+<p>Use PyTheus&#x27;s single-photon source option to search for odd-photon GHZ, W and Schmidt-rank-vector targets with mixed sources, and compare the resulting graphs with the hand-made hypergraph constructions. Finding smaller or higher-probability designs, or confirming the hand-made ones are minimal, would sharpen the claim.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener">Quantum experiments &amp; hypergraphs</a> (2020)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../target-states/qeg3-w-dicke-constructions.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>W and Dicke constructions</span><small>Target states</small></a></li>
+<li><a href="../limits-and-complexity/qeg3-srv-classification.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>SRV producibility criterion</span><small>Limits &amp; complexity</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Gu, Chen, Krenn (2020). <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener"><i>Quantum Experiments and Hypergraphs: Multi-Photon Sources for Quantum Interference, Quantum Computation and Quantum Entanglement</i></a>. arXiv:2003.01910</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

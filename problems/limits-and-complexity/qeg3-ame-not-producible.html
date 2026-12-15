@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AME states limits · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=qeg3-ame-not-producible">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Limits &amp; complexity</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; complexity</div>
+<h1>AME states limits</h1>
+<p class="claim">AME(3,3) and AME(4,d) cannot be made this way; AME(3,2) can.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Absolutely maximally entangled (AME) states are maximally entangled across every bipartition and are useful for quantum secret sharing and error correction. This node shows which small AME states pair-source graphs can and cannot produce without extra photons. It gives concrete examples of non-producible states.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>AME(3,2) has a 4-vertex graph with trigger. AME(3,3) would need more than three disjoint perfect matchings on four vertices, which cannot exist; likewise AME(4,d), d&gt;=2.</p>
+<blockquote>&quot;one cannot experimentally produce the state |AME(3,3)&gt; in such a way. Similarly, the state |AME(4,d)&gt; with d &gt;= 2 cannot be created&quot; (Appendix D)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>QEG III gave a 4-vertex graph with trigger for AME(3,2). It showed AME(3,3) would need more than three disjoint perfect matchings on four vertices, which cannot exist, and that AME(4,d) with d &gt;= 2 is likewise excluded in the ancilla-free path-identity framework.</p>
+<div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</div>
+</div></li>
+<li>
+<div class="yr">2022</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Halo constructs effective multi-photon emitters from ancillary pair sources and lists AME(4,3) states as an application. This points to ancillas as the route around the no-go, which itself is unchanged for the ancilla-free case.</p>
+<div class="src">Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Only shown for the path-identity pair-source framework without extra ancillas.</p>
+<p class="note"><span class="lbl">What would move it</span> An explicit ancilla-based design and experiment for AME(3,3) or AME(4,d), and limits for frameworks with ancillas, would move this node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The ancilla-free no-go is established; effort should go into explicit ancilla-based designs for AME(3,3) and AME(4,d), lower bounds on ancillas needed, and an experiment for the producible AME(3,2) case.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Design AME(3,3) with Halo effective emitters</h3><span class=kind>Computation</span></div>
+<p>Use the Halo construction and PyTheus to find a graph with ancilla photons that produces AME(3,3), then minimize the ancilla count. An exact design would show how much extra resource this no-go actually costs.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Prove lower bounds on ancillas for AME states</h3><span class=kind>Theory</span></div>
+<p>Extend the disjoint-matching counting argument to graphs with ancilla vertices and derive the minimum number of ancillas compatible with AME(3,3) and AME(4,d). Matching an explicit design would close this family.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener">Quantum experiments &amp; graphs III</a> (2019)</div>
+</li>
+<li>
+<div class="dhead"><h3>Realize heralded AME(3,2) with path identity</h3><span class=kind>Experiment</span></div>
+<p>Implement the four-vertex graph with trigger for AME(3,2) using SPDC crystals and measure the state&#x27;s reduced density matrices across all bipartitions. This would be a first demonstration of the producible member of the family.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener">Quantum experiments &amp; graphs III</a> (2019); <a href="https://arxiv.org/abs/2103.14277" target="_blank" rel="noopener">On-chip multiphoton frustrated interference</a> (2023)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../limits-and-complexity/qeg3-srv-classification.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>SRV producibility criterion</span><small>Limits &amp; complexity</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

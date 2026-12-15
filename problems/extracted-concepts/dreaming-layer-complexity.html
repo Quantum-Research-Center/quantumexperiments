@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer-wise complexity · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=dreaming-layer-complexity">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Extracted concepts</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Extracted concepts</div>
+<h1>Layer-wise complexity</h1>
+<p class="claim">Deeper network layers recognize increasingly complex quantum-graph structures.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Dreaming from individual layers showed that early layers respond to simple graph features and deeper layers to complex quantum structures, including entanglement. This is an analogue of feature hierarchies in image networks applied to quantum experiments.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Mean information entropy of dreamed PM distributions drops in early layers and rises with depth across three architectures; neurons are multifaceted, analogous to computer vision.</p>
+<blockquote>&quot;in the first layers, the neural network identifies simple properties, while in the deeper ones, it can identify complex quantum structures and even quantum entanglement&quot; (Abstract)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>Mean information entropy of dreamed perfect-matching distributions dropped in early layers and rose with depth across three architectures, and neurons were found to be multifaceted, similar to computer vision.</p>
+<div class="src">Jaouni, Arlt, Ruiz-Gonzalez, Karimi, Gu, Krenn (2024). <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener"><i>Deep quantum graph dreaming: deciphering neural network insights into quantum experiments</i></a>. Mach. Learn.: Sci. Technol. 5, 015029 (2024)</div>
+</div></li>
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>The link between neurons and entanglement concepts remains qualitative; no follow-up in the map quantifies it.</p>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Mechanistic link between neurons and entanglement concepts remains qualitative.</p>
+<p class="note"><span class="lbl">What would move it</span> A quantitative mapping from neurons to specific entanglement properties, or the same pattern in larger models, would move the node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The layer hierarchy is qualitative; progress requires quantitative probes linking individual neurons or layers to specific entanglement properties.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Probe layers with linear classifiers for entanglement properties</h3><span class=kind>Computation</span></div>
+<p>Train linear probes on each layer&#x27;s activations to predict quantities such as concurrence, purity of reduced states and GHZ or W fidelity. A rising probe accuracy with depth would give a quantitative version of the claimed hierarchy.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener">Deep quantum graph dreaming</a> (2024)</div>
+</li>
+<li>
+<div class="dhead"><h3>Test whether the entropy pattern survives architecture changes</h3><span class=kind>Computation</span></div>
+<p>Repeat the entropy-by-layer measurement with different widths, depths and graph-native architectures such as graph neural networks. If the pattern holds across models, it reflects the task; if not, it reflects the architecture.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener">Deep quantum graph dreaming</a> (2024); <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener">Polynomial neural surrogates</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Disentangle multifaceted neurons with sparse dictionaries</h3><span class=kind>Computation</span></div>
+<p>Apply sparse dictionary learning to layer activations to split multifaceted neurons into features, then dream on each feature. Features that map cleanly to single perfect matchings or entanglement properties would give a mechanistic link that is currently missing.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener">Deep quantum graph dreaming</a> (2024)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../extracted-concepts/dreaming-pm-strategies.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Learned PM strategies</span><small>Extracted concepts</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Jaouni, Arlt, Ruiz-Gonzalez, Karimi, Gu, Krenn (2024). <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener"><i>Deep quantum graph dreaming: deciphering neural network insights into quantum experiments</i></a>. Mach. Learn.: Sci. Technol. 5, 015029 (2024)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

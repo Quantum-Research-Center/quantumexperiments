@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W and Dicke constructions · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=qeg3-w-dicke-constructions">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Target states</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Target states</div>
+<h1>W and Dicke constructions</h1>
+<p class="claim">Graph constructions give setups for arbitrary W and Dicke states.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The claim is that explicit graph families give path-identity setups for arbitrary W states and general Dicke states: book graphs for W, complete graphs for symmetric Dicke states and joined complete graphs for general D_n^m. W and Dicke states are permutation-symmetric resources for metrology and networking, and having general-n recipes avoids case-by-case searches.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>n-particle W states come from book graphs (Oliver_n graphs); symmetric Dicke states D_n^{n/2} from complete graphs K_n; general D_n^m from joined K_{n-m} and K_m, with pump power equalising amplitudes.</p>
+<blockquote>&quot;We find experimental setups for Greenberger-Horne-Zeilinger states, W states, general Dicke states&quot; (Abstract); &quot;We answer the question affirmatively&quot; (General Dicke states)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2000</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Dür, Vidal and Cirac identified W as an SLOCC class inequivalent to GHZ, so W-type states need their own constructions.</p>
+<div class="src">W. Dür, G. Vidal, J. I. Cirac (2000). <a href="https://arxiv.org/abs/quant-ph/0005115" target="_blank" rel="noopener"><i>Three qubits can be entangled in two inequivalent ways</i></a>. Phys. Rev. A 62, 062314 (2000)</div>
+</div></li>
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>QEG III gave n-particle W setups from book graphs, symmetric Dicke states D_n^{n/2} from complete graphs K_n, and general D_n^m from joined K_{n-m} and K_m, with pump power equalising amplitudes.</p>
+<div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>PyTheus found numerical graphs for odd-qubit Dicke states with two excitations, among other targets, adding computer-found instances alongside the analytic families.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>With high-gain source modelling, an optimiser found a postselected 4-qubit W setup that beats recomputed earlier proposals on the fidelity vs probability front.</p>
+<div class="src">Ruiz-Gonzalez, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener"><i>Automated experimental design for high-probability entanglement generation</i></a>. arXiv:2605.02721 (preprint)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>Kang et al. designed a heralded linear-optical scheme for arbitrary Dicke states within the linear-quantum-graph framework, exploiting permutation symmetry.</p>
+<div class="src">Kang, Kim, Munro, Chin, Huh (2026). <a href="https://arxiv.org/abs/2512.20881" target="_blank" rel="noopener"><i>Heralded Linear Optical Generation of Dicke States</i></a>. New J. Phys. 28, 054501 (2026) · arXiv:2512.20881</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>Herrman gave explicit graph families with auxiliary vertices that provably produce Dicke states times spectator modes, motivated by checking Dicke production being coNP-complete in general. No experiment has yet realised these constructions.</p>
+<div class="src">Herrman (2026). <a href="https://arxiv.org/abs/2609.22564" target="_blank" rel="noopener"><i>Generating Dicke State Graphs</i></a>. arXiv:2609.22564 (preprint)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p class="note"><span class="lbl">What would move it</span> An experimental W or Dicke state beyond four photons built from these graph recipes, or an independent check of the QEG III families against the 2026 constructions, would move the node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The most valuable work is independent verification of the QEG III W and Dicke graph families against the 2026 Dicke constructions, and an experiment beyond four photons built from one of these recipes.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Verify the book-graph and complete-graph families symbolically</h3><span class=kind>Theory</span></div>
+<p>Compute the perfect-matching state of the Oliver_n book graphs and joined K_{n-m}, K_m graphs symbolically for general n, or numerically up to n around 10, including the pump-power weights claimed to equalise amplitudes. A clean proof or a counterexample would move the node from claimed to established or refuted.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener">Quantum experiments &amp; graphs III</a> (2019)</div>
+</li>
+<li>
+<div class="dhead"><h3>Compare QEG III Dicke graphs with 2026 constructions</h3><span class=kind>Synthesis</span></div>
+<p>Put the QEG III joined-complete-graph Dicke setups side by side with Herrman&#x27;s auxiliary-vertex families and the heralded scheme of Kang et al., counting sources, photons, ancillas and success probability per n. The result would show which construction is cheapest for each n and whether QEG III&#x27;s postselected recipes are superseded.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2609.22564" target="_blank" rel="noopener">Dicke state graphs</a> (2026); <a href="https://arxiv.org/abs/2512.20881" target="_blank" rel="noopener">Heralded Dicke states</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Re-optimise W and Dicke graphs at high gain</h3><span class=kind>Computation</span></div>
+<p>Feed the analytic QEG III graphs as starting points to a high-gain optimiser that includes multipair emission, and check how their fidelity versus probability compares to the optimised 4-qubit W setup. This would show whether the analytic families remain useful once realistic source models are used.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026); <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener">Quantum experiments &amp; graphs III</a> (2019)</div>
+</li>
+<li>
+<div class="dhead"><h3>Build a five- or six-photon Dicke state from a recipe</h3><span class=kind>Experiment</span></div>
+<p>Implement the smallest nontrivial complete-graph Dicke construction, for example D_4^2 or D_6^3, with coherently pumped sources and measure fidelity against the target Dicke state. Success would be the first experimental test of these graph recipes.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener">Quantum experiments &amp; graphs III</a> (2019)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../target-states/pathid-multiphoton-ghz-w.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Path-identity GHZ and W</span><small>Target states</small></a></li>
+<li><a href="../design-algorithms/hypergraph-w-ghz-odd.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>1+2-photon source designs</span><small>Design algorithms</small></a></li>
+<li><a href="../target-states/pytheus-state-catalogue.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Broad state catalogue</span><small>Target states</small></a></li>
+<li><a href="../target-states/metadesign-unsolved-classes.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Unsolved state families</span><small>Target states</small></a></li>
+<li><a href="../target-states/highprob-improved-setups.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Better W/Bell/N00N setups</span><small>Target states</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

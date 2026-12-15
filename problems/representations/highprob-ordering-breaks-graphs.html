@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Non-commuting sources · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=highprob-ordering-breaks-graphs">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Representations</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Representations</div>
+<h1>Non-commuting sources</h1>
+<p class="claim">In the high-gain regime source ordering matters, breaking simple graph representations.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The claim is that when SPDC sources run at high gain, sources acting on shared modes do not commute, so the order matters and simple graph representations break down. Graph methods assume the low-gain regime; high gain is needed for usable success probabilities.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Low-gain postselection lets sources commute and merge, which enables graph representations; at high gain squeeze operators on shared modes generally do not commute, so design becomes a joint search over discrete orderings and continuous parameters.</p>
+<blockquote>&quot;These simplifications enable graph-based representations&quot;; &quot;turning experimental design into a joint search over a discrete ordering and a continuous parameter space&quot;</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2019</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>QEG II described all linear-optical setups with probabilistic pair sources as complex-weighted graphs, relying on low-gain post-selection in which sources effectively commute and merge.</p>
+<div class="src">Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>PyTheus built its optimiser on the same perfect-matching picture, inheriting the low-gain assumption.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>Ruiz-Gonzalez, Krenn and Gu modelled sources as full squeeze operators and showed that at high gain they generally do not commute, turning design into a joint search over a discrete source ordering and continuous parameters. No graph-like formalism or design rules for this regime were given.</p>
+<div class="src">Ruiz-Gonzalez, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener"><i>Automated experimental design for high-probability entanglement generation</i></a>. arXiv:2605.02721 (preprint)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>No graph-like formalism or rigorous design rules yet exist for this non-commuting regime.</p>
+<p class="note"><span class="lbl">What would move it</span> A graph-like formalism or rigorous design rules for non-commuting high-gain sources would move this node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">This preprint claim needs a graph-like formalism for non-commuting sources; the most promising starting points are perturbative commutator corrections and invariants that tell which source orderings are equivalent.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Derive commutator corrections to the graph picture</h3><span class=kind>Theory</span></div>
+<p>Use Baker-Campbell-Hausdorff expansions of products of two-mode squeeze operators on shared modes to write order-dependent corrections as extra graph terms at second and third order in gain. A correction that predicts how fidelity changes with ordering in small examples would be the first graph-like formalism for this regime.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026); <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener">Quantum experiments &amp; graphs II</a> (2019)</div>
+</li>
+<li>
+<div class="dhead"><h3>Classify equivalent orderings to shrink the search space</h3><span class=kind>Computation</span></div>
+<p>Determine which source orderings give the same output (for example, sources on disjoint modes commute) and build a quotient over equivalent orderings, then measure the resulting search-space reduction on the paper&#x27;s W, heralded Bell and N00N tasks. Fewer distinct orderings without losing the best solutions would turn an observation into a design rule.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Test ordering dependence in a two-crystal experiment</h3><span class=kind>Experiment</span></div>
+<p>Set up two high-gain sources sharing one mode and swap their order or pump-phase relation, measuring photon-number statistics against full squeeze-operator predictions and the commuting low-gain model. Observing the predicted ordering effect would confirm the claim experimentally, which the preprint does not do.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Compare Gaussian and Fock-space design tools at high gain</h3><span class=kind>Synthesis</span></div>
+<p>Run the same high-gain design tasks with the squeeze-operator search, the differentiable esQueranto framework and the interferometer search for heralded N00N states, comparing found solutions, cost and treatment of ordering. A clear comparison would show which simulation approach to build a formalism on. All three works are recent preprints.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2610.00750" target="_blank" rel="noopener">esQueranto simulator</a> (2026); <a href="https://arxiv.org/abs/2607.25501" target="_blank" rel="noopener">High-probability heralded NOON</a> (2026)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../representations/pytheus-graph-framework-generalized.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Extended graph formalism</span><small>Representations</small></a></li>
+<li><a href="../limits-and-complexity/highprob-open-design-rules.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>High-gain scaling open</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../representations/graph-perfect-matching-map.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Experiment-graph bijection</span><small>Representations</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Ruiz-Gonzalez, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener"><i>Automated experimental design for high-probability entanglement generation</i></a>. arXiv:2605.02721 (preprint)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

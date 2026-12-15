@@ -69,6 +69,9 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .sheet .close{position:absolute;right:10px;top:8px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
 .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .sheet dl{margin:10px 0 0;display:grid;gap:10px}
+.sheet .page-link{display:block;margin:2px 0 4px;padding:8px 12px;border:1px solid var(--accent);border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:13.5px;text-decoration:none}
+.sheet .page-link span{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.sheet .page-link:hover,.sheet .page-link:focus-visible{background:var(--panel)}
 .sheet dt{font-size:11px;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 .sheet dd{margin:2px 0 0}
 .sheet blockquote{margin:0;padding-left:10px;border-left:2px solid var(--line);color:var(--muted);font-size:13px}
@@ -152,7 +155,7 @@ footer{padding-block:20px 36px;color:var(--muted);font-size:12px;border-top:1px 
 
 <section class="idx">
   <h2>Browse every node</h2>
-  <p class="hint" style="margin:0">Grouped by branch. Selecting one opens it on the map. Each node also has a <a href="problems/index.html" style="color:var(--accent)">research trajectory page</a>.</p>
+  <p class="hint" style="margin:0">Grouped by branch. Selecting one opens it on the map. Each node also has a <a href="problems/index.html" style="color:var(--accent)">problem page</a> with research directions.</p>
   <div class="cols" id="cols"></div>
 </section>
 
@@ -184,6 +187,15 @@ const CATS = {
   design:"Design algorithms",
   understanding:"Extracted concepts"
 };
+// Folder of each branch's node pages under problems/ (kept in step with FOLDERS in build_problems.py).
+const FOLDERS = {
+  representation:"representations",
+  states:"target-states",
+  limits:"limits-and-complexity",
+  design:"design-algorithms",
+  understanding:"extracted-concepts"
+};
+const pageUrl = c => `problems/${FOLDERS[c.category]}/${encodeURIComponent(c.id)}.html`;
 function mark(status, r=5){
   const s=r, c="var(--ink)"; const F=v=>`style="fill:${v}"`, St=v=>`stroke:${v}`;
   switch(status){
@@ -284,12 +296,12 @@ function openNode(id){
   sh.innerHTML=`<button class="close" aria-label="Close">×</button>
    <div class="pill">${markSvg(c.status,5)} ${STATUS[c.status].name} · ${esc(CATS[c.category])}</div>
    <h3>${esc(c.title)}</h3>
+   <a class="page-link" href="${pageUrl(c)}">Open the problem page <span>problem · what is known · research directions</span> →</a>
    <dl>
     ${c.known?`<div><dt>What is known</dt><dd>${esc(c.known)}</dd></div>`:""}
     ${c.unknown?`<div><dt>What is not</dt><dd>${esc(c.unknown)}</dd></div>`:""}
     ${c.evidence?`<div><dt>Evidence</dt><dd><blockquote>${esc(c.evidence)}</blockquote></dd></div>`:""}
     <div><dt>Source</dt><dd>${(c.papers||[]).map(k=>{const p=paperBy[k];if(!p)return"";return `${esc(p.authors)} (${p.year}). <i>${esc(p.title)}</i>. ${esc(p.venue||"")} ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">link</a>`:""}`}).join("<br>")}</dd></div>
-    <div><dt>Research trajectory</dt><dd><a href="problems/${encodeURIComponent(c.id)}.html">How this was posed, developed and where it stands →</a></dd></div>
     ${rel.length?`<div><dt>Connects to</dt><dd class="chips">${rel.map(r=>`<button class="chip" data-id="${r}">${markSvg(byId[r].status,4)} ${esc(byId[r].label)}</button>`).join("")}</dd></div>`:""}
    </dl>`;
   sh.querySelector(".close").onclick=closeSheet;

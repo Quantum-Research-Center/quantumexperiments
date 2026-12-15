@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broad state catalogue · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=pytheus-state-catalogue">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Target states</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Target states</div>
+<h1>Broad state catalogue</h1>
+<p class="claim">Graphs exist for all nine 4-qubit SLOCC classes, QEC codes, Dicke and Bell-gem states.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The claim is that PyTheus found graphs for representatives of all nine four-qubit SLOCC families, logical-zero states of the 5-, 7- and 9-qubit codes, odd-qubit two-excitation Dicke states, a high-dimensional Bell gem and other states. A catalogue like this shows how broad the graph method is and gives starting points for experiments.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>PyTheus produced graphs for representatives of all nine Verstraete 4-qubit entanglement families, logical-0 states of the 5-, 7- and 9-qubit (Laflamme, Steane, Shor) codes, odd-qubit 2-excitation Dicke states, a high-dimensional Bell gem, the Yeo-Chua state and maximally entangled/high-SRV states. Update (Dec 2026): Later PyTheus searches added an SRV(4,2,2) state across three sites, a logical Bell state in the [[4,1,2]] code and qutrit-code states with never-interacting photons (2025), and analytic all-N rules were derived for PyTheus NOON graphs (2026).</p>
+<blockquote>&quot;Nine Ways to Entangle Four Qubits&quot; (4.1.2); &quot;graphs for producing each of the logical 0 states for 5, 7, and 9 physical qubits&quot; (Fig. 16); &quot;a pair of Dicke states with an odd number of qubits and two excitations&quot;</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2002</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Verstraete, Dehaene, De Moor and Verschelde showed that four-qubit states fall into nine families under SLOCC, the classification PyTheus targeted one representative at a time.</p>
+<div class="src">F. Verstraete, J. Dehaene, B. De Moor, H. Verschelde (2002). <a href="https://arxiv.org/abs/quant-ph/0109033" target="_blank" rel="noopener"><i>Four qubits can be entangled in nine different ways</i></a>. Phys. Rev. A 65, 052112 (2002)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>PyTheus produced graphs for all nine families, logical-zero states of the Laflamme, Steane and Shor codes, odd-qubit two-excitation Dicke states, a high-dimensional Bell gem, the Yeo-Chua state and high Schmidt-rank-vector states. Most were numerical proposals for fixed sizes.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>Meta-design attempted general-N constructions for 20 state classes and solved 6, while Dicke-type and several condensed-matter classes were not solved.</p>
+<div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>Kang et al. gave a heralded linear-optical scheme for arbitrary Dicke states, designed within the linear-quantum-graph framework.</p>
+<div class="src">Kang, Kim, Munro, Chin, Huh (2026). <a href="https://arxiv.org/abs/2512.20881" target="_blank" rel="noopener"><i>Heralded Linear Optical Generation of Dicke States</i></a>. New J. Phys. 28, 054501 (2026) · arXiv:2512.20881</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>PyTheus searches by Arlt, Krenn and Gu added multi-site states with photons that never interact, including an SRV(4,2,2) state across three locations, a logical Bell state in the [[4,1,2]] code and hybrid qutrit-code states.</p>
+<div class="src">Arlt, Krenn, Gu (2025). <a href="https://arxiv.org/abs/2510.10707" target="_blank" rel="noopener"><i>Automated discovery of high-dimensional multipartite entanglement with photons that never interacted</i></a>. arXiv:2510.10707 (preprint, v2 Jan 2026)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>Mahmoudi, Ahmadi and Nouroozi derived closed-form weight rules for PyTheus NOON graphs at any photon number, a general-N construction of the kind the catalogue lacked, checked against 43 stored PyTheus solutions.</p>
+<div class="src">Mahmoudi, Ahmadi, Nouroozi (2026). <a href="https://arxiv.org/abs/2611.10685" target="_blank" rel="noopener"><i>From Machine-Discovered Graphs to Analytic NOON State Families</i></a>. arXiv:2611.10685 (preprint)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>Herrman gave provable graph families with auxiliary vertices producing Dicke states times spectator modes. General-N constructions for most other catalogue states, and experiments for any of them, are still missing.</p>
+<div class="src">Herrman (2026). <a href="https://arxiv.org/abs/2609.22564" target="_blank" rel="noopener"><i>Generating Dicke State Graphs</i></a>. arXiv:2609.22564 (preprint)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Most are numerical proposals without experimental realization or general-N constructions.</p>
+<p class="note"><span class="lbl">What would move it</span> Experimental realisation of catalogue entries, or general-N rules for the code states and SLOCC representatives, would advance this node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The most promising effort is turning numerical catalogue entries into general-N analytic families, as was done for NOON states, and experimentally realising a few small entries such as a code logical state.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Derive general-N rules for code logical states</h3><span class=kind>Theory</span></div>
+<p>Study the PyTheus graphs for the 5-, 7- and 9-qubit logical zero states and the [[4,1,2]] logical Bell state to find structure that extends to code families, following the NOON analysis that recovered closed-form weights from stored solutions. A verified family for, say, Shor-type codes would add a scalable entry to the catalogue.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://arxiv.org/abs/2611.10685" target="_blank" rel="noopener">Analytic NOON families from PyTheus</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Prepare a four-qubit SLOCC representative experimentally</h3><span class=kind>Experiment</span></div>
+<p>Pick a catalogue representative outside the GHZ and W classes and build it with coherently pumped sources, verifying class membership with SLOCC invariants from tomography. This would be the first experimental use of the catalogue and tests the proposal under real noise.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Re-derive the catalogue with fast surrogates</h3><span class=kind>Computation</span></div>
+<p>Use polynomial neural surrogates or Grinch to reproduce the catalogue entries and look for smaller graphs, recording edge and photon counts against the original solutions. Smaller or more varied graphs would make experiments easier and test whether PyTheus found near-minimal setups.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener">Polynomial neural surrogates</a> (2026); <a href="https://arxiv.org/abs/2609.08073" target="_blank" rel="noopener">Grinch generative design</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Explain catalogue graphs by perfect-matching structure</h3><span class=kind>Synthesis</span></div>
+<p>Classify which catalogue entries reduce to known motifs (Halos, book graphs, complete graphs) and which do not. A map of unexplained entries would point to new concepts worth extracting.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../target-states/qeg3-w-dicke-constructions.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>W and Dicke constructions</span><small>Target states</small></a></li>
+<li><a href="../limits-and-complexity/reachability-entanglement-classes.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Reachable state space</span><small>Limits &amp; complexity</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</li>
+<li>Arlt, Krenn, Gu (2025). <a href="https://arxiv.org/abs/2510.10707" target="_blank" rel="noopener"><i>Automated discovery of high-dimensional multipartite entanglement with photons that never interacted</i></a>. arXiv:2510.10707 (preprint, v2 Jan 2026)</li>
+<li>Mahmoudi, Ahmadi, Nouroozi (2026). <a href="https://arxiv.org/abs/2611.10685" target="_blank" rel="noopener"><i>From Machine-Discovered Graphs to Analytic NOON State Families</i></a>. arXiv:2611.10685 (preprint)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

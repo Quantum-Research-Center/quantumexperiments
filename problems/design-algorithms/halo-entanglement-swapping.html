@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High-dim swapping · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=halo-entanglement-swapping">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Design algorithms</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms</div>
+<h1>High-dim swapping</h1>
+<p class="claim">Halos give 2^k-dimensional entanglement swapping using 2^k ancillary photons.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Using Halos, the authors constructed entanglement swapping in 2^k dimensions with 2^k ancillary photons. High-dimensional swapping is needed to distribute high-dimensional entanglement in networks.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>A pytheus 2-dim swapping solution&#x27;s ancilla subgraph emulates two two-particle emitters; iterating it yields 2^k-dimensional swapping between particles without a common source.</p>
+<blockquote>&quot;we can construct a 2^k-dimensional entanglement swapping experiment using 2^k ancillary particles&quot; (HALO For Quantum Communication)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2019</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>QEG II described qubit entanglement swapping as a graph operation and suggested extending the picture to high-dimensional Bell-state measurements.</p>
+<div class="src">Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</div>
+</div></li>
+<li>
+<div class="yr">2022</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>The ancilla subgraph of a 2-dimensional swapping solution from PyTheus was recognised as two emulated two-particle emitters; iterating it gives 2^k-dimensional swapping between particles without a common source. General constructions for multi-particle swapping were suggested but not given.</p>
+<div class="src">Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>PyTheus includes communication tasks among its targets, but no experiment implementing the Halo swapping scheme has been reported.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>General constructions for multi-particle entanglement swapping are suggested, not given.</p>
+<p class="note"><span class="lbl">What would move it</span> An experiment for 4-dimensional swapping with this scheme, or a multi-particle generalisation, would move the node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The scheme is a theoretical claim; the most promising steps are a 4-dimensional swapping experiment proposal with realistic rates and an explicit multi-particle generalisation.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Propose a 4-dimensional Halo swapping experiment</h3><span class=kind>Experiment</span></div>
+<p>Work out the k=2 case with four ancillary photons as a concrete path- or OAM-encoded setup, including realistic SPDC multi-pair noise and detector efficiency, and estimate the expected six-fold or higher coincidence rate. A feasible blueprint would be the first step towards testing the scheme.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022); <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Construct multi-particle swapping from Halo emitters</h3><span class=kind>Theory</span></div>
+<p>Use the six- and eight-photon emitter Halos to design swapping that creates GHZ-type entanglement between three or more particles without a common source, and verify the designs numerically in PyTheus. This would give the general construction the paper suggests but does not provide.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Search for cheaper non-power-of-two swapping</h3><span class=kind>Computation</span></div>
+<p>Run PyTheus for 3- and 5-dimensional entanglement swapping and compare ancilla counts with the 2^k scheme. Designs using fewer ancillas would show whether the Halo construction is resource-optimal or only convenient.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../extracted-concepts/halo-concept.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Halo concept</span><small>Extracted concepts</small></a></li>
+<li><a href="../design-algorithms/halo-cnot-gates.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>CNOT(2,2^k) via Halo</span><small>Design algorithms</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

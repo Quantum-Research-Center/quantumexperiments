@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS beats random search · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=ps-action-composition">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Design algorithms</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms</div>
+<h1>PS beats random search</h1>
+<p class="claim">PS agent finds significantly more distinct interesting experiments than automated random search.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">With action composition, letting the agent store and reuse sub-setups, the projective-simulation agent found significantly more distinct interesting experiments than automated random search. This supports reuse of learned components as a design strategy.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>With action composition (composite clips = reusable sub-setups), PS found more new interesting experiments than random search with or without composition, for lengths L=6-12. The success is attributed to a maze-like, clustered space of setups.</p>
+<blockquote>&quot;the PS model discovers significantly more interesting experiments than both automated random search and automated random search with action composition&quot; (Fig. 2B)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2016</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>MELVIN had shown that adding learned sub-setups to the toolbox speeds random search by over an order of magnitude.</p>
+<div class="src">Krenn, Malik, Fickler, Lapkiewicz, Zeilinger (2016). <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener"><i>Automated Search for new Quantum Experiments</i></a>. Phys. Rev. Lett. 116, 090405 (2016) · arXiv:1509.02749</div>
+</div></li>
+<li>
+<div class="yr">2018</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>For setup lengths L=6-12, the PS agent with composite clips found more new interesting experiments than random search with or without action composition. The authors attributed this to a maze-like, clustered structure of the space of setups.</p>
+<div class="src">Melnikov, Poulsen Nautrup, Krenn, Dunjko, Tiersch, Zeilinger, Briegel (2018). <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener"><i>Active learning machine learns to create new quantum experiments</i></a>. PNAS 115(6), 1221-1226 (2018)</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>Later graph optimisation outperformed both approaches in speed, but the comparison in this node concerns RL versus random search and stands.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p class="note"><span class="lbl">What would move it</span> Settled for the tested lengths. Whether the clustered-space explanation holds for other targets and larger setups is not tested.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">Settled for setup lengths 6 to 12; the useful next step is testing whether the maze-like clustered-space explanation holds for other targets, longer setups and graph-based representations.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Measure clustering of interesting setups directly</h3><span class=kind>Computation</span></div>
+<p>Sample the space of setups at lengths 6 to 16, label interesting ones, and compute graph-distance statistics between them to test whether they form clusters as the authors proposed. Confirming or refuting the clustered-space picture would explain when learning beats random search.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener">Active-learning PS agent</a> (2018)</div>
+</li>
+<li>
+<div class="dhead"><h3>Repeat the comparison for new target criteria</h3><span class=kind>Computation</span></div>
+<p>Run PS with and without action composition against random search on targets other than SRV classes, for example gates or W-type states. Similar gains would show the result is not specific to the original reward.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener">Active-learning PS agent</a> (2018); <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener">MELVIN</a> (2016)</div>
+</li>
+<li>
+<div class="dhead"><h3>Relate composite clips to graph building blocks</h3><span class=kind>Synthesis</span></div>
+<p>Translate the composite clips the agent stored into the graph picture and check whether they correspond to known structures such as Halo-like subgraphs. Such a correspondence would link RL action composition to building blocks found by later optimisers.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener">Active-learning PS agent</a> (2018); <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../design-algorithms/melvin-toolbox-learning.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Toolbox learning speed-up</span><small>Design algorithms</small></a></li>
+<li><a href="../design-algorithms/ps-agent-rl-design.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>RL agent design</span><small>Design algorithms</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Melnikov, Poulsen Nautrup, Krenn, Dunjko, Tiersch, Zeilinger, Briegel (2018). <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener"><i>Active learning machine learns to create new quantum experiments</i></a>. PNAS 115(6), 1221-1226 (2018)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

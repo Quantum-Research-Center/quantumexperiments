@@ -1,9 +1,16 @@
-"""Build problems/<id>.html (one page per map node) from claims.json and trajectories.json.
+"""Build one page per map node, grouped in a folder per branch, from claims.json,
+trajectories.json and directions.json.
+
+  problems/index.html                  all branches
+  problems/<branch>/index.html         the nodes of one branch
+  problems/<branch>/<node-id>.html     problem, what is known, what is open, research directions
+  problems/<node-id>.html              redirect from the old flat address
 
 Run from the repository root:  python3 build_problems.py
 """
 import html
 import json
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -24,6 +31,27 @@ CATS = {
     "design": "Design algorithms",
     "understanding": "Extracted concepts",
 }
+# Folder for each branch; index.html keeps the same table to build links from the map.
+FOLDERS = {
+    "representation": "representations",
+    "states": "target-states",
+    "limits": "limits-and-complexity",
+    "design": "design-algorithms",
+    "understanding": "extracted-concepts",
+}
+KINDS = {
+    "theory": "Theory",
+    "computation": "Computation",
+    "experiment": "Experiment",
+    "synthesis": "Synthesis",
+}
+
+
+def page_path(c):
+    """Path of a node's page, relative to problems/."""
+    return f"{FOLDERS[c['category']]}/{c['id']}.html"
+
+
 STAGES = {
     "precursor": "Precursor",
     "origin": "Origin",
@@ -78,80 +106,117 @@ HEAD = """<!doctype html>
 <title>{title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{css}">
 </head>
 <body>
 """
 
 
-def node_page(c, traj, papers, by_id):
-    t = traj.get(c["id"])
+def node_page(c, traj, dirs, papers, by_id):
+    t = traj.get(c["id"]) or {}
+    d = dirs.get(c["id"]) or {}
+    folder = FOLDERS[c["category"]]
     cat = CATS.get(c["category"], c["category"])
-    out = [HEAD.format(title=esc(c["label"]) + " · Quantum experiments")]
-    out.append('<nav class="crumbs wrap"><a href="../index.html?node=' + esc(c["id"]) +
-               '">← Show on the map</a><a href="index.html">All problems</a></nav>')
+    out = [HEAD.format(title=esc(c["label"]) + " · Quantum experiments", css="../style.css")]
+    out.append('<nav class="crumbs wrap">'
+               f'<a href="../../index.html?node={esc(c["id"])}">← Show on the map</a>'
+               '<a href="../index.html">All problems</a>'
+               f'<a href="index.html">{esc(cat)}</a></nav>')
     out.append('<header class="mast wrap">')
-    out.append(f'<div class="eyebrow">{esc(cat)} · research trajectory</div>')
+    out.append(f'<div class="eyebrow">{esc(cat)}</div>')
     out.append(f'<h1>{esc(c["label"])}</h1>')
     out.append(f'<p class="claim">{esc(c["title"])}</p>')
     out.append(f'<div class="meta-row">{status_pill(c["status"])}'
                f'<span class="hint">{esc(STATUS[c["status"]][1])}</span></div>')
+    toc = [("problem", "The problem"), ("known", "What is known"), ("open", "What is open"),
+           ("directions", "Research directions")]
+    out.append('<nav class="toc" aria-label="On this page">' +
+               "".join(f'<a href="#{k}">{v}</a>' for k, v in toc) + '</nav>')
     out.append('</header><main class="wrap page">')
 
-    if t and t.get("overview"):
-        out.append(f'<section><h2>The question</h2><p class="lede">{esc(t["overview"])}</p></section>')
+    # 1. The problem
+    out.append('<section id="problem"><h2>The problem</h2>')
+    out.append(f'<p class="lede">{esc(t.get("overview") or c["title"])}</p></section>')
 
-    if t and t.get("steps"):
-        out.append('<section><h2>Trajectory</h2>')
-        # status path summary, e.g. Claimed -> Partial
+    # 2. What is known
+    out.append('<section id="known"><h2>What is known</h2>')
+    if c.get("known"):
+        out.append(f'<p>{esc(c["known"])}</p>')
+    if c.get("evidence"):
+        out.append(f'<blockquote>{esc(c["evidence"])}</blockquote>')
+    if t.get("steps"):
+        out.append('<h3>How it got here</h3>')
         path = []
-        for s in t["steps"]:
-            st = None if s.get("stage") == "precursor" else s.get("status")
+        for s_ in t["steps"]:
+            st = None if s_.get("stage") == "precursor" else s_.get("status")
             if st in STATUS and (not path or path[-1] != st):
                 path.append(st)
         if len(path) > 1:
             out.append('<p class="path">' + ' <span class="arr">→</span> '.join(status_pill(p) for p in path) + '</p>')
         out.append('<ol class="traj">')
         shown = set()
-        for s in t["steps"]:
+        for s_ in t["steps"]:
             src = ""
-            if s.get("paper") and s["paper"] in papers:
-                if s["paper"] not in shown:
-                    src = cite(papers[s["paper"]])
-                shown.add(s["paper"])
-            elif s.get("ref"):
-                src = cite(s["ref"])
-            st = None if s.get("stage") == "precursor" else s.get("status")
+            if s_.get("paper") and s_["paper"] in papers:
+                if s_["paper"] not in shown:
+                    src = cite(papers[s_["paper"]])
+                shown.add(s_["paper"])
+            elif s_.get("ref"):
+                src = cite(s_["ref"])
+            st = None if s_.get("stage") == "precursor" else s_.get("status")
             out.append('<li>')
-            out.append(f'<div class="yr">{esc(s.get("year", ""))}</div>')
+            out.append(f'<div class="yr">{esc(s_.get("year", ""))}</div>')
             out.append(f'<div class="dot">{mark(st, 5) if st in STATUS else ""}</div>')
             out.append('<div class="body">')
-            out.append(f'<div class="stage">{esc(STAGES.get(s.get("stage"), s.get("stage", "")))}'
+            out.append(f'<div class="stage">{esc(STAGES.get(s_.get("stage"), s_.get("stage", "")))}'
                        f'{" · " + esc(STATUS[st][0]) if st in STATUS else ""}</div>')
-            out.append(f'<p>{esc(s.get("text", ""))}</p>')
+            out.append(f'<p>{esc(s_.get("text", ""))}</p>')
             if src:
                 out.append(f'<div class="src">{src}</div>')
             out.append('</div></li>')
-        out.append('</ol></section>')
+        out.append('</ol>')
+    out.append('</section>')
 
-    out.append('<section><h2>Where it stands</h2><dl class="facts">')
-    if c.get("known"):
-        out.append(f'<div><dt>What is known</dt><dd>{esc(c["known"])}</dd></div>')
+    # 3. What is open
+    out.append('<section id="open"><h2>What is open</h2>')
     if c.get("unknown"):
-        out.append(f'<div><dt>What is not</dt><dd>{esc(c["unknown"])}</dd></div>')
-    if c.get("evidence"):
-        out.append(f'<div><dt>Evidence</dt><dd><blockquote>{esc(c["evidence"])}</blockquote></dd></div>')
-    out.append('</dl></section>')
+        out.append(f'<p>{esc(c["unknown"])}</p>')
+    if t.get("outlook"):
+        out.append(f'<p class="note"><span class="lbl">What would move it</span> {esc(t["outlook"])}</p>')
+    if not c.get("unknown") and not t.get("outlook"):
+        out.append('<p class="hint">No open question is recorded for this node.</p>')
+    out.append('</section>')
 
-    if t and t.get("outlook"):
-        out.append(f'<section><h2>What would move it next</h2><p>{esc(t["outlook"])}</p></section>')
+    # 4. Research directions
+    out.append('<section id="directions"><h2>Research directions</h2>')
+    if d.get("summary"):
+        out.append(f'<p class="lede">{esc(d["summary"])}</p>')
+    if d.get("directions"):
+        out.append('<ol class="dirs">')
+        for x in d["directions"]:
+            kind = KINDS.get(x.get("kind"), "")
+            out.append('<li>')
+            out.append(f'<div class="dhead"><h3>{esc(x["title"])}</h3>'
+                       f'{f"<span class=kind>{esc(kind)}</span>" if kind else ""}</div>')
+            out.append(f'<p>{esc(x["text"])}</p>')
+            b = [papers[k] for k in x.get("builds_on", []) if k in papers]
+            if b:
+                out.append('<div class="src">Start from: ' + "; ".join(
+                    f'<a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p.get("short") or p["title"])}</a>'
+                    f' ({esc(p["year"])})' for p in b) + '</div>')
+            out.append('</li>')
+        out.append('</ol>')
+    else:
+        out.append('<p class="hint">No research directions written yet.</p>')
+    out.append('</section>')
 
     rel = [r for r in c.get("related", []) if r in by_id and r != c["id"]]
     if rel:
         out.append('<section><h2>Connected problems</h2><ul class="rel">')
         for r in rel:
             rc = by_id[r]
-            out.append(f'<li><a href="{esc(r)}.html">{mark(rc["status"], 4)}<span>{esc(rc["label"])}</span></a></li>')
+            out.append(f'<li><a href="../{page_path(rc)}">{mark(rc["status"], 4)}<span>{esc(rc["label"])}</span>'
+                       f'<small>{esc(CATS[rc["category"]])}</small></a></li>')
         out.append('</ul></section>')
 
     srcs = [papers[k] for k in c.get("papers", []) if k in papers]
@@ -161,29 +226,62 @@ def node_page(c, traj, papers, by_id):
             out.append(f'<li>{cite(p)}</li>')
         out.append('</ul></section>')
 
-    out.append('</main><footer class="wrap">Trajectories are written from each source\'s abstract, results and outlook, '
-               'and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>')
+    out.append('</main><footer class="wrap">Written from each source\'s abstract, results and outlook, and from later '
+               'work found up to December 2026. Research directions are suggestions drawn from those sources, not '
+               'results. Nothing here re-derives proofs or re-runs simulations.</footer>')
     out.append('</body>\n</html>\n')
     return "\n".join(out)
 
 
-def index_page(claims, traj):
-    out = [HEAD.format(title="Problems · Quantum experiments")]
+def node_list(lst, prefix):
+    out = ['<ul class="list">']
+    for c in lst:
+        out.append(f'<li><a href="{prefix}{esc(c["id"])}.html">{mark(c["status"], 4)}'
+                   f'<span><b>{esc(c["label"])}</b>{esc(c["title"])}</span></a></li>')
+    out.append('</ul>')
+    return out
+
+
+def redirect_page(c):
+    """Stub at the old flat address problems/<id>.html, so existing links reach the page in its folder."""
+    url = esc(page_path(c))
+    return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+            f'<title>{esc(c["label"])} · Quantum experiments</title>'
+            f'<link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url={url}">'
+            f'<script>location.replace("{url}" + location.hash)</script></head>'
+            f'<body><p>This page moved to <a href="{url}">{url}</a>.</p></body></html>\n')
+
+
+def branch_page(cat, lst):
+    name = CATS[cat]
+    out = [HEAD.format(title=f"{esc(name)} · Quantum experiments", css="../style.css")]
+    out.append('<nav class="crumbs wrap"><a href="../../index.html">← Back to the map</a>'
+               '<a href="../index.html">All problems</a></nav>')
+    out.append(f'<header class="mast wrap"><div class="eyebrow">Branch</div><h1>{esc(name)}</h1>'
+               f'<div class="meta-row"><span class="hint">{len(lst)} problems</span></div></header>')
+    out.append('<main class="wrap page"><section>')
+    out += node_list(lst, "")
+    out.append('</section></main></body>\n</html>\n')
+    return "\n".join(out)
+
+
+def index_page(claims):
+    out = [HEAD.format(title="Problems · Quantum experiments", css="style.css")]
     out.append('<nav class="crumbs wrap"><a href="../index.html">← Back to the map</a></nav>')
     out.append('<header class="mast wrap"><div class="eyebrow">Frontier map · Quantum state construction</div>'
-               '<h1>Problems</h1><p class="claim">One page per node on the map, tracing how each claim or question '
-               'was posed, developed and where it stands now.</p>'
-               f'<div class="meta-row"><span class="hint">{len(claims)} pages</span></div></header>')
-    out.append('<main class="wrap page"><div class="cols">')
+               '<h1>Problems</h1><p class="claim">One page per node on the map: the problem, what is known, '
+               'what is open, and research directions to take next.</p>'
+               f'<div class="meta-row"><span class="hint">{len(claims)} pages in {len(CATS)} branches</span></div></header>')
+    out.append('<main class="wrap page">')
     for k, name in CATS.items():
         lst = [c for c in claims if c["category"] == k]
         if not lst:
             continue
-        out.append(f'<div><h4>{esc(name)} · {len(lst)}</h4><ul>')
-        for c in lst:
-            out.append(f'<li><a href="{esc(c["id"])}.html">{mark(c["status"], 4)}<span>{esc(c["title"])}</span></a></li>')
-        out.append('</ul></div>')
-    out.append('</div></main></body>\n</html>\n')
+        out.append(f'<section><h2><a href="{FOLDERS[k]}/index.html">{esc(name)}</a> '
+                   f'<span class="hint">{len(lst)}</span></h2>')
+        out += node_list(lst, f"{FOLDERS[k]}/")
+        out.append('</section>')
+    out.append('</main></body>\n</html>\n')
     return "\n".join(out)
 
 
@@ -230,7 +328,7 @@ h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,4vw,36px);m
 .facts dd{margin:2px 0 0}
 blockquote{margin:0;padding-left:12px;border-left:2px solid var(--line);color:var(--muted);font-size:14px}
 .rel,.srcs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.rel a{display:inline-grid;grid-template-columns:14px 1fr;gap:8px;align-items:center;text-decoration:none;color:var(--ink)}
+.rel a{display:inline-grid;grid-template-columns:14px auto auto;gap:8px;align-items:center;text-decoration:none;color:var(--ink)}
 .rel a:hover span{color:var(--accent)}
 .srcs li{font-size:14px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;padding-block:24px}
@@ -240,23 +338,62 @@ blockquote{margin:0;padding-left:12px;border-left:2px solid var(--line);color:va
 .cols a svg{margin-top:2px}
 .cols a:hover span{color:var(--accent)}
 footer{padding-block:20px 36px;color:var(--muted);font-size:12px}
+.toc{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:13px}
+.toc a{text-decoration:none}
+.page h3{font-family:var(--f-body);font-weight:600;font-size:15px;margin:18px 0 8px}
+.page section p{max-width:72ch}
+.page h2 a{color:inherit;text-decoration:none}
+.page h2 a:hover{color:var(--accent)}
+.note{border-left:2px solid var(--accent);padding-left:12px}
+.lbl{display:block;font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.dirs{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;counter-reset:d}
+.dirs li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px 12px 48px;position:relative;counter-increment:d}
+.dirs li::before{content:counter(d);position:absolute;left:16px;top:12px;font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+.dhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.dirs h3{margin:0;font-size:15px}
+.dirs p{margin:4px 0}
+.kind{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.rel small{color:var(--muted);font-size:12px;margin-left:6px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list a{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.45}
+.list a svg{margin-top:3px}
+.list b{display:block;font-weight:600}
+.list a span{color:var(--muted)}
+.list a b{color:var(--ink)}
+.list a:hover b{color:var(--accent)}
 @media (max-width:600px){.traj li{grid-template-columns:44px 18px minmax(0,1fr)}.traj li::before{left:61px}}
 """
 
 
 def main():
     d = json.loads((ROOT / "claims.json").read_text())
-    tp = ROOT / "trajectories.json"
-    traj = json.loads(tp.read_text()) if tp.exists() else {}
+    traj = json.loads((ROOT / "trajectories.json").read_text())
+    dp = ROOT / "directions.json"
+    dirs = json.loads(dp.read_text()) if dp.exists() else {}
     papers = {p["key"]: p for p in d["papers"]}
     by_id = {c["id"]: c for c in d["claims"]}
-    OUT.mkdir(exist_ok=True)
+
+    # Rebuild problems/ from scratch so renamed or removed nodes leave no stale pages.
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
     (OUT / "style.css").write_text(CSS)
-    for c in d["claims"]:
-        (OUT / f"{c['id']}.html").write_text(node_page(c, traj, papers, by_id))
-    (OUT / "index.html").write_text(index_page(d["claims"], traj))
-    missing = [c["id"] for c in d["claims"] if c["id"] not in traj]
-    print(f"wrote {len(d['claims'])} pages + index; missing trajectories: {len(missing)}")
+    for cat, folder in FOLDERS.items():
+        lst = [c for c in d["claims"] if c["category"] == cat]
+        (OUT / folder).mkdir()
+        (OUT / folder / "index.html").write_text(branch_page(cat, lst))
+        for c in lst:
+            (OUT / page_path(c)).write_text(node_page(c, traj, dirs, papers, by_id))
+            (OUT / f"{c['id']}.html").write_text(redirect_page(c))
+    (OUT / "index.html").write_text(index_page(d["claims"]))
+
+    unplaced = [c["id"] for c in d["claims"] if c["category"] not in FOLDERS]
+    no_traj = [c["id"] for c in d["claims"] if c["id"] not in traj]
+    no_dirs = [c["id"] for c in d["claims"] if c["id"] not in dirs]
+    print(f"wrote {len(d['claims'])} pages in {len(FOLDERS)} folders; "
+          f"missing trajectories: {len(no_traj)}, missing directions: {len(no_dirs)}")
+    if unplaced:
+        raise SystemExit(f"nodes with unknown category: {unplaced}")
 
 
 if __name__ == "__main__":

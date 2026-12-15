@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unintuitive techniques · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=melvin-unintuitive-techniques">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Extracted concepts</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Extracted concepts</div>
+<h1>Unintuitive techniques</h1>
+<p class="claim">Computer-found setups use unfamiliar, asymmetric techniques humans had not considered.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Setups found by MELVIN used techniques human designers had not considered, such as leaving one crystal path unmixed and using beam splitters as filters. This mattered because it showed that computer search could reveal new experimental methods, though at first they were hard to understand.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>In 50 of 51 setups one crystal path stays unmixed, erasing double-pair emissions from the same crystal; OAM spectra are shifted and combined to exceed 6 dimensions; beam splitters are used as 50% filters.</p>
+<blockquote>&quot;in 50 out of 51 experiments, one of the four paths that comes directly from the crystals has not been mixed&quot; (Example 1)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2016</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>In 50 of 51 setups one of the four crystal paths stayed unmixed, which erases double-pair emissions from the same crystal; OAM spectra were shifted and combined to exceed 6 dimensions, and beam splitters acted as 50% filters. The authors described the techniques as challenging to understand.</p>
+<div class="src">Krenn, Malik, Fickler, Lapkiewicz, Zeilinger (2016). <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener"><i>Automated Search for new Quantum Experiments</i></a>. Phys. Rev. Lett. 116, 090405 (2016) · arXiv:1509.02749</div>
+</div></li>
+<li>
+<div class="yr">2017</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Analysing such outputs led to the general path-identity technique, turning one class of unintuitive tricks into an understood method.</p>
+<div class="src">Krenn, Hochrainer, Lahiri, Zeilinger (2017). <a href="https://arxiv.org/abs/1610.00642" target="_blank" rel="noopener"><i>Entanglement by Path Identity</i></a>. Phys. Rev. Lett. 118, 080401 (2017) · arXiv:1610.00642</div>
+</div></li>
+<li>
+<div class="yr">2018</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>A learning agent rediscovered OAM parity sorters and a nonlocal variant, showing that useful gadgets can be read from a learning agent&#x27;s memory.</p>
+<div class="src">Melnikov, Poulsen Nautrup, Krenn, Dunjko, Tiersch, Zeilinger, Briegel (2018). <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener"><i>Active learning machine learns to create new quantum experiments</i></a>. PNAS 115(6), 1221-1226 (2018)</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>THESEUS produced minimal graphs designed to be interpretable, aiming to make computer-found techniques understandable rather than opaque.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>These techniques were described as &#x27;challenging to understand&#x27;; systematic extraction of concepts was not achieved at the time.</p>
+<p class="note"><span class="lbl">What would move it</span> That such techniques appear is settled. Systematic, automatic extraction of the underlying concepts remains open.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The existence of such techniques is settled; progress lies in systematically explaining each MELVIN trick with modern graph tools and in automating extraction of concepts from solution sets.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Explain the unmixed-path trick with perfect matchings</h3><span class=kind>Theory</span></div>
+<p>Map the 50 of 51 MELVIN setups that leave one crystal path unmixed onto graphs and show which perfect matchings the choice removes. A general statement of when leaving a path unmixed suppresses double-pair terms would turn the observation into a design rule.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener">MELVIN</a> (2016); <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener">Quantum experiments &amp; graphs I</a> (2017)</div>
+</li>
+<li>
+<div class="dhead"><h3>Rerun MELVIN targets with minimal-graph optimizers</h3><span class=kind>Computation</span></div>
+<p>Solve the original MELVIN OAM targets with PyTheus and compare the minimal graphs to MELVIN setups. If the same asymmetric features appear, they are structural requirements; if not, they were artefacts of the toolbox search.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener">MELVIN</a> (2016)</div>
+</li>
+<li>
+<div class="dhead"><h3>Test beam splitters as filters in modern designs</h3><span class=kind>Computation</span></div>
+<p>Check whether the use of beam splitters as 50 percent filters still appears in high-probability designs using full squeeze-operator models. Finding that it disappears once multi-pair emission is modelled would show it was a post-selection artefact rather than a useful technique.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026); <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener">MELVIN</a> (2016)</div>
+</li>
+<li>
+<div class="dhead"><h3>Automate concept extraction on toolbox search output</h3><span class=kind>Computation</span></div>
+<p>Apply motif mining or clustering to large sets of generated setups and test whether the method recovers the known MELVIN techniques as recurring components. Recovering them would provide a baseline for automatic concept extraction, which remains open.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener">Active-learning PS agent</a> (2018); <a href="https://arxiv.org/abs/2609.08073" target="_blank" rel="noopener">Grinch generative design</a> (2026)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../extracted-concepts/ps-rediscovers-parity-sorter.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Gadget rediscovery</span><small>Extracted concepts</small></a></li>
+<li><a href="../extracted-concepts/theseus-interpretable-minimal-graphs.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Understanding via minimal graphs</span><small>Extracted concepts</small></a></li>
+<li><a href="../extracted-concepts/pathid-computer-inspired.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Computer-inspired concept</span><small>Extracted concepts</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Krenn, Malik, Fickler, Lapkiewicz, Zeilinger (2016). <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener"><i>Automated Search for new Quantum Experiments</i></a>. Phys. Rev. Lett. 116, 090405 (2016) · arXiv:1509.02749</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full producibility classification · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=full-classification-open">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Limits &amp; complexity</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; complexity</div>
+<h1>Full producibility classification</h1>
+<p class="claim">A full classification of states producible with probabilistic pair sources is open.</p>
+<div class="meta-row"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span><span class="hint">Posed as an unresolved question.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Beyond individual families, the goal is a complete classification of which quantum states probabilistic pair sources with linear optics and post-selection can produce. Such a classification would tell experimenters in advance which targets are reachable. It remains open.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Many families are settled (GHZ, W, Dicke, SRV, some AME). Update (Dec 2026): Progress without a classification: the GHZ dimension of simple n-vertex graphs is below n/sqrt(2) (Chandran, Gajjala 2024), and vertex-connectivity bounds appeared in 2026.</p>
+<blockquote>&quot;An exciting extension of our work would be a full classification of which quantum states are achievable&quot; (Conclusion); &quot;Many related questions remain open, and are summarized elsewhere [44]&quot;</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Open</div>
+<p>QEG III settled GHZ, W, Dicke and SRV families and some AME cases, and called a full classification of achievable states an exciting extension, noting that related open questions are summarized elsewhere.</p>
+<div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Development · Open</div>
+<p>PyTheus produced setups for all nine 4-qubit SLOCC classes and many other targets, extending the list of producible families by computer design without a general classification.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Development · Open</div>
+<p>Chandran and Gajjala introduced local sparsification and bounded the GHZ dimension of simple n-vertex graphs below n/sqrt(2), even with bichromatic edges, a general structural constraint rather than a family-by-family result.</p>
+<div class="src">Chandran, Gajjala (2024). <a href="https://doi.org/10.22331/q-2024-07-03-1396" target="_blank" rel="noopener"><i>Graph-theoretic insights on the constructability of complex entangled states</i></a>. Quantum 8, 1396 (2024)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Development · Open</div>
+<p>The same authors bounded GHZ dimension by vertex connectivity kappa, at most 2^(kappa-1)+C(kappa,2), plus bounds from edge connectivity and maximum degree. These remain GHZ-specific and do not classify general states.</p>
+<div class="src">Chandran, Gajjala (2026). <a href="https://arxiv.org/abs/2610.22190" target="_blank" rel="noopener"><i>Connectivity Bounds for GHZ Graphs</i></a>. arXiv:2610.22190 (to appear in FSTTCS 2026)</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Development · Open</div>
+<p>Working on states shared between photons that never interact, Arlt, Krenn and Gu restated as open the question of which states path-identity constructions can reach at all, after finding new SRV and quantum-code states with PyTheus.</p>
+<div class="src">Arlt, Krenn, Gu (2025). <a href="https://arxiv.org/abs/2510.10707" target="_blank" rel="noopener"><i>Automated discovery of high-dimensional multipartite entanglement with photons that never interacted</i></a>. arXiv:2510.10707 (preprint, v2 Jan 2026)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>No general classification exists; related questions are summarised elsewhere (Krenn, Gu, Soltesz). Which graph states (MBQC resources) are producible is also open.</p>
+<p class="note"><span class="lbl">What would move it</span> A criterion deciding producibility for arbitrary target states, or for graph states used in measurement-based computing, would settle this node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">A full classification is far off; the most promising effort is producibility criteria for specific families (graph states, more SRV classes), invariants beyond GHZ dimension, and systematic computer catalogues that expose boundary cases.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Classify producible graph states for MBQC</h3><span class=kind>Computation</span></div>
+<p>Determine which small graph states (up to about 8 qubits) are producible by pair sources with post-selection, using exhaustive PyTheus searches plus perfect-matching arguments for the failures. A classification for this family would answer a question explicitly raised as open.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener">Quantum experiments &amp; graphs III</a> (2019)</div>
+</li>
+<li>
+<div class="dhead"><h3>Generalize connectivity bounds beyond GHZ states</h3><span class=kind>Theory</span></div>
+<p>Adapt the local sparsification and connectivity techniques used for GHZ dimension to bound other target properties, such as Schmidt-rank vectors or number of terms with prescribed structure. This would give the first structural constraints on general targets, not just GHZ.</p>
+<div class="src">Start from: <a href="https://doi.org/10.22331/q-2024-07-03-1396" target="_blank" rel="noopener">Constructability bounds</a> (2024); <a href="https://arxiv.org/abs/2610.22190" target="_blank" rel="noopener">Connectivity bounds for GHZ graphs</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Build a catalogue of decided and undecided targets</h3><span class=kind>Synthesis</span></div>
+<p>Compile all small targets (for example 4-qubit states with simple coefficients) into a table marked producible, not producible, or undecided, citing the design or no-go for each. The undecided entries would be a concrete problem list for theorists.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://arxiv.org/abs/2510.10707" target="_blank" rel="noopener">Entanglement of never-interacting photons</a> (2025)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../limits-and-complexity/escape-graph-restrictions.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Escaping graph restrictions</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../extracted-concepts/physical-meaning-nonproducibility.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Why unproducible? (physics)</span><small>Extracted concepts</small></a></li>
+<li><a href="../limits-and-complexity/reachability-entanglement-classes.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Reachable state space</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../target-states/metadesign-unsolved-classes.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Unsolved state families</span><small>Target states</small></a></li>
+<li><a href="../limits-and-complexity/qeg3-srv-classification.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>SRV producibility criterion</span><small>Limits &amp; complexity</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</li>
+<li>Chandran, Gajjala (2024). <a href="https://doi.org/10.22331/q-2024-07-03-1396" target="_blank" rel="noopener"><i>Graph-theoretic insights on the constructability of complex entangled states</i></a>. Quantum 8, 1396 (2024)</li>
+<li>Arlt, Krenn, Gu (2025). <a href="https://arxiv.org/abs/2510.10707" target="_blank" rel="noopener"><i>Automated discovery of high-dimensional multipartite entanglement with photons that never interacted</i></a>. arXiv:2510.10707 (preprint, v2 Jan 2026)</li>
+<li>Chandran, Gajjala (2026). <a href="https://arxiv.org/abs/2610.22190" target="_blank" rel="noopener"><i>Connectivity Bounds for GHZ Graphs</i></a>. arXiv:2610.22190 (to appear in FSTTCS 2026)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

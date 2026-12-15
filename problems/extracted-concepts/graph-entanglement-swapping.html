@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocols as graphs · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=graph-entanglement-swapping">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Extracted concepts</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Extracted concepts</div>
+<h1>Protocols as graphs</h1>
+<p class="claim">Entanglement swapping can be drawn and computed as perfect matchings of graphs.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Entanglement swapping, a building block of quantum networks, can be described in the graph picture: the beam splitter acts as a graph operation and the resulting perfect matchings show the swapped entanglement. This shows that protocols, not only static states, fit the graph design language.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>With beam-splitter graph operations, eight perfect matchings result, four cancel, and redrawing shows the swapped entanglement.</p>
+<blockquote>&quot;we show how to describe quantum protocols such as entanglement swapping in a graphical way&quot; (Abstract)</blockquote>
+<h3>How it got here</h3>
+<p class="path"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span> <span class="arr">→</span> <span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span> <span class="arr">→</span> <span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span></p>
+<ol class="traj">
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>QEG II described entanglement swapping with beam-splitter graph operations: eight perfect matchings result, four cancel, and redrawing the remaining ones shows the swapped entanglement. Applying the picture to high-dimensional Bell-state measurements was suggested but not done.</p>
+<div class="src">Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>THESEUS used graphs with virtual vertices for input photons to design gates, extending the idea of encoding operations in graphs.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2022</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Halo-based constructions gave 2^k-dimensional entanglement swapping between particles without a common source, carrying the graph treatment of swapping into higher dimensions.</p>
+<div class="src">Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>Arlt, Krenn and Gu found path-identity teleportation and path-erasure teleportation, graph-designed protocols that replace Bell-state measurements, and used them for non-local gates; a companion 2025 study distributed multiphoton entanglement without any swapping step.</p>
+<div class="src">Arlt, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2511.04648" target="_blank" rel="noopener"><i>Automated Discovery of Non-local Photonic Gates</i></a>. Phys. Rev. Research 8, L022031 (2026) · arXiv:2511.04648</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>PyTheus extended the graph framework to measurements and communication tasks, making protocol design a routine target of graph search.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Applying the graph picture to high-dimensional Bell-state measurements was suggested but not done.</p>
+<p class="note"><span class="lbl">What would move it</span> The graphical description is settled. A general graph treatment of high-dimensional and multi-particle Bell-state measurements remains to be worked out.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">Swapping fits the graph picture; the open target named in the original work, a graph treatment of high-dimensional and multi-particle Bell-state measurements, is where effort should go.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Draw high-dimensional Bell-state measurements as graph operations</h3><span class=kind>Theory</span></div>
+<p>Write the linear-optics high-dimensional Bell-state measurements, including those using ancillary photons, as graph operations with virtual vertices and derive which outcome patterns survive. A general rule for which d-dimensional Bell outcomes can be heralded with a given number of ancillas would close the gap left in QEG II.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener">Quantum experiments &amp; graphs II</a> (2019); <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener">THESEUS</a> (2021)</div>
+</li>
+<li>
+<div class="dhead"><h3>Search for multi-particle swapping schemes with PyTheus</h3><span class=kind>Computation</span></div>
+<p>Pose GHZ-type swapping between several parties without a common source as a PyTheus target and extract minimal graphs. Generalisable patterns would supply the multi-particle constructions that the Halo work suggested but did not give.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022)</div>
+</li>
+<li>
+<div class="dhead"><h3>Compare path-identity teleportation with Bell-measurement swapping</h3><span class=kind>Computation</span></div>
+<p>For fixed tasks such as distributing a Bell pair over two links, compare resource counts, success probability and noise sensitivity of path-identity or path-erasure teleportation against standard swapping. Since the gate results are a recent claim, an independent check of their resource advantage would be valuable.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2511.04648" target="_blank" rel="noopener">Non-local photonic gates</a> (2026); <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener">Quantum experiments &amp; graphs II</a> (2019)</div>
+</li>
+<li>
+<div class="dhead"><h3>Demonstrate graph-designed swapping on an integrated chip</h3><span class=kind>Experiment</span></div>
+<p>Implement the eight-matching swapping graph on a programmable graph photonics chip and measure the swapped correlations against the predicted cancellations. A clean demonstration would show the graph tool predicts protocol behaviour, not only static states.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1038/s41566-023-01187-z" target="_blank" rel="noopener">Quantum graph photonics chip</a> (2023); <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener">Quantum experiments &amp; graphs II</a> (2019)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../representations/complex-weight-graphs.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Complex weights = interference</span><small>Representations</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</li>
+<li>Arlt, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2511.04648" target="_blank" rel="noopener"><i>Automated Discovery of Non-local Photonic Gates</i></a>. Phys. Rev. Research 8, L022031 (2026) · arXiv:2511.04648</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

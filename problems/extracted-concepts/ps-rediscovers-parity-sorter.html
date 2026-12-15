@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gadget rediscovery · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=ps-rediscovers-parity-sorter">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Extracted concepts</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Extracted concepts</div>
+<h1>Gadget rediscovery</h1>
+<p class="claim">Learning agent autonomously rediscovers parity sorters and finds a nonlocal variant.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">By inspecting the memory network of the learning agent, researchers found that it had built the OAM parity sorter, a nonlocal variant of it, and a dimension-increasing gadget without being asked to. This is an example of a machine finding known and new useful components on its own.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Analysis of the agent&#x27;s memory network shows high-weighted composite actions corresponding to the OAM parity sorter, a nonlocal parity sorter (equivalent via the Klyshko picture), and a dimension-increasing shift-and-mix gadget. These were not explicitly requested.</p>
+<blockquote>&quot;in essence, the agent (re)discovered a parity sorter&quot;; &quot;a nonlocal version thereof (Fig. 3B)&quot; (The Potential of Learning from Experiments)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2016</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>The OAM parity sorter was supplied to MELVIN as a hand-designed toolbox element, which sets the reference for what the later agent rediscovered.</p>
+<div class="src">Krenn, Malik, Fickler, Lapkiewicz, Zeilinger (2016). <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener"><i>Automated Search for new Quantum Experiments</i></a>. Phys. Rev. Lett. 116, 090405 (2016) · arXiv:1509.02749</div>
+</div></li>
+<li>
+<div class="yr">2018</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>High-weighted composite actions in the agent&#x27;s memory corresponded to the OAM parity sorter, a nonlocal parity sorter (equivalent via the Klyshko picture) and a shift-and-mix gadget that increases dimension. None of these were explicitly requested.</p>
+<div class="src">Melnikov, Poulsen Nautrup, Krenn, Dunjko, Tiersch, Zeilinger, Briegel (2018). <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener"><i>Active learning machine learns to create new quantum experiments</i></a>. PNAS 115(6), 1221-1226 (2018)</div>
+</div></li>
+<li>
+<div class="yr">2022</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>The extraction of Halo from PyTheus solutions repeated this pattern with graph-based designs, finding a reusable concept by analysing machine output.</p>
+<div class="src">Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p class="note"><span class="lbl">What would move it</span> Settled. The open question is making such rediscovery systematic, so that gadget extraction does not depend on manual inspection of the agent.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">Rediscovery is settled; the promising direction is making gadget extraction from learning agents systematic and checking whether newer generative designers rediscover the same components.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Automate gadget extraction from agent memory networks</h3><span class=kind>Computation</span></div>
+<p>Rank composite actions in a projective-simulation agent by weight and frequency, then cluster them by their action on input modes to list gadgets automatically. If the procedure finds the parity sorter and shift-and-mix gadget without manual inspection, gadget extraction becomes reproducible.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener">Active-learning PS agent</a> (2018)</div>
+</li>
+<li>
+<div class="dhead"><h3>Check whether generative designers rediscover parity sorters</h3><span class=kind>Computation</span></div>
+<p>Train a discrete generative model for bottom-up setup design on high-dimensional OAM targets and examine whether parity-sorter-like components appear in its outputs. Agreement across very different learners would suggest these gadgets are near-necessary for the targets.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2609.08073" target="_blank" rel="noopener">Grinch generative design</a> (2026); <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener">Active-learning PS agent</a> (2018)</div>
+</li>
+<li>
+<div class="dhead"><h3>Characterise the nonlocal parity sorter experimentally</h3><span class=kind>Experiment</span></div>
+<p>Build the nonlocal parity sorter found by the agent and measure its sorting fidelity using the Klyshko picture as a guide. An experiment would confirm that the agent&#x27;s gadget is practical and not only formally equivalent.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener">Active-learning PS agent</a> (2018); <a href="https://doi.org/10.1073/pnas.2011405117" target="_blank" rel="noopener">Path identity experiment (high-dim)</a> (2020)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../extracted-concepts/melvin-unintuitive-techniques.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Unintuitive techniques</span><small>Extracted concepts</small></a></li>
+<li><a href="../extracted-concepts/halo-concept.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Halo concept</span><small>Extracted concepts</small></a></li>
+<li><a href="../extracted-concepts/theseus-interpretable-minimal-graphs.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Understanding via minimal graphs</span><small>Extracted concepts</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Melnikov, Poulsen Nautrup, Krenn, Dunjko, Tiersch, Zeilinger, Briegel (2018). <a href="https://doi.org/10.1073/pnas.1714936115" target="_blank" rel="noopener"><i>Active learning machine learns to create new quantum experiments</i></a>. PNAS 115(6), 1221-1226 (2018)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

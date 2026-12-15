@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peres counterexample setup · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=pytheus-peres-counterexample-setup">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Target states</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Target states</div>
+<h1>Peres counterexample setup</h1>
+<p class="claim">A photonic setup is proposed for the bound-entangled state falsifying Peres&#x27; conjecture.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The claim is that PyTheus found a photonic setup for a two-qutrit bound-entangled state that violates a Bell inequality, which would allow an experimental falsification of Peres&#x27; 1999 conjecture. It also proposed a Werner state in the open locality gap. This links automated design to tests of foundational questions.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>PyTheus found a graph producing the MGHG-VB mixed two-qutrit bound-entangled state that violates a Bell inequality, enabling an experimental falsification of the 1999 Peres conjecture; also a Werner state with alpha=0.69 inside the open locality gap.</p>
+<blockquote>&quot;Counter-Example to the Peres Conjecture&quot; (4.3.2); &quot;This leaves the gap between 0.683 and 0.697 open&quot; (4.3.1)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2014</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>Vértesi and Brunner showed theoretically that a bipartite bound-entangled state can violate a Bell inequality, disproving the Peres conjecture on paper. An experiment needed a way to prepare such a state.</p>
+<div class="src">T. Vértesi, N. Brunner (2014). <a href="https://arxiv.org/abs/1405.4502" target="_blank" rel="noopener"><i>Disproving the Peres conjecture: Bell nonlocality from bipartite bound entanglement</i></a>. Nat. Commun. 5, 5297 (2014)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>PyTheus found a graph producing the MGHG-VB two-qutrit bound-entangled state and a Werner state with alpha = 0.69, inside the gap 0.683-0.697 where Bell-locality is mathematically open. Both are proposals without experimental realisation.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Experimental realization pending; the Bell-locality of Werner states with 0.683&lt;alpha&lt;0.697 remains mathematically open.</p>
+<p class="note"><span class="lbl">What would move it</span> An experiment preparing the bound-entangled state and violating the Bell inequality would test the claim; closing the 0.683-0.697 Werner gap is a separate mathematical question.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The decisive step is an experiment preparing the two-qutrit bound-entangled state and violating the Bell inequality with loss and noise accounted for; the Werner 0.683 to 0.697 gap is a separate mathematical problem.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Analyse noise tolerance of the bound-entangled Bell violation</h3><span class=kind>Computation</span></div>
+<p>Simulate the PyTheus graph with realistic losses, mode mismatch and multipair emission, and find the noise level at which the state stops being bound entangled or the Bell violation disappears. The resulting error budget decides whether an experiment is feasible.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://arxiv.org/abs/2610.00750" target="_blank" rel="noopener">esQueranto simulator</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Prepare the bound-entangled state and violate the inequality</h3><span class=kind>Experiment</span></div>
+<p>Build the proposed two-qutrit setup, certify PPT and entanglement by tomography, and measure the Bell inequality with enough statistics for a several-sigma violation. A positive result would be an experimental falsification of the Peres conjecture.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Search for setups with larger violation margins</h3><span class=kind>Computation</span></div>
+<p>Run PyTheus or a differentiable simulator with an objective that rewards both PPT-ness and Bell violation size, over other bound-entangled families. A setup with a larger margin would make the experiment more robust.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://arxiv.org/abs/2610.00750" target="_blank" rel="noopener">esQueranto simulator</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Narrow the Werner-state locality gap</h3><span class=kind>Theory</span></div>
+<p>Apply improved local-model constructions and Bell-inequality searches to two-qubit Werner states with alpha between 0.683 and 0.697. Shrinking or closing the gap would settle the mathematical question the PyTheus Werner proposal sits inside.</p>
+</li>
+</ol>
+</section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

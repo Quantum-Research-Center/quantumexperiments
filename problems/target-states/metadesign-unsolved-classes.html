@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsolved state families · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=metadesign-unsolved-classes">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Target states</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Target states</div>
+<h1>Unsolved state families</h1>
+<p class="claim">Dicke, AKLT, Dyck, Motzkin photonic families lack verified general constructions.</p>
+<div class="meta-row"><span class="st st-partial"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg> Partial</span><span class="hint">Settled in some cases only.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The node tracks the photonic state families for which meta-design did not find verified general constructions, including Dicke, AKLT, Dyck and Motzkin states. It records whether the failures come from model limits or from physics, which matters for knowing which families can be built at all.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>14 of 20 classes were not solved: 6 match the first three states but extrapolate differently (e.g. Dyck 1), 8 fail even within N&lt;=2. GHZ3d x GHZ3d is not achievable at six particles without ancillas. Update (Dec 2026): General-N photonic Dicke constructions now exist: a heralded linear-optical scheme (Kang et al. 2026) and explicit graph families with proofs, using auxiliary modes (Herrman 2026).</p>
+<blockquote>&quot;could be either too complex for the model ... or generalizations cannot exist at all for physical reasons&quot;; &quot;GHZ3d x GHZ3d state is not achievable in the six-particle case without additional ancillary photons&quot;</blockquote>
+<h3>How it got here</h3>
+<p class="path"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span> <span class="arr">→</span> <span class="st st-partial"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg> Partial</span></p>
+<ol class="traj">
+<li>
+<div class="yr">2023</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>PyTheus had found small fixed-size setups for AKLT, Dyck, Motzkin and other families, without general rules.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Open</div>
+<p>Meta-design solved 6 of 20 classes; of the rest, 6 matched the first states but extrapolated differently and 8 failed even for small N. It noted that a GHZ3d x GHZ3d state is not achievable with six particles without ancillas, and that failures may reflect model limits or physics.</p>
+<div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Partial</div>
+<p>Kang et al. gave a heralded linear-optical scheme for arbitrary Dicke states, providing a general-N Dicke construction outside meta-design.</p>
+<div class="src">Kang, Kim, Munro, Chin, Huh (2026). <a href="https://arxiv.org/abs/2512.20881" target="_blank" rel="noopener"><i>Heralded Linear Optical Generation of Dicke States</i></a>. New J. Phys. 28, 054501 (2026) · arXiv:2512.20881</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Partial</div>
+<p>Herrman gave explicit graph families with auxiliary vertices that provably produce Dicke states. AKLT, Dyck and Motzkin still lack verified general constructions, and ancilla-free Dicke remains open.</p>
+<div class="src">Herrman (2026). <a href="https://arxiv.org/abs/2609.22564" target="_blank" rel="noopener"><i>Generating Dicke State Graphs</i></a>. arXiv:2609.22564 (preprint)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>AKLT, Dyck and Motzkin families still lack verified general constructions; ancilla-free Dicke and whether the meta-design failures reflect model limits or physics remain unknown.</p>
+<p class="note"><span class="lbl">What would move it</span> A verified general construction for AKLT, Dyck or Motzkin states, or a proof that none exists without ancillas, would move this node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The key open question is whether failures for AKLT, Dyck and Motzkin reflect model limits or physics; targeted proofs of impossibility without ancillas or new ancilla-based constructions would settle it.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Prove impossibility results for ancilla-free AKLT or Motzkin</h3><span class=kind>Theory</span></div>
+<p>Adapt the perfect-matching counting arguments used for GHZ no-go results to Dyck, Motzkin or AKLT targets at small N to show no ancilla-free graph exists. A proof would show at least some meta-design failures reflect physics, not model limits.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026); <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener">AlphaProof no-go for GHZ graphs</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Retry unsolved classes with ancilla-aware meta-design</h3><span class=kind>Computation</span></div>
+<p>Retrain or prompt the meta-design model with examples that include ancilla photons, and check whether it finds general rules for the 14 unsolved classes. Success for any class would show the original failures were partly due to restricting resources.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Search for ancilla-free Dicke constructions</h3><span class=kind>Theory</span></div>
+<p>The 2026 Dicke families need auxiliary modes or heralding; search exhaustively at small n for ancilla-free Dicke graphs or try to prove none exist, noting that checking Dicke production is coNP-complete in general. Either outcome settles the remaining Dicke question.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2609.22564" target="_blank" rel="noopener">Dicke state graphs</a> (2026); <a href="https://arxiv.org/abs/2512.20881" target="_blank" rel="noopener">Heralded Dicke states</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Explain the GHZ3d x GHZ3d six-particle failure</h3><span class=kind>Theory</span></div>
+<p>Relate the reported impossibility of GHZ3d x GHZ3d at six particles without ancillas to the monochromatic-graph no-go results and determine the minimal ancilla count. This would give one unsolved class a definitive answer.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026); <a href="https://github.com/google-deepmind/formal-conjectures/pull/6627" target="_blank" rel="noopener">Lean proof of Krenn-Gu</a> (2026)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../target-states/metadesign-new-generalizations.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>New family constructions</span><small>Target states</small></a></li>
+<li><a href="../target-states/qeg3-w-dicke-constructions.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>W and Dicke constructions</span><small>Target states</small></a></li>
+<li><a href="../limits-and-complexity/full-classification-open.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Full producibility classification</span><small>Limits &amp; complexity</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</li>
+<li>Kang, Kim, Munro, Chin, Huh (2026). <a href="https://arxiv.org/abs/2512.20881" target="_blank" rel="noopener"><i>Heralded Linear Optical Generation of Dicke States</i></a>. New J. Phys. 28, 054501 (2026) · arXiv:2512.20881</li>
+<li>Herrman (2026). <a href="https://arxiv.org/abs/2609.22564" target="_blank" rel="noopener"><i>Generating Dicke State Graphs</i></a>. arXiv:2609.22564 (preprint)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

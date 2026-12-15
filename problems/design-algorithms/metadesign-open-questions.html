@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta-design open problems · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=metadesign-open-questions">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Design algorithms</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms</div>
+<h1>Meta-design open problems</h1>
+<p class="claim">Continuous parameters, data efficiency and symbolic scaling laws remain open for meta-design.</p>
+<div class="meta-row"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span><span class="hint">Posed as an unresolved question.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Meta-design works with special numbers and cheap synthetic data. How to handle arbitrary continuous parameters, how to train when examples are expensive, and how neural scaling laws apply to symbolic outputs are open.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Current approach restricts to special numbers (integers, sqrt2) and relies on cheap synthetic data; a fine-tuned Llama-3 8B did not beat the from-scratch model.</p>
+<blockquote>&quot;It would be interesting to develop a method that can automatically create arbitrary numbers&quot;; &quot;not well understood how the neural scaling law ... translates&quot; (Discussion)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Open</div>
+<p>The approach restricts to integers and values like sqrt2, relies on cheap synthetic data, and a fine-tuned Llama-3 8B did not beat the from-scratch model. The authors named automatic generation of arbitrary numbers, data efficiency and scaling laws for symbolic outputs as open questions.</p>
+<div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Open</div>
+<p>No later work in the map addresses these questions.</p>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>How to generate arbitrary numbers, train when examples are expensive, and how neural scaling laws apply to symbolic outputs.</p>
+<p class="note"><span class="lbl">What would move it</span> A method that outputs arbitrary numeric parameters, or a measured scaling law for code-generating models in this setting, would move the node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The most promising attack is hybrid: let the model output symbolic structure with free parameters fitted numerically, and separately measure scaling laws on the existing synthetic data.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Output programs with free parameters fitted numerically</h3><span class=kind>Computation</span></div>
+<p>Let the model emit construction programs with symbolic placeholders for weights, then fit those placeholders with PyTheus-style optimisation for small N and check whether the fitted values follow a pattern. This would give a route to arbitrary numbers without having the language model generate them directly.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Measure scaling laws for symbolic code generation</h3><span class=kind>Computation</span></div>
+<p>Train models from a few million to a few hundred million parameters on fixed synthetic data and plot the fraction of exactly correct, extrapolating programs against model size and data. A measured curve would address the open question of how scaling laws apply to symbolic outputs.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Study data efficiency with expensive examples</h3><span class=kind>Computation</span></div>
+<p>Restrict training to a small set of examples that need costly optimisation and test pretraining on cheap synthetic data followed by fine-tuning. Quantifying how many expensive examples are needed would address training when examples are not cheap.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026); <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Find why general-purpose LLMs did not help</h3><span class=kind>Synthesis</span></div>
+<p>Compare the from-scratch model with fine-tuned general-purpose models of several sizes and tokenisations to identify why the fine-tuned Llama-3 8B did not do better. This would show whether pretrained language knowledge can help symbolic experiment design.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../design-algorithms/metadesign-code-generalization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Meta-design via code</span><small>Design algorithms</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

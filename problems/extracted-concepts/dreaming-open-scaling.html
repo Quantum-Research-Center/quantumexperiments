@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling dreaming open · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=dreaming-open-scaling">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Extracted concepts</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Extracted concepts</div>
+<h1>Scaling dreaming open</h1>
+<p class="claim">Applying graph dreaming to larger graphs, measurements and communication remains open.</p>
+<div class="meta-row"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span><span class="hint">Posed as an unresolved question.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Graph dreaming was shown only on four-vertex qubit graphs. Whether it works for larger graphs, higher dimensions, measurements and communication tasks is open, and decides whether it can become a practical design tool.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Results are described as preliminary on quadripartite qubit graphs.</p>
+<blockquote>&quot;we may also apply these tools to larger graphs with more dimensions and explore different applications beyond state creation&quot; (Sec. 4)</blockquote>
+<h3>How it got here</h3>
+<p class="path"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span> <span class="arr">→</span> <span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span></p>
+<ol class="traj">
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Open</div>
+<p>The authors described their results as preliminary and proposed regularisation (alpha-norm, jitter), dreaming on input means, weight editing, larger and higher-dimensional graphs, and tasks beyond state creation.</p>
+<div class="src">Jaouni, Arlt, Ruiz-Gonzalez, Karimi, Gu, Krenn (2024). <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener"><i>Deep quantum graph dreaming: deciphering neural network insights into quantum experiments</i></a>. Mach. Learn.: Sci. Technol. 5, 015029 (2024)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Development · Open</div>
+<p>Meta-design demonstrated a different learning-based route that scales to state families, but no work in the map scales dreaming itself.</p>
+<div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>Polynomial neural surrogates of the full graph-to-state map were trained at 4, 6 and 8 vertices and used for inverse design, extending learned models of quantum graphs beyond the four-vertex dreaming study. Dreaming itself has not been scaled, and the surrogates need a separate model per size.</p>
+<div class="src">Chaurasiya, Gu (2026). <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener"><i>Polynomial neural surrogates for designing photonic quantum experiments</i></a>. arXiv:2610.06032 (preprint)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>Authors propose regularization (alpha-norm, jitter), dreaming on input means, weight editing, larger/higher-dimensional graphs and tasks beyond state creation.</p>
+<p class="note"><span class="lbl">What would move it</span> Dreaming on graphs with more vertices or dimensions, a size-independent learned model of quantum graphs, or measurement and communication targets would move the node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">Scaling is open; the most direct attack combines dreaming with size-flexible learned surrogates and tests it on larger graphs and on measurement or communication targets.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Dream with polynomial neural surrogates at eight vertices</h3><span class=kind>Computation</span></div>
+<p>Use the polynomial surrogates trained at 4, 6 and 8 vertices as the network being inverted and test whether dreamed graphs reach high fidelity for GHZ and W targets. Success would be the first scaling of dreaming beyond four vertices; note the surrogate results are recent.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener">Polynomial neural surrogates</a> (2026); <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener">Deep quantum graph dreaming</a> (2024)</div>
+</li>
+<li>
+<div class="dhead"><h3>Build a size-independent graph model for dreaming</h3><span class=kind>Computation</span></div>
+<p>Train a graph neural network that accepts graphs of any vertex count and dimension and use it for dreaming across sizes. A single model that dreams correctly at sizes beyond its training set would address the need for one model per size.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener">Polynomial neural surrogates</a> (2026); <a href="https://arxiv.org/abs/2609.08073" target="_blank" rel="noopener">Grinch generative design</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Test the proposed regularisers on dreaming quality</h3><span class=kind>Computation</span></div>
+<p>Implement alpha-norm and jitter regularisation and dreaming on input means, as proposed in the original paper, and measure their effect on reaching out-of-distribution targets. A clear improvement would make dreaming more reliable before scaling.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener">Deep quantum graph dreaming</a> (2024)</div>
+</li>
+<li>
+<div class="dhead"><h3>Dream graphs for measurement and communication tasks</h3><span class=kind>Computation</span></div>
+<p>Train predictors for gate or Bell-measurement quality on graphs with virtual input vertices and dream toward high-quality devices. Working designs would extend dreaming beyond state creation, which the authors left open.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener">THESEUS</a> (2021); <a href="https://arxiv.org/abs/2511.04648" target="_blank" rel="noopener">Non-local photonic gates</a> (2026)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../design-algorithms/dreaming-exceeds-training-distribution.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Deep dreaming generates graphs</span><small>Design algorithms</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Jaouni, Arlt, Ruiz-Gonzalez, Karimi, Gu, Krenn (2024). <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener"><i>Deep quantum graph dreaming: deciphering neural network insights into quantum experiments</i></a>. Mach. Learn.: Sci. Technol. 5, 015029 (2024)</li>
+<li>Chaurasiya, Gu (2026). <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener"><i>Polynomial neural surrogates for designing photonic quantum experiments</i></a>. arXiv:2610.06032 (preprint)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

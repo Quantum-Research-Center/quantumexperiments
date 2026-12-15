@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complex weights = interference · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=complex-weight-graphs">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Representations</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Representations</div>
+<h1>Complex weights = interference</h1>
+<p class="claim">Complex-weighted graphs describe all linear-optics experiments with probabilistic pair sources.</p>
+<div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The claim is that every linear-optical setup with probabilistic pair sources maps to an undirected graph with complex edge weights, where weights carry pump amplitude and phase so that perfect matchings can cancel. This extends the graph method from crystal networks to general linear optics and explains multiphoton interference in graph terms.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Edge weights carry pump amplitude and phase, so perfect matchings can cancel. Phase shifters, beam splitters and mode changes are graph operations, so every such setup maps to an undirected complex-weighted graph.</p>
+<blockquote>&quot;introducing complex weights in graphs naturally leads to quantum interference&quot; (Abstract); &quot;every linear optical setup with probabilistic photon pair sources corresponds to an undirected graph with complex weights&quot;</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2019</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Established</div>
+<p>Gu, Erhard, Zeilinger and Krenn introduced complex weights and showed that phase shifters, beam splitters and mode changes act as graph operations. They identified multiphoton frustrated pair creation and showed that computing outputs is #P-hard via the hafnian.</p>
+<div class="src">Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</div>
+</div></li>
+<li>
+<div class="yr">2021</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>THESEUS used complex-weighted, edge-coloured graphs as the variables of a gradient-based optimiser, showing that the representation supports automated design of setups.</p>
+<div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · Established</div>
+<p>Feng et al. observed multiphoton frustrated interference on a silicon chip: tuning a phase enhanced or suppressed the four-photon rate, as predicted by interference between perfect matchings.</p>
+<div class="src">Feng, Ren et al. (2023). <a href="https://arxiv.org/abs/2103.14277" target="_blank" rel="noopener"><i>On-chip quantum interference between the origins of a multi-photon state</i></a>. Optica 10(1), 105 (2023) · arXiv:2103.14277</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · Established</div>
+<p>A bulk-optics experiment showed four-photon interference controlled by the phase on a photon that is never detected, consistent with complex-weighted matchings interfering.</p>
+<div class="src">Qian, Wang, Chen, Hou, Krenn, Zhu, Ma (2023). <a href="https://doi.org/10.1038/s41467-023-37228-y" target="_blank" rel="noopener"><i>Multiphoton non-local quantum interference controlled by an undetected photon</i></a>. Nat. Commun. 14, 1480 (2023)</div>
+</div></li>
+<li>
+<div class="yr">2023</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>A programmable chip built on the graph picture measured distributions proportional to |hafnian|^2 of graph adjacency matrices, tying the complex-weight description to measured data.</p>
+<div class="src">Bao, Fu, Pramanik, Mao, Chi, et al., Wang (2023). <a href="https://doi.org/10.1038/s41566-023-01187-z" target="_blank" rel="noopener"><i>Very-large-scale integrated quantum graph photonics</i></a>. Nat. Photon. 17, 573-581 (2023)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p class="note"><span class="lbl">What would move it</span> The description is established within the low-gain regime. Extending it to high-gain sources, where sources stop commuting, is the natural next step.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The description is established at low gain; the most useful next steps are characterising which states need complex or irrational weights, and building a complex-weight picture that survives high gain and loss.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Characterise which states require complex or irrational weights</h3><span class=kind>Theory</span></div>
+<p>Extend the exhaustive 4-qubit scan that found golden-ratio-weight cases to 5 and 6 qubits, and look for an algebraic criterion (for example, solvability of the perfect-matching polynomial system over the reals or rationals) that predicts when complex weights are needed. A proved criterion, even for a restricted family, would turn the observed cases into a theorem.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener">Quantum experiments &amp; graphs II</a> (2019); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Add loss and distinguishability to complex-weighted graphs</h3><span class=kind>Computation</span></div>
+<p>Model partial distinguishability and loss as modifications of edge weights or as extra vertices, and test whether frustrated-interference visibilities observed on chip and in bulk optics are reproduced. A model that quantitatively fits the existing four-photon interference data would make the representation usable for realistic design.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2103.14277" target="_blank" rel="noopener">On-chip multiphoton frustrated interference</a> (2023); <a href="https://doi.org/10.1038/s41467-023-37228-y" target="_blank" rel="noopener">Non-local multiphoton interference</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Demonstrate a design whose output depends on matching cancellation</h3><span class=kind>Experiment</span></div>
+<p>Pick a PyTheus solution in which two or more perfect matchings must cancel to suppress unwanted terms, and implement it on a reconfigurable chip, scanning the relevant phase. Observing the predicted suppression and recovery would test the interference mechanism in a setting beyond simple frustrated pair creation.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1038/s41566-023-01187-z" target="_blank" rel="noopener">Quantum graph photonics chip</a> (2023); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../representations/graph-perfect-matching-map.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Experiment-graph bijection</span><small>Representations</small></a></li>
+<li><a href="../representations/qeg1-extensions-open.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Proposed graph extensions</span><small>Representations</small></a></li>
+<li><a href="../design-algorithms/graph-to-setup-without-path-id.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Graphs without path identity?</span><small>Design algorithms</small></a></li>
+<li><a href="../extracted-concepts/multiphoton-frustrated-pair-creation.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Multiphoton frustrated creation</span><small>Extracted concepts</small></a></li>
+<li><a href="../extracted-concepts/graph-entanglement-swapping.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Protocols as graphs</span><small>Extracted concepts</small></a></li>
+<li><a href="../limits-and-complexity/complex-weights-resource.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Complex weights as resource</span><small>Limits &amp; complexity</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>
