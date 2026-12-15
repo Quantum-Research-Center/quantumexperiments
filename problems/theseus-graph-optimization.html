@@ -19,6 +19,7 @@
 </header><main class="wrap page">
 <section><h2>The question</h2><p class="lede">THESEUS starts from a complete graph, optimises continuous edge weights to maximise fidelity with a target state, and repeatedly removes small-weight edges. The result is a minimal graph that can be read as an experiment, which made automated design both faster and interpretable.</p></section>
 <section><h2>Trajectory</h2>
+<p class="path"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span> <span class="arr">→</span> <span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span> <span class="arr">→</span> <span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span></p>
 <ol class="traj">
 <li>
 <div class="yr">2019</div>
@@ -43,6 +44,14 @@
 <div class="stage">Development · Established</div>
 <p>PyTheus reimplemented the approach as an open-source package, extended it to more targets, and reported it as almost five times faster than Theseus on SRV(8,5,3).</p>
 <div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>Chaurasiya and Gu replaced the exact graph-to-state map with a polynomial neural surrogate during the search, cutting 8-photon GHZ design time from about 2755 s to about 6 s with all designs verified in PyTheus. The surrogate is trained per graph size.</p>
+<div class="src">Chaurasiya, Gu (2026). <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener"><i>Polynomial neural surrogates for designing photonic quantum experiments</i></a>. arXiv:2610.06032 (preprint)</div>
 </div></li>
 <li>
 <div class="yr">2026</div>
@@ -71,6 +80,7 @@
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">
 <li>Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</li>
+<li>Chaurasiya, Gu (2026). <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener"><i>Polynomial neural surrogates for designing photonic quantum experiments</i></a>. arXiv:2610.06032 (preprint)</li>
 </ul></section>
 </main><footer class="wrap">Trajectories are written from each source's abstract, results and outlook, and from later work found in December 2026. They do not re-derive proofs or re-run simulations.</footer>
 </body>

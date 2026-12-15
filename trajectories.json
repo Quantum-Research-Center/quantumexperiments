@@ -139,6 +139,14 @@
     "status": "partial"
    },
    {
+    "year": 2025,
+    "paper": "arlt-neverint2025",
+    "ref": null,
+    "stage": "development",
+    "text": "Arlt, Krenn and Gu used PyTheus to find path-identity setups that distribute GHZ states of up to eight photons across two remote sites and W states of two to eight photons over up to four locations, with photons that never interact. These are designs, not experiments.",
+    "status": "claimed"
+   },
+   {
     "year": 2026,
     "paper": "highprob2026",
     "ref": null,
@@ -787,6 +795,14 @@
     "status": "established"
    },
    {
+    "year": 2026,
+    "paper": "arlt-gates2025",
+    "ref": null,
+    "stage": "development",
+    "text": "Arlt, Krenn and Gu found path-identity teleportation and path-erasure teleportation, graph-designed protocols that replace Bell-state measurements, and used them for non-local gates; a companion 2025 study distributed multiphoton entanglement without any swapping step.",
+    "status": "claimed"
+   },
+   {
     "year": 2023,
     "paper": "pytheus2023",
     "ref": null,
@@ -956,6 +972,14 @@
     "ref": null,
     "stage": "development",
     "text": "The same authors bounded GHZ dimension by vertex connectivity kappa, at most 2^(kappa-1)+C(kappa,2), plus bounds from edge connectivity and maximum degree. These remain GHZ-specific and do not classify general states.",
+    "status": "open"
+   },
+   {
+    "year": 2025,
+    "paper": "arlt-neverint2025",
+    "ref": null,
+    "stage": "development",
+    "text": "Working on states shared between photons that never interact, Arlt, Krenn and Gu restated as open the question of which states path-identity constructions can reach at all, after finding new SRV and quantum-code states with PyTheus.",
     "status": "open"
    }
   ],
@@ -1194,9 +1218,17 @@
     "year": 2023,
     "paper": "pytheus2023",
     "ref": null,
-    "stage": "current",
+    "stage": "development",
     "text": "PyTheus generalised the search to many more targets and published 100 designs found this way.",
     "status": "established"
+   },
+   {
+    "year": 2026,
+    "paper": "grinch2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Grinch, a generative model that grows graphs edge by edge instead of pruning a complete graph, found compact graphs for GHZ, W, Dicke and SRV targets; a polynomial neural surrogate (2026) sped up the search for up to eight photons. Both address search cost rather than the reduction itself.",
+    "status": "claimed"
    }
   ],
   "outlook": "The reduction is settled. Its limits are computational: evaluating states is #P-hard in general, so scaling to large graphs depends on better search heuristics or structural theorems."
@@ -1662,6 +1694,14 @@
    },
    {
     "year": 2026,
+    "paper": "pnn-surrogate2026",
+    "ref": null,
+    "stage": "development",
+    "text": "Chaurasiya and Gu replaced the exact graph-to-state map with a polynomial neural surrogate during the search, cutting 8-photon GHZ design time from about 2755 s to about 6 s with all designs verified in PyTheus. The surrogate is trained per graph size.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
     "paper": "highprob2026",
     "ref": null,
     "stage": "current",
@@ -1746,6 +1786,14 @@
    },
    {
     "year": 2026,
+    "paper": "grinch2026",
+    "ref": null,
+    "stage": "evidence",
+    "text": "The Grinch generative design model independently found a 9-edge graph for six-photon three-dimensional GHZ whose fidelity reaches one only in a limit where the rate vanishes, the same kind of trade-off THESEUS reported.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
     "paper": "rajasekaran-kg2026",
     "ref": null,
     "stage": "current",
@@ -1808,8 +1856,16 @@
     "year": 2023,
     "paper": "pytheus2023",
     "ref": null,
-    "stage": "current",
+    "stage": "development",
     "text": "PyTheus extended graph design to gates as one of its target classes, but the high-dimensional CNOT designs have not been reported as implemented.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "arlt-gates2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Graph-based design produced a non-local 3-dimensional CNOT with four ancilla photons plus qubit and qutrit Toffoli and qubit Fredkin gates (Arlt, Krenn, Gu, Phys. Rev. Research 2026), using fewer resources than the earlier six-photon-ancilla design. None has been implemented experimentally.",
     "status": "claimed"
    }
   ],
@@ -1854,8 +1910,16 @@
     "year": 2026,
     "paper": "metadesign2026",
     "ref": null,
-    "stage": "current",
+    "stage": "development",
     "text": "Meta-design produced human-readable programs that generate whole state families, a related form of generalisation, but did not test the minimal-graph claim itself.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "mahmoudi-noon2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Mahmoudi, Ahmadi and Nouroozi turned machine-found PyTheus NOON graphs into analytic families for any photon number, a direct case of reading a general concept off minimal computer-designed graphs. A systematic test of how often this works is still missing.",
     "status": "claimed"
    }
   ],
@@ -2342,12 +2406,20 @@
     "year": 2025,
     "paper": "halo2022",
     "ref": null,
-    "stage": "current",
+    "stage": "development",
     "text": "The paper was published in 2025 without experimental realisation or extensions to other gate dimensions recorded in the map.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "arlt-gates2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Arlt, Krenn and Gu reported PyTheus-designed non-local gates built on path identity: CNOTs with a qubit control and 2-, 3- and 4-dimensional targets, a genuine 3-dimensional CNOT with four ancilla photons instead of a six-photon entangled ancilla, and Toffoli and Fredkin gates. This answers the CNOT(3,D) question for D=3 by example, but no general rule or experiment exists yet.",
     "status": "claimed"
    }
   ],
-  "outlook": "A construction for CNOT(3,D) or general CNOT(D1,D2), or a resource-optimal version, would move the node."
+  "outlook": "A general construction for CNOT(D1,D2), a resource-optimality proof, or an experiment with one of the computer-found gates would move the node."
  },
  "pytheus-graph-framework-generalized": {
   "overview": "The claim is that the graph and perfect-matching picture extends to deterministic single-photon sources, mixed states, photon-number entanglement, measurements, communication and multi-photon gates within one formalism. A shared formalism lets one optimiser design many kinds of photonic tasks.",
@@ -2562,6 +2634,22 @@
     "ref": null,
     "stage": "development",
     "text": "Kang et al. gave a heralded linear-optical scheme for arbitrary Dicke states, designed within the linear-quantum-graph framework.",
+    "status": "claimed"
+   },
+   {
+    "year": 2025,
+    "paper": "arlt-neverint2025",
+    "ref": null,
+    "stage": "development",
+    "text": "PyTheus searches by Arlt, Krenn and Gu added multi-site states with photons that never interact, including an SRV(4,2,2) state across three locations, a logical Bell state in the [[4,1,2]] code and hybrid qutrit-code states.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "mahmoudi-noon2026",
+    "ref": null,
+    "stage": "development",
+    "text": "Mahmoudi, Ahmadi and Nouroozi derived closed-form weight rules for PyTheus NOON graphs at any photon number, a general-N construction of the kind the catalogue lacked, checked against 43 stored PyTheus solutions.",
     "status": "claimed"
    },
    {
@@ -2804,12 +2892,20 @@
     "year": 2026,
     "paper": "metadesign2026",
     "ref": null,
-    "stage": "current",
+    "stage": "development",
     "text": "Meta-design demonstrated a different learning-based route that scales to state families, but no work in the map scales dreaming itself.",
     "status": "open"
+   },
+   {
+    "year": 2026,
+    "paper": "pnn-surrogate2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Polynomial neural surrogates of the full graph-to-state map were trained at 4, 6 and 8 vertices and used for inverse design, extending learned models of quantum graphs beyond the four-vertex dreaming study. Dreaming itself has not been scaled, and the surrogates need a separate model per size.",
+    "status": "claimed"
    }
   ],
-  "outlook": "Applying dreaming to graphs with more vertices or dimensions, or to measurement and communication targets, would move the node."
+  "outlook": "Dreaming on graphs with more vertices or dimensions, a size-independent learned model of quantum graphs, or measurement and communication targets would move the node."
  },
  "metadesign-code-generalization": {
   "overview": "Instead of designing one experiment per state, a transformer writes a program that generates experiments for a whole family of states of any size. This addresses the cost of designing each instance separately and gives readable, generalisable solutions.",
@@ -3061,6 +3157,14 @@
     "stage": "origin",
     "text": "The high-gain optimiser found a postselected 4-qubit W state, a heralded Bell state with four ancilla detectors and N=3,4 N00N states that beat recomputed baselines, using extra sources and phases for destructive interference. Only small systems were studied, without losses or detector inefficiency.",
     "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "armezzani-noon2026",
+    "ref": null,
+    "stage": "development",
+    "text": "A separate route, gradient search over multiport interferometers with photon-number-resolving heralds, found a 'modular comb' family of heralded NOON schemes, reporting about 500% higher success for NOON8 and 1440% for NOON9 than the best earlier schemes. It sets a stronger NOON baseline for path-identity designs to beat.",
+    "status": "claimed"
    }
   ],
   "outlook": "Including losses and detector inefficiency, and an experimental realisation of one design, would test the advantage."
@@ -3121,6 +3225,22 @@
     "stage": "origin",
     "text": "The high-probability paper found that the Hilbert space grows exponentially, the Gaussian formalism cannot model arbitrary Fock inputs, and ordering search lacks global optimality guarantees. It called for new simulation techniques and rigorous topology design rules that include linear optics, losses and platform constraints.",
     "status": "open"
+   },
+   {
+    "year": 2026,
+    "paper": "mahmoudi-noon2026",
+    "ref": null,
+    "stage": "development",
+    "text": "An analysis of PyTheus NOON graphs showed path-identity fidelity falls at finite gain under fixed source settings, while an exact Gaussian (Takagi) circuit keeps unit fidelity and meets an N-2 herald-photon bound. It argued source parameters must be optimised at a target fidelity, a concrete rule for the high-gain regime.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "esqueranto2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The esQueranto differentiable simulator combined Fock-space sources, loss and conditional measurement with structured-light propagation, one of the new simulation tools the high-probability paper called for, though not a topology design rule.",
+    "status": "claimed"
    }
   ],
   "outlook": "A graph-like design principle for non-commuting high-gain sources, or a scalable simulation method, would move this node."

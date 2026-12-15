@@ -279,6 +279,76 @@
    "url": "https://arxiv.org/abs/2609.22564",
    "summary": "Explicit experiment-graph families with auxiliary vertices that provably produce Dicke states times spectator modes, motivated by checking Dicke production being coNP-complete in general.",
    "short": "Dicke state graphs"
+  },
+  {
+   "key": "arlt-neverint2025",
+   "title": "Automated discovery of high-dimensional multipartite entanglement with photons that never interacted",
+   "authors": "Arlt, Krenn, Gu",
+   "year": 2025,
+   "venue": "arXiv:2510.10707 (preprint, v2 Jan 2026)",
+   "url": "https://arxiv.org/abs/2510.10707",
+   "summary": "Uses PyTheus to find path-identity setups in which photons that never interact share entanglement across remote sites: multi-photon GHZ states across two sites (2 to 8 photons), W states of 2 to 8 photons over 2 to 4 locations, an SRV(4,2,2) state across three locations, a logical Bell state in the [[4,1,2]] code and hybrid qutrit-code states. No entanglement swapping or pre-shared entanglement is needed. Theoretical proposals; it leaves open the full range of states path identity can reach.",
+   "short": "Entanglement of never-interacting photons"
+  },
+  {
+   "key": "arlt-gates2025",
+   "title": "Automated Discovery of Non-local Photonic Gates",
+   "authors": "Arlt, Krenn, Gu",
+   "year": 2026,
+   "venue": "Phys. Rev. Research 8, L022031 (2026) · arXiv:2511.04648",
+   "url": "https://arxiv.org/abs/2511.04648",
+   "summary": "PyTheus-designed non-local gates in which the photons never interact, built on path-identity and path-erasure teleportation: qubit and qutrit SWAP, CNOT with a qubit control and 2-, 3- and 4-dimensional targets, a genuine 3-dimensional CNOT with four ancilla photons (versus a six-photon entangled ancilla before), and qubit/qutrit Toffoli and qubit Fredkin gates with four ancillas each. Proposals using demonstrated technology; no experiment.",
+   "short": "Non-local photonic gates"
+  },
+  {
+   "key": "armezzani-noon2026",
+   "title": "Automated discovery of high-probability heralded schemes for path-entangled states",
+   "authors": "Armezzani, Lualdi, Gu, Kwiat, Krenn",
+   "year": 2026,
+   "venue": "arXiv:2607.25501 (preprint)",
+   "url": "https://arxiv.org/abs/2607.25501",
+   "summary": "Gradient-based search over multiport interferometers with photon-number-resolving heralding finds a 'modular comb' family of heralded NOON schemes containing the Pryde-White and Zou-Pahlke-Mathis schemes as special cases. Reports about 1440% higher success than the best prior scheme for NOON9 and about 500% for NOON8, with asymptotically exponential gains; not optimal for every N. Not a graph or path-identity method.",
+   "short": "High-probability heralded NOON"
+  },
+  {
+   "key": "esqueranto2026",
+   "title": "esQueranto: Differentiable Structured Quantum Light for Automated Scientific Discovery",
+   "authors": "Armezzani, Jaouni, Lindgren, Arlt, Krenn, Gu",
+   "year": 2026,
+   "venue": "arXiv:2610.00750 (preprint)",
+   "url": "https://arxiv.org/abs/2610.00750",
+   "summary": "A JAX differentiable simulator joining Fock-space quantum optics (squeezing, beam splitters, loss, dephasing, conditional measurement) with Laguerre-Gauss structured-light propagation. Demonstrations include a heralded NOON8 scheme at unit fidelity with about 500% higher heralding probability than the best human design, and heralded radial-mode sorting under dephasing.",
+   "short": "esQueranto simulator"
+  },
+  {
+   "key": "mahmoudi-noon2026",
+   "title": "From Machine-Discovered Graphs to Analytic NOON State Families",
+   "authors": "Mahmoudi, Ahmadi, Nouroozi",
+   "year": 2026,
+   "venue": "arXiv:2611.10685 (preprint)",
+   "url": "https://arxiv.org/abs/2611.10685",
+   "summary": "Derives closed-form edge-weight conditions for PyTheus NOON graphs at arbitrary N (odd and even families), checked against 43 stored PyTheus solutions, and gives path-identity and exact Gaussian (Takagi) implementations. States that zero-displacement Gaussian schemes with number-resolved heralding need at least N-2 herald photons, which both constructions meet; path-identity fidelity drops at finite gain, so source settings must be optimised at a target fidelity.",
+   "short": "Analytic NOON families from PyTheus"
+  },
+  {
+   "key": "pnn-surrogate2026",
+   "title": "Polynomial neural surrogates for designing photonic quantum experiments",
+   "authors": "Chaurasiya, Gu",
+   "year": 2026,
+   "venue": "arXiv:2610.06032 (preprint)",
+   "url": "https://arxiv.org/abs/2610.06032",
+   "summary": "Trains one-hidden-layer polynomial networks (activation degree matched to perfect matchings) as surrogates for the PyTheus graph-to-state map at 4, 6 and 8 vertices, far more accurate and smaller than MLPs. Inverse design through the surrogate gives GHZ, W and cluster-state graphs verified at F>=0.9999; for 8-photon GHZ, mean search time drops from about 2755 s (PyTheus, CPU) to about 6 s (GPU). Scaling beyond 8 vertices and complex weights are left open.",
+   "short": "Polynomial neural surrogates"
+  },
+  {
+   "key": "grinch2026",
+   "title": "Bottom-Up Design of Quantum Optical Experiments Using Discrete Generative Models",
+   "authors": "Huidobro-Meezs, Paiva-Ortega, Vargas-Hernández",
+   "year": 2026,
+   "venue": "arXiv:2609.08073 (preprint, v2 Nov 2026)",
+   "url": "https://arxiv.org/abs/2609.08073",
+   "summary": "Grinch, a GFlowNet that builds coloured graphs edge by edge (bottom-up) instead of pruning a complete graph as THESEUS/PyTheus do, followed by weight optimisation and pruning. Finds compact graphs for GHZ, W, Dicke and SRV states, and approximate graphs such as a 9-edge GHZ(6,3) whose fidelity approaches 1 only in a limit where the rate vanishes. Ideal-model results only.",
+   "short": "Grinch generative design"
   }
  ],
  "claims": [
@@ -326,12 +396,13 @@
    "label": "Path-identity GHZ and W",
    "status": "partial",
    "category": "states",
-   "known": "Schemes for 4-photon and n-photon polarization GHZ states and a 4-photon W state were given, using only separable pairs and no PBS-based erasure. GHZ efficiency matches the standard polarization method. Update (Dec 2026): A four-photon GHZ state (fidelity 0.729) was made on chip from coherently pumped sources plus a parity sorter, a hybrid of path identity (Chen et al. 2024); a graph photonics chip produced multipartite entanglement from source networks (Bao et al. 2023).",
+   "known": "Schemes for 4-photon and n-photon polarization GHZ states and a 4-photon W state were given, using only separable pairs and no PBS-based erasure. GHZ efficiency matches the standard polarization method. Update (Dec 2026): A four-photon GHZ state (fidelity 0.729) was made on chip from coherently pumped sources plus a parity sorter, a hybrid of path identity (Chen et al. 2024); a graph photonics chip produced multipartite entanglement from source networks (Bao et al. 2023). Update (Dec 2026): PyTheus designs extend path-identity GHZ (up to 8 photons) and W states (2 to 8 photons) across remote sites whose photons never interact (Arlt, Krenn, Gu 2025, proposal).",
    "unknown": "No experimental W state by path identity has been reported, and larger-n GHZ states remain proposals.",
    "papers": [
     "pathid2017",
     "chen2024ghzchip",
-    "bao2023boya"
+    "bao2023boya",
+    "arlt-neverint2025"
    ],
    "evidence": "\"The new scheme does not need entangled photons to start with\"; Fig. 2-3 (Multi-photon entanglement in Polarization)",
    "related": [
@@ -636,7 +707,8 @@
    "known": "With beam-splitter graph operations, eight perfect matchings result, four cancel, and redrawing shows the swapped entanglement.",
    "unknown": "Applying the graph picture to high-dimensional Bell-state measurements was suggested but not done.",
    "papers": [
-    "qeg2-2019"
+    "qeg2-2019",
+    "arlt-gates2025"
    ],
    "evidence": "\"we show how to describe quantum protocols such as entanglement swapping in a graphical way\" (Abstract)",
    "related": [
@@ -712,7 +784,8 @@
    "papers": [
     "qeg3-2019",
     "chandran-gajjala-q2024",
-    "connectivity-ghz2026"
+    "connectivity-ghz2026",
+    "arlt-neverint2025"
    ],
    "evidence": "\"An exciting extension of our work would be a full classification of which quantum states are achievable\" (Conclusion); \"Many related questions remain open, and are summarized elsewhere [44]\"",
    "related": [
@@ -820,7 +893,9 @@
    "unknown": "",
    "papers": [
     "hypergraph2020",
-    "qeg3-2019"
+    "qeg3-2019",
+    "grinch2026",
+    "pnn-surrogate2026"
    ],
    "evidence": "\"if a solution cannot be found mathematically, there cannot be an experimental setup that produces the target state with the provided resources\" (Hypergraph Sec. III); QEG III: \"All of our affirmative answers are constructive\"",
    "related": [
@@ -1044,7 +1119,8 @@
    "known": "Starting from a complete graph, BFGS minimizes a fidelity loss with L1 regularization; small-weight edges are iteratively removed while fidelity stays above threshold, giving a minimal topology.",
    "unknown": "Count-rate and other experimental constraints could be added to the loss; proposed, not demonstrated.",
    "papers": [
-    "theseus2021"
+    "theseus2021",
+    "pnn-surrogate2026"
    ],
    "evidence": "\"one edge of the graph is removed, and the optimization continues with the smaller graph\" (Fig. 2 caption; Sec. II B)",
    "related": [
@@ -1087,7 +1163,8 @@
    "known": "Perfect high-dim GHZ via pair sources and post-selection is limited by a graph no-go; THESEUS circumvents it by suppressing unwanted terms with small weights, F ≈ 1 − O(ω^4) at count rate C ≈ O(ω^2), and generalizes to more photons and dimensions. Update (Dec 2026): The N=6, D=3 case of the Nov 2026 Lean proof (not yet human-reviewed) would rule out a perfect-fidelity ancilla-free graph.",
    "unknown": "The trade-off between fidelity and count rate is inherent; no perfect-fidelity solution without extra resources.",
    "papers": [
-    "theseus2021"
+    "theseus2021",
+    "grinch2026"
    ],
    "evidence": "\"THESEUS finds a solution where the fidelity scales with F ≈ 1 − O(ω^4)\" (Fig. 3 caption); \"first example that circumvents the no-go theorem\" (Sec. II D 1)",
    "related": [
@@ -1122,7 +1199,8 @@
    "known": "Input photons are virtual vertices; jointly optimizing graphs for each input yields a qubit CNOT that reinterprets an early photonic CNOT experiment, and high-dim controlled gates needing fewer resources than previous designs.",
    "unknown": "",
    "papers": [
-    "theseus2021"
+    "theseus2021",
+    "arlt-gates2025"
    ],
    "evidence": "\"We introduce virtual vertices Va and Vb, which are interpreted as incoming photons\" (Fig. 5); \"high-dimensional CNOT operations that need quantitatively fewer resources\" (Sec. II D)",
    "related": [
@@ -1139,7 +1217,8 @@
    "known": "Interpreted through de Regt's criterion, minimal topologies make it possible to generalize the GHZ and heralded-Bell concepts to arbitrary size (e.g. writing a 50-dim heralded Bell state directly), offering scalability beyond what classical optimization reaches directly.",
    "unknown": "Whether this route to understanding generalizes to other physics domains is proposed as future work.",
    "papers": [
-    "theseus2021"
+    "theseus2021",
+    "mahmoudi-noon2026"
    ],
    "evidence": "\"we can write down the solution for a 50-dimensional Bell state immediately\" (Sec. II E)",
    "related": [
@@ -1395,10 +1474,11 @@
    "label": "CNOT(2,2^k) via Halo",
    "status": "claimed",
    "category": "design",
-   "known": "Duplicating a CNOT(2,2) ancilla graph gives a qubit controlling a 2^k-dimensional qudit; it is a clear design rule though not resource-optimal.",
-   "unknown": "Extensions to CNOT(3,D) or general CNOT(D1,D2) gates are left open.",
+   "known": "Duplicating a CNOT(2,2) ancilla graph gives a qubit controlling a 2^k-dimensional qudit; it is a clear design rule though not resource-optimal. Update (Dec 2026): PyTheus found a genuine 3-dimensional CNOT with four ancilla photons, CNOTs with 3- and 4-dimensional targets, and Toffoli, Fredkin and SWAP gates, all non-local via path identity (Arlt, Krenn, Gu, PRR 2026); these are proposals.",
+   "unknown": "General CNOT(D1,D2) rules, resource optimality and any experimental realisation are still open; the 2026 CNOT(3,3) is a single computer-found case, not a construction.",
    "papers": [
-    "halo2022"
+    "halo2022",
+    "arlt-gates2025"
    ],
    "evidence": "\"Iterating this procedure yields a general construction of CNOT(2, 2^k) gates\"; \"could also be taken to produce CNOT(3, D) gates\" (HALO for Quantum Computation)",
    "related": [
@@ -1487,10 +1567,12 @@
    "label": "Broad state catalogue",
    "status": "claimed",
    "category": "states",
-   "known": "PyTheus produced graphs for representatives of all nine Verstraete 4-qubit entanglement families, logical-0 states of the 5-, 7- and 9-qubit (Laflamme, Steane, Shor) codes, odd-qubit 2-excitation Dicke states, a high-dimensional Bell gem, the Yeo-Chua state and maximally entangled/high-SRV states.",
+   "known": "PyTheus produced graphs for representatives of all nine Verstraete 4-qubit entanglement families, logical-0 states of the 5-, 7- and 9-qubit (Laflamme, Steane, Shor) codes, odd-qubit 2-excitation Dicke states, a high-dimensional Bell gem, the Yeo-Chua state and maximally entangled/high-SRV states. Update (Dec 2026): Later PyTheus searches added an SRV(4,2,2) state across three sites, a logical Bell state in the [[4,1,2]] code and qutrit-code states with never-interacting photons (2025), and analytic all-N rules were derived for PyTheus NOON graphs (2026).",
    "unknown": "Most are numerical proposals without experimental realization or general-N constructions.",
    "papers": [
-    "pytheus2023"
+    "pytheus2023",
+    "arlt-neverint2025",
+    "mahmoudi-noon2026"
    ],
    "evidence": "\"Nine Ways to Entangle Four Qubits\" (4.1.2); \"graphs for producing each of the logical 0 states for 5, 7, and 9 physical qubits\" (Fig. 16); \"a pair of Dicke states with an odd number of qubits and two excitations\"",
    "related": [
@@ -1625,7 +1707,8 @@
    "known": "Results are described as preliminary on quadripartite qubit graphs.",
    "unknown": "Authors propose regularization (alpha-norm, jitter), dreaming on input means, weight editing, larger/higher-dimensional graphs and tasks beyond state creation.",
    "papers": [
-    "dreaming2024"
+    "dreaming2024",
+    "pnn-surrogate2026"
    ],
    "evidence": "\"we may also apply these tools to larger graphs with more dimensions and explore different applications beyond state creation\" (Sec. 4)",
    "related": [
@@ -1783,10 +1866,12 @@
    "label": "Better W/Bell/N00N setups",
    "status": "claimed",
    "category": "states",
-   "known": "New designs for a postselected 4-qubit W state, a heralded Bell state with 4 ancilla detectors, and N=3,4 N00N states beat recomputed baselines on the fidelity-probability Pareto front, using extra sources and phases for destructive interference.",
+   "known": "New designs for a postselected 4-qubit W state, a heralded Bell state with 4 ancilla detectors, and N=3,4 N00N states beat recomputed baselines on the fidelity-probability Pareto front, using extra sources and phases for destructive interference. Update (Dec 2026): For heralded NOON states, a non-graph gradient search over interferometers with number-resolving heralds reported about 500% (NOON8) and 1440% (NOON9) gains over the best prior schemes (Armezzani et al. 2026, preprint).",
    "unknown": "Small systems only; losses, detector inefficiency and experimental realization not yet included.",
    "papers": [
-    "highprob2026"
+    "highprob2026",
+    "armezzani-noon2026",
+    "esqueranto2026"
    ],
    "evidence": "\"The experiments presented outperform previous proposals for widely used states, including heralded Bell states, W states, and NOON states\" (Abstract)",
    "related": [
@@ -1821,7 +1906,9 @@
    "known": "Hilbert space grows exponentially; Gaussian formalism cannot model arbitrary Fock inputs and hafnian extraction is costly; ordering search lacks global-optimality guarantees.",
    "unknown": "Need new simulation techniques, graph-theory-like design principles for the non-commuting regime, and inclusion of linear optics, losses and platform constraints.",
    "papers": [
-    "highprob2026"
+    "highprob2026",
+    "mahmoudi-noon2026",
+    "esqueranto2026"
    ],
    "evidence": "\"Theoretical intuition or rigorous design rules for the experiments' topology are much needed\"; \"may require new simulation techniques\" (Discussion)",
    "related": [
