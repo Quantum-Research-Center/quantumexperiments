@@ -349,6 +349,46 @@
    "url": "https://arxiv.org/abs/2609.08073",
    "summary": "Grinch, a GFlowNet that builds coloured graphs edge by edge (bottom-up) instead of pruning a complete graph as THESEUS/PyTheus do, followed by weight optimisation and pruning. Finds compact graphs for GHZ, W, Dicke and SRV states, and approximate graphs such as a 9-edge GHZ(6,3) whose fidelity approaches 1 only in a limit where the rate vanishes. Ideal-model results only.",
    "short": "Grinch generative design"
+  },
+  {
+   "key": "wang2024prl",
+   "title": "Entangling independent particles by path identity",
+   "authors": "Wang, Hou, Qian, Chen, Krenn, Zhu, Ma",
+   "year": 2024,
+   "venue": "Phys. Rev. Lett. 133, 233601 (2024) · arXiv:2412.03022",
+   "url": "https://arxiv.org/abs/2412.03022",
+   "summary": "Experimentally entangles photons from independent pair sources by making the origins of the pairs indistinguishable, without direct interaction, previously established entanglement or Bell-state measurements. The authors argue this can reduce source complexity and photon overhead in quantum networks.",
+   "short": "Entangling independent particles"
+  },
+  {
+   "key": "kim-heralded2026",
+   "title": "Algorithmic Design of Heralded Linear Optical Circuits for Multipartite Entanglement",
+   "authors": "Kim, Lau, Munro, Huh, Chin",
+   "year": 2026,
+   "venue": "arXiv:2609.18002 (preprint)",
+   "url": "https://arxiv.org/abs/2609.18002",
+   "summary": "Treats heralded circuit design as a graph search: enumerate effective-perfect-matching bigraphs in the linear quantum graph picture, compute their states from perfect matchings, and match targets. Finds a heralded CCZ hypergraph magic state with 8 photons at success 1/128 (prior best about 3.4e-3 with 6 photons), the first heralded CCCZ scheme (11 photons), and general [[2k,1,2]] code states. Limited to few ancilla modes by enumeration cost.",
+   "short": "Heralded circuits by graph search"
+  },
+  {
+   "key": "parellada2026",
+   "title": "Riemannian optimization for linear optical problems",
+   "authors": "Parellada",
+   "year": 2026,
+   "venue": "arXiv:2609.07890 (preprint, v2 Sep 2026)",
+   "url": "https://arxiv.org/abs/2609.07890",
+   "summary": "Derives a closed-form Riemannian gradient for functions of interferometer unitaries and uses it to optimise heralded linear-optical state preparation, reporting improved success probabilities for some heralded NOON and photon-catalysis preparations over literature values. Not a graph method.",
+   "short": "Riemannian optimisation, linear optics"
+  },
+  {
+   "key": "arlt-telescope2026",
+   "title": "Automated discovery of quantum-enhanced telescopes",
+   "authors": "Arlt, Krenn, Gu",
+   "year": 2026,
+   "venue": "arXiv:2612.22914 (preprint, 14 Dec 2026)",
+   "url": "https://arxiv.org/abs/2612.22914",
+   "summary": "Uses automated, gradient-based experiment design to find a long-baseline telescope scheme in which two telescopes share one path-entangled auxiliary photon and a single-mode squeezer sits before each number-resolving detector. It recovers 72.1% of the phase information per stellar photon versus at most 50% for passive local measurement, without more distributed quantum resources. Theoretical; loss robustness is open.",
+   "short": "Quantum-enhanced telescopes"
   }
  ],
  "claims": [
@@ -361,7 +401,8 @@
    "known": "Superposing photon-pair origins across coherently pumped crystals and making output paths identical never creates which-source information, so N-fold post-selection gives entangled states. Proposed theoretically with feasible-setup analysis.",
    "unknown": "Temporal coherence for general multiphoton experiments and the relation to other entanglement-by-indistinguishability methods were left for future work.",
    "papers": [
-    "pathid2017"
+    "pathid2017",
+    "wang2024prl"
    ],
    "evidence": "\"The two ingredients are 1) superposition of photon pairs with different origins and 2) aligning photons such that their paths are identical\" (Abstract)",
    "related": [
@@ -704,11 +745,12 @@
    "label": "Protocols as graphs",
    "status": "established",
    "category": "understanding",
-   "known": "With beam-splitter graph operations, eight perfect matchings result, four cancel, and redrawing shows the swapped entanglement.",
+   "known": "With beam-splitter graph operations, eight perfect matchings result, four cancel, and redrawing shows the swapped entanglement. Update (Dec 2026): Path identity has entangled independent photons in an experiment without any Bell-state measurement (Wang et al., PRL 2024), and graph search found teleportation variants built on it (2026).",
    "unknown": "Applying the graph picture to high-dimensional Bell-state measurements was suggested but not done.",
    "papers": [
     "qeg2-2019",
-    "arlt-gates2025"
+    "arlt-gates2025",
+    "wang2024prl"
    ],
    "evidence": "\"we show how to describe quantum protocols such as entanglement swapping in a graphical way\" (Abstract)",
    "related": [
@@ -895,7 +937,8 @@
     "hypergraph2020",
     "qeg3-2019",
     "grinch2026",
-    "pnn-surrogate2026"
+    "pnn-surrogate2026",
+    "kim-heralded2026"
    ],
    "evidence": "\"if a solution cannot be found mathematically, there cannot be an experimental setup that produces the target state with the provided resources\" (Hypergraph Sec. III); QEG III: \"All of our affirmative answers are constructive\"",
    "related": [
@@ -1182,7 +1225,8 @@
    "known": "THESEUS found the first heralded 3-dim Bell state setup (8 photons, 4 pair events), using two vacuum-heralding subgraphs with opposite sign that cancel; the concept generalizes to arbitrary-dimensional Bell states, and a 10-photon heralded GHZ setup needs fewer resources than prior proposals. Estimated ~10 counts/s at F > 2/3.",
    "unknown": "These are proposals; experimental implementation is not reported.",
    "papers": [
-    "theseus2021"
+    "theseus2021",
+    "kim-heralded2026"
    ],
    "evidence": "\"the destructive interference of the triggered vacuum term\"; \"we discover the first solutions of heralded three-dimensional Bell states\" (Sec. II D 2)",
    "related": [
@@ -1235,10 +1279,11 @@
    "label": "Beyond photonics",
    "status": "claimed",
    "category": "representation",
-   "known": "Via Klyshko's advanced-wave picture, edges can be read as information transfer; a layered graph example reproduces a 3-qubit GHZ circuit through joined perfect matchings. Hypergraphs could describe multi-excitation sources.",
-   "unknown": "Full application to circuit design, hybrid electron-photon systems, metrology targets is left for future work.",
+   "known": "Via Klyshko's advanced-wave picture, edges can be read as information transfer; a layered graph example reproduces a 3-qubit GHZ circuit through joined perfect matchings. Hypergraphs could describe multi-excitation sources. Update (Dec 2026): Automated design reached a metrology target (a quantum-enhanced telescope, Arlt, Krenn, Gu 2026 preprint), though with a gradient-based simulator rather than graphs.",
+   "unknown": "Full application to circuit design and hybrid electron-photon systems is open, and no metrology design has yet come out of the graph framework itself.",
    "papers": [
-    "theseus2021"
+    "theseus2021",
+    "arlt-telescope2026"
    ],
    "evidence": "\"This representation can be used for designing nonphotonic gate-based quantum circuits using THESEUS\" (Fig. 6; Sec. III)",
    "related": [
@@ -1638,7 +1683,8 @@
    "unknown": "Heralding/BSM efficiency, more hardware constraints, encoding dynamics into graph weights and ML on the experiment dataset remain open.",
    "papers": [
     "pytheus2023",
-    "highprob2026"
+    "highprob2026",
+    "arlt-telescope2026"
    ],
    "evidence": "\"maximize success probability in terms of heralding efficiency or Bell state measurement efficiency\" (Sec. 5); \"the probability of a heralding event is very low ... (P = 0.08%)\" (4.1.6)",
    "related": [
@@ -1871,7 +1917,8 @@
    "papers": [
     "highprob2026",
     "armezzani-noon2026",
-    "esqueranto2026"
+    "esqueranto2026",
+    "parellada2026"
    ],
    "evidence": "\"The experiments presented outperform previous proposals for widely used states, including heralded Bell states, W states, and NOON states\" (Abstract)",
    "related": [

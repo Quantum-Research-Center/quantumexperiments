@@ -21,10 +21,10 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Entanglement swapping, a building block of quantum networks, can be described in the graph picture: the beam splitter acts as a graph operation and the resulting perfect matchings show the swapped entanglement. This shows that protocols, not only static states, fit the graph design language.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>With beam-splitter graph operations, eight perfect matchings result, four cancel, and redrawing shows the swapped entanglement.</p>
+<p>With beam-splitter graph operations, eight perfect matchings result, four cancel, and redrawing shows the swapped entanglement. Update (Dec 2026): Path identity has entangled independent photons in an experiment without any Bell-state measurement (Wang et al., PRL 2024), and graph search found teleportation variants built on it (2026).</p>
 <blockquote>&quot;we show how to describe quantum protocols such as entanglement swapping in a graphical way&quot; (Abstract)</blockquote>
 <h3>How it got here</h3>
-<p class="path"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span> <span class="arr">→</span> <span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span> <span class="arr">→</span> <span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span></p>
+<p class="path"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span> <span class="arr">→</span> <span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span></p>
 <ol class="traj">
 <li>
 <div class="yr">2019</div>
@@ -51,20 +51,28 @@
 <div class="src">Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</div>
 </div></li>
 <li>
-<div class="yr">2026</div>
-<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
-<div class="body">
-<div class="stage">Development · Claimed</div>
-<p>Arlt, Krenn and Gu found path-identity teleportation and path-erasure teleportation, graph-designed protocols that replace Bell-state measurements, and used them for non-local gates; a companion 2025 study distributed multiphoton entanglement without any swapping step.</p>
-<div class="src">Arlt, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2511.04648" target="_blank" rel="noopener"><i>Automated Discovery of Non-local Photonic Gates</i></a>. Phys. Rev. Research 8, L022031 (2026) · arXiv:2511.04648</div>
-</div></li>
-<li>
 <div class="yr">2023</div>
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
 <div class="body">
-<div class="stage">Where it stands · Established</div>
+<div class="stage">Development · Established</div>
 <p>PyTheus extended the graph framework to measurements and communication tasks, making protocol design a routine target of graph search.</p>
 <div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2024</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Evidence · Established</div>
+<p>Wang et al. entangled photons from independent pair sources by making the pairs&#x27; origins indistinguishable, with no interaction, prior entanglement or Bell-state measurement (Phys. Rev. Lett. 2024). It shows experimentally that path identity can replace the swapping step for distributing entanglement.</p>
+<div class="src">Wang, Hou, Qian, Chen, Krenn, Zhu, Ma (2024). <a href="https://arxiv.org/abs/2412.03022" target="_blank" rel="noopener"><i>Entangling independent particles by path identity</i></a>. Phys. Rev. Lett. 133, 233601 (2024) · arXiv:2412.03022</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>Arlt, Krenn and Gu found path-identity teleportation and path-erasure teleportation, graph-designed protocols that replace Bell-state measurements, and used them for non-local gates; a companion 2025 study distributed multiphoton entanglement without any swapping step.</p>
+<div class="src">Arlt, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2511.04648" target="_blank" rel="noopener"><i>Automated Discovery of Non-local Photonic Gates</i></a>. Phys. Rev. Research 8, L022031 (2026) · arXiv:2511.04648</div>
 </div></li>
 </ol>
 </section>
@@ -87,8 +95,8 @@
 </li>
 <li>
 <div class="dhead"><h3>Compare path-identity teleportation with Bell-measurement swapping</h3><span class=kind>Computation</span></div>
-<p>For fixed tasks such as distributing a Bell pair over two links, compare resource counts, success probability and noise sensitivity of path-identity or path-erasure teleportation against standard swapping. Since the gate results are a recent claim, an independent check of their resource advantage would be valuable.</p>
-<div class="src">Start from: <a href="https://arxiv.org/abs/2511.04648" target="_blank" rel="noopener">Non-local photonic gates</a> (2026); <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener">Quantum experiments &amp; graphs II</a> (2019)</div>
+<p>For fixed tasks such as distributing a Bell pair over two links, compare resource counts, success probability and noise sensitivity of path-identity entanglement (demonstrated by Wang et al. in 2024) and the 2026 path-identity teleportation against standard swapping. The teleportation results are a recent claim, so an independent comparison would also check them.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2412.03022" target="_blank" rel="noopener">Entangling independent particles</a> (2024); <a href="https://arxiv.org/abs/2511.04648" target="_blank" rel="noopener">Non-local photonic gates</a> (2026)</div>
 </li>
 <li>
 <div class="dhead"><h3>Demonstrate graph-designed swapping on an integrated chip</h3><span class=kind>Experiment</span></div>
@@ -102,6 +110,7 @@
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">
 <li>Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</li>
+<li>Wang, Hou, Qian, Chen, Krenn, Zhu, Ma (2024). <a href="https://arxiv.org/abs/2412.03022" target="_blank" rel="noopener"><i>Entangling independent particles by path identity</i></a>. Phys. Rev. Lett. 133, 233601 (2024) · arXiv:2412.03022</li>
 <li>Arlt, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2511.04648" target="_blank" rel="noopener"><i>Automated Discovery of Non-local Photonic Gates</i></a>. Phys. Rev. Research 8, L022031 (2026) · arXiv:2511.04648</li>
 </ul></section>
 </main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>

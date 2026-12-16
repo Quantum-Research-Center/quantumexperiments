@@ -686,11 +686,11 @@
    },
    {
     "title": "Compare path-identity teleportation with Bell-measurement swapping",
-    "text": "For fixed tasks such as distributing a Bell pair over two links, compare resource counts, success probability and noise sensitivity of path-identity or path-erasure teleportation against standard swapping. Since the gate results are a recent claim, an independent check of their resource advantage would be valuable.",
+    "text": "For fixed tasks such as distributing a Bell pair over two links, compare resource counts, success probability and noise sensitivity of path-identity entanglement (demonstrated by Wang et al. in 2024) and the 2026 path-identity teleportation against standard swapping. The teleportation results are a recent claim, so an independent comparison would also check them.",
     "kind": "computation",
     "builds_on": [
-     "arlt-gates2025",
-     "qeg2-2019"
+     "wang2024prl",
+     "arlt-gates2025"
     ]
    },
    {
@@ -1557,11 +1557,11 @@
    },
    {
     "title": "Extract minimal heralded GHZ building blocks",
-    "text": "Analyse the 10-photon heralded GHZ setup in Halo terms to isolate the reusable ancilla subgraphs and test whether they compose into heralded GHZ states of higher dimension. A general recipe with explicit resource counts would replace one-off solutions.",
+    "text": "Analyse the 10-photon heralded GHZ setup in Halo terms to isolate the reusable ancilla subgraphs and test whether they compose into heralded GHZ states of higher dimension. A general recipe with explicit resource counts would replace one-off solutions. The 2026 bigraph enumeration of heralded schemes gives a systematic library to compare against.",
     "kind": "theory",
     "builds_on": [
-     "halo2022",
-     "theseus2021"
+     "kim-heralded2026",
+     "halo2022"
     ]
    }
   ]
@@ -1664,6 +1664,15 @@
     "builds_on": [
      "metadesign2026",
      "theseus2021"
+    ]
+   },
+   {
+    "title": "Pose the telescope task as a graph target",
+    "text": "Translate the 2026 telescope objective (Fisher information per stellar photon with a shared path-entangled photon) into a PyTheus-style graph target, with squeezers as extra edge types, and check whether graph search recovers or beats the 72.1% scheme. Success would be the first metrology design from the graph framework itself.",
+    "kind": "computation",
+    "builds_on": [
+     "arlt-telescope2026",
+     "pytheus2023"
     ]
    }
   ]
@@ -2832,11 +2841,11 @@
    },
    {
     "title": "Benchmark path-identity NOON against modular comb schemes",
-    "text": "Run the path-identity optimiser on NOON states at N = 5 to 9 and compare with the gradient-found modular comb interferometer schemes on the same footing. This would show whether path identity can match the stronger NOON baseline reported in 2026.",
+    "text": "Run the path-identity optimiser on NOON states at N = 5 to 9 and compare on the same footing with the gradient-found modular comb schemes and the Riemannian-optimised interferometers reported in 2026. This would show whether path identity can match the stronger NOON baselines.",
     "kind": "computation",
     "builds_on": [
-     "highprob2026",
-     "armezzani-noon2026"
+     "armezzani-noon2026",
+     "parellada2026"
     ]
    },
    {

@@ -21,7 +21,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">The claim is that the graph framework, read through Klyshko&#x27;s advanced-wave picture, could design gate-based quantum circuits and non-photonic systems. If so, the fast graph-design methods would transfer beyond photonic state preparation.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Via Klyshko&#x27;s advanced-wave picture, edges can be read as information transfer; a layered graph example reproduces a 3-qubit GHZ circuit through joined perfect matchings. Hypergraphs could describe multi-excitation sources.</p>
+<p>Via Klyshko&#x27;s advanced-wave picture, edges can be read as information transfer; a layered graph example reproduces a 3-qubit GHZ circuit through joined perfect matchings. Hypergraphs could describe multi-excitation sources. Update (Dec 2026): Automated design reached a metrology target (a quantum-enhanced telescope, Arlt, Krenn, Gu 2026 preprint), though with a gradient-based simulator rather than graphs.</p>
 <blockquote>&quot;This representation can be used for designing nonphotonic gate-based quantum circuits using THESEUS&quot; (Fig. 6; Sec. III)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -53,14 +53,22 @@
 <div class="yr">2026</div>
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
-<div class="stage">Where it stands · Claimed</div>
+<div class="stage">Development · Claimed</div>
 <p>Meta-design with language models generated programs for whole classes of setups and reported that the idea also transfers to circuits and graph states. A demonstration of the graph framework designing non-photonic gate-based circuits is still missing.</p>
 <div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>Arlt, Krenn and Gu applied automated design to a metrology task, a two-telescope interferometer sharing one path-entangled photon, and found local squeezing before detection that raises phase information per stellar photon from 50% to 72.1%. It is a metrology target of the kind this node lists, but found with a continuous optimiser rather than the graph framework.</p>
+<div class="src">Arlt, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2612.22914" target="_blank" rel="noopener"><i>Automated discovery of quantum-enhanced telescopes</i></a>. arXiv:2612.22914 (preprint, 14 Dec 2026)</div>
 </div></li>
 </ol>
 </section>
 <section id="open"><h2>What is open</h2>
-<p>Full application to circuit design, hybrid electron-photon systems, metrology targets is left for future work.</p>
+<p>Full application to circuit design and hybrid electron-photon systems is open, and no metrology design has yet come out of the graph framework itself.</p>
 <p class="note"><span class="lbl">What would move it</span> A worked example where the graph framework designs a non-photonic or hybrid circuit and is checked independently would move this node.</p>
 </section>
 <section id="directions"><h2>Research directions</h2>
@@ -81,6 +89,11 @@
 <p>Run the graph framework and the language-model meta-design approach on the same circuit and graph-state families, comparing gate counts, generality and verification effort. This would show which route actually transfers beyond photonics, since the meta-design transfer to circuits is reported but not benchmarked against graphs.</p>
 <div class="src">Start from: <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026); <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener">THESEUS</a> (2021)</div>
 </li>
+<li>
+<div class="dhead"><h3>Pose the telescope task as a graph target</h3><span class=kind>Computation</span></div>
+<p>Translate the 2026 telescope objective (Fisher information per stellar photon with a shared path-entangled photon) into a PyTheus-style graph target, with squeezers as extra edge types, and check whether graph search recovers or beats the 72.1% scheme. Success would be the first metrology design from the graph framework itself.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2612.22914" target="_blank" rel="noopener">Quantum-enhanced telescopes</a> (2026); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
 </ol>
 </section>
 <section><h2>Connected problems</h2><ul class="rel">
@@ -89,6 +102,7 @@
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">
 <li>Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</li>
+<li>Arlt, Krenn, Gu (2026). <a href="https://arxiv.org/abs/2612.22914" target="_blank" rel="noopener"><i>Automated discovery of quantum-enhanced telescopes</i></a>. arXiv:2612.22914 (preprint, 14 Dec 2026)</li>
 </ul></section>
 </main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
 </body>

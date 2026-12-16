@@ -49,6 +49,14 @@
     "status": "established"
    },
    {
+    "year": 2024,
+    "paper": "wang2024prl",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Wang et al. entangled photons from independent pair sources through path identity, without direct interaction, prior entanglement or Bell-state measurements (Phys. Rev. Lett. 2024), a network-oriented demonstration of the principle.",
+    "status": "established"
+   },
+   {
     "year": 2025,
     "paper": "wang2025bell",
     "ref": null,
@@ -795,20 +803,28 @@
     "status": "established"
    },
    {
-    "year": 2026,
-    "paper": "arlt-gates2025",
-    "ref": null,
-    "stage": "development",
-    "text": "Arlt, Krenn and Gu found path-identity teleportation and path-erasure teleportation, graph-designed protocols that replace Bell-state measurements, and used them for non-local gates; a companion 2025 study distributed multiphoton entanglement without any swapping step.",
-    "status": "claimed"
-   },
-   {
     "year": 2023,
     "paper": "pytheus2023",
     "ref": null,
-    "stage": "current",
+    "stage": "development",
     "text": "PyTheus extended the graph framework to measurements and communication tasks, making protocol design a routine target of graph search.",
     "status": "established"
+   },
+   {
+    "year": 2024,
+    "paper": "wang2024prl",
+    "ref": null,
+    "stage": "evidence",
+    "text": "Wang et al. entangled photons from independent pair sources by making the pairs' origins indistinguishable, with no interaction, prior entanglement or Bell-state measurement (Phys. Rev. Lett. 2024). It shows experimentally that path identity can replace the swapping step for distributing entanglement.",
+    "status": "established"
+   },
+   {
+    "year": 2026,
+    "paper": "arlt-gates2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Arlt, Krenn and Gu found path-identity teleportation and path-erasure teleportation, graph-designed protocols that replace Bell-state measurements, and used them for non-local gates; a companion 2025 study distributed multiphoton entanglement without any swapping step.",
+    "status": "claimed"
    }
   ],
   "outlook": "The graphical description is settled. A general graph treatment of high-dimensional and multi-particle Bell-state measurements remains to be worked out."
@@ -1221,6 +1237,14 @@
     "stage": "development",
     "text": "PyTheus generalised the search to many more targets and published 100 designs found this way.",
     "status": "established"
+   },
+   {
+    "year": 2026,
+    "paper": "kim-heralded2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The reduction was applied to heralded circuits: enumerating perfect-matching bigraphs and reading off their states found heralded magic-state and code-state schemes, with enumeration cost as the limit beyond a few ancilla modes.",
+    "status": "claimed"
    },
    {
     "year": 2026,
@@ -1824,6 +1848,14 @@
    },
    {
     "year": 2026,
+    "paper": "kim-heralded2026",
+    "ref": null,
+    "stage": "development",
+    "text": "Kim et al. searched enumerated perfect-matching bigraphs in the linear quantum graph picture and found heralded schemes for a CCZ magic state (8 photons, success 1/128 against about 3.4e-3 before), the first heralded CCCZ scheme and [[2k,1,2]] code states. These are preprint proposals and the method is limited to few ancilla modes.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
     "paper": "highprob2026",
     "ref": null,
     "stage": "current",
@@ -1956,8 +1988,16 @@
     "year": 2026,
     "paper": "metadesign2026",
     "ref": null,
-    "stage": "current",
+    "stage": "development",
     "text": "Meta-design with language models generated programs for whole classes of setups and reported that the idea also transfers to circuits and graph states. A demonstration of the graph framework designing non-photonic gate-based circuits is still missing.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "arlt-telescope2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Arlt, Krenn and Gu applied automated design to a metrology task, a two-telescope interferometer sharing one path-entangled photon, and found local squeezing before detection that raises phase information per stellar photon from 50% to 72.1%. It is a metrology target of the kind this node lists, but found with a continuous optimiser rather than the graph framework.",
     "status": "claimed"
    }
   ],
@@ -2786,6 +2826,14 @@
    },
    {
     "year": 2026,
+    "paper": "arlt-telescope2026",
+    "ref": null,
+    "stage": "development",
+    "text": "A December 2026 preprint optimised a task-level objective, classical Fisher information per stellar photon in a telescope network, instead of state fidelity, and reported 72.1% versus 50% of the phase information. It shows the move from fidelity targets to task targets, without hardware losses yet.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
     "paper": "highprob2026",
     "ref": null,
     "stage": "current",
@@ -3164,6 +3212,14 @@
     "ref": null,
     "stage": "development",
     "text": "A separate route, gradient search over multiport interferometers with photon-number-resolving heralds, found a 'modular comb' family of heralded NOON schemes, reporting about 500% higher success for NOON8 and 1440% for NOON9 than the best earlier schemes. It sets a stronger NOON baseline for path-identity designs to beat.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "parellada2026",
+    "ref": null,
+    "stage": "development",
+    "text": "Parellada's Riemannian optimiser over interferometer unitaries also reported higher heralded NOON success probabilities than literature values, a further non-graph baseline for path-identity NOON designs.",
     "status": "claimed"
    }
   ],
