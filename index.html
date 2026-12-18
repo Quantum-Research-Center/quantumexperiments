@@ -113,6 +113,7 @@ footer{padding-block:20px 36px;color:var(--muted);font-size:12px;border-top:1px 
   <p class="sub">How experiments that build entangled photonic states are represented, designed by computers, and bounded by theory. The map shows what is settled, what is only partly settled, and which questions are still open.</p>
   <div class="meta-row">
     <span class="hint">Last reviewed 17 December 2026.</span>
+    <a class="hint" href="notes/ancilla/index.html" style="color:var(--accent)">Working notes: ancilla universality →</a>
     <span class="counts" id="counts"></span>
   </div>
 </header>
@@ -196,6 +197,14 @@ const FOLDERS = {
   understanding:"extracted-concepts"
 };
 const pageUrl = c => `problems/${FOLDERS[c.category]}/${encodeURIComponent(c.id)}.html`;
+// Working-notes pages and the nodes whose sheet links to them.
+const NOTES = [
+  {title:"Ancilla universality: is every n-qubit state graph-realizable with enough ancillas?", url:"notes/ancilla/index.html",
+   nodes:["full-classification-open","ghz44-needs-ancilla","halo-ghz-arbitrary-dimension","qeg3-ame-not-producible",
+          "krenn-gu-conjecture","complex-weight-graphs","pytheus-state-catalogue","theseus-heralded-states",
+          "reachability-entanglement-classes","halo-concept"]}
+];
+const notesFor = id => NOTES.filter(n => n.nodes.includes(id));
 function mark(status, r=5){
   const s=r, c="var(--ink)"; const F=v=>`style="fill:${v}"`, St=v=>`stroke:${v}`;
   switch(status){
@@ -301,6 +310,7 @@ function openNode(id){
     ${c.known?`<div><dt>What is known</dt><dd>${esc(c.known)}</dd></div>`:""}
     ${c.unknown?`<div><dt>What is not</dt><dd>${esc(c.unknown)}</dd></div>`:""}
     ${c.evidence?`<div><dt>Evidence</dt><dd><blockquote>${esc(c.evidence)}</blockquote></dd></div>`:""}
+    ${notesFor(c.id).length?`<div><dt>Working notes</dt><dd>${notesFor(c.id).map(n=>`<a href="${n.url}">${esc(n.title)} →</a>`).join("<br>")}</dd></div>`:""}
     <div><dt>Source</dt><dd>${(c.papers||[]).map(k=>{const p=paperBy[k];if(!p)return"";return `${esc(p.authors)} (${p.year}). <i>${esc(p.title)}</i>. ${esc(p.venue||"")} ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">link</a>`:""}`}).join("<br>")}</dd></div>
     ${rel.length?`<div><dt>Connects to</dt><dd class="chips">${rel.map(r=>`<button class="chip" data-id="${r}">${markSvg(byId[r].status,4)} ${esc(byId[r].label)}</button>`).join("")}</dd></div>`:""}
    </dl>`;

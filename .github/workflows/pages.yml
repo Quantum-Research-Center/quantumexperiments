@@ -26,6 +26,7 @@ jobs:
           mkdir _site
           cp index.html claims.json _site/
           cp -r problems _site/
+          cp -r notes _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ancilla universality of quantum graphs · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../problems/style.css">
+<style>
+.fig{margin:14px 0 18px}
+.fig>svg{display:block;width:100%;height:auto;margin:0 auto}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+.fig-row{display:flex;align-items:center;justify-content:center;gap:6px}
+.fig-cell{display:flex;flex-direction:column;align-items:center;flex:0 1 124px;min-width:0}
+.fig-mu .fig-cell{flex-basis:144px}
+.fig-mu .fig-row{gap:22px}
+.fig-cell svg{width:100%;height:auto}
+.fig-cap{font-size:13px;margin-top:2px}
+.fig-op{font-size:20px;color:var(--muted);padding-bottom:22px;flex:none}
+.fig-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:12px;color:var(--muted);margin-top:6px}
+.fig-legend span{display:inline-flex;align-items:center;gap:6px}
+.fv-sys{fill:var(--panel);stroke:var(--ink);stroke-width:1.6}
+.fv-anc{fill:var(--accent-soft);stroke:#2b7bd6;stroke-width:1.8}
+.fv-lab{font:600 12px var(--f-body);fill:var(--ink);text-anchor:middle}
+.fe{fill:none;stroke-width:2.2;stroke-linecap:round}
+.fe.c0{stroke:#2b7bd6}.fe.c1{stroke:#e0782b}
+.ft-note{font:12px var(--f-body);fill:var(--muted)}
+.ft-hl{fill:var(--accent)}
+.ft-w{font:600 12px var(--f-mono);fill:var(--ink);text-anchor:middle}
+.fm-on{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.fm-off{stroke:var(--line);stroke-width:1.4}
+.fblock{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.fsel{stroke:var(--muted);stroke-width:.8;opacity:.35}
+.fsel-hl{stroke:var(--accent);stroke-width:1.8;opacity:1}
+.fpair{stroke:var(--ink);stroke-width:2.4}
+.fpair-on{stroke:var(--ink);stroke-width:3.2;stroke-linecap:round}
+.fpair-off{stroke:var(--line);stroke-width:1.4;stroke-dasharray:4 3}
+.fstub{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:3 2}
+.fstub-dot{fill:var(--accent)}
+#map ul.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin:12px 0}
+#map ul.rel li{margin:0}
+#map ul.rel a{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;height:100%;box-sizing:border-box;padding:9px 13px;background:var(--panel);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);line-height:1.35}
+#map ul.rel a:hover{border-color:var(--accent)}
+#map ul.rel a span{font-weight:500}
+#map ul.rel a small{margin:0;font-size:12px;color:var(--muted)}
+.page ol.steps{padding-left:1.4em;margin:8px 0}
+.page ol.steps li{margin-bottom:8px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0}
+.box > .lbl{margin-bottom:4px}
+.box p{margin:4px 0}
+.box.thm{border-left:3px solid var(--ink)}
+.box.hyp{border-left:3px solid var(--accent)}
+.box.todo{border-left:3px dashed var(--accent)}
+.tag{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px;color:var(--muted);font-weight:400}
+.tag.ok{color:var(--ink);border-color:var(--ink)}
+.tag.sk{color:var(--accent);border-color:var(--accent)}
+table.num{border-collapse:collapse;font-size:14px;margin:10px 0;font-variant-numeric:tabular-nums}
+table.num th,table.num td{border-bottom:1px solid var(--line);padding:4px 12px;text-align:right}
+table.num th{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
+.proof{color:var(--ink);font-size:14.5px;border-left:1px solid var(--line);padding-left:12px;margin:6px 0 10px}
+.proof::before{content:"Proof. ";font-style:italic}
+.page code{font-family:var(--f-mono);font-size:13px}
+.pg-wrap{overflow-x:auto;margin:12px 0 6px;-webkit-overflow-scrolling:touch;width:min(1020px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%)}
+.pg-legend{width:min(1020px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%)}
+svg.pg{display:block;width:100%;min-width:900px;height:auto;font-family:var(--f-body)}
+.pg-col{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;fill:var(--muted)}
+.pg-e{fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.55;transition:opacity .15s}
+.pg-alt{stroke-dasharray:4 3}
+.pg-arrhead{fill:var(--muted)}
+.pg-elab{font-size:10px;fill:var(--muted);font-family:var(--f-mono)}
+.pg-n{cursor:pointer;transition:opacity .15s}
+.pg-n rect{fill:var(--panel);stroke:var(--line);stroke-width:1.2}
+.pg-n .pg-t{font-size:12.5px;font-weight:600;fill:var(--ink)}
+.pg-n .pg-s{font-size:11px;fill:var(--muted)}
+.pg-n:focus{outline:none}
+.pg-n:focus rect,.pg-n:hover rect{stroke-width:2.6}
+.pg-definition rect{fill:var(--bg);stroke:var(--ink);stroke-width:1}
+.pg-proved rect{stroke:var(--ink);stroke-width:2.2}
+.pg-sketch rect{stroke:var(--accent);stroke-width:1.6}
+.pg-verify rect{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:6 3}
+.pg-evidence rect{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:2 2.5}
+.pg-open rect{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.pg-target rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;stroke-dasharray:9 3}
+.pg-goal rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.4}
+.pg-external rect{fill:var(--bg);stroke:var(--line)}
+.pg-external .pg-t{font-weight:500;fill:var(--muted)}
+svg.pg.hl .pg-e,svg.pg.hl .pg-elab{opacity:.1}
+svg.pg.hl .pg-e.on{opacity:1;stroke:var(--accent);stroke-width:1.8}
+svg.pg.hl .pg-elab.on{opacity:1}
+svg.pg.hl .pg-n{opacity:.3}
+svg.pg.hl .pg-n.on{opacity:1}
+.pg-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);margin:4px 0 12px}
+.pg-key{display:inline-flex;align-items:center;gap:6px}
+.pg-key i{display:inline-block;width:22px;height:12px;border-radius:3px;border:1.2px solid var(--line);background:var(--panel)}
+.pg-key.pg-definition i{background:var(--bg);border:1px solid var(--ink)}
+.pg-key.pg-proved i{border:2.2px solid var(--ink)}
+.pg-key.pg-sketch i{border:1.6px solid var(--accent)}
+.pg-key.pg-verify i{border:1.6px dashed var(--accent)}
+.pg-key.pg-evidence i{border:1.4px dotted var(--ink)}
+.pg-key.pg-open i{background:var(--bg);border:2px solid var(--accent)}
+.pg-key.pg-target i{background:var(--accent-soft);border:1.6px dashed var(--accent)}
+.pg-key.pg-goal i{background:var(--accent-soft);border:2.4px solid var(--accent)}
+.pg-key.pg-external i{background:var(--bg)}
+</style>
+<script>
+window.MathJax = {tex: {inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]]}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<nav class="crumbs wrap"><a href="../../index.html">← Back to the map</a><a href="../../problems/limits-and-complexity/full-classification-open.html">Related: full classification</a></nav>
+<header class="mast wrap">
+  <div class="eyebrow">Working notes · branch <code>ancilla</code> · started 17 December 2026</div>
+  <h1>Ancilla universality of quantum graphs</h1>
+  <p class="claim">Hypothesis: with enough ancilla vertices, every state of \(n\) qubits is produced by some quantum graph.</p>
+  <div class="meta-row"><span class="st"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg> H proved · H′ open</span>
+  <span class="hint">H is proved below for all \(n\) by an explicit construction. How many ancillas are needed (H′) is open.</span></div>
+  <nav class="toc" aria-label="On this page"><a href="#hypothesis">Hypothesis</a><a href="#proofmap">Proof map</a><a href="#setting">Setting</a><a href="#map">On the map</a><a href="#facts">Proved facts</a><a href="#construction">Proof of H</a><a href="#small">Small n</a><a href="#gap">The gap</a><a href="#next">Next steps</a><a href="#refs">References</a></nav>
+</header>
+<main class="wrap page">
+
+<section id="hypothesis"><h2>Hypothesis</h2>
+<div class="box hyp"><span class="lbl">Hypothesis H (existence)</span>
+<p>For every \(n \ge 1\) there is a number \(k\) such that every \(n\)-qubit state \(|\psi\rangle \in (\mathbb C^2)^{\otimes n}\) is realizable by a quantum graph with \(k\) ancilla vertices.</p></div>
+<div class="box hyp"><span class="lbl">Hypothesis H′ (how many ancillas)</span>
+<p>Let \(\kappa(n)\) be the least such \(k\). Determine the growth of \(\kappa(n)\). The facts below give \(\kappa(n) \ge (1-o(1))\,2^{(n+1)/2}\) (for example \(\kappa(7)\ge5\), \(\kappa(8)\ge10\)), and Corollary 8 gives \(\kappa(n) \le n\,2^{n-1}\). Our working guess is that the truth is closer to the lower end.</p></div>
+<p>Why it matters: without ancillas many states are provably out of reach (high-dimensional GHZ, AME states), and computer searches add ancillas whenever they get stuck. H says ancillas always fix this. H′ asks what it costs.</p>
+</section>
+
+<section id="proofmap"><h2>Proof map</h2>
+<p>How the pieces depend on each other. Read left to right: published inputs and the model, then lemmas, then results and open questions, then the two goals. Hover a box (or focus it with the keyboard) to trace everything it relies on and everything it feeds. Click a box to jump to it.</p>
+<!-- proof-graph:start (generated by proof_graph.py; edit NODES/EDGES there) -->
+<div class="pg-wrap"><svg class="pg" viewBox="0 0 1004 434" role="img" aria-labelledby="pg-title pg-desc">
+<title id="pg-title">Proof map</title>
+<desc id="pg-desc">Dependency graph of the definitions, lemmas, steps and results on this page, from published inputs on the left to the hypotheses H and H prime on the right.</desc>
+<defs><marker id="pg-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="pg-arrhead"/></marker></defs>
+<text class="pg-col" x="4" y="14">Inputs</text>
+<text class="pg-col" x="262" y="14">Lemmas</text>
+<text class="pg-col" x="528" y="14">Results and open questions</text>
+<text class="pg-col" x="818" y="14">Goals</text>
+<path class="pg-e pg-uses" data-s="def" data-t="l1" d="M194.0,154.0 C234.0,154.0 220.0,81.0 260.0,81.0" marker-end="url(#pg-arr)"><title>Definitions 1–2 → Lemma 1</title></path>
+<path class="pg-e pg-uses" data-s="def" data-t="l2" d="M194.0,161.0 C234.0,161.0 220.0,139.0 260.0,139.0" marker-end="url(#pg-arr)"><title>Definitions 1–2 → Lemma 2</title></path>
+<path class="pg-e pg-uses" data-s="def" data-t="l5" d="M194.0,168.0 C234.0,168.0 220.0,197.0 260.0,197.0" marker-end="url(#pg-arr)"><title>Definitions 1–2 → Lemma 5</title></path>
+<path class="pg-e pg-uses" data-s="def" data-t="l7" d="M194.0,175.0 C234.0,175.0 220.0,255.0 260.0,255.0" marker-end="url(#pg-arr)"><title>Definitions 1–2 → Lemma 7</title></path>
+<path class="pg-e pg-uses" data-s="def" data-t="gauge" d="M194.0,182.0 C234.0,182.0 220.0,313.0 260.0,313.0" marker-end="url(#pg-arr)"><title>Definitions 1–2 → Vertex-scaling gauge</title></path>
+<path class="pg-e pg-uses" data-s="l1" data-t="p3" d="M458.0,77.5 C498.0,77.5 486.0,45.0 526.0,45.0" marker-end="url(#pg-arr)"><title>Lemma 1 → Proposition 3</title></path>
+<path class="pg-e pg-uses" data-s="l2" data-t="p3" d="M458.0,135.5 C498.0,135.5 486.0,52.0 526.0,52.0" marker-end="url(#pg-arr)"><title>Lemma 2 → Proposition 3</title></path>
+<path class="pg-e pg-uses" data-s="dvc" data-t="p3" d="M194.0,226.0 C360.0,226.0 360.0,59.0 526.0,59.0" marker-end="url(#pg-arr)"><title>3-qubit SLOCC classes → Proposition 3</title></path>
+<path class="pg-e pg-uses" data-s="l2" data-t="n4" d="M458.0,142.5 C498.0,142.5 486.0,103.0 526.0,103.0" marker-end="url(#pg-arr)"><title>Lemma 2 → Is κ(4) = 0?</title></path>
+<path class="pg-e pg-uses" data-s="ver" data-t="n4" d="M194.0,284.0 C360.0,284.0 360.0,110.0 526.0,110.0" marker-end="url(#pg-arr)"><title>4-qubit SLOCC families → Is κ(4) = 0?</title></path>
+<path class="pg-e pg-alt" data-s="num" data-t="n4" d="M458.0,367.5 C498.0,367.5 486.0,117.0 526.0,117.0" marker-end="url(#pg-arr)"><title>Generic-dimension numerics → Is κ(4) = 0? (generic case)</title></path>
+<path class="pg-e pg-uses" data-s="l5" data-t="th6" d="M458.0,197.0 C498.0,197.0 486.0,168.0 526.0,168.0" marker-end="url(#pg-arr)"><title>Lemma 5 → Theorem 6</title></path>
+<path class="pg-e pg-uses" data-s="th6" data-t="c8" d="M528.0,182.0 C506.0,182.0 506.0,218.0 526.0,218.0" marker-end="url(#pg-arr)"><title>Theorem 6 → Corollary 8</title></path>
+<path class="pg-e pg-uses" data-s="l7" data-t="c8" d="M458.0,255.0 C498.0,255.0 486.0,229.5 526.0,229.5" marker-end="url(#pg-arr)"><title>Lemma 7 → Corollary 8 (odd n)</title></path>
+<path class="pg-e pg-uses" data-s="l1" data-t="c8" d="M458.0,84.5 C498.0,84.5 486.0,222.5 526.0,222.5" marker-end="url(#pg-arr)"><title>Lemma 1 → Corollary 8</title></path>
+<path class="pg-e pg-uses" data-s="gauge" data-t="p4" d="M458.0,309.5 C498.0,309.5 486.0,284.0 526.0,284.0" marker-end="url(#pg-arr)"><title>Vertex-scaling gauge → Proposition 4</title></path>
+<path class="pg-e pg-uses" data-s="gauge" data-t="conj" d="M458.0,316.5 C498.0,316.5 486.0,338.5 526.0,338.5" marker-end="url(#pg-arr)"><title>Vertex-scaling gauge → Gauge-only conjecture</title></path>
+<path class="pg-e pg-alt" data-s="num" data-t="conj" d="M458.0,374.5 C498.0,374.5 486.0,345.5 526.0,345.5" marker-end="url(#pg-arr)"><title>Generic-dimension numerics → Gauge-only conjecture (suggests)</title></path>
+<path class="pg-e pg-alt" data-s="th6" data-t="imp" d="M528.0,182.0 C506.0,182.0 506.0,392.0 526.0,392.0" marker-end="url(#pg-arr)"><title>Theorem 6 → Sharper upper bound (baseline)</title></path>
+<path class="pg-e pg-uses" data-s="c8" data-t="H" d="M734.0,222.5 C775.0,222.5 775.0,142.5 816.0,142.5" marker-end="url(#pg-arr)"><title>Corollary 8 → H: existence (all n)</title></path>
+<path class="pg-e pg-uses" data-s="p3" data-t="H" d="M734.0,52.0 C775.0,52.0 775.0,135.5 816.0,135.5" marker-end="url(#pg-arr)"><title>Proposition 3 → H: existence (exact for n ≤ 3)</title></path>
+<path class="pg-e pg-uses" data-s="c8" data-t="Hp" d="M734.0,229.5 C775.0,229.5 775.0,265.4 816.0,265.4" marker-end="url(#pg-arr)"><title>Corollary 8 → H′: growth of κ(n) (upper)</title></path>
+<path class="pg-e pg-uses" data-s="p4" data-t="Hp" d="M734.0,284.0 C775.0,284.0 775.0,272.4 816.0,272.4" marker-end="url(#pg-arr)"><title>Proposition 4 → H′: growth of κ(n) (lower)</title></path>
+<path class="pg-e pg-alt" data-s="conj" data-t="Hp" d="M734.0,342.0 C775.0,342.0 775.0,279.4 816.0,279.4" marker-end="url(#pg-arr)"><title>Gauge-only conjecture → H′: growth of κ(n) (generic)</title></path>
+<path class="pg-e pg-alt" data-s="n4" data-t="Hp" d="M734.0,110.0 C775.0,110.0 775.0,258.4 816.0,258.4" marker-end="url(#pg-arr)"><title>Is κ(4) = 0? → H′: growth of κ(n) (κ(4))</title></path>
+<path class="pg-e pg-alt" data-s="imp" data-t="Hp" d="M734.0,400.0 C775.0,400.0 775.0,286.4 816.0,286.4" marker-end="url(#pg-arr)"><title>Sharper upper bound → H′: growth of κ(n) (close the gap)</title></path>
+<a href="#def1" class="pg-n pg-definition" data-id="def"><title>Definitions 1–2: graph model, matching sum (1) (Definition)</title><rect x="4" y="146.0" width="190" height="44" rx="7"/><text x="14" y="164.0" class="pg-t">Definitions 1–2</text><text x="14" y="180.0" class="pg-s">graph model, matching sum (1)</text></a>
+<a href="#refs" class="pg-n pg-external" data-id="dvc"><title>3-qubit SLOCC classes: Dür, Vidal, Cirac 2000 (Published input)</title><rect x="4" y="204.0" width="190" height="44" rx="7"/><text x="14" y="222.0" class="pg-t">3-qubit SLOCC classes</text><text x="14" y="238.0" class="pg-s">Dür, Vidal, Cirac 2000</text></a>
+<a href="#refs" class="pg-n pg-external" data-id="ver"><title>4-qubit SLOCC families: Verstraete et al. 2002 (Published input)</title><rect x="4" y="262.0" width="190" height="44" rx="7"/><text x="14" y="280.0" class="pg-t">4-qubit SLOCC families</text><text x="14" y="296.0" class="pg-s">Verstraete et al. 2002</text></a>
+<a href="#lemma1" class="pg-n pg-proved" data-id="l1"><title>Lemma 1: parity, k → k+2 monotone (Proved)</title><rect x="262" y="59.0" width="196" height="44" rx="7"/><text x="272" y="77.0" class="pg-t">Lemma 1</text><text x="272" y="93.0" class="pg-s">parity, k → k+2 monotone</text></a>
+<a href="#lemma2" class="pg-n pg-proved" data-id="l2"><title>Lemma 2: local linear maps preserve R (Proved)</title><rect x="262" y="117.0" width="196" height="44" rx="7"/><text x="272" y="135.0" class="pg-t">Lemma 2</text><text x="272" y="151.0" class="pg-s">local linear maps preserve R</text></a>
+<a href="#lemma5" class="pg-n pg-proved" data-id="l5"><title>Lemma 5: selector block: split terms cancel (Proved)</title><rect x="262" y="175.0" width="196" height="44" rx="7"/><text x="272" y="193.0" class="pg-t">Lemma 5</text><text x="272" y="209.0" class="pg-s">selector block: split terms cancel</text></a>
+<a href="#lemma7" class="pg-n pg-proved" data-id="l7"><title>Lemma 7: project a system vertex → ancilla (Proved)</title><rect x="262" y="233.0" width="196" height="44" rx="7"/><text x="272" y="251.0" class="pg-t">Lemma 7</text><text x="272" y="267.0" class="pg-s">project a system vertex → ancilla</text></a>
+<a href="#prop4" class="pg-n pg-proved" data-id="gauge"><title>Vertex-scaling gauge: fibres have dim ≥ n+k−1 (Proved)</title><rect x="262" y="291.0" width="196" height="44" rx="7"/><text x="272" y="309.0" class="pg-t">Vertex-scaling gauge</text><text x="272" y="325.0" class="pg-s">fibres have dim ≥ n+k−1</text></a>
+<a href="#numtable" class="pg-n pg-evidence" data-id="num"><title>Generic-dimension numerics: all n+k ≤ 10 (Numerical evidence)</title><rect x="262" y="349.0" width="196" height="44" rx="7"/><text x="272" y="367.0" class="pg-t">Generic-dimension numerics</text><text x="272" y="383.0" class="pg-s">all n+k ≤ 10</text></a>
+<a href="#prop3" class="pg-n pg-proved" data-id="p3"><title>Proposition 3: κ(1)=1, κ(2)=0, κ(3)=1 (Proved)</title><rect x="528" y="30.0" width="206" height="44" rx="7"/><text x="538" y="48.0" class="pg-t">Proposition 3</text><text x="538" y="64.0" class="pg-s">κ(1)=1, κ(2)=0, κ(3)=1</text></a>
+<a href="#small" class="pg-n pg-open" data-id="n4"><title>Is κ(4) = 0?: every 4-qubit state, no ancilla (Open)</title><rect x="528" y="88.0" width="206" height="44" rx="7"/><text x="538" y="106.0" class="pg-t">Is κ(4) = 0?</text><text x="538" y="122.0" class="pg-s">every 4-qubit state, no ancilla</text></a>
+<a href="#theorem6" class="pg-n pg-proved" data-id="th6"><title>Theorem 6: ψ ∈ R(n, n·rank ψ), n even (Proved)</title><rect x="528" y="146.0" width="206" height="44" rx="7"/><text x="538" y="164.0" class="pg-t">Theorem 6</text><text x="538" y="180.0" class="pg-s">ψ ∈ R(n, n·rank ψ), n even</text></a>
+<a href="#cor8" class="pg-n pg-proved" data-id="c8"><title>Corollary 8: κ(n) ≤ n·2ⁿ⁻¹ (n even) (Proved)</title><rect x="528" y="204.0" width="206" height="44" rx="7"/><text x="538" y="222.0" class="pg-t">Corollary 8</text><text x="538" y="238.0" class="pg-s">κ(n) ≤ n·2ⁿ⁻¹ (n even)</text></a>
+<a href="#prop4" class="pg-n pg-proved" data-id="p4"><title>Proposition 4: κ(n) ≳ 2^((n+1)/2) (Proved)</title><rect x="528" y="262.0" width="206" height="44" rx="7"/><text x="538" y="280.0" class="pg-t">Proposition 4</text><text x="538" y="296.0" class="pg-s">κ(n) ≳ 2^((n+1)/2)</text></a>
+<a href="#numtable" class="pg-n pg-open" data-id="conj"><title>Gauge-only conjecture: generic dim = min(2ⁿ, p−n−k+1) (Open)</title><rect x="528" y="320.0" width="206" height="44" rx="7"/><text x="538" y="338.0" class="pg-t">Gauge-only conjecture</text><text x="538" y="354.0" class="pg-s">generic dim = min(2ⁿ, p−n−k+1)</text></a>
+<a href="#gap" class="pg-n pg-open" data-id="imp"><title>Sharper upper bound: share helpers, use system edges (Open)</title><rect x="528" y="378.0" width="206" height="44" rx="7"/><text x="538" y="396.0" class="pg-t">Sharper upper bound</text><text x="538" y="412.0" class="pg-s">share helpers, use system edges</text></a>
+<a href="#hypothesis" class="pg-n pg-proved" data-id="H"><title>H: existence: proved for all n (Cor. 8) (Proved)</title><rect x="818" y="117.0" width="178" height="44" rx="7"/><text x="828" y="135.0" class="pg-t">H: existence</text><text x="828" y="151.0" class="pg-s">proved for all n (Cor. 8)</text></a>
+<a href="#hypothesis" class="pg-n pg-goal" data-id="Hp"><title>H′: growth of κ(n): 2^((n+1)/2) ≲ κ(n) ≤ n·2ⁿ⁻¹ (Goal)</title><rect x="818" y="250.4" width="178" height="44" rx="7"/><text x="828" y="268.4" class="pg-t">H′: growth of κ(n)</text><text x="828" y="284.4" class="pg-s">2^((n+1)/2) ≲ κ(n) ≤ n·2ⁿ⁻¹</text></a>
+</svg></div>
+<div class="pg-legend"><span class="pg-key pg-definition"><i></i>Definition</span><span class="pg-key pg-proved"><i></i>Proved</span><span class="pg-key pg-evidence"><i></i>Numerical evidence</span><span class="pg-key pg-open"><i></i>Open</span><span class="pg-key pg-goal"><i></i>Goal</span><span class="pg-key pg-external"><i></i>Published input</span><span class="pg-key"><svg width="26" height="8"><path d="M1,4H25" class="pg-e pg-uses"/></svg>used in proof</span><span class="pg-key"><svg width="26" height="8"><path d="M1,4H25" class="pg-e pg-alt"/></svg>suggests or would sharpen</span></div>
+<!-- proof-graph:end -->
+<div class="box"><span class="lbl">At a glance</span>
+<p><b>Proved:</b> H, for every \(n\). Theorem 6 builds any state of tensor rank \(r\) with \(nr\) ancillas, using one block of \(n\) ancillas per product term, tuned so that split matchings cancel. Corollary 8 turns this into \(\kappa(n) \le n\,2^{n-1}\).</p>
+<p><b>Bounds on \(\kappa(n)\):</b> between about \(2^{n/2}\) (Proposition 4, by counting) and \(n\,2^{n-1}\). Exact values: \(\kappa(1)=1\), \(\kappa(2)=0\), \(\kappa(3)=1\).</p>
+<p><b>Open:</b> closing the gap (H′), whether \(\kappa(4) = 0\), and whether the vertex-scaling gauge is the only redundancy.</p></div>
+</section>
+
+<section id="setting"><h2>Setting</h2>
+<p>We fix the mathematical model, so that H is a statement about graphs and does not depend on how an experiment is built.</p>
+<div id="def1" class="box"><span class="lbl">Definition 1 (quantum graph with ancillas)</span>
+<p>A vertex set \(V = S \sqcup A\) with \(|S| = n\) system vertices and \(|A| = k\) ancilla vertices, \(n+k\) even. Each system vertex carries two colours \(\{0,1\}\). Each ancilla vertex is detected in one fixed colour, which we call \(0\). Every pair of vertices \(\{u,v\}\) may carry edges, one for each colour pair, with complex weights (bichromatic multi-edges are allowed). We collect the edges between \(u\) and \(v\) into an edge tensor:</p>
+<p>\(\tau_{uv} \in \mathbb C^2 \otimes \mathbb C^2\) if \(u,v \in S\); \(\tau_{uv} \in \mathbb C^2\) (on the system end) if \(u \in S, v \in A\); \(\tau_{uv} \in \mathbb C\) if \(u,v \in A\).</p></div>
+<!-- fig:def1:start -->
+<figure class="fig"><svg viewBox="0 0 580 264" role="img" aria-label="Example quantum graph with two system vertices and two ancillas" style="max-width:580px"><path d="M160.0,62.0 Q225.0,36.5 290.0,36.5" class="fe c0 "/><path d="M290.0,36.5 Q355.0,36.5 420.0,62.0" class="fe c0 "/><path d="M160.0,62.0 Q225.0,53.5 290.0,53.5" class="fe c0 "/><path d="M290.0,53.5 Q355.0,53.5 420.0,62.0" class="fe c1 "/><path d="M160.0,62.0 Q225.0,70.5 290.0,70.5" class="fe c1 "/><path d="M290.0,70.5 Q355.0,70.5 420.0,62.0" class="fe c0 "/><path d="M160.0,62.0 Q225.0,87.5 290.0,87.5" class="fe c1 "/><path d="M290.0,87.5 Q355.0,87.5 420.0,62.0" class="fe c1 "/><path d="M160.0,62.0 Q169.0,102.0 169.0,142.0" class="fe c0 "/><path d="M169.0,142.0 Q169.0,182.0 160.0,222.0" class="fe c0 "/><path d="M160.0,62.0 Q151.0,102.0 151.0,142.0" class="fe c1 "/><path d="M151.0,142.0 Q151.0,182.0 160.0,222.0" class="fe c0 "/><path d="M420.0,62.0 Q411.0,102.0 411.0,142.0" class="fe c0 "/><path d="M411.0,142.0 Q411.0,182.0 420.0,222.0" class="fe c0 "/><path d="M420.0,62.0 Q429.0,102.0 429.0,142.0" class="fe c1 "/><path d="M429.0,142.0 Q429.0,182.0 420.0,222.0" class="fe c0 "/><path d="M160.0,62.0 Q225.0,102.0 290.0,142.0" class="fe c1 "/><path d="M290.0,142.0 Q355.0,182.0 420.0,222.0" class="fe c0 "/><path d="M420.0,62.0 Q355.0,102.0 290.0,142.0" class="fe c0 "/><path d="M290.0,142.0 Q225.0,182.0 160.0,222.0" class="fe c0 "/><path d="M160.0,222.0 Q225.0,222.0 290.0,222.0" class="fe c0 "/><path d="M290.0,222.0 Q355.0,222.0 420.0,222.0" class="fe c0 "/><circle cx="160" cy="62" r="14" class="fv-sys "/><text x="160" y="66.5" class="fv-lab">1</text><circle cx="420" cy="62" r="14" class="fv-sys "/><text x="420" y="66.5" class="fv-lab">2</text><rect x="148" y="210" width="24" height="24" rx="4" class="fv-anc "/><text x="160" y="226.5" class="fv-lab">a</text><rect x="408" y="210" width="24" height="24" rx="4" class="fv-anc "/><text x="420" y="226.5" class="fv-lab">b</text><text x="290" y="18" class="ft-note" text-anchor="middle">τ<tspan dy="4" font-size="9">12</tspan><tspan dy="-4"> ∈ ℂ²⊗ℂ²: one edge per colour pair</tspan></text><text x="138" y="140" class="ft-note" text-anchor="end">τ<tspan dy="4" font-size="9">1a</tspan><tspan dy="-4"> ∈ ℂ²</tspan></text><text x="138" y="156" class="ft-note" text-anchor="end">two edges</text><text x="442" y="140" class="ft-note" text-anchor="start">τ<tspan dy="4" font-size="9">2b</tspan><tspan dy="-4"> ∈ ℂ²</tspan></text><text x="442" y="156" class="ft-note" text-anchor="start">two edges</text><text x="290" y="254" class="ft-note" text-anchor="middle">τ<tspan dy="4" font-size="9">ab</tspan><tspan dy="-4"> ∈ ℂ: one weight</tspan></text></svg><div class="fig-legend"><span><svg width="18" height="18"><circle cx="9" cy="9" r="7" class="fv-sys"/></svg>system vertex (colours 0, 1)</span><span><svg width="18" height="18"><rect x="2" y="2" width="14" height="14" rx="3" class="fv-anc"/></svg>ancilla (detected in colour 0)</span><span><svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" class="fe c0"/></svg>colour 0 at that end</span><span><svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" class="fe c1"/></svg>colour 1 at that end</span></div><figcaption>Definition 1 for \(n = 2\), \(k = 2\). An edge is drawn in two halves, each in the colour it carries at the vertex it touches, so an edge with two different halves is bichromatic. Between two system vertices there can be one edge per colour pair; these four weights form \(\tau_{12}\). An ancilla end is always colour 0, so a system–ancilla pair has at most two edges and an ancilla–ancilla pair at most one.</figcaption></figure>
+<!-- fig:def1:end -->
+<div class="box"><span class="lbl">Definition 2 (state of a graph)</span>
+<p>The (unnormalised) state of \(G\) on the system vertices is the sum over perfect matchings of the full vertex set,</p>
+\[ \psi_G \;=\; \sum_{M \in \mathrm{PM}(V)} \;\bigotimes_{\{u,v\} \in M} \tau_{uv} \;\in\; (\mathbb C^2)^{\otimes S}. \tag{1}\]
+<p>A state \(|\psi\rangle\) is <em>realizable with \(k\) ancillas</em> if \(\psi_G = c\,|\psi\rangle\) for some graph \(G\) with \(k\) ancillas and some \(c \neq 0\). We write \(R_{n,k}\) for the set of realizable states, as a cone in \(\mathbb C^{2^n}\).</p></div>
+<!-- fig:def2:start -->
+<figure class="fig"><div class="fig-row"><div class="fig-cell"><svg viewBox="0 0 160 150" role="img" aria-label="matching" style="max-width:160px"><line x1="32" y1="30" x2="128" y2="30" class="fm-on"/><line x1="32" y1="30" x2="32" y2="120" class="fm-on"/><line x1="32" y1="30" x2="128" y2="120" class="fm-on"/><line x1="128" y1="30" x2="32" y2="120" class="fm-on"/><line x1="128" y1="30" x2="128" y2="120" class="fm-on"/><line x1="32" y1="120" x2="128" y2="120" class="fm-on"/><circle cx="32" cy="30" r="14" class="fv-sys "/><text x="32" y="34.5" class="fv-lab">1</text><circle cx="128" cy="30" r="14" class="fv-sys "/><text x="128" y="34.5" class="fv-lab">2</text><circle cx="32" cy="120" r="14" class="fv-sys "/><text x="32" y="124.5" class="fv-lab">3</text><rect x="116" y="108" width="24" height="24" rx="4" class="fv-anc "/><text x="128" y="124.5" class="fv-lab">a</text></svg><div class="fig-cap">\(G\)</div></div><div class="fig-op">\(\leadsto\)</div><div class="fig-cell"><svg viewBox="0 0 160 150" role="img" aria-label="matching" style="max-width:160px"><line x1="32" y1="30" x2="128" y2="30" class="fm-on"/><line x1="32" y1="30" x2="32" y2="120" class="fm-off"/><line x1="32" y1="30" x2="128" y2="120" class="fm-off"/><line x1="128" y1="30" x2="32" y2="120" class="fm-off"/><line x1="128" y1="30" x2="128" y2="120" class="fm-off"/><line x1="32" y1="120" x2="128" y2="120" class="fm-on"/><circle cx="32" cy="30" r="14" class="fv-sys "/><text x="32" y="34.5" class="fv-lab">1</text><circle cx="128" cy="30" r="14" class="fv-sys "/><text x="128" y="34.5" class="fv-lab">2</text><circle cx="32" cy="120" r="14" class="fv-sys "/><text x="32" y="124.5" class="fv-lab">3</text><rect x="116" y="108" width="24" height="24" rx="4" class="fv-anc "/><text x="128" y="124.5" class="fv-lab">a</text></svg><div class="fig-cap">\(\tau_{12}\otimes\tau_{3a}\)</div></div><div class="fig-op">+</div><div class="fig-cell"><svg viewBox="0 0 160 150" role="img" aria-label="matching" style="max-width:160px"><line x1="32" y1="30" x2="128" y2="30" class="fm-off"/><line x1="32" y1="30" x2="32" y2="120" class="fm-on"/><line x1="32" y1="30" x2="128" y2="120" class="fm-off"/><line x1="128" y1="30" x2="32" y2="120" class="fm-off"/><line x1="128" y1="30" x2="128" y2="120" class="fm-on"/><line x1="32" y1="120" x2="128" y2="120" class="fm-off"/><circle cx="32" cy="30" r="14" class="fv-sys "/><text x="32" y="34.5" class="fv-lab">1</text><circle cx="128" cy="30" r="14" class="fv-sys "/><text x="128" y="34.5" class="fv-lab">2</text><circle cx="32" cy="120" r="14" class="fv-sys "/><text x="32" y="124.5" class="fv-lab">3</text><rect x="116" y="108" width="24" height="24" rx="4" class="fv-anc "/><text x="128" y="124.5" class="fv-lab">a</text></svg><div class="fig-cap">\(\tau_{13}\otimes\tau_{2a}\)</div></div><div class="fig-op">+</div><div class="fig-cell"><svg viewBox="0 0 160 150" role="img" aria-label="matching" style="max-width:160px"><line x1="32" y1="30" x2="128" y2="30" class="fm-off"/><line x1="32" y1="30" x2="32" y2="120" class="fm-off"/><line x1="32" y1="30" x2="128" y2="120" class="fm-on"/><line x1="128" y1="30" x2="32" y2="120" class="fm-on"/><line x1="128" y1="30" x2="128" y2="120" class="fm-off"/><line x1="32" y1="120" x2="128" y2="120" class="fm-off"/><circle cx="32" cy="30" r="14" class="fv-sys "/><text x="32" y="34.5" class="fv-lab">1</text><circle cx="128" cy="30" r="14" class="fv-sys "/><text x="128" y="34.5" class="fv-lab">2</text><circle cx="32" cy="120" r="14" class="fv-sys "/><text x="32" y="124.5" class="fv-lab">3</text><rect x="116" y="108" width="24" height="24" rx="4" class="fv-anc "/><text x="128" y="124.5" class="fv-lab">a</text></svg><div class="fig-cap">\(\tau_{23}\otimes\tau_{1a}\)</div></div></div><figcaption>Definition 2 for \(n = 3\), \(k = 1\). The four vertices \(\{1,2,3,a\}\) have three perfect matchings (bold). Each contributes the tensor product of its edge tensors, and \(\psi_G\) is their sum. This is the formula used in Proposition 3. Contracting the ancilla leg against colour 0 is already built into \(\tau_{3a}, \tau_{2a}, \tau_{1a} \in \mathbb C^2\).</figcaption></figure>
+<!-- fig:def2:end -->
+<p>Physically, \(\psi_G\) is the state left on the system detectors after postselecting on exactly one photon per detector and on each ancilla detector clicking in its fixed mode, at the lowest order of pair emission. In the language of the map: complex weights, bichromatic edges and ancillas as in PyTheus, with postselection rather than heralding. Expansion (1) is the matching expansion of the existing framework, with the ancilla legs contracted against their fixed colour.</p>
+<p>Two variants we keep in mind but do not assume: monochromatic edges only (as in the Krenn–Gu conjecture), and qudits with \(d\) colours.</p>
+</section>
+
+<section id="map"><h2>Where it sits on the map</h2>
+<ul class="rel">
+<li><a href="../../problems/limits-and-complexity/full-classification-open.html"><span>Full producibility classification</span><small>open</small></a></li>
+<li><a href="../../problems/limits-and-complexity/ghz44-needs-ancilla.html"><span>GHZ(4,4) needs ancillas</span><small>no-go without ancillas</small></a></li>
+<li><a href="../../problems/target-states/halo-ghz-arbitrary-dimension.html"><span>GHZ of any dimension with ancillas (Halo)</span><small>claimed; compare Theorem 6</small></a></li>
+<li><a href="../../problems/limits-and-complexity/qeg3-ame-not-producible.html"><span>AME states not producible without ancillas</span><small>established</small></a></li>
+<li><a href="../../problems/limits-and-complexity/krenn-gu-conjecture.html"><span>Krenn–Gu conjecture</span><small>the ancilla-free GHZ limit</small></a></li>
+<li><a href="../../problems/representations/complex-weight-graphs.html"><span>Complex weights describe all pair-source linear optics</span><small>needed for n ≥ 6 in Theorem 6</small></a></li>
+<li><a href="../../problems/target-states/pytheus-state-catalogue.html"><span>PyTheus state catalogue (all nine 4-qubit families)</span><small>evidence for small n</small></a></li>
+<li><a href="../../problems/target-states/theseus-heralded-states.html"><span>Heralded states, incl. graph-search heralded circuits</span><small>same cancellation mechanism</small></a></li>
+</ul>
+<p>Everything on the map that goes beyond the no-go results uses ancillas in an ad hoc way. Nothing on the map states H, and no general bound on ancilla counts is recorded.</p>
+</section>
+
+<section id="facts"><h2>Proved facts</h2>
+
+<div id="lemma1" class="box thm"><span class="lbl">Lemma 1 (parity, monotonicity) <span class="tag ok">proved</span></span>
+<p>\(R_{n,k}\) is empty unless \(n+k\) is even, and \(R_{n,k} \subseteq R_{n,k+2}\).</p></div>
+<div class="proof">A perfect matching needs an even vertex count. For monotonicity, add two ancillas \(a,b\) joined only to each other by an edge of weight 1. Every perfect matching must contain \(\{a,b\}\), so the state is unchanged. ∎</div>
+
+<div id="lemma2" class="box thm"><span class="lbl">Lemma 2 (local linear maps) <span class="tag ok">proved</span></span>
+<p>For any linear maps \(A_1,\dots,A_n\) on \(\mathbb C^2\), \((A_1\otimes\cdots\otimes A_n)\,R_{n,k} \subseteq R_{n,k} \cup \{0\}\). In particular \(R_{n,k}\) is a union of SLOCC orbits.</p></div>
+<div class="proof">In (1), each system vertex \(v\) lies in exactly one edge of each matching, so \(A_v\) acts on exactly one leg of each term. Replace every edge tensor by \(\tau'_{uv} = (A_u \otimes A_v)\tau_{uv}\) (or \(A_u \tau_{uv}\) for an ancilla edge). The new graph has the same ancillas and state \((\otimes_v A_v)\psi_G\). ∎</div>
+<p>Lemma 2 needs bichromatic multi-edges: a local map mixes colours, so monochromatic graphs are not closed under it. It also links H to the orbit questions in <code>questions.md</code> (see Small n).</p>
+
+<div id="prop3" class="box thm"><span class="lbl">Proposition 3 (small n) <span class="tag ok">proved</span></span>
+<p>\(\kappa(1) = 1\), \(\kappa(2) = 0\) and \(\kappa(3) = 1\). In words: one qubit needs one ancilla, every two-qubit state needs none, and every three-qubit state needs exactly one.</p></div>
+<div class="proof">\(n=1\): one edge to one ancilla gives any vector \(\tau\in\mathbb C^2\); an ancilla is needed by parity. \(n=2\): one bichromatic multi-edge gives any \(\tau_{12}\in\mathbb C^2\otimes\mathbb C^2\). \(n=3\): parity forces \(k\ge1\). With one ancilla \(a\), the three perfect matchings of \(\{1,2,3,a\}\) use disjoint edges, so (1) reads
+\[\psi = \tau_{12}\otimes\tau_{3a} + \tau_{13}\otimes\tau_{2a} + \tau_{23}\otimes\tau_{1a}\]
+with all six tensors free. A product or biseparable state is a single such term. A GHZ-class state has tensor rank 2, \(a\otimes b\otimes c + a'\otimes b'\otimes c'\), which is \((a\otimes b)\otimes c\) plus \((a'\otimes c')\otimes b'\). The W state \(|001\rangle+|010\rangle+|100\rangle\) is \(|00\rangle_{12}|1\rangle_3 + |00\rangle_{13}|1\rangle_2 + |00\rangle_{23}|1\rangle_1\). Every W-class state is in the SLOCC orbit of W, so Lemma 2 finishes it. These classes cover all three-qubit states (Dür, Vidal, Cirac). The constructions for W and GHZ are also checked numerically in <code>realizability_rank.py</code>. ∎</div>
+
+<div id="prop4" class="box thm"><span class="lbl">Proposition 4 (counting lower bound) <span class="tag ok">proved</span></span>
+<p>Let \(p(n,k) = 4\binom{n}{2} + 2nk + \binom{k}{2}\). If \(n+k \ge 3\) and \(R_{n,k}\) contains every \(n\)-qubit state, then
+\[ p(n,k) - (n+k) + 1 \;\ge\; 2^n, \]
+so \(\kappa(n) \ge (1-o(1))\,2^{(n+1)/2}\). For small \(n\) this gives \(\kappa(6)\ge 2\), \(\kappa(7)\ge 5\), \(\kappa(8)\ge 10\), \(\kappa(9)\ge 17\), \(\kappa(10)\ge 28\).</p></div>
+<div class="proof">Weights on the same colour pair of the same vertex pair add, so a graph has at most \(p(n,k)\) parameters: \(4\binom n2\) system–system, \(2nk\) system–ancilla (the ancilla colour is fixed) and \(\binom k2\) ancilla–ancilla. By (1), \(\psi_G\) is a polynomial map \(\Phi\) from \(\mathbb C^{p(n,k)}\) to \(\mathbb C^{2^n}\). It has a gauge symmetry: scaling every edge at vertex \(v\) by \(\lambda_v\) multiplies each matching term by \(\prod_v \lambda_v\), because each matching uses exactly one edge at each vertex. So \(\Phi\) is constant on orbits of the torus \(\{\lambda \in (\mathbb C^*)^{V} : \prod_v\lambda_v = 1\}\). At a point where all vertex pairs carry a nonzero weight, the stabiliser is finite when \(|V|\ge 3\), since \(\lambda_u\lambda_v = 1\) on every triangle forces \(\lambda_v = \pm1\). So generic fibres have dimension at least \(|V| - 1 = n+k-1\), and the image has dimension at most \(p(n,k) - (n+k) + 1\). It can only fill \(\mathbb C^{2^n}\) if this is at least \(2^n\). ∎</div>
+
+<h3>Numerical check: generic dimension</h3>
+<p>The rank of the Jacobian of (1) at random weights equals, with probability 1, the dimension of the closure of \(R_{n,k}\). Full dimension \(2^n\) means almost every state is realizable. It does not yet mean every state is, which is the harder part (compare W in Proposition 3).</p>
+<div id="numtable">
+<table class="num">
+<thead><tr><th>n</th><th>k</th><th>params p</th><th>bound p−n−k+1</th><th>generic dim</th><th>2<sup>n</sup></th><th>almost all states?</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>1</td><td>18</td><td>15</td><td>8</td><td>8</td><td>yes</td></tr>
+<tr><td>4</td><td>0</td><td>24</td><td>21</td><td>16</td><td>16</td><td>yes</td></tr>
+<tr><td>5</td><td>1</td><td>50</td><td>45</td><td>32</td><td>32</td><td>yes</td></tr>
+<tr><td>6</td><td>0</td><td>60</td><td>55</td><td>55</td><td>64</td><td>no</td></tr>
+<tr><td>6</td><td>2</td><td>85</td><td>78</td><td>64</td><td>64</td><td>yes</td></tr>
+<tr><td>7</td><td>1</td><td>98</td><td>91</td><td>91</td><td>128</td><td>no</td></tr>
+<tr><td>7</td><td>3</td><td>129</td><td>120</td><td>120</td><td>128</td><td>no</td></tr>
+<tr><td>8</td><td>0</td><td>112</td><td>105</td><td>105</td><td>256</td><td>no</td></tr>
+<tr><td>8</td><td>2</td><td>145</td><td>136</td><td>136</td><td>256</td><td>no</td></tr>
+</tbody></table>
+<p>Computed for all \(n+k \le 10\) (full output from the script); each value was confirmed with three random seeds where it falls short of \(2^n\). Two observations:</p>
+<ul>
+<li><b>The vertex-scaling gauge is the only redundancy seen.</b> In every case computed, the generic dimension equals \(\min(2^n,\,p - n - k + 1)\). If this holds in general, the least \(k\) with full generic dimension is exactly the bound of Proposition 4: \(k = 0, 1, 2, 5, 10\) for \(n = 4, \dots, 8\). The cases \(n=7, k=5\) and \(n=8, k=10\) are predicted, not computed.</li>
+<li><b>Generic is not the same as every.</b> For example, almost every 4-qubit state is a sum of three pair-products (\(k=0\)), but special orbits such as \(W_4\) still need checking, as W did in Proposition 3.</li>
+</ul>
+</div>
+<p>Code: <a href="realizability_rank.py"><code>notes/ancilla/realizability_rank.py</code></a>.</p>
+</section>
+
+<section id="construction"><h2>Proof of H: the selector construction</h2>
+<p>The idea is direct. Every state is a sum of product states, \(|\psi\rangle = \sum_{j=1}^{r} a^{(j)}_1 \otimes \cdots \otimes a^{(j)}_n\). A single product term is easy: join each system vertex \(v\) to an ancilla by an edge carrying \(a^{(j)}_v\). Adding the terms is the problem, because a perfect matching can take some system vertices from term \(j\) and others from term \(j'\). We give each term its own block of ancillas, and we choose the weights inside each block so that these split matchings cancel exactly.</p>
+
+<div id="def3" class="box"><span class="lbl">Construction (the selector graph \(G_\psi\))</span>
+<p>Let \(n = 2m\) be even and fix a decomposition \(\psi = \sum_{j=1}^{r} a^{(j)}_1 \otimes \cdots \otimes a^{(j)}_n\) with \(a^{(j)}_v \in \mathbb C^2\). Let \(\omega = e^{2\pi i/m}\).</p>
+<ul>
+<li>For each term \(j\), a block of \(n\) ancillas \(h_{j,1},\dots,h_{j,n}\), joined in pairs by \(m\) edges: \(h_{j,2t+1}\,h_{j,2t+2}\) has weight \(-\omega^{t}\) for \(t = 0,\dots,m-1\).</li>
+<li>From every system vertex \(v\) to every ancilla of block \(j\), an edge with tensor \(a^{(j)}_v\) (weight \(a^{(j)}_v[c]\) for colour \(c\) at \(v\)).</li>
+<li>Nothing else: no system–system edges and no edges between blocks.</li>
+</ul>
+<p>So \(G_\psi\) has \(k = nr\) ancillas.</p></div>
+<!-- fig:selector:start -->
+<figure class="fig"><svg viewBox="0 0 690 304" role="img" aria-label="Selector graph for four qubits and two product terms" style="max-width:690px"><rect x="26" y="204" width="263" height="70" rx="10" class="fblock"/><text x="157.5" y="296" class="ft-note" text-anchor="middle">B₁: term j = 1</text><rect x="401" y="204" width="263" height="70" rx="10" class="fblock"/><text x="532.5" y="296" class="ft-note" text-anchor="middle">B₂: term j = 2</text><line x1="210" y1="64" x2="60" y2="224" class="fsel fsel0 fsel-hl"/><line x1="210" y1="64" x2="125" y2="224" class="fsel fsel0 fsel-hl"/><line x1="210" y1="64" x2="190" y2="224" class="fsel fsel0 fsel-hl"/><line x1="210" y1="64" x2="255" y2="224" class="fsel fsel0 fsel-hl"/><line x1="300" y1="64" x2="60" y2="224" class="fsel fsel0"/><line x1="300" y1="64" x2="125" y2="224" class="fsel fsel0"/><line x1="300" y1="64" x2="190" y2="224" class="fsel fsel0"/><line x1="300" y1="64" x2="255" y2="224" class="fsel fsel0"/><line x1="390" y1="64" x2="60" y2="224" class="fsel fsel0"/><line x1="390" y1="64" x2="125" y2="224" class="fsel fsel0"/><line x1="390" y1="64" x2="190" y2="224" class="fsel fsel0"/><line x1="390" y1="64" x2="255" y2="224" class="fsel fsel0"/><line x1="480" y1="64" x2="60" y2="224" class="fsel fsel0"/><line x1="480" y1="64" x2="125" y2="224" class="fsel fsel0"/><line x1="480" y1="64" x2="190" y2="224" class="fsel fsel0"/><line x1="480" y1="64" x2="255" y2="224" class="fsel fsel0"/><line x1="210" y1="64" x2="435" y2="224" class="fsel fsel1"/><line x1="210" y1="64" x2="500" y2="224" class="fsel fsel1"/><line x1="210" y1="64" x2="565" y2="224" class="fsel fsel1"/><line x1="210" y1="64" x2="630" y2="224" class="fsel fsel1"/><line x1="300" y1="64" x2="435" y2="224" class="fsel fsel1"/><line x1="300" y1="64" x2="500" y2="224" class="fsel fsel1"/><line x1="300" y1="64" x2="565" y2="224" class="fsel fsel1"/><line x1="300" y1="64" x2="630" y2="224" class="fsel fsel1"/><line x1="390" y1="64" x2="435" y2="224" class="fsel fsel1"/><line x1="390" y1="64" x2="500" y2="224" class="fsel fsel1"/><line x1="390" y1="64" x2="565" y2="224" class="fsel fsel1"/><line x1="390" y1="64" x2="630" y2="224" class="fsel fsel1"/><line x1="480" y1="64" x2="435" y2="224" class="fsel fsel1"/><line x1="480" y1="64" x2="500" y2="224" class="fsel fsel1"/><line x1="480" y1="64" x2="565" y2="224" class="fsel fsel1"/><line x1="480" y1="64" x2="630" y2="224" class="fsel fsel1"/><line x1="60" y1="236" x2="125" y2="236" class="fpair"/><text x="92.5" y="266" class="ft-w" text-anchor="middle">−1</text><line x1="190" y1="236" x2="255" y2="236" class="fpair"/><text x="222.5" y="266" class="ft-w" text-anchor="middle">+1</text><line x1="435" y1="236" x2="500" y2="236" class="fpair"/><text x="467.5" y="266" class="ft-w" text-anchor="middle">−1</text><line x1="565" y1="236" x2="630" y2="236" class="fpair"/><text x="597.5" y="266" class="ft-w" text-anchor="middle">+1</text><circle cx="210" cy="50" r="14" class="fv-sys "/><text x="210" y="54.5" class="fv-lab">1</text><circle cx="300" cy="50" r="14" class="fv-sys "/><text x="300" y="54.5" class="fv-lab">2</text><circle cx="390" cy="50" r="14" class="fv-sys "/><text x="390" y="54.5" class="fv-lab">3</text><circle cx="480" cy="50" r="14" class="fv-sys "/><text x="480" y="54.5" class="fv-lab">4</text><rect x="48" y="224" width="24" height="24" rx="4" class="fv-anc "/><text x="60" y="240.5" class="fv-lab"></text><rect x="113" y="224" width="24" height="24" rx="4" class="fv-anc "/><text x="125" y="240.5" class="fv-lab"></text><rect x="178" y="224" width="24" height="24" rx="4" class="fv-anc "/><text x="190" y="240.5" class="fv-lab"></text><rect x="243" y="224" width="24" height="24" rx="4" class="fv-anc "/><text x="255" y="240.5" class="fv-lab"></text><rect x="423" y="224" width="24" height="24" rx="4" class="fv-anc "/><text x="435" y="240.5" class="fv-lab"></text><rect x="488" y="224" width="24" height="24" rx="4" class="fv-anc "/><text x="500" y="240.5" class="fv-lab"></text><rect x="553" y="224" width="24" height="24" rx="4" class="fv-anc "/><text x="565" y="240.5" class="fv-lab"></text><rect x="618" y="224" width="24" height="24" rx="4" class="fv-anc "/><text x="630" y="240.5" class="fv-lab"></text><text x="150" y="118" class="ft-note ft-hl" text-anchor="end">edges carrying a<tspan dy="-6" font-size="9">(1)</tspan><tspan dy="10" font-size="9">1</tspan></text></svg><figcaption>The selector graph for \(n = 4\) and \(r = 2\) terms, \(\psi = a^{(1)}_1\otimes\cdots\otimes a^{(1)}_4 + a^{(2)}_1\otimes\cdots\otimes a^{(2)}_4\). Each term has a block of \(n = 4\) ancillas joined in \(m = 2\) pairs. Here \(\omega = -1\), so the pair weights are \(-\omega^0 = -1\) and \(-\omega^1 = +1\); for \(n \ge 6\) they are complex. Each grey line stands for the edges (colour 0 and 1 at \(v\)) carrying \(a^{(j)}_v\); the lines from vertex 1 into block \(B_1\) are highlighted. There are no system–system edges and no edges between blocks, so \(k = nr = 8\).</figcaption></figure>
+<!-- fig:selector:end -->
+
+<p>Write \(\mu_i(B)\) for the weighted number of matchings with \(i\) edges inside block \(B\) (the sum, over sets of \(i\) disjoint block edges, of the product of their weights). Because the block's own edges are disjoint, its matching polynomial is a product, and the roots of unity collapse it:</p>
+\[ \sum_{i} \mu_i(B)\, x^i \;=\; \prod_{t=0}^{m-1} \bigl(1 - \omega^{t} x\bigr) \;=\; 1 - x^{m}. \tag{2}\]
+<p>So \(\mu_0 = 1\), \(\mu_m = -1\), and every intermediate \(\mu_i\) is zero.</p>
+<!-- fig:mu:start -->
+<figure class="fig fig-mu"><div class="fig-row"><div class="fig-cell"><svg viewBox="0 0 144 100" role="img" aria-label="block matching" style="max-width:144px"><line x1="18" y1="66" x2="52" y2="66" class="fpair-off"/><text x="35.0" y="94" class="ft-w" text-anchor="middle">−1</text><line x1="92" y1="66" x2="126" y2="66" class="fpair-off"/><text x="109.0" y="94" class="ft-w" text-anchor="middle">+1</text><line x1="18" y1="54" x2="18" y2="18" class="fstub"/><circle cx="18" cy="14" r="4" class="fstub-dot"/><rect x="6" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="18" y="70.5" class="fv-lab"></text><line x1="52" y1="54" x2="52" y2="18" class="fstub"/><circle cx="52" cy="14" r="4" class="fstub-dot"/><rect x="40" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="52" y="70.5" class="fv-lab"></text><line x1="92" y1="54" x2="92" y2="18" class="fstub"/><circle cx="92" cy="14" r="4" class="fstub-dot"/><rect x="80" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="92" y="70.5" class="fv-lab"></text><line x1="126" y1="54" x2="126" y2="18" class="fstub"/><circle cx="126" cy="14" r="4" class="fstub-dot"/><rect x="114" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="126" y="70.5" class="fv-lab"></text></svg><div class="fig-cap">\(s=4\): \(\mu_0 = 1\)</div></div><div class="fig-cell"><svg viewBox="0 0 144 100" role="img" aria-label="block matching" style="max-width:144px"><line x1="18" y1="66" x2="52" y2="66" class="fpair-on"/><text x="35.0" y="94" class="ft-w" text-anchor="middle">−1</text><line x1="92" y1="66" x2="126" y2="66" class="fpair-off"/><text x="109.0" y="94" class="ft-w" text-anchor="middle">+1</text><rect x="6" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="18" y="70.5" class="fv-lab"></text><rect x="40" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="52" y="70.5" class="fv-lab"></text><line x1="92" y1="54" x2="92" y2="18" class="fstub"/><circle cx="92" cy="14" r="4" class="fstub-dot"/><rect x="80" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="92" y="70.5" class="fv-lab"></text><line x1="126" y1="54" x2="126" y2="18" class="fstub"/><circle cx="126" cy="14" r="4" class="fstub-dot"/><rect x="114" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="126" y="70.5" class="fv-lab"></text></svg><div class="fig-cap">\(s=2\): \(-1\)</div></div><div class="fig-cell"><svg viewBox="0 0 144 100" role="img" aria-label="block matching" style="max-width:144px"><line x1="18" y1="66" x2="52" y2="66" class="fpair-off"/><text x="35.0" y="94" class="ft-w" text-anchor="middle">−1</text><line x1="92" y1="66" x2="126" y2="66" class="fpair-on"/><text x="109.0" y="94" class="ft-w" text-anchor="middle">+1</text><line x1="18" y1="54" x2="18" y2="18" class="fstub"/><circle cx="18" cy="14" r="4" class="fstub-dot"/><rect x="6" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="18" y="70.5" class="fv-lab"></text><line x1="52" y1="54" x2="52" y2="18" class="fstub"/><circle cx="52" cy="14" r="4" class="fstub-dot"/><rect x="40" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="52" y="70.5" class="fv-lab"></text><rect x="80" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="92" y="70.5" class="fv-lab"></text><rect x="114" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="126" y="70.5" class="fv-lab"></text></svg><div class="fig-cap">\(s=2\): \(+1\)</div></div><div class="fig-cell"><svg viewBox="0 0 144 100" role="img" aria-label="block matching" style="max-width:144px"><line x1="18" y1="66" x2="52" y2="66" class="fpair-on"/><text x="35.0" y="94" class="ft-w" text-anchor="middle">−1</text><line x1="92" y1="66" x2="126" y2="66" class="fpair-on"/><text x="109.0" y="94" class="ft-w" text-anchor="middle">+1</text><rect x="6" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="18" y="70.5" class="fv-lab"></text><rect x="40" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="52" y="70.5" class="fv-lab"></text><rect x="80" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="92" y="70.5" class="fv-lab"></text><rect x="114" y="54" width="24" height="24" rx="4" class="fv-anc "/><text x="126" y="70.5" class="fv-lab"></text></svg><div class="fig-cap">\(s=0\): \(\mu_2 = -1\)</div></div></div><figcaption>\(\mu_i(B)\) for a block with \(n = 4\). Bold pair edges form the matching inside the block. The ancillas it leaves uncovered (stubs) are the ones taken by the \(s\) system vertices assigned to the block. The two middle panels are the only ways to cover the block when \(s = 2\), and they cancel: \(\mu_1 = -1 + 1 = 0\). So a block is used by all of the system vertices or by none, which is Lemma 5.</figcaption></figure>
+<!-- fig:mu:end -->
+
+<div id="lemma5" class="box thm"><span class="lbl">Lemma 5 (a block is used by all or none) <span class="tag ok">proved</span></span>
+<p>Fix which block each system vertex is matched into, \(v \mapsto j(v)\), and let \(s_j = |\{v : j(v) = j\}|\). The perfect matchings of \(G_\psi\) with this assignment contribute</p>
+\[ \Bigl(\prod_{j} s_j!\;\mu_{(n-s_j)/2}(B_j)\Bigr)\;\bigotimes_{v} a^{(j(v))}_v , \]
+<p>with \(\mu_{(n-s_j)/2} = 0\) when \(n - s_j\) is odd. This is nonzero only if every \(s_j\) is \(0\) or \(n\).</p></div>
+<div class="proof">Block \(B_j\) touches the rest of the graph only through the \(s_j\) system vertices assigned to it, so the sum factorises over blocks. In block \(j\), the assigned vertices take a set \(T\) of \(s_j\) ancillas, in \(s_j!\) ways, each with the same tensor factor \(\bigotimes_{j(v)=j} a^{(j)}_v\). The remaining \(n - s_j\) ancillas must be matched by block edges. Summing over \(T\) counts every matching of the block with \((n-s_j)/2\) edges exactly once (it determines \(T\) as the set it leaves uncovered), which gives \(\mu_{(n-s_j)/2}(B_j)\). By (2) this vanishes unless \((n - s_j)/2 \in \{0, m\}\), that is \(s_j \in \{n, 0\}\). ∎</div>
+
+<div id="theorem6" class="box thm"><span class="lbl">Theorem 6 (selector construction) <span class="tag ok">proved</span></span>
+<p>For even \(n\), \(\psi_{G_\psi} = (-1)^{r-1}\, n!\; \psi\). Hence every \(n\)-qubit state of tensor rank \(r\) lies in \(R_{n,\,nr}\).</p></div>
+<div class="proof">The \(s_j\) sum to \(n\), so by Lemma 5 the only surviving assignments put all system vertices in one block \(j^*\). That block contributes \(n!\,\mu_0 = n!\), each of the other \(r-1\) blocks contributes \(0!\,\mu_m = -1\), and the tensor factor is \(\bigotimes_v a^{(j^*)}_v\). Summing over \(j^*\) gives \((-1)^{r-1} n!\,\psi\). ∎</div>
+<p>The theorem was checked against a brute-force sum over all perfect matchings, for \(n \le 6\) and up to four terms (odd \(n\) through Lemma 7), with relative error below \(10^{-13}\): <a href="selector_construction.py"><code>notes/ancilla/selector_construction.py</code></a>.</p>
+
+<div id="lemma7" class="box thm"><span class="lbl">Lemma 7 (turning a system vertex into an ancilla) <span class="tag ok">proved</span></span>
+<p>If \(\varphi \in R_{n+1,k}\) and \(\varphi' = (\mathbb 1 \otimes \langle 0|)\,\varphi \neq 0\) (projecting the last qubit onto colour 0), then \(\varphi' \in R_{n,k+1}\).</p></div>
+<div class="proof">The last system vertex \(w\) lies in exactly one edge of each matching in (1), so projecting its leg onto \(\langle 0|\) just keeps the colour-0 part of each edge at \(w\). That is a graph in which \(w\) is an ancilla detected in colour 0. ∎</div>
+
+<div id="cor8" class="box thm"><span class="lbl">Corollary 8 (H holds) <span class="tag ok">proved</span></span>
+<p>Every \(n\)-qubit state is realizable with finitely many ancillas, and</p>
+\[ \kappa(n) \;\le\; n\,2^{\,n-1} \ \ (n \text{ even}), \qquad \kappa(n) \;\le\; (n+1)\,2^{\,n-1} + 1 \ \ (n \text{ odd}). \]</div>
+<div class="proof">Expanding in the first \(n-1\) qubits, \(\psi = \sum_{b \in \{0,1\}^{n-1}} |b_1\rangle \otimes \cdots \otimes |b_{n-1}\rangle \otimes \psi_b\), so the rank is at most \(2^{n-1}\). For even \(n\), apply Theorem 6, then Lemma 1 to pad \(k\) up to the bound. For odd \(n\), the state \(\psi \otimes |0\rangle\) has \(n+1\) qubits and the same rank, so it lies in \(R_{n+1,(n+1)2^{n-1}}\), and Lemma 7 gives \(\psi\) with one more ancilla. ∎</div>
+
+<h3>Remarks</h3>
+<ul>
+<li><b>What it uses.</b> Only definition (1) and the identity (2). It does not need Lemma 2, an orbit classification or any optics. It does need complex weights for \(n \ge 6\) (for \(n \le 4\), \(\omega = \pm 1\) and the weights are real) and bichromatic edges (colour 1 at \(v\), colour 0 at the ancilla).</li>
+<li><b>Qudits and GHZ.</b> The proof never uses that the local dimension is 2. With \(d\) colours and \(a^{(j)}_v = |j\rangle\), it builds the \(n\)-party, \(d\)-level GHZ state with \(nd\) ancillas for every even \(n\), which bears on the <a href="../../problems/target-states/halo-ghz-arbitrary-dimension.html">Halo GHZ node</a> and on <a href="../../problems/limits-and-complexity/ghz44-needs-ancilla.html">GHZ(4,4)</a>. Whether this is already in the literature still needs checking.</li>
+<li><b>Physical reading.</b> Each block is a set of ancilla detectors whose "all-ancilla" events interfere destructively unless the block is used fully or not at all, the same mechanism as the <a href="../../problems/target-states/theseus-heralded-states.html">heralded-vacuum cancellations</a> found by THESEUS. The count rate is not considered here.</li>
+</ul>
+
+<details class="box"><summary><b>Earlier routes, and why they were dropped</b></summary>
+<ul>
+<li><b>Simulating heralded linear-optics circuits (KLM-style).</b> It went through photons, gates and deferred measurement only to translate back into (1). Its first lemma was empty (a matrix \(LWL^{\mathsf T}\) is just another graph), and the rest depended on an external gate that had not been checked.</li>
+<li><b>Recursion \(|0\rangle\psi_0 + |1\rangle\psi_1\) from graphs \(G_0, G_1\).</b> In the union, every perfect matching must also cover the ancillas of \(G_1\) when it "uses \(G_0\)", so the recursion \(\kappa(n) \le 2\kappa(n-1) + c\) did not follow. The selector above is the working version of this idea, at the level of product terms.</li>
+<li><b>Orbit by orbit.</b> SLOCC orbits are classified only up to \(n = 4\), and the number of continuous parameters grows like \(2^n\), so this cannot reach general \(n\). It survives as a tool for exact small values (next section).</li>
+</ul></details>
+</section>
+
+<section id="small"><h2>Small n</h2>
+<p>Corollary 8 is far from sharp for small \(n\): it gives \(\kappa(4) \le 16\), while the numerics show that 0 ancillas already give full generic dimension. With no ancillas, (1) for \(n = 4\) has three edge-disjoint matchings:</p>
+\[\psi = \tau_{12}\otimes\tau_{34} + \tau_{13}\otimes\tau_{24} + \tau_{14}\otimes\tau_{23}.\]
+<p>So \(\kappa(4) = 0\) exactly when every 4-qubit state is a sum of three pair-products, one for each pairing. By Lemma 2 this is a question about the nine Verstraete families: each family must meet this set. Generic states are covered by the numerics. The nullcone (states such as \(W_4\)) needs its own check, as W did in Proposition 3. If some family fails, then \(\kappa(4) = 2\).</p>
+</section>
+
+<section id="gap"><h2>The gap</h2>
+<p>We now have</p>
+\[ (1-o(1))\,2^{(n+1)/2} \;\le\; \kappa(n) \;\le\; n\,2^{\,n-1}. \]
+<p>The exponents differ by a factor of two. For a generic state the upper bound is about \(2^n\), since generic rank is about \(2^n/(n+1)\). The numerics suggest the lower bound is the truth for generic states. The selector is wasteful in two ways:</p>
+<ul>
+<li>It spends \(n\) ancillas per product term and gives each term its own block. A block that serves several terms, or a smaller block per term, would lower the constant or the base.</li>
+<li>It uses no system–system edges, yet these alone already give full generic dimension for \(n = 4\), and almost do with one ancilla for \(n = 5\).</li>
+</ul>
+<p>A construction near \(2^{n/2}\) would probably select between larger pieces than product terms, for example a Schmidt decomposition \(\psi = \sum_{j} \phi_j \otimes \chi_j\) across a half–half cut, with \(2^{n/2}\) terms. This needs a selector that switches whole subgraphs rather than single edges, and the cross terms between subgraphs are exactly what has to be controlled.</p>
+</section>
+
+<section id="next"><h2>Next steps</h2>
+<ol class="steps">
+<li><b>Literature check.</b> Look for Theorem 6, or the GHZ case with \(nd\) ancillas, in the Halo paper and in the work on the Krenn–Gu conjecture with ancillas.</li>
+<li><b>Sharper upper bound.</b> Try sharing ancilla blocks between terms, and a subgraph-level selector over a Schmidt decomposition. Test candidate gadgets with the brute-force code.</li>
+<li><b>Exact small values.</b> Decide \(\kappa(4)\) family by family (least squares on the three-term form, then symbolic checks for the nullcone), then \(\kappa(5)\) and \(\kappa(6)\).</li>
+<li><b>Is the gauge the only redundancy?</b> Prove that the generic dimension is \(\min(2^n, p-n-k+1)\), or find a counterexample. Check \(n=7, k=5\) numerically.</li>
+<li><b>Monochromatic edges.</b> The construction needs bichromatic edges. Decide whether H holds for monochromatic graphs, where Lemma 2 also fails.</li>
+</ol>
+<p class="hint">Scope: H and H′ are about existence and ancilla count, not count rates.</p>
+</section>
+
+<section id="refs"><h2>References</h2>
+<p class="hint">Cited from memory for orientation; check each before relying on it.</p>
+<ul class="srcs">
+<li>W. Dür, G. Vidal, J. I. Cirac. Three qubits can be entangled in two inequivalent ways. Phys. Rev. A 62, 062314 (2000).</li>
+<li>F. Verstraete, J. Dehaene, B. De Moor, H. Verschelde. Four qubits can be entangled in nine different ways. Phys. Rev. A 65, 052112 (2002).</li>
+</ul>
+</section>
+</main>
+<footer class="wrap">Working notes on the <code>ancilla</code> branch. Statements marked proved have a complete argument on this page; sketches and steps to verify are not yet proofs.</footer>
+<script>
+// Proof map: highlight everything a node depends on and everything it feeds.
+(function(){
+  const svg = document.querySelector("svg.pg"); if (!svg) return;
+  const edges = [...svg.querySelectorAll("path.pg-e")].map(e => ({el:e, s:e.dataset.s, t:e.dataset.t}));
+  const labels = [...svg.querySelectorAll("text.pg-elab")];
+  const walk = (start, from, to) => {
+    const seen = new Set([start]), stack = [start];
+    while (stack.length) { const n = stack.pop();
+      for (const e of edges) if (e[from] === n && !seen.has(e[to])) { seen.add(e[to]); stack.push(e[to]); } }
+    return seen;
+  };
+  const on = id => {
+    const up = walk(id, "t", "s"), down = walk(id, "s", "t");
+    const keep = new Set([...up, ...down]);
+    svg.classList.add("hl");
+    svg.querySelectorAll(".pg-n").forEach(n => n.classList.toggle("on", keep.has(n.dataset.id)));
+    const lit = e => (up.has(e.s) && up.has(e.t)) || (down.has(e.s) && down.has(e.t));
+    edges.forEach(e => e.el.classList.toggle("on", lit(e)));
+    labels.forEach(l => l.classList.toggle("on", lit({s:l.dataset.s, t:l.dataset.t})));
+  };
+  const off = () => { svg.classList.remove("hl"); svg.querySelectorAll(".on").forEach(x => x.classList.remove("on")); };
+  svg.querySelectorAll(".pg-n").forEach(n => {
+    n.addEventListener("mouseenter", () => on(n.dataset.id));
+    n.addEventListener("focus", () => on(n.dataset.id));
+    n.addEventListener("mouseleave", off);
+    n.addEventListener("blur", off);
+  });
+})();
+</script>
+</body>
+</html>
