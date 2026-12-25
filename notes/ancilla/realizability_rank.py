@@ -1,6 +1,6 @@
 """Generic dimension of the graph-realizable set R_{n,k} of n-qubit states with k ancillas.
 
-Model (see notes/ancilla/index.html):
+Model (see notes/ancilla/reference.html):
   system vertices 0..n-1 carry colours {0,1}; ancilla vertices n..n+k-1 are detected in colour 0.
   Edge parameters: system-system 4 weights (one per colour pair), system-ancilla 2, ancilla-ancilla 1.
   psi = sum over perfect matchings M of the product of the edge tensors of M.

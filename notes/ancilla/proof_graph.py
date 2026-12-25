@@ -1,8 +1,8 @@
-"""Draw the proof map (dependency graph) of notes/ancilla/index.html.
+"""Draw the proof map (dependency graph) of notes/ancilla/reference.html.
 
 Edit NODES and EDGES as the proof develops, then run from the repository root:
     python3 notes/ancilla/proof_graph.py
-The SVG is written into index.html between the proof-graph markers.
+The SVG is written into reference.html between the proof-graph markers.
 
 Columns run left to right: inputs -> lemmas and steps -> results and routes -> goals.
 Statuses:
@@ -21,31 +21,34 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PAGE = HERE / "index.html"
+PAGE = HERE / "reference.html"
 
+# Titles and subtitles may contain \\( ... \\); MathJax typesets them on the page, plain() makes the tooltip.
 # id: (column, title, subtitle, status, anchor on the page)
 NODES = {
     "def":   (0, "Definitions 1–2", "graph model, matching sum (1)", "definition", "def1"),
     "dvc":   (0, "3-qubit SLOCC classes", "Dür, Vidal, Cirac 2000", "external", "refs"),
     "ver":   (0, "4-qubit SLOCC families", "Verstraete et al. 2002", "external", "refs"),
 
-    "l1":    (1, "Lemma 1", "parity, k → k+2 monotone", "proved", "lemma1"),
-    "l2":    (1, "Lemma 2", "local linear maps preserve R", "proved", "lemma2"),
+    "l1":    (1, "Lemma 1", r"parity, \(k\to k+2\) monotone", "proved", "lemma1"),
+    "l2":    (1, "Lemma 2", r"local linear maps preserve \(R\)", "proved", "lemma2"),
     "l5":    (1, "Lemma 5", "selector block: split terms cancel", "proved", "lemma5"),
     "l7":    (1, "Lemma 7", "project a system vertex → ancilla", "proved", "lemma7"),
-    "gauge": (1, "Vertex-scaling gauge", "fibres have dim ≥ n+k−1", "proved", "prop4"),
-    "num":   (1, "Generic-dimension numerics", "all n+k ≤ 10", "evidence", "numtable"),
+    "gauge": (1, "Vertex-scaling gauge", r"fibres have dim \(\ge n+k-1\)", "proved", "prop4"),
+    "num":   (1, "Generic-dimension numerics", r"all \(n+k\le 10\)", "evidence", "numtable"),
 
-    "p3":    (2, "Proposition 3", "κ(1)=1, κ(2)=0, κ(3)=1", "proved", "prop3"),
-    "n4":    (2, "Is κ(4) = 0?", "every 4-qubit state, no ancilla", "open", "small"),
-    "th6":   (2, "Theorem 6", "ψ ∈ R(n, n·rank ψ), n even", "proved", "theorem6"),
-    "c8":    (2, "Corollary 8", "κ(n) ≤ n·2ⁿ⁻¹ (n even)", "proved", "cor8"),
-    "p4":    (2, "Proposition 4", "κ(n) ≳ 2^((n+1)/2)", "proved", "prop4"),
-    "conj":  (2, "Gauge-only conjecture", "generic dim = min(2ⁿ, p−n−k+1)", "open", "numtable"),
-    "imp":   (2, "Sharper upper bound", "share helpers, use system edges", "open", "gap"),
+    "p3":    (2, "Proposition 3", r"\(\kappa(1)=1,\ \kappa(2)=0,\ \kappa(3)=1\)", "proved", "prop3"),
+    "n4":    (2, r"Is \(\kappa(4)=0\)?", "every 4-qubit state, no ancilla", "open", "small"),
+    "th6":   (2, "Theorem 6", r"\(\psi\in R(n,\,n\cdot\operatorname{rank}\psi)\), \(n\) even", "proved", "theorem6"),
+    "c8":    (2, "Corollary 8", r"\(\kappa(n)\le n\cdot 2^{n-1}\) (\(n\) even)", "proved", "cor8"),
+    "p4":    (2, "Proposition 4", r"\(\kappa(n)\gtrsim 2^{(n+1)/2}\)", "proved", "prop4"),
+    "conj":  (2, "Gauge-only conjecture", r"generic dim \(=\min(2^n,\,p-n-k+1)\)", "open", "numtable"),
+    "th9":   (2, "Theorem 9", r"\(\kappa(n)\le(10+o(1))\cdot 2^{n/2}\)", "proved", "thm9"),
 
-    "H":     (3, "H: existence", "proved for all n (Cor. 8)", "proved", "hypothesis"),
-    "Hp":    (3, "H′: growth of κ(n)", "2^((n+1)/2) ≲ κ(n) ≤ n·2ⁿ⁻¹", "goal", "hypothesis"),
+    "th10":  (2, r"Theorem 10: \(d\) levels", r"\(\kappa_d(n)=\Theta(d^{n/2})\)", "proved", "thm10"),
+
+    "H":     (3, "H: existence", r"proved for all \(n\) (Cor. 8)", "proved", "hypothesis"),
+    "Hp":    (3, r"H′: growth of \(\kappa(n)\)", r"\(\kappa(n)=\Theta(2^{n/2})\)", "proved", "hypothesis"),
 }
 
 # (source, target, kind, label); kind 'uses' = used in a proof, 'alt' = alternative route / suggests
@@ -57,10 +60,11 @@ EDGES = [
     ("l5", "th6", "uses", ""),
     ("th6", "c8", "uses", ""), ("l7", "c8", "uses", "odd n"), ("l1", "c8", "uses", ""),
     ("gauge", "p4", "uses", ""), ("gauge", "conj", "uses", ""), ("num", "conj", "alt", "suggests"),
-    ("th6", "imp", "alt", "baseline"),
+    ("l5", "th9", "uses", ""),
     ("c8", "H", "uses", "all n"), ("p3", "H", "uses", "exact for n ≤ 3"),
-    ("c8", "Hp", "uses", "upper"), ("p4", "Hp", "uses", "lower"), ("conj", "Hp", "alt", "generic"),
-    ("n4", "Hp", "alt", "κ(4)"), ("imp", "Hp", "alt", "close the gap"),
+    ("p4", "Hp", "uses", "lower"), ("conj", "Hp", "alt", "generic"),
+    ("n4", "Hp", "alt", "κ(4)"), ("th9", "Hp", "uses", "upper"),
+    ("l5", "th10", "uses", ""), ("l7", "th10", "uses", "odd n"), ("gauge", "th10", "uses", "lower"),
 ]
 
 STATUS_LABEL = {
@@ -68,11 +72,26 @@ STATUS_LABEL = {
     "evidence": "Numerical evidence", "open": "Open", "target": "Target", "goal": "Goal", "external": "Published input",
 }
 
-COL_X = [4, 262, 528, 818]
-COL_W = [190, 196, 206, 178]
+COL_X = [4, 260, 532, 836]
+COL_W = [196, 214, 242, 178]
 BOX_H = 44
 GAP = 14
 TOP = 30
+
+
+PLAIN = [(r"\operatorname{rank}", "rank "), (r"\kappa", "κ"), (r"\psi", "ψ"), (r"\Theta", "Θ"), (r"\min", "min"),
+         (r"\gtrsim", " ≳ "), (r"\le", " ≤ "), (r"\ge", "≥ "), (r"\to", " → "), (r"\in", " ∈ "), (r"\cdot ", "·"), (r"\cdot", "·"),
+         (r"\,", " "), (r"\ ", " "), (r"\(", ""), (r"\)", ""), ("=", " = ")]
+
+
+def plain(t):
+    """Tooltip text (SVG titles cannot hold MathJax) for a label with TeX in it."""
+    t = re.sub(r"\^\{([^}]*)\}", lambda m: "^" + (m[1] if m[1].isalnum() else f"({m[1]})"), t)
+    for a, b in PLAIN:
+        t = t.replace(a, b)
+    if "\\" in t:
+        raise SystemExit(f"plain(): no rule for the TeX left in {t!r}")
+    return re.sub(r" +", " ", t).strip()
 
 
 def layout():
@@ -104,6 +123,7 @@ def layout():
 
 def svg():
     pos, H = layout()
+    H = round(H)
     W = COL_X[3] + COL_W[3] + 8
     out = [f'<svg class="pg" viewBox="0 0 {W} {H:.0f}" role="img" aria-labelledby="pg-title pg-desc">',
            '<title id="pg-title">Proof map</title>',
@@ -140,18 +160,24 @@ def svg():
         else:
             dx = max(40, (x2 - x1) * 0.5)
             d = f"M{x1:.1f},{y1:.1f} C{x1 + dx:.1f},{y1:.1f} {x2 - dx:.1f},{y2:.1f} {x2:.1f},{y2:.1f}"
-        tip = f"{NODES[s][1]} → {NODES[t][1]}" + (f" ({label})" if label else "")
+        tip = f"{plain(NODES[s][1])} → {plain(NODES[t][1])}" + (f" ({label})" if label else "")
         out.append(f'<path class="pg-e pg-{kind}" data-s="{s}" data-t="{t}" d="{d}" marker-end="url(#pg-arr)">'
                    f'<title>{html.escape(tip)}</title></path>')
     for nid, (c, title, sub, st, anchor) in NODES.items():
         x, y = pos[nid]
         w = COL_W[c]
         out.append(f'<a href="#{anchor}" class="pg-n pg-{st}" data-id="{nid}">'
-                   f'<title>{html.escape(title)}: {html.escape(sub)} ({STATUS_LABEL[st]})</title>'
-                   f'<rect x="{x}" y="{y:.1f}" width="{w}" height="{BOX_H}" rx="7"/>'
-                   f'<text x="{x + 10}" y="{y + 18:.1f}" class="pg-t">{html.escape(title)}</text>'
-                   f'<text x="{x + 10}" y="{y + 34:.1f}" class="pg-s">{html.escape(sub)}</text></a>')
+                   f'<title>{html.escape(plain(title))}: {html.escape(plain(sub))} ({STATUS_LABEL[st]})</title>'
+                   f'<rect x="{x}" y="{y:.1f}" width="{w}" height="{BOX_H}" rx="7"/></a>')
     out.append('</svg>')
+    # labels: HTML laid over the boxes, because MathJax does not typeset SVG text
+    out.append('<div class="pg-labels" inert>')
+    for nid, (c, title, sub, st, _anchor) in NODES.items():
+        x, y = pos[nid]
+        out.append(f'<div class="pg-l pg-{st}" data-id="{nid}" style="left:{100 * x / W:.3f}%;top:{100 * y / H:.3f}%;'
+                   f'width:{100 * COL_W[c] / W:.3f}%;height:{100 * BOX_H / H:.3f}%">'
+                   f'<b>{html.escape(title)}</b><span>{html.escape(sub)}</span></div>')
+    out.append('</div>')
     return "\n".join(out)
 
 
@@ -166,12 +192,12 @@ def legend():
 
 def main():
     block = ("<!-- proof-graph:start (generated by proof_graph.py; edit NODES/EDGES there) -->\n"
-             f'<div class="pg-wrap">{svg()}</div>\n{legend()}\n'
+             f'<div class="pg-wrap"><div class="pg-in">{svg()}</div></div>\n{legend()}\n'
              "<!-- proof-graph:end -->")
     s = PAGE.read_text()
     pat = re.compile(r"<!-- proof-graph:start.*?<!-- proof-graph:end -->", re.S)
     if not pat.search(s):
-        raise SystemExit("proof-graph markers not found in index.html")
+        raise SystemExit("proof-graph markers not found in reference.html")
     PAGE.write_text(pat.sub(lambda m: block, s))
     print(f"proof map: {len(NODES)} nodes, {len(EDGES)} edges")
 

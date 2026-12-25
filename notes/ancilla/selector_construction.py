@@ -96,7 +96,62 @@ def check(n, r, rng):
     return k, err
 
 
+def general_state(n, k, edges):
+    """psi_G from (1) for any graph: edges (u, v, t) with t a 2x2 array (both system),
+    a length-2 array (u system, v ancilla) or a scalar (both ancillas)."""
+    N = n + k
+    psi = np.zeros((2,) * n, dtype=complex)
+
+    def rec(matched, chosen):
+        free = next((x for x in range(N) if not matched >> x & 1), None)
+        if free is None:
+            for bits in itertools.product((0, 1), repeat=n):
+                w = 1
+                for u, v, t in chosen:
+                    t = np.asarray(t)
+                    w *= t[bits[u], bits[v]] if t.ndim == 2 else (t[bits[u]] if t.ndim == 1 else t)
+                psi[bits] += w
+            return
+        for u, v, t in edges:
+            if free in (u, v):
+                other = v if u == free else u
+                if not matched >> other & 1:
+                    rec(matched | 1 << free | 1 << other, chosen + [(u, v, t)])
+
+    rec(0, [])
+    return psi
+
+
+def page_examples():
+    """The worked examples under Definitions 1-2 and the construction on the page."""
+    k0, k1 = np.array([1, 0]), np.array([0, 1])
+
+    def ket(*bits):
+        t = np.array(1.0)
+        for b in bits:
+            t = np.multiply.outer(t, (k0, k1)[b])
+        return t
+
+    P00, P11 = np.outer(k0, k0), np.outer(k1, k1)
+    ghz4 = general_state(4, 0, [(0, 1, P00), (2, 3, P00), (0, 2, P11), (1, 3, P11)])
+    w3 = general_state(3, 1, [(0, 1, P00), (0, 2, P00), (1, 2, P00), (0, 3, k1), (1, 3, k1), (2, 3, k1)])
+    cancel = general_state(2, 2, [(0, 1, P00), (2, 3, 1.0), (0, 2, k0), (1, 3, -k0)])
+    bell = state(*build([[k0, k0], [k1, k1]]))
+    ghz_sel = state(*build([[k0] * 4, [k1] * 4]))
+    checks = {
+        "GHZ4 with no ancillas": np.allclose(ghz4, ket(0, 0, 0, 0) + ket(1, 1, 1, 1)),
+        "W3 with one ancilla": np.allclose(w3, ket(0, 0, 1) + ket(0, 1, 0) + ket(1, 0, 0)),
+        "cancelling matchings": np.allclose(cancel, 0),
+        "selector, Bell pair": np.allclose(bell, -2 * (ket(0, 0) + ket(1, 1))),
+        "selector, GHZ4": np.allclose(ghz_sel, -24 * (ket(0, 0, 0, 0) + ket(1, 1, 1, 1))),
+    }
+    for name, ok in checks.items():
+        print(f"  {'ok ' if ok else 'FAIL'} {name}")
+
+
 if __name__ == "__main__":
+    print("page examples:")
+    page_examples()
     rng = np.random.default_rng(0)
     print(" n  r   k   rel. error")
     for n, r in [(2, 1), (2, 3), (3, 2), (3, 4), (4, 2), (4, 3), (5, 2), (6, 2)]:
