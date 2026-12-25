@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number of ancillas · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=ancilla-count">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Ancilla project</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Ancilla project</div>
+<h1>Number of ancillas</h1>
+<p class="claim">The number of ancillas needed to make all n-qubit states grows like 2^(n/2).</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<p class="claim" style="margin-top:12px">In the project notes: <a href="../../notes/ancilla/lower.html">How many ancillas are needed?</a></p>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Once ancillas make every state reachable, the question is what this costs. A state of n qubits has 2^n amplitudes, and the least number of ancillas that is enough for all of them turns out to grow like the square root of that number.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Lower bound: a graph with k ancillas has about k²/2 weights, and it needs about as many as the 2^n amplitudes, so k is at least about 1.4·2^(n/2). Upper bound: a decoder graph stores the amplitudes on edges between ancillas and uses about 10·2^(n/2). The lower bound also holds when ancillas are ignored or detected one at a time in any states.</p>
+<blockquote>Both bounds are proved in chapter 2 of the project notes; the decoder graph was checked exactly for three to seven qubits.</blockquote>
+<h3>How it got here</h3>
+<p class="path"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span> <span class="arr">→</span> <span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span></p>
+<ol class="traj">
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Open</div>
+<p>A first construction used about n·2^(n-1) ancillas, far above the counting lower bound of about 1.4·2^(n/2).</p>
+<div class="src">Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>A second construction, the decoder graph, closed the gap up to a constant factor. The lower bound was extended to general graphs with separately detected ancillas.</p>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>The constant is open. Detecting the ancillas jointly in an entangled state is a different case with a weaker lower bound.</p>
+<p class="note"><span class="lbl">What would move it</span> A smaller gate for the decoder graph, or a lower bound that uses more than counting weights, would narrow the gap.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The growth is settled in the notes. What remains is the constant and the cost of specific states.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Find lower bounds for named states</h3><span class=kind>Theory</span></div>
+<p>Counting shows that hard states exist but does not name a natural one. Find a family, such as graph states or AME states, with a provable lower bound on its number of ancillas.</p>
+<div class="src">Start from: <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener">Ancilla notes (this project)</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Study joint detection</h3><span class=kind>Theory</span></div>
+<p>Close the gap between bounds when the ancillas are projected onto one entangled state.</p>
+<div class="src">Start from: <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener">Ancilla notes (this project)</a> (2026)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../ancilla-project/ancilla-every-state.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Every state with ancillas</span><small>Ancilla project</small></a></li>
+<li><a href="../ancilla-project/ancilla-constant.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Ancilla-count constant</span><small>Ancilla project</small></a></li>
+<li><a href="../ancilla-project/ancilla-qudits.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Ancillas for qudits</span><small>Ancilla project</small></a></li>
+<li><a href="../ancilla-project/ancilla-four-qubits.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>4 qubits, no ancillas?</span><small>Ancilla project</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</li>
+</ul></section>
+</main><footer class="wrap">Our own work, written from the project notes. It has not been peer reviewed or compared with the literature.</footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ancilla-count constant · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=ancilla-constant">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Ancilla project</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Ancilla project</div>
+<h1>Ancilla-count constant</h1>
+<p class="claim">What is the exact constant in the number of ancillas, between about 1.4 and 10 times 2^(n/2)?</p>
+<div class="meta-row"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span><span class="hint">Posed as an unresolved question.</span></div>
+<p class="claim" style="margin-top:12px">In the project notes: <a href="../../notes/ancilla/lower.html#open">How many ancillas are needed? What is left</a></p>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The lower and upper bounds on the number of ancillas agree in growth but differ by a factor of about 7.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>For large n the least number of ancillas lies between about 1.4·2^(n/2) and about 10·2^(n/2). The decoder graph uses six ancillas for each string of the first half of the qubits and four for each string of the second half, plus smaller terms.</p>
+<blockquote>Open question in chapter 2 of the project notes.</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Open</div>
+<p>The question arose when the decoder graph matched the growth of the counting bound but not its constant.</p>
+<div class="src">Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>It is not known which bound is closer to the truth, or whether counting weights gives the right answer.</p>
+<p class="note"><span class="lbl">What would move it</span> A gate with fewer than six ancillas would lower the upper bound directly.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The most direct route is a smaller gate, which can be searched for by computer.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Search for smaller gates</h3><span class=kind>Computation</span></div>
+<p>Search small weighted graphs for a gate that does the same job with fewer than six ancillas.</p>
+<div class="src">Start from: <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener">Ancilla notes (this project)</a> (2026)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../ancilla-project/ancilla-count.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Number of ancillas</span><small>Ancilla project</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</li>
+</ul></section>
+</main><footer class="wrap">Our own work, written from the project notes. It has not been peer reviewed or compared with the literature.</footer>
+</body>
+</html>

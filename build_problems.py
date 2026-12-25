@@ -30,6 +30,7 @@ CATS = {
     "limits": "Limits & complexity",
     "design": "Design algorithms",
     "understanding": "Extracted concepts",
+    "ancilla": "Ancilla project",
 }
 # Folder for each branch; index.html keeps the same table to build links from the map.
 FOLDERS = {
@@ -38,6 +39,7 @@ FOLDERS = {
     "limits": "limits-and-complexity",
     "design": "design-algorithms",
     "understanding": "extracted-concepts",
+    "ancilla": "ancilla-project",
 }
 KINDS = {
     "theory": "Theory",
@@ -90,10 +92,15 @@ def status_pill(status):
     return f'<span class="st st-{status}">{mark(status)} {name}</span>'
 
 
+def href(p):
+    """Link of a source as seen from a node page; the project's own notes are stored relative to the root."""
+    return "../../" + p["url"] if p.get("own") else p["url"]
+
+
 def cite(p, link=True):
     title = f"<i>{esc(p['title'])}</i>"
     if link and p.get("url"):
-        title = f'<a href="{esc(p["url"])}" target="_blank" rel="noopener">{title}</a>'
+        title = f'<a href="{esc(href(p))}" target="_blank" rel="noopener">{title}</a>'
     venue = f" {esc(p['venue'])}" if p.get("venue") else ""
     return f"{esc(p['authors'])} ({esc(p['year'])}). {title}.{venue}"
 
@@ -128,6 +135,9 @@ def node_page(c, traj, dirs, papers, by_id):
     out.append(f'<p class="claim">{esc(c["title"])}</p>')
     out.append(f'<div class="meta-row">{status_pill(c["status"])}'
                f'<span class="hint">{esc(STATUS[c["status"]][1])}</span></div>')
+    if c.get("notes"):
+        out.append(f'<p class="claim" style="margin-top:12px">In the project notes: '
+                   f'<a href="../../{esc(c["notes"])}">{esc(c["notes_title"])}</a></p>')
     toc = [("problem", "The problem"), ("known", "What is known"), ("open", "What is open"),
            ("directions", "Research directions")]
     out.append('<nav class="toc" aria-label="On this page">' +
@@ -202,7 +212,7 @@ def node_page(c, traj, dirs, papers, by_id):
             b = [papers[k] for k in x.get("builds_on", []) if k in papers]
             if b:
                 out.append('<div class="src">Start from: ' + "; ".join(
-                    f'<a href="{esc(p["url"])}" target="_blank" rel="noopener">{esc(p.get("short") or p["title"])}</a>'
+                    f'<a href="{esc(href(p))}" target="_blank" rel="noopener">{esc(p.get("short") or p["title"])}</a>'
                     f' ({esc(p["year"])})' for p in b) + '</div>')
             out.append('</li>')
         out.append('</ol>')
@@ -226,9 +236,13 @@ def node_page(c, traj, dirs, papers, by_id):
             out.append(f'<li>{cite(p)}</li>')
         out.append('</ul></section>')
 
-    out.append('</main><footer class="wrap">Written from each source\'s abstract, results and outlook, and from later '
-               'work found up to December 2026. Research directions are suggestions drawn from those sources, not '
-               'results. Nothing here re-derives proofs or re-runs simulations.</footer>')
+    if c["category"] == "ancilla":
+        out.append('</main><footer class="wrap">Our own work, written from the project notes. It has not been peer '
+                   'reviewed or compared with the literature.</footer>')
+    else:
+        out.append('</main><footer class="wrap">Written from each source\'s abstract, results and outlook, and from later '
+                   'work found up to December 2026. Research directions are suggestions drawn from those sources, not '
+                   'results. Nothing here re-derives proofs or re-runs simulations.</footer>')
     out.append('</body>\n</html>\n')
     return "\n".join(out)
 

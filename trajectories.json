@@ -3300,5 +3300,121 @@
    }
   ],
   "outlook": "A graph-like design principle for non-commuting high-gain sources, or a scalable simulation method, would move this node."
+ },
+ "ancilla-every-state": {
+  "overview": "Without ancillas many states are provably out of reach of quantum graphs, and computer searches add ancillas when they get stuck. The question is whether ancillas always solve this: is there, for each n, a number of ancillas that is enough for every state of n qubits?",
+  "steps": [
+   {
+    "year": 2019,
+    "paper": "qeg3-2019",
+    "ref": null,
+    "stage": "precursor",
+    "text": "QEG III showed that some states cannot be made by probabilistic pair sources without additional photons, and left a full classification of achievable states open.",
+    "status": null
+   },
+   {
+    "year": 2022,
+    "paper": "halo2022",
+    "ref": null,
+    "stage": "precursor",
+    "text": "The Halo construction reached four-photon GHZ states of any dimension by using ancillas, a sign that ancillas remove such limits.",
+    "status": null
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "origin",
+    "text": "The project notes give an explicit graph for every n-qubit state, with one block of ancillas per product term, and prove that all unwanted matchings cancel.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "An independent check of the proof, and a search of the literature for an earlier version of it, would settle this node."
+ },
+ "ancilla-count": {
+  "overview": "Once ancillas make every state reachable, the question is what this costs. A state of n qubits has 2^n amplitudes, and the least number of ancillas that is enough for all of them turns out to grow like the square root of that number.",
+  "steps": [
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "origin",
+    "text": "A first construction used about n·2^(n-1) ancillas, far above the counting lower bound of about 1.4·2^(n/2).",
+    "status": "open"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "current",
+    "text": "A second construction, the decoder graph, closed the gap up to a constant factor. The lower bound was extended to general graphs with separately detected ancillas.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "A smaller gate for the decoder graph, or a lower bound that uses more than counting weights, would narrow the gap."
+ },
+ "ancilla-qudits": {
+  "overview": "Path-identity experiments are often used for high-dimensional entanglement, so the ancilla results should not be limited to two levels. The question is how both change when every photon has d levels.",
+  "steps": [
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "origin",
+    "text": "The project notes carry the construction, the reduction and the counting bound over to d levels, and add a splitter for an odd number of qudits.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "An explanation of the extra redundancy for three qudits would sharpen the lower bound for small n."
+ },
+ "ancilla-constant": {
+  "overview": "The lower and upper bounds on the number of ancillas agree in growth but differ by a factor of about 7.",
+  "steps": [
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "origin",
+    "text": "The question arose when the decoder graph matched the growth of the counting bound but not its constant.",
+    "status": "open"
+   }
+  ],
+  "outlook": "A gate with fewer than six ancillas would lower the upper bound directly."
+ },
+ "ancilla-four-qubits": {
+  "overview": "Four qubits is the first case where the exact number of ancillas is not known. Without ancillas, a four-qubit graph state is a sum of three terms, one for each way to pair up the qubits, so the question is whether every state has this form.",
+  "steps": [
+   {
+    "year": 2023,
+    "paper": "pytheus2023",
+    "ref": null,
+    "stage": "precursor",
+    "text": "PyTheus produced setups for states from all nine four-qubit families.",
+    "status": null
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "origin",
+    "text": "The project notes settled one, two and three qubits, and reduced four qubits to a check of the nine families.",
+    "status": "open"
+   }
+  ],
+  "outlook": "A check of the nine four-qubit families would settle this node."
+ },
+ "ancilla-one-colour-edges": {
+  "overview": "The Krenn-Gu conjecture concerns graphs in which each edge has a single colour. The same restriction could be placed on graphs with ancillas, and the proof in the notes does not cover it.",
+  "steps": [
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "origin",
+    "text": "The project notes prove the general result with two-coloured edges and leave the one-colour case open.",
+    "status": "open"
+   }
+  ],
+  "outlook": "A construction with one-colour edges, or a state that provably cannot be made with them, would settle this node."
  }
 }

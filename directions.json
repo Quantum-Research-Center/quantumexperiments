@@ -2948,5 +2948,109 @@
     ]
    }
   ]
+ },
+ "ancilla-every-state": {
+  "summary": "The proof is complete in the notes. The next steps are an independent check and a comparison with earlier work.",
+  "directions": [
+   {
+    "title": "Compare with earlier constructions",
+    "text": "Check the Halo paper and the work on the Krenn-Gu conjecture with ancillas for the same construction, or for its GHZ special case with n\u00b7d ancillas.",
+    "kind": "synthesis",
+    "builds_on": [
+     "halo2022"
+    ]
+   },
+   {
+    "title": "Estimate count rates",
+    "text": "Work out how the rate of the construction falls with the number of ancillas, and find the smallest states for which it could be used in an experiment.",
+    "kind": "theory",
+    "builds_on": [
+     "ancilla-notes-2026"
+    ]
+   }
+  ]
+ },
+ "ancilla-count": {
+  "summary": "The growth is settled in the notes. What remains is the constant and the cost of specific states.",
+  "directions": [
+   {
+    "title": "Find lower bounds for named states",
+    "text": "Counting shows that hard states exist but does not name a natural one. Find a family, such as graph states or AME states, with a provable lower bound on its number of ancillas.",
+    "kind": "theory",
+    "builds_on": [
+     "ancilla-notes-2026"
+    ]
+   },
+   {
+    "title": "Study joint detection",
+    "text": "Close the gap between bounds when the ancillas are projected onto one entangled state.",
+    "kind": "theory",
+    "builds_on": [
+     "ancilla-notes-2026"
+    ]
+   }
+  ]
+ },
+ "ancilla-qudits": {
+  "summary": "The general bounds are written out. Open points concern small n and joint detection.",
+  "directions": [
+   {
+    "title": "Explain the redundancy for three qudits",
+    "text": "Find the symmetries of the weights behind the extra redundancy seen numerically for three qudits with at least three ancillas.",
+    "kind": "theory",
+    "builds_on": [
+     "ancilla-notes-2026"
+    ]
+   },
+   {
+    "title": "Compare with known GHZ designs",
+    "text": "The block construction makes the n-party, d-level GHZ state with n\u00b7d ancillas for even n. Compare this with Halo designs and find the least number.",
+    "kind": "computation",
+    "builds_on": [
+     "ancilla-notes-2026",
+     "halo2022"
+    ]
+   }
+  ]
+ },
+ "ancilla-constant": {
+  "summary": "The most direct route is a smaller gate, which can be searched for by computer.",
+  "directions": [
+   {
+    "title": "Search for smaller gates",
+    "text": "Search small weighted graphs for a gate that does the same job with fewer than six ancillas.",
+    "kind": "computation",
+    "builds_on": [
+     "ancilla-notes-2026"
+    ]
+   }
+  ]
+ },
+ "ancilla-four-qubits": {
+  "summary": "This is a finite check that can be done family by family.",
+  "directions": [
+   {
+    "title": "Check the nine families",
+    "text": "For each family, solve numerically for a sum of three pair products, then confirm the special cases symbolically.",
+    "kind": "computation",
+    "builds_on": [
+     "ancilla-notes-2026",
+     "pytheus2023"
+    ]
+   }
+  ]
+ },
+ "ancilla-one-colour-edges": {
+  "summary": "Small cases can show which answer to expect.",
+  "directions": [
+   {
+    "title": "Test small cases",
+    "text": "Search for one-colour graphs with ancillas that make generic states of two and three qubits, and look for an obstruction if none are found.",
+    "kind": "computation",
+    "builds_on": [
+     "ancilla-notes-2026"
+    ]
+   }
+  ]
  }
 }

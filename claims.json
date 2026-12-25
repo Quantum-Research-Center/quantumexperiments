@@ -389,6 +389,17 @@
    "url": "https://arxiv.org/abs/2612.22914",
    "summary": "Uses automated, gradient-based experiment design to find a long-baseline telescope scheme in which two telescopes share one path-entangled auxiliary photon and a single-mode squeezer sits before each number-resolving detector. It recovers 72.1% of the phase information per stellar photon versus at most 50% for passive local measurement, without more distributed quantum resources. Theoretical; loss robustness is open.",
    "short": "Quantum-enhanced telescopes"
+  },
+  {
+   "key": "ancilla-notes-2026",
+   "title": "Ancillas in quantum graphs",
+   "authors": "Working notes of this project",
+   "year": 2026,
+   "venue": "Unpublished, not peer reviewed",
+   "url": "notes/ancilla/index.html",
+   "summary": "Proves that a quantum graph with enough ancillas makes every n-qubit state, bounds the number of ancillas needed, and extends both results to qudits.",
+   "short": "Ancilla notes (this project)",
+   "own": true
   }
  ],
  "claims": [
@@ -821,7 +832,7 @@
    "label": "Full producibility classification",
    "status": "open",
    "category": "limits",
-   "known": "Many families are settled (GHZ, W, Dicke, SRV, some AME). Update (Dec 2026): Progress without a classification: the GHZ dimension of simple n-vertex graphs is below n/sqrt(2) (Chandran, Gajjala 2024), and vertex-connectivity bounds appeared in 2026.",
+   "known": "Many families are settled (GHZ, W, Dicke, SRV, some AME). Update (Dec 2026): Progress without a classification: the GHZ dimension of simple n-vertex graphs is below n/sqrt(2) (Chandran, Gajjala 2024), and vertex-connectivity bounds appeared in 2026. The notes of this project claim that every n-qubit state is producible once enough ancillas are allowed, so the classification question is about a limited number of ancillas.",
    "unknown": "No general classification exists; related questions are summarised elsewhere (Krenn, Gu, Soltesz). Which graph states (MBQC resources) are producible is also open.",
    "papers": [
     "qeg3-2019",
@@ -835,7 +846,8 @@
     "physical-meaning-nonproducibility",
     "reachability-entanglement-classes",
     "metadesign-unsolved-classes",
-    "qeg3-srv-classification"
+    "qeg3-srv-classification",
+    "ancilla-every-state"
    ]
   },
   {
@@ -1322,7 +1334,8 @@
     "qeg2-ghz-restriction-linear-optics",
     "hypergraph-ghz-dimension",
     "pytheus-hd-ghz-setups",
-    "complex-weights-resource"
+    "complex-weights-resource",
+    "ancilla-one-colour-edges"
    ]
   },
   {
@@ -1455,7 +1468,8 @@
    "related": [
     "krenn-gu-conjecture",
     "kg-restricted-cases",
-    "halo-ghz-arbitrary-dimension"
+    "halo-ghz-arbitrary-dimension",
+    "ancilla-every-state"
    ]
   },
   {
@@ -1493,7 +1507,8 @@
     "melvin-high-dim-ghz",
     "theseus-approx-6photon-ghz",
     "krenn-gu-conjecture",
-    "ghz44-needs-ancilla"
+    "ghz44-needs-ancilla",
+    "ancilla-every-state"
    ]
   },
   {
@@ -1622,7 +1637,8 @@
    "evidence": "\"Nine Ways to Entangle Four Qubits\" (4.1.2); \"graphs for producing each of the logical 0 states for 5, 7, and 9 physical qubits\" (Fig. 16); \"a pair of Dicke states with an odd number of qubits and two excitations\"",
    "related": [
     "qeg3-w-dicke-constructions",
-    "reachability-entanglement-classes"
+    "reachability-entanglement-classes",
+    "ancilla-four-qubits"
    ]
   },
   {
@@ -1962,6 +1978,127 @@
     "highprob-ordering-breaks-graphs",
     "direct-design-cost-explodes"
    ]
+  },
+  {
+   "id": "ancilla-every-state",
+   "title": "With enough ancillas, a quantum graph can make every n-qubit state.",
+   "label": "Every state with ancillas",
+   "status": "claimed",
+   "category": "ancilla",
+   "known": "Every state is a sum of product states. Each product term gets its own block of ancillas, and the weights inside a block are chosen so that all mixed terms cancel. For even n, a sum of r product states needs n·r ancillas. This gives at most n·2^(n-1) ancillas for even n and (n+1)·2^(n-1)+1 for odd n.",
+   "unknown": "The result has not been compared with the literature or checked by others. The construction uses edges with different colours at their two ends, and complex weights from six qubits on. Count rates are not considered.",
+   "papers": [
+    "ancilla-notes-2026"
+   ],
+   "evidence": "Full proof in chapter 1 of the project notes; checked by summing over all perfect matchings for up to six qubits.",
+   "related": [
+    "ancilla-count",
+    "ancilla-one-colour-edges",
+    "full-classification-open",
+    "halo-ghz-arbitrary-dimension",
+    "ghz44-needs-ancilla"
+   ],
+   "notes": "notes/ancilla/proof.html",
+   "notes_title": "Every state from a graph"
+  },
+  {
+   "id": "ancilla-count",
+   "title": "The number of ancillas needed to make all n-qubit states grows like 2^(n/2).",
+   "label": "Number of ancillas",
+   "status": "claimed",
+   "category": "ancilla",
+   "known": "Lower bound: a graph with k ancillas has about k²/2 weights, and it needs about as many as the 2^n amplitudes, so k is at least about 1.4·2^(n/2). Upper bound: a decoder graph stores the amplitudes on edges between ancillas and uses about 10·2^(n/2). The lower bound also holds when ancillas are ignored or detected one at a time in any states.",
+   "unknown": "The constant is open. Detecting the ancillas jointly in an entangled state is a different case with a weaker lower bound.",
+   "papers": [
+    "ancilla-notes-2026"
+   ],
+   "evidence": "Both bounds are proved in chapter 2 of the project notes; the decoder graph was checked exactly for three to seven qubits.",
+   "related": [
+    "ancilla-every-state",
+    "ancilla-constant",
+    "ancilla-qudits",
+    "ancilla-four-qubits"
+   ],
+   "notes": "notes/ancilla/lower.html",
+   "notes_title": "How many ancillas are needed?"
+  },
+  {
+   "id": "ancilla-qudits",
+   "title": "Both ancilla results extend to qudits: with d levels the number of ancillas grows like d^(n/2).",
+   "label": "Ancillas for qudits",
+   "status": "claimed",
+   "category": "ancilla",
+   "known": "Every state of n qudits with d levels can be made. For n of at least 3, the number of ancillas needed is at least √2·d^(n/2) − dn and at most about 11·d^(n/2). Odd n needs an extra part that splits the middle qudit between two halves. Three qutrits need at least 3 ancillas, although three qubits need only one.",
+   "unknown": "For three qudits and at least three ancillas, computations show more redundant weights than the proof explains.",
+   "papers": [
+    "ancilla-notes-2026"
+   ],
+   "evidence": "Full proof in chapter 3 of the project notes; decoder graphs were checked exactly for small n and d.",
+   "related": [
+    "ancilla-count",
+    "ancilla-every-state",
+    "halo-ghz-arbitrary-dimension",
+    "ghz44-needs-ancilla"
+   ],
+   "notes": "notes/ancilla/qudit.html",
+   "notes_title": "From qubits to qudits"
+  },
+  {
+   "id": "ancilla-constant",
+   "title": "What is the exact constant in the number of ancillas, between about 1.4 and 10 times 2^(n/2)?",
+   "label": "Ancilla-count constant",
+   "status": "open",
+   "category": "ancilla",
+   "known": "For large n the least number of ancillas lies between about 1.4·2^(n/2) and about 10·2^(n/2). The decoder graph uses six ancillas for each string of the first half of the qubits and four for each string of the second half, plus smaller terms.",
+   "unknown": "It is not known which bound is closer to the truth, or whether counting weights gives the right answer.",
+   "papers": [
+    "ancilla-notes-2026"
+   ],
+   "evidence": "Open question in chapter 2 of the project notes.",
+   "related": [
+    "ancilla-count"
+   ],
+   "notes": "notes/ancilla/lower.html#open",
+   "notes_title": "How many ancillas are needed? What is left"
+  },
+  {
+   "id": "ancilla-four-qubits",
+   "title": "Can every four-qubit state be made without ancillas?",
+   "label": "4 qubits, no ancillas?",
+   "status": "open",
+   "category": "ancilla",
+   "known": "One qubit needs one ancilla, two qubits need none, and three qubits need one. For four qubits, computations show that almost every state can be made without ancillas.",
+   "unknown": "Special states outside the generic case still need to be checked. The states can be sorted into nine known families, and each has to be tested.",
+   "papers": [
+    "ancilla-notes-2026"
+   ],
+   "evidence": "Exact values for up to three qubits are proved in the project reference; the generic four-qubit case is numerical.",
+   "related": [
+    "ancilla-count",
+    "pytheus-state-catalogue",
+    "reachability-entanglement-classes"
+   ],
+   "notes": "notes/ancilla/reference.html#small",
+   "notes_title": "Reference: small n"
+  },
+  {
+   "id": "ancilla-one-colour-edges",
+   "title": "Can every state still be made if each edge has the same colour at both ends?",
+   "label": "One-colour edges only",
+   "status": "open",
+   "category": "ancilla",
+   "known": "The constructions in the project notes use edges with different colours at their two ends.",
+   "unknown": "It is not known whether every state can be made with one-colour edges only, for any number of ancillas.",
+   "papers": [
+    "ancilla-notes-2026"
+   ],
+   "evidence": "Listed among the next steps in the project reference.",
+   "related": [
+    "ancilla-every-state",
+    "krenn-gu-conjecture"
+   ],
+   "notes": "notes/ancilla/reference.html#next",
+   "notes_title": "Reference: next steps"
   }
  ]
 }
