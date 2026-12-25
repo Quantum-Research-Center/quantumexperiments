@@ -21,7 +21,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">The Krenn-Gu conjecture states that no GHZ graph on more than four vertices has dimension above two, even with complex weights, bichromatic edges and multi-edges. Physically, no pair-source post-selected linear-optics experiment without extra resources could make a GHZ state with d &gt; 2 and n &gt; 4 at perfect fidelity. It is the central limit of the graph framework; an AI-assisted Lean proof appeared in November 2026 and awaits human review.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Equivalent to: no pair-source post-selected linear-optics experiment makes a GHZ state with d &gt; 2 and n &gt; 4 photons at perfect fidelity without extra resources. K4 with dimension 3 is the only known graph with matching index ≥ 3 despite large computational searches. Update (Dec 2026): A machine-checked Lean 4 proof covering all even N&gt;=6 and D&gt;=3, the full conjecture, was merged into DeepMind&#x27;s formal-conjectures repository on 30 Nov 2026. Separately, Krenn et al. (2026) prove no complex-weighted GHZ graph exists for even N&gt;=4 with D&gt;=N.</p>
+<p>Equivalent to: no pair-source post-selected linear-optics experiment makes a GHZ state with d &gt; 2 and n &gt; 4 photons at perfect fidelity without extra resources. K4 with dimension 3 is the only known graph with matching index ≥ 3 despite large computational searches. Update (Dec 2026): A machine-checked Lean 4 proof covering all even N&gt;=6 and D&gt;=3, the full conjecture, was merged into DeepMind&#x27;s formal-conjectures repository on 30 Nov 2026. Separately, Krenn et al. (2026) prove no complex-weighted GHZ graph exists for even N&gt;=4 with D&gt;=N. Update (Dec 2026, notes of this project, not peer reviewed): the conjecture concerns graphs without ancillas. With ancillas, and with edges that may have two colours, GHZ states of every dimension can be made.</p>
 <blockquote>&quot;Conjecture 6. If |V(G)| &gt; 4, then µ(G) ≤ 2&quot;; &quot;this is the only (up to an isomorphism) known graph of the matching index at least 3&quot; (Sec. 1.1)</blockquote>
 <h3>How it got here</h3>
 <p class="path"><span class="st st-conjectured"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6" stroke-dasharray="2 2"/></svg> Conjectured</span> <span class="arr">→</span> <span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span></p>
@@ -65,6 +65,14 @@
 <div class="stage">Development · Conjectured</div>
 <p>An AI-assisted Lean proof search gave a no-go for complex-weighted GHZ graphs for all even N &gt;= 4 with D &gt;= N, plus a short human-readable 4-vertex proof, covering a large part of the parameter range.</p>
 <div class="src">Krenn, Firsching, Tsoukalas, Gajjala, Gu, Chaudhuri (2026). <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener"><i>A Tensor-Algebraic No-Go Theorem for High-Dimensional Photonic Greenberger-Horne-Zeilinger States Discovered with AlphaProof Nexus</i></a>. arXiv:2611.26300 (preprint)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>The project notes show that the GHZ limit disappears with ancillas. They do not bear on the conjecture itself, which has no ancillas, and leave the case of ancillas with one-colour edges open.</p>
+<div class="src">Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
 </div></li>
 <li>
 <div class="yr">2026</div>
@@ -123,12 +131,14 @@
 <li><a href="../target-states/pytheus-hd-ghz-setups.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>High-dim GHZ setups</span><small>Target states</small></a></li>
 <li><a href="../limits-and-complexity/complex-weights-resource.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Complex weights as resource</span><small>Limits &amp; complexity</small></a></li>
 <li><a href="../ancilla-project/ancilla-one-colour-edges.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>One-colour edges only</span><small>Ancilla project</small></a></li>
+<li><a href="../ancilla-project/ancilla-qudits.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Ancillas for qudits</span><small>Ancilla project</small></a></li>
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">
 <li>Chandran, Gajjala, Illickan (2024). <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener"><i>Krenn-Gu conjecture for sparse graphs</i></a>. MFCS 2024, LIPIcs 306, 41 (2024) · arXiv:2407.00303</li>
 <li>rrajasek95 (GitHub) (2026). <a href="https://github.com/google-deepmind/formal-conjectures/pull/6627" target="_blank" rel="noopener"><i>The Krenn-Gu conjecture for all even N &gt;= 6 and D &gt;= 3 (Lean 4 proof)</i></a>. google-deepmind/formal-conjectures PR #6627, merged 30 Nov 2026 (machine-checked, not human-reviewed)</li>
 <li>Krenn, Firsching, Tsoukalas, Gajjala, Gu, Chaudhuri (2026). <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener"><i>A Tensor-Algebraic No-Go Theorem for High-Dimensional Photonic Greenberger-Horne-Zeilinger States Discovered with AlphaProof Nexus</i></a>. arXiv:2611.26300 (preprint)</li>
 <li>Chandran, Gajjala (2026). <a href="https://arxiv.org/abs/2610.22190" target="_blank" rel="noopener"><i>Connectivity Bounds for GHZ Graphs</i></a>. arXiv:2610.22190 (to appear in FSTTCS 2026)</li>
+<li>Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</li>
 </ul></section>
 </main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
 </body>

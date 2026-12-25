@@ -741,9 +741,17 @@
     "stage": "development",
     "text": "Modelling SPDC at high gain, the paper found that source orderings no longer commute, so the graph representation breaks down, and that multi-pair emissions can help produce the target. This identifies a regime outside the low-gain graph picture but gives no general rules for it.",
     "status": "open"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The project notes show that no new kind of source is needed to escape the no-go results: pair sources with enough ancillas make every state. New resources would matter for using fewer photons or reaching higher rates.",
+    "status": "open"
    }
   ],
-  "outlook": "A formalism covering feed-forward and deterministic emitters, or an experiment that beats a graph no-go with such resources, would move this question."
+  "outlook": "A formalism covering feed-forward and deterministic emitters, or an experiment that beats a graph no-go with fewer photons than ancilla-based designs, would move this question."
  },
  "multi-photon-per-path-open": {
   "overview": "The graph theory of path-identity experiments counts only n-fold coincidences with exactly one photon per path, which correspond to perfect matchings. A description allowing several photons per path would need a more general matching theory, and would cover states such as N00N states and multi-pair effects.",
@@ -929,6 +937,14 @@
     "stage": "development",
     "text": "The hypergraph paper showed that with attenuated-laser single photons plus SPDC pairs the SRV results carry over when p1^2 << p2, extending the criterion beyond pure pair sources.",
     "status": "established"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The project notes show that states excluded by the criterion can be made with ancillas; the least number is not known.",
+    "status": null
    }
   ],
   "outlook": "Realizing the producible SRV setups with standard linear optics rather than path identity, and extending the criterion to more parties, remain open."
@@ -951,9 +967,17 @@
     "stage": "development",
     "text": "Halo constructs effective multi-photon emitters from ancillary pair sources and lists AME(4,3) states as an application. This points to ancillas as the route around the no-go, which itself is unchanged for the ancilla-free case.",
     "status": "established"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The construction in the project notes covers AME(3,3) with at most 13 ancillas and AME(4,3) with at most 36. The ancilla-free no-go is unchanged.",
+    "status": null
    }
   ],
-  "outlook": "An explicit ancilla-based design and experiment for AME(3,3) or AME(4,d), and limits for frameworks with ancillas, would move this node."
+  "outlook": "The least number of ancillas for AME(3,3) or AME(4,d), and an experiment, would move this node."
  },
  "full-classification-open": {
   "overview": "Beyond individual families, the goal is a complete classification of which quantum states probabilistic pair sources with linear optics and post-selection can produce. Such a classification would tell experimenters in advance which targets are reachable. It remains open.",
@@ -997,9 +1021,17 @@
     "stage": "development",
     "text": "Working on states shared between photons that never interact, Arlt, Krenn and Gu restated as open the question of which states path-identity constructions can reach at all, after finding new SRV and quantum-code states with PyTheus.",
     "status": "open"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The project notes prove that enough ancillas make every state, and bound how many are needed. What is left of the classification is which states each number of ancillas can reach.",
+    "status": "open"
    }
   ],
-  "outlook": "A criterion deciding producibility for arbitrary target states, or for graph states used in measurement-based computing, would settle this node."
+  "outlook": "A criterion deciding producibility with a given number of ancillas, for arbitrary targets or for the graph states used in measurement-based computing, would settle this node."
  },
  "physical-meaning-nonproducibility": {
   "overview": "Graph theory shows that some entangled states cannot be produced with pair sources and linear optics, but there is no physical explanation of why. Understanding this would tell experimenters which entanglement properties are hard to build, rather than only which specific states fail.",
@@ -1030,6 +1062,14 @@
    },
    {
     "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The project notes show that ancillas remove every no-go. They bound the ancillas a state needs by its number of product terms, which links the cost to tensor rank from above only.",
+    "status": "open"
+   },
+   {
+    "year": 2026,
     "paper": "li-liu2026",
     "ref": null,
     "stage": "current",
@@ -1037,7 +1077,7 @@
     "status": "open"
    }
   ],
-  "outlook": "The node would move with an entanglement measure or operational property that predicts producibility across the known examples, rather than a graph-theoretic criterion alone."
+  "outlook": "The node would move with an entanglement measure or operational property that predicts how many ancillas a state needs, rather than a graph-theoretic criterion alone."
  },
  "hypergraph-map": {
   "overview": "The claim is that experiments with probabilistic n-photon sources can be modelled as hypergraphs: each hyperedge is a source (n=1 attenuated laser, n=2 SPDC, n>=3 multi-photon), each vertex an output path, and N-fold coincidences are hypergraph perfect matchings. This lets the graph method handle sources beyond pairs, which changes which states are reachable.",
@@ -1245,6 +1285,14 @@
     "stage": "development",
     "text": "The reduction was applied to heralded circuits: enumerating perfect-matching bigraphs and reading off their states found heralded magic-state and code-state schemes, with enumeration cost as the limit beyond a few ancilla modes.",
     "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The project notes prove that a graph exists for every target state once enough ancillas are allowed. Non-existence results must therefore state the number of ancillas.",
+    "status": null
    },
    {
     "year": 2026,
@@ -1631,9 +1679,17 @@
     "stage": "development",
     "text": "PyTheus found setups for all nine 4-qubit SLOCC classes, showing a whole family of classes is reachable with its resources, while the general reachable set remains uncharacterized.",
     "status": "open"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The project notes prove that no entanglement class is out of reach when ancillas are unlimited, so reachability becomes a question of resources.",
+    "status": "open"
    }
   ],
-  "outlook": "A characterization of reachable states for given optical resources, beyond GHZ and SRV families, is still missing."
+  "outlook": "A characterization of the classes reachable with a given number of ancillas, beyond GHZ and SRV families, is still missing."
  },
  "theseus-graph-representation": {
   "overview": "The claim is that weighted, edge-coloured graphs encode a broad class of quantum optics experiments, with a weight function writing the state, fidelity or other objectives directly in terms of edge weights. This turns experiment design into a continuous optimisation that a computer can run quickly and a human can read.",
@@ -1814,6 +1870,14 @@
     "ref": null,
     "stage": "evidence",
     "text": "The Grinch generative design model independently found a 9-edge graph for six-photon three-dimensional GHZ whose fidelity reaches one only in a limit where the rate vanishes, the same kind of trade-off THESEUS reported.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The general construction in the project notes also makes this state exactly, with 18 ancillas; the two-ancilla Halo design remains much cheaper.",
     "status": "claimed"
    },
    {
@@ -2054,6 +2118,14 @@
    },
    {
     "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The project notes show that the GHZ limit disappears with ancillas. They do not bear on the conjecture itself, which has no ancillas, and leave the case of ancillas with one-colour edges open.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
     "paper": "rajasekaran-kg2026",
     "ref": null,
     "stage": "current",
@@ -2277,6 +2349,14 @@
     "status": "claimed"
    },
    {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The blocks of ancillas in the project notes behave in a similar all-or-none way and work for any even number of particles. Whether they contain the known Halos as special cases has not been checked.",
+    "status": "claimed"
+   },
+   {
     "year": 2025,
     "paper": "halo2022",
     "ref": null,
@@ -2321,6 +2401,14 @@
     "stage": "evidence",
     "text": "A 2026 proof showed that no complex-weighted GHZ graph exists for even N >= 4 with D >= N, including N = 4, D = 4, independently confirming the ancilla-free no-go even when weights interfere.",
     "status": "refuted"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The general construction in the project notes also covers this state, with 16 ancillas.",
+    "status": null
    }
   ],
   "outlook": "The no-go is settled. The open direction is experimental: realizing the ancilla-assisted design."
@@ -2380,6 +2468,14 @@
     "ref": null,
     "stage": "development",
     "text": "PyTheus reported ancilla-based graphs for four-particle four-dimensional GHZ states, with both asymptotic and exact solutions, consistent with the Halo approach.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The project notes prove an exact construction for every even n and every d. How it relates to repeated Halos has not been worked out.",
     "status": "claimed"
    },
    {
@@ -2588,6 +2684,14 @@
    },
    {
     "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The project notes give a graph for every particle number and dimension, with N·d ancillas for even N. Computer-found designs can be smaller: four ancillas are enough for four particles in d=4, where the general construction uses 16.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
     "paper": "rajasekaran-kg2026",
     "ref": null,
     "stage": "current",
@@ -2595,7 +2699,7 @@
     "status": "claimed"
    }
   ],
-  "outlook": "An experiment for any of these setups, or a general high-dimensional GHZ construction with explicit ancilla cost, would move this node."
+  "outlook": "An experiment for any of these setups, or a general construction with fewer than N·d ancillas, would move this node."
  },
  "ghz-disjoint-pm-limit": {
   "overview": "A GHZ state from a graph requires all perfect matchings to be disjoint. This node is the graph-theory fact that no graph beyond four vertices has exactly three disjoint perfect matchings, which is why 3-dimensional GHZ fails beyond four photons without ancillas. It is the combinatorial core of the GHZ limits.",
@@ -2631,6 +2735,14 @@
     "stage": "development",
     "text": "PyTheus restated that a graph with more than four vertices cannot have only three disjoint perfect matchings, so ancilla-free 6-photon 3-dimensional GHZ has only asymptotic solutions, and used ancillas or weights to circumvent it.",
     "status": "established"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The project notes turn the use of ancillas into a general theorem: GHZ states of any dimension can be made exactly with enough of them.",
+    "status": null
    }
   ],
   "outlook": "The combinatorial fact is settled; its weighted generalization is the Krenn-Gu conjecture."
@@ -2690,6 +2802,14 @@
     "ref": null,
     "stage": "development",
     "text": "Mahmoudi, Ahmadi and Nouroozi derived closed-form weight rules for PyTheus NOON graphs at any photon number, a general-N construction of the kind the catalogue lacked, checked against 43 stored PyTheus solutions.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The project notes prove that a graph with ancillas exists for every state, which explains why such searches can succeed when ancillas are added, but the general graphs are large.",
     "status": "claimed"
    },
    {
@@ -3036,6 +3156,14 @@
    },
    {
     "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The project notes give a graph with ancillas for any state, which includes these families, but not an economical one.",
+    "status": "partial"
+   },
+   {
+    "year": 2026,
     "paper": "dicke-graphs2026",
     "ref": null,
     "stage": "current",
@@ -3043,7 +3171,7 @@
     "status": "partial"
    }
   ],
-  "outlook": "A verified general construction for AKLT, Dyck or Motzkin states, or a proof that none exists without ancillas, would move this node."
+  "outlook": "An economical construction for AKLT, Dyck or Motzkin states, or a proof that none exists without ancillas, would move this node."
  },
  "direct-design-cost-explodes": {
   "overview": "Designing an experiment by optimizing graph weights for each target requires evaluating hafnian-like sums repeatedly. This node shows that the cost of one loss evaluation grows super-exponentially with photon number, which motivates design methods that generalize across sizes.",

@@ -719,18 +719,20 @@
    "label": "Escaping graph restrictions",
    "status": "open",
    "category": "limits",
-   "known": "The restrictions apply to probabilistic sources plus linear optics with post-selection.",
+   "known": "The restrictions apply to probabilistic sources plus linear optics with post-selection. Update (Dec 2026, notes of this project, not peer reviewed): ancillas already remove the restrictions within the graph picture, for every target state, at the price of more photons.",
    "unknown": "Deterministic sources and active feed-forward are not yet described by graphs or hypergraphs; which techniques lie outside the formalism is unknown.",
    "papers": [
     "qeg2-2019",
-    "hypergraph2020"
+    "hypergraph2020",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"A final, very important question is how to escape the restrictions imposed by the graph-theory link ... it is not yet known how to describe active feedforward\" (QEG II Conclusion; repeated in Hypergraph Conclusion)",
    "related": [
     "qeg2-ghz-restriction-linear-optics",
     "hypergraph-ghz-dimension",
     "full-classification-open",
-    "halo-concept"
+    "halo-concept",
+    "ancilla-every-state"
    ]
   },
   {
@@ -794,11 +796,12 @@
    "label": "SRV producibility criterion",
    "status": "established",
    "category": "limits",
-   "known": "An SRV(A,B,C) state is producible (no extra particles) if 1+min(1+(A-B),C)+min(1+(A-C),B-1) >= A; e.g. SRV(6,3,3) yes, SRV(6,3,2) no. This settled cases Melvin left open for 3 years.",
-   "unknown": "Realising these setups with linear optics rather than path identity is open.",
+   "known": "An SRV(A,B,C) state is producible (no extra particles) if 1+min(1+(A-B),C)+min(1+(A-C),B-1) >= A; e.g. SRV(6,3,3) yes, SRV(6,3,2) no. This settled cases Melvin left open for 3 years. Update (Dec 2026, notes of this project, not peer reviewed): the criterion concerns setups without extra particles. With enough ancillas every state of three qudits can be made, including those the criterion excludes.",
+   "unknown": "Realising these setups with linear optics rather than path identity is open, and so is the number of ancillas needed for the excluded states, such as SRV(6,3,2).",
    "papers": [
     "qeg3-2019",
-    "hypergraph2020"
+    "hypergraph2020",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"This finally answers a question that has been open for 3 years\" (main text); condition in Fig. 11 caption",
    "related": [
@@ -807,7 +810,8 @@
     "qeg3-ame-not-producible",
     "hypergraph-w-ghz-odd",
     "full-classification-open",
-    "melvin-asymmetric-entanglement"
+    "melvin-asymmetric-entanglement",
+    "ancilla-qudits"
    ]
   },
   {
@@ -816,14 +820,17 @@
    "label": "AME states limits",
    "status": "established",
    "category": "limits",
-   "known": "AME(3,2) has a 4-vertex graph with trigger. AME(3,3) would need more than three disjoint perfect matchings on four vertices, which cannot exist; likewise AME(4,d), d>=2.",
-   "unknown": "Only shown for the path-identity pair-source framework without extra ancillas.",
+   "known": "AME(3,2) has a 4-vertex graph with trigger. AME(3,3) would need more than three disjoint perfect matchings on four vertices, which cannot exist; likewise AME(4,d), d>=2. Update (Dec 2026, notes of this project, not peer reviewed): with ancillas these states can be made. For AME(3,3), which can be taken as the three-level GHZ state of three particles, 13 ancillas are enough. For AME(4,3), a sum of 9 product states, 36 are enough. These numbers are upper bounds, not optimal ones.",
+   "unknown": "The no-go holds only without extra ancillas. The least number of ancillas for AME(3,3) and AME(4,d) is not known.",
    "papers": [
-    "qeg3-2019"
+    "qeg3-2019",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"one cannot experimentally produce the state |AME(3,3)> in such a way. Similarly, the state |AME(4,d)> with d >= 2 cannot be created\" (Appendix D)",
    "related": [
-    "qeg3-srv-classification"
+    "qeg3-srv-classification",
+    "ancilla-every-state",
+    "ancilla-qudits"
    ]
   },
   {
@@ -832,13 +839,14 @@
    "label": "Full producibility classification",
    "status": "open",
    "category": "limits",
-   "known": "Many families are settled (GHZ, W, Dicke, SRV, some AME). Update (Dec 2026): Progress without a classification: the GHZ dimension of simple n-vertex graphs is below n/sqrt(2) (Chandran, Gajjala 2024), and vertex-connectivity bounds appeared in 2026. The notes of this project claim that every n-qubit state is producible once enough ancillas are allowed, so the classification question is about a limited number of ancillas.",
-   "unknown": "No general classification exists; related questions are summarised elsewhere (Krenn, Gu, Soltesz). Which graph states (MBQC resources) are producible is also open.",
+   "known": "Many families are settled (GHZ, W, Dicke, SRV, some AME). Update (Dec 2026): Progress without a classification: the GHZ dimension of simple n-vertex graphs is below n/sqrt(2) (Chandran, Gajjala 2024), and vertex-connectivity bounds appeared in 2026. Update (Dec 2026, notes of this project, not peer reviewed): with enough ancillas every state of n qubits, or of n qudits, is producible. The number of ancillas needed for all n-qubit states grows like 2^(n/2). The classification question is therefore about a limited number of ancillas.",
+   "unknown": "Which states can be made with a given number of ancillas is not known, not even with none. Related questions are summarised elsewhere (Krenn, Gu, Soltesz). Which graph states (MBQC resources) are producible without ancillas is also open.",
    "papers": [
     "qeg3-2019",
     "chandran-gajjala-q2024",
     "connectivity-ghz2026",
-    "arlt-neverint2025"
+    "arlt-neverint2025",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"An exciting extension of our work would be a full classification of which quantum states are achievable\" (Conclusion); \"Many related questions remain open, and are summarized elsewhere [44]\"",
    "related": [
@@ -847,7 +855,8 @@
     "reachability-entanglement-classes",
     "metadesign-unsolved-classes",
     "qeg3-srv-classification",
-    "ancilla-every-state"
+    "ancilla-every-state",
+    "ancilla-count"
    ]
   },
   {
@@ -856,14 +865,16 @@
    "label": "Why unproducible? (physics)",
    "status": "open",
    "category": "understanding",
-   "known": "Graph theory captures the mathematical restrictions on producibility.",
-   "unknown": "Whether producibility relates to an entanglement property such as entanglement of formation lacks a physical interpretation.",
+   "known": "Graph theory captures the mathematical restrictions on producibility. Update (Dec 2026, notes of this project, not peer reviewed): no state is unproducible once enough ancillas are allowed. Being unproducible is a statement about a state together with a number of ancillas.",
+   "unknown": "Whether the number of ancillas a state needs relates to an entanglement property, such as entanglement of formation, is unknown.",
    "papers": [
-    "qeg3-2019"
+    "qeg3-2019",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"What does it mean physically that some entangled quantum states cannot be created? ... a physical interpretation of these results is still missing\" (Conclusion)",
    "related": [
-    "full-classification-open"
+    "full-classification-open",
+    "ancilla-every-state"
    ]
   },
   {
@@ -943,20 +954,22 @@
    "label": "Design as matching search",
    "status": "established",
    "category": "design",
-   "known": "A target state corresponds to a (hyper)graph with specific perfect matchings, solvable with standard maths software; if no such graph exists, no setup with those resources exists. Affirmative QEG III answers are constructive.",
+   "known": "A target state corresponds to a (hyper)graph with specific perfect matchings, solvable with standard maths software; if no such graph exists, no setup with those resources exists. Affirmative QEG III answers are constructive. Update (Dec 2026, notes of this project, not peer reviewed): when the number of ancillas is unlimited, a suitable graph always exists. A search can therefore only fail for a fixed number of ancillas.",
    "unknown": "",
    "papers": [
     "hypergraph2020",
     "qeg3-2019",
     "grinch2026",
     "pnn-surrogate2026",
-    "kim-heralded2026"
+    "kim-heralded2026",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"if a solution cannot be found mathematically, there cannot be an experimental setup that produces the target state with the provided resources\" (Hypergraph Sec. III); QEG III: \"All of our affirmative answers are constructive\"",
    "related": [
     "graph-perfect-matching-map",
     "melvin-random-toolbox-search",
-    "theseus-graph-optimization"
+    "theseus-graph-optimization",
+    "ancilla-every-state"
    ]
   },
   {
@@ -1130,17 +1143,20 @@
    "label": "Reachable state space",
    "status": "open",
    "category": "limits",
-   "known": "Both MELVIN and PS generate databases of reachable SRV classes; the PS paper motivates its work by the 'unknown reachability' of entanglement classes.",
-   "unknown": "A characterization of the set of states accessible with given optical resources remains open (partially addressed later by graph no-go results).",
+   "known": "Both MELVIN and PS generate databases of reachable SRV classes; the PS paper motivates its work by the 'unknown reachability' of entanglement classes. Update (Dec 2026, notes of this project, not peer reviewed): graphs with enough ancillas reach every entanglement class, for qubits and qudits. With a fixed number of ancillas k, almost every n-qubit state is out of reach once k is below about 1.4·2^(n/2).",
+   "unknown": "Which classes can be reached with a fixed, small number of ancillas remains open (partially addressed by graph no-go results), and so does which can be reached at a useful count rate.",
    "papers": [
-    "melnikov2018"
+    "melnikov2018",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"A major motivation for the present work is the unknown reachability of various entanglement classes\"; \"is not well understood\" (Abstract; Designing New Experiments)",
    "related": [
     "krenn-gu-conjecture",
     "theseus-benchmark-speedup",
     "pytheus-state-catalogue",
-    "full-classification-open"
+    "full-classification-open",
+    "ancilla-every-state",
+    "ancilla-count"
    ]
   },
   {
@@ -1215,17 +1231,19 @@
    "label": "Approximate 6-photon GHZ",
    "status": "claimed",
    "category": "states",
-   "known": "Perfect high-dim GHZ via pair sources and post-selection is limited by a graph no-go; THESEUS circumvents it by suppressing unwanted terms with small weights, F ≈ 1 − O(ω^4) at count rate C ≈ O(ω^2), and generalizes to more photons and dimensions. Update (Dec 2026): The N=6, D=3 case of the Nov 2026 Lean proof (not yet human-reviewed) would rule out a perfect-fidelity ancilla-free graph.",
+   "known": "Perfect high-dim GHZ via pair sources and post-selection is limited by a graph no-go; THESEUS circumvents it by suppressing unwanted terms with small weights, F ≈ 1 − O(ω^4) at count rate C ≈ O(ω^2), and generalizes to more photons and dimensions. Update (Dec 2026): The N=6, D=3 case of the Nov 2026 Lean proof (not yet human-reviewed) would rule out a perfect-fidelity ancilla-free graph. Update (Dec 2026, notes of this project, not peer reviewed): the exact state can be made with 18 ancillas by the general construction. This is far more than the 2 ancillas of the Halo design.",
    "unknown": "The trade-off between fidelity and count rate is inherent; no perfect-fidelity solution without extra resources.",
    "papers": [
     "theseus2021",
-    "grinch2026"
+    "grinch2026",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"THESEUS finds a solution where the fidelity scales with F ≈ 1 − O(ω^4)\" (Fig. 3 caption); \"first example that circumvents the no-go theorem\" (Sec. II D 1)",
    "related": [
     "melvin-high-dim-ghz",
     "krenn-gu-conjecture",
-    "halo-ghz-arbitrary-dimension"
+    "halo-ghz-arbitrary-dimension",
+    "ancilla-qudits"
    ]
   },
   {
@@ -1309,13 +1327,14 @@
    "label": "Krenn-Gu conjecture",
    "status": "claimed",
    "category": "limits",
-   "known": "Equivalent to: no pair-source post-selected linear-optics experiment makes a GHZ state with d > 2 and n > 4 photons at perfect fidelity without extra resources. K4 with dimension 3 is the only known graph with matching index ≥ 3 despite large computational searches. Update (Dec 2026): A machine-checked Lean 4 proof covering all even N>=6 and D>=3, the full conjecture, was merged into DeepMind's formal-conjectures repository on 30 Nov 2026. Separately, Krenn et al. (2026) prove no complex-weighted GHZ graph exists for even N>=4 with D>=N.",
+   "known": "Equivalent to: no pair-source post-selected linear-optics experiment makes a GHZ state with d > 2 and n > 4 photons at perfect fidelity without extra resources. K4 with dimension 3 is the only known graph with matching index ≥ 3 despite large computational searches. Update (Dec 2026): A machine-checked Lean 4 proof covering all even N>=6 and D>=3, the full conjecture, was merged into DeepMind's formal-conjectures repository on 30 Nov 2026. Separately, Krenn et al. (2026) prove no complex-weighted GHZ graph exists for even N>=4 with D>=N. Update (Dec 2026, notes of this project, not peer reviewed): the conjecture concerns graphs without ancillas. With ancillas, and with edges that may have two colours, GHZ states of every dimension can be made.",
    "unknown": "The Lean proof is AI-assisted and has not been reviewed by a human expert or peer-reviewed, and no paper interprets it; its physical meaning is not yet understood.",
    "papers": [
     "krenngu2024",
     "rajasekaran-kg2026",
     "krenn-nogo2026",
-    "connectivity-ghz2026"
+    "connectivity-ghz2026",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"Conjecture 6. If |V(G)| > 4, then µ(G) ≤ 2\"; \"this is the only (up to an isomorphism) known graph of the matching index at least 3\" (Sec. 1.1)",
    "related": [
@@ -1335,7 +1354,8 @@
     "hypergraph-ghz-dimension",
     "pytheus-hd-ghz-setups",
     "complex-weights-resource",
-    "ancilla-one-colour-edges"
+    "ancilla-one-colour-edges",
+    "ancilla-qudits"
    ]
   },
   {
@@ -1436,10 +1456,11 @@
    "label": "Halo concept",
    "status": "claimed",
    "category": "understanding",
-   "known": "Extracted by humans from pytheus solutions: an ancillary subgraph emits either four correlated photons or none when all detectors click, with cross-terms cancelling via frustrated interference. Rudimentary forms appear in earlier pioneering photonic experiments.",
+   "known": "Extracted by humans from pytheus solutions: an ancillary subgraph emits either four correlated photons or none when all detectors click, with cross-terms cancelling via frustrated interference. Rudimentary forms appear in earlier pioneering photonic experiments. Update (Dec 2026, notes of this project, not peer reviewed): the general construction for all states uses blocks of ancillas that are used completely or not at all, which resembles the all-or-none behaviour of a Halo.",
    "unknown": "Six- and eight-photon emitter Halos were found, hinting at a larger 'zoo' that is not yet characterized.",
    "papers": [
-    "halo2022"
+    "halo2022",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"A Halo ... is a subsystem of a linear optics setup, which effectively acts as a probabilistic multi-photon source\" (Concept Extraction)",
    "related": [
@@ -1449,7 +1470,8 @@
     "theseus-interpretable-minimal-graphs",
     "halo-hyperedge-representation",
     "halo-entanglement-swapping",
-    "escape-graph-restrictions"
+    "escape-graph-restrictions",
+    "ancilla-every-state"
    ]
   },
   {
@@ -1458,18 +1480,20 @@
    "label": "GHZ(4,4) needs ancillas",
    "status": "refuted",
    "category": "limits",
-   "known": "A four-vertex graph has at most three disjoint perfect matchings, so |GHZ⟩ with d=4, n=4 cannot be made without cross-terms; adding four ancillary photons allows a pytheus solution with 12 perfect matchings where cross-terms cancel. (Status 'refuted' = no-go for the ancilla-free construction.) Update (Dec 2026): Independently supported by a 2026 proof that no complex-weighted GHZ graph exists for N=4, D=4.",
-   "unknown": "",
+   "known": "A four-vertex graph has at most three disjoint perfect matchings, so |GHZ⟩ with d=4, n=4 cannot be made without cross-terms; adding four ancillary photons allows a pytheus solution with 12 perfect matchings where cross-terms cancel. (Status 'refuted' = no-go for the ancilla-free construction.) Update (Dec 2026): Independently supported by a 2026 proof that no complex-weighted GHZ graph exists for N=4, D=4. Update (Dec 2026, notes of this project, not peer reviewed): the general construction makes this state with 16 ancillas, so the four of the PyTheus design remain the best known number here.",
+   "unknown": "Whether fewer than four ancillas are enough.",
    "papers": [
     "halo2022",
-    "krenn-nogo2026"
+    "krenn-nogo2026",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"It is impossible to create |GHZ⟩^4_4 using linear optics without the use of additional resources in the form of ancillary photons\" (Digital Discovery)",
    "related": [
     "krenn-gu-conjecture",
     "kg-restricted-cases",
     "halo-ghz-arbitrary-dimension",
-    "ancilla-every-state"
+    "ancilla-every-state",
+    "ancilla-qudits"
    ]
   },
   {
@@ -1497,10 +1521,11 @@
    "label": "GHZ any dimension (ancillas)",
    "status": "claimed",
    "category": "states",
-   "known": "Copies of the four-photon Halo add GHZ terms, giving |GHZ⟩^d_4 for any d; a 2-ancilla |GHZ⟩^3_6 solution generalizes to |GHZ⟩^3_(6+2n). AME(4,3) states are also mentioned as an application.",
+   "known": "Copies of the four-photon Halo add GHZ terms, giving |GHZ⟩^d_4 for any d; a 2-ancilla |GHZ⟩^3_6 solution generalizes to |GHZ⟩^3_(6+2n). AME(4,3) states are also mentioned as an application. Update (Dec 2026, notes of this project, not peer reviewed): a separate construction makes the GHZ state of any even number n of particles and any dimension d with n·d ancillas. It is more general than the Halo designs but not cheaper where both are known: for six photons and d=3 it uses 18 ancillas and the Halo design 2.",
    "unknown": "Resource efficiency and count rates of these constructions are not analysed.",
    "papers": [
-    "halo2022"
+    "halo2022",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"we have found a general way of constructing experiments for the creation of high-dimensional multi-partite entanglement\" (HALO for Quantum State Creation)",
    "related": [
@@ -1508,7 +1533,8 @@
     "theseus-approx-6photon-ghz",
     "krenn-gu-conjecture",
     "ghz44-needs-ancilla",
-    "ancilla-every-state"
+    "ancilla-every-state",
+    "ancilla-qudits"
    ]
   },
   {
@@ -1591,16 +1617,19 @@
    "label": "High-dim GHZ setups",
    "status": "claimed",
    "category": "states",
-   "known": "Computer-designed graphs (with ancilla photons) were found for 3-particle GHZ in d=4,5,6, 4-particle d=4 (asymptotic and exact solutions) and 5-particle GHZ in d=3,4; experimentally only |GHZ>_{3,3} had been demonstrated with linear optics.",
-   "unknown": "These are proposals, not experimentally realized; whether a general high-dimensional GHZ construction without ancillas exists is not settled here.",
+   "known": "Computer-designed graphs (with ancilla photons) were found for 3-particle GHZ in d=4,5,6, 4-particle d=4 (asymptotic and exact solutions) and 5-particle GHZ in d=3,4; experimentally only |GHZ>_{3,3} had been demonstrated with linear optics. Update (Dec 2026, notes of this project, not peer reviewed): the block construction makes the N-particle, d-level GHZ state with N·d ancillas for every even N, and with (N+1)·d + 1 for every odd N.",
+   "unknown": "These are proposals, not experimentally realized. The least number of ancillas is not known in general.",
    "papers": [
-    "pytheus2023"
+    "pytheus2023",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"3-particle GHZ state for 4, 5 and 6 dimensions\", \"5-particle GHZ state for 3 and 4 dimensions\" (Sec. 4.1.1); \"only the three-particle three-dimensional GHZ state has been demonstrated with linear optics\"",
    "related": [
     "ghz-disjoint-pm-limit",
     "qeg1-ghz-dimension-limit",
-    "krenn-gu-conjecture"
+    "krenn-gu-conjecture",
+    "ancilla-every-state",
+    "ancilla-qudits"
    ]
   },
   {
@@ -1609,16 +1638,18 @@
    "label": "Disjoint-PM GHZ limit",
    "status": "established",
    "category": "limits",
-   "known": "A GHZ state requires all perfect matchings to be disjoint; it was previously shown (cited) that graphs with >4 vertices cannot have only three disjoint PMs, so e.g. 6-photon 3-dim GHZ without ancillas leaves a 'Maverick' term and only asymptotic solutions exist. Ancillas or weights circumvent this.",
+   "known": "A GHZ state requires all perfect matchings to be disjoint; it was previously shown (cited) that graphs with >4 vertices cannot have only three disjoint PMs, so e.g. 6-photon 3-dim GHZ without ancillas leaves a 'Maverick' term and only asymptotic solutions exist. Ancillas or weights circumvent this. Update (Dec 2026, notes of this project, not peer reviewed): with ancillas and weights that cancel unwanted matchings, the limit disappears for every dimension and every number of particles.",
    "unknown": "",
    "papers": [
-    "pytheus2023"
+    "pytheus2023",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"impossible to construct a graph of more than four vertices with only three disjoint perfect matchings [33, 34]\" (Sec. 2.1.1); \"Maverick term\"",
    "related": [
     "pytheus-hd-ghz-setups",
     "graph-perfect-matching-map",
-    "krenn-gu-conjecture"
+    "krenn-gu-conjecture",
+    "ancilla-qudits"
    ]
   },
   {
@@ -1627,18 +1658,20 @@
    "label": "Broad state catalogue",
    "status": "claimed",
    "category": "states",
-   "known": "PyTheus produced graphs for representatives of all nine Verstraete 4-qubit entanglement families, logical-0 states of the 5-, 7- and 9-qubit (Laflamme, Steane, Shor) codes, odd-qubit 2-excitation Dicke states, a high-dimensional Bell gem, the Yeo-Chua state and maximally entangled/high-SRV states. Update (Dec 2026): Later PyTheus searches added an SRV(4,2,2) state across three sites, a logical Bell state in the [[4,1,2]] code and qutrit-code states with never-interacting photons (2025), and analytic all-N rules were derived for PyTheus NOON graphs (2026).",
+   "known": "PyTheus produced graphs for representatives of all nine Verstraete 4-qubit entanglement families, logical-0 states of the 5-, 7- and 9-qubit (Laflamme, Steane, Shor) codes, odd-qubit 2-excitation Dicke states, a high-dimensional Bell gem, the Yeo-Chua state and maximally entangled/high-SRV states. Update (Dec 2026): Later PyTheus searches added an SRV(4,2,2) state across three sites, a logical Bell state in the [[4,1,2]] code and qutrit-code states with never-interacting photons (2025), and analytic all-N rules were derived for PyTheus NOON graphs (2026). Update (Dec 2026, notes of this project, not peer reviewed): every state in the catalogue, and every other n-qubit state, has a graph with ancillas. The value of the catalogue is that its graphs are small.",
    "unknown": "Most are numerical proposals without experimental realization or general-N constructions.",
    "papers": [
     "pytheus2023",
     "arlt-neverint2025",
-    "mahmoudi-noon2026"
+    "mahmoudi-noon2026",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"Nine Ways to Entangle Four Qubits\" (4.1.2); \"graphs for producing each of the logical 0 states for 5, 7, and 9 physical qubits\" (Fig. 16); \"a pair of Dicke states with an odd number of qubits and two excitations\"",
    "related": [
     "qeg3-w-dicke-constructions",
     "reachability-entanglement-classes",
-    "ancilla-four-qubits"
+    "ancilla-four-qubits",
+    "ancilla-every-state"
    ]
   },
   {
@@ -1821,18 +1854,20 @@
    "label": "Unsolved state families",
    "status": "partial",
    "category": "states",
-   "known": "14 of 20 classes were not solved: 6 match the first three states but extrapolate differently (e.g. Dyck 1), 8 fail even within N<=2. GHZ3d x GHZ3d is not achievable at six particles without ancillas. Update (Dec 2026): General-N photonic Dicke constructions now exist: a heralded linear-optical scheme (Kang et al. 2026) and explicit graph families with proofs, using auxiliary modes (Herrman 2026).",
-   "unknown": "AKLT, Dyck and Motzkin families still lack verified general constructions; ancilla-free Dicke and whether the meta-design failures reflect model limits or physics remain unknown.",
+   "known": "14 of 20 classes were not solved: 6 match the first three states but extrapolate differently (e.g. Dyck 1), 8 fail even within N<=2. GHZ3d x GHZ3d is not achievable at six particles without ancillas. Update (Dec 2026): General-N photonic Dicke constructions now exist: a heralded linear-optical scheme (Kang et al. 2026) and explicit graph families with proofs, using auxiliary modes (Herrman 2026). Update (Dec 2026, notes of this project, not peer reviewed): every state in these families, for every N, has an explicit graph with ancillas. The number of ancillas in that general construction is about N for each product term, so it grows quickly with N.",
+   "unknown": "Constructions for AKLT, Dyck and Motzkin states that use few ancillas are still missing. Ancilla-free Dicke states, and whether the meta-design failures reflect model limits or physics, remain unknown.",
    "papers": [
     "metadesign2026",
     "heralded-dicke2026",
-    "dicke-graphs2026"
+    "dicke-graphs2026",
+    "ancilla-notes-2026"
    ],
    "evidence": "\"could be either too complex for the model ... or generalizations cannot exist at all for physical reasons\"; \"GHZ3d x GHZ3d state is not achievable in the six-particle case without additional ancillary photons\"",
    "related": [
     "metadesign-new-generalizations",
     "qeg3-w-dicke-constructions",
-    "full-classification-open"
+    "full-classification-open",
+    "ancilla-every-state"
    ]
   },
   {
@@ -1996,7 +2031,11 @@
     "ancilla-one-colour-edges",
     "full-classification-open",
     "halo-ghz-arbitrary-dimension",
-    "ghz44-needs-ancilla"
+    "ghz44-needs-ancilla",
+    "reachability-entanglement-classes",
+    "qeg3-ame-not-producible",
+    "metadesign-unsolved-classes",
+    "halo-concept"
    ],
    "notes": "notes/ancilla/proof.html",
    "notes_title": "Every state from a graph"
@@ -2017,7 +2056,8 @@
     "ancilla-every-state",
     "ancilla-constant",
     "ancilla-qudits",
-    "ancilla-four-qubits"
+    "ancilla-four-qubits",
+    "full-classification-open"
    ],
    "notes": "notes/ancilla/lower.html",
    "notes_title": "How many ancillas are needed?"
@@ -2038,7 +2078,10 @@
     "ancilla-count",
     "ancilla-every-state",
     "halo-ghz-arbitrary-dimension",
-    "ghz44-needs-ancilla"
+    "ghz44-needs-ancilla",
+    "pytheus-hd-ghz-setups",
+    "qeg3-ame-not-producible",
+    "krenn-gu-conjecture"
    ],
    "notes": "notes/ancilla/qudit.html",
    "notes_title": "From qubits to qudits"

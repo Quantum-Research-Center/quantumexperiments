@@ -21,7 +21,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">The claim is that PyTheus found graphs for representatives of all nine four-qubit SLOCC families, logical-zero states of the 5-, 7- and 9-qubit codes, odd-qubit two-excitation Dicke states, a high-dimensional Bell gem and other states. A catalogue like this shows how broad the graph method is and gives starting points for experiments.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>PyTheus produced graphs for representatives of all nine Verstraete 4-qubit entanglement families, logical-0 states of the 5-, 7- and 9-qubit (Laflamme, Steane, Shor) codes, odd-qubit 2-excitation Dicke states, a high-dimensional Bell gem, the Yeo-Chua state and maximally entangled/high-SRV states. Update (Dec 2026): Later PyTheus searches added an SRV(4,2,2) state across three sites, a logical Bell state in the [[4,1,2]] code and qutrit-code states with never-interacting photons (2025), and analytic all-N rules were derived for PyTheus NOON graphs (2026).</p>
+<p>PyTheus produced graphs for representatives of all nine Verstraete 4-qubit entanglement families, logical-0 states of the 5-, 7- and 9-qubit (Laflamme, Steane, Shor) codes, odd-qubit 2-excitation Dicke states, a high-dimensional Bell gem, the Yeo-Chua state and maximally entangled/high-SRV states. Update (Dec 2026): Later PyTheus searches added an SRV(4,2,2) state across three sites, a logical Bell state in the [[4,1,2]] code and qutrit-code states with never-interacting photons (2025), and analytic all-N rules were derived for PyTheus NOON graphs (2026). Update (Dec 2026, notes of this project, not peer reviewed): every state in the catalogue, and every other n-qubit state, has a graph with ancillas. The value of the catalogue is that its graphs are small.</p>
 <blockquote>&quot;Nine Ways to Entangle Four Qubits&quot; (4.1.2); &quot;graphs for producing each of the logical 0 states for 5, 7, and 9 physical qubits&quot; (Fig. 16); &quot;a pair of Dicke states with an odd number of qubits and two excitations&quot;</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -77,6 +77,14 @@
 <div class="yr">2026</div>
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
+<div class="stage">Development · Claimed</div>
+<p>The project notes prove that a graph with ancillas exists for every state, which explains why such searches can succeed when ancillas are added, but the general graphs are large.</p>
+<div class="src">Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
 <div class="stage">Where it stands · Claimed</div>
 <p>Herrman gave provable graph families with auxiliary vertices producing Dicke states times spectator modes. General-N constructions for most other catalogue states, and experiments for any of them, are still missing.</p>
 <div class="src">Herrman (2026). <a href="https://arxiv.org/abs/2609.22564" target="_blank" rel="noopener"><i>Generating Dicke State Graphs</i></a>. arXiv:2609.22564 (preprint)</div>
@@ -116,11 +124,13 @@
 <li><a href="../target-states/qeg3-w-dicke-constructions.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>W and Dicke constructions</span><small>Target states</small></a></li>
 <li><a href="../limits-and-complexity/reachability-entanglement-classes.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Reachable state space</span><small>Limits &amp; complexity</small></a></li>
 <li><a href="../ancilla-project/ancilla-four-qubits.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>4 qubits, no ancillas?</span><small>Ancilla project</small></a></li>
+<li><a href="../ancilla-project/ancilla-every-state.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Every state with ancillas</span><small>Ancilla project</small></a></li>
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">
 <li>Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</li>
 <li>Arlt, Krenn, Gu (2025). <a href="https://arxiv.org/abs/2510.10707" target="_blank" rel="noopener"><i>Automated discovery of high-dimensional multipartite entanglement with photons that never interacted</i></a>. arXiv:2510.10707 (preprint, v2 Jan 2026)</li>
 <li>Mahmoudi, Ahmadi, Nouroozi (2026). <a href="https://arxiv.org/abs/2611.10685" target="_blank" rel="noopener"><i>From Machine-Discovered Graphs to Analytic NOON State Families</i></a>. arXiv:2611.10685 (preprint)</li>
+<li>Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</li>
 </ul></section>
 </main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
 </body>

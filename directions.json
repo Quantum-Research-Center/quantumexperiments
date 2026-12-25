@@ -789,11 +789,12 @@
   "directions": [
    {
     "title": "Design AME(3,3) with Halo effective emitters",
-    "text": "Use the Halo construction and PyTheus to find a graph with ancilla photons that produces AME(3,3), then minimize the ancilla count. An exact design would show how much extra resource this no-go actually costs.",
+    "text": "Use the Halo construction and PyTheus to find a graph with ancilla photons that produces AME(3,3), then minimize the ancilla count. An exact design would show how much extra resource this no-go actually costs. The project notes give 13 ancillas as a starting value to improve on.",
     "kind": "computation",
     "builds_on": [
      "halo2022",
-     "pytheus2023"
+     "pytheus2023",
+     "ancilla-notes-2026"
     ]
    },
    {
@@ -844,6 +845,14 @@
      "pytheus2023",
      "arlt-neverint2025"
     ]
+   },
+   {
+    "title": "Classify states by the number of ancillas they need",
+    "text": "Ask for each state how few ancillas are enough, starting with four and five qubits. The project notes give an upper bound for every state from its number of product terms, and a lower bound that holds for almost every state but not for named ones.",
+    "kind": "theory",
+    "builds_on": [
+     "ancilla-notes-2026"
+    ]
    }
   ]
  },
@@ -861,11 +870,12 @@
    },
    {
     "title": "Relate non-producibility to tensor rank of the matching polynomial",
-    "text": "Study whether the tensor-algebraic no-go for high-dimensional GHZ can be read as a statement about the tensor rank or border rank of states reachable by perfect matchings. Linking producibility to a known algebraic invariant of the state would give a state-intrinsic explanation rather than a graph-specific one.",
+    "text": "Study whether the tensor-algebraic no-go for high-dimensional GHZ can be read as a statement about the tensor rank or border rank of states reachable by perfect matchings. Linking producibility to a known algebraic invariant of the state would give a state-intrinsic explanation rather than a graph-specific one. The project notes give one direction: for even n, a sum of r product states needs at most n\u00b7r ancillas. Whether a large rank forces many ancillas is open.",
     "kind": "theory",
     "builds_on": [
      "krenn-nogo2026",
-     "qeg3-2019"
+     "qeg3-2019",
+     "ancilla-notes-2026"
     ]
    },
    {
@@ -1041,11 +1051,12 @@
    },
    {
     "title": "Turn non-existence results into search certificates",
-    "text": "Use the reduction in the negative direction: for small targets with restricted resources, exhaustively prove that no (hyper)graph has the required perfect matchings, for example with integer programming or SAT on edge supports. Such certificates would show for specific targets that no setup with those resources exists, rather than that the optimiser failed.",
+    "text": "Use the reduction in the negative direction: for small targets with restricted resources, exhaustively prove that no (hyper)graph has the required perfect matchings, for example with integer programming or SAT on edge supports. Such certificates would show for specific targets that no setup with those resources exists, rather than that the optimiser failed. The number of ancillas has to be part of each certificate, because with enough of them a graph always exists.",
     "kind": "computation",
     "builds_on": [
      "hypergraph2020",
-     "qeg3-2019"
+     "qeg3-2019",
+     "ancilla-notes-2026"
     ]
    },
    {
@@ -2176,11 +2187,12 @@
    },
    {
     "title": "Derive general-N, general-d GHZ graphs with ancilla cost",
-    "text": "Generalise the PyTheus solutions analytically, as was done for NOON graphs, into families for N particles in d dimensions and count ancillas as a function of N and d. A closed-form family would replace individual numerical proposals and connect to the Halo constructions.",
+    "text": "Generalise the PyTheus solutions analytically, as was done for NOON graphs, into families for N particles in d dimensions and count ancillas as a function of N and d. A closed-form family would replace individual numerical proposals and connect to the Halo constructions. The project notes give one such family with N\u00b7d ancillas for even N. The next step is a family that comes closer to the smaller PyTheus and Halo designs.",
     "kind": "theory",
     "builds_on": [
      "pytheus2023",
-     "mahmoudi-noon2026"
+     "mahmoudi-noon2026",
+     "ancilla-notes-2026"
     ]
    },
    {
@@ -2647,11 +2659,12 @@
    },
    {
     "title": "Explain the GHZ3d x GHZ3d six-particle failure",
-    "text": "Relate the reported impossibility of GHZ3d x GHZ3d at six particles without ancillas to the monochromatic-graph no-go results and determine the minimal ancilla count. This would give one unsolved class a definitive answer.",
+    "text": "Relate the reported impossibility of GHZ3d x GHZ3d at six particles without ancillas to the monochromatic-graph no-go results and determine the minimal ancilla count. This would give one unsolved class a definitive answer. The construction in the project notes gives an upper bound of 54 ancillas, since the state is a sum of 9 product states of six particles.",
     "kind": "theory",
     "builds_on": [
      "metadesign2026",
-     "rajasekaran-kg2026"
+     "rajasekaran-kg2026",
+     "ancilla-notes-2026"
     ]
    }
   ]

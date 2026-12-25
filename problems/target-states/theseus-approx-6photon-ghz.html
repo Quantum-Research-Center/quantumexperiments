@@ -21,7 +21,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">The claim is that six-photon, three-dimensional GHZ states can be reached with fidelity arbitrarily close to one, by suppressing unwanted terms with small edge weights, at the cost of count rate. This matters because perfect high-dimensional GHZ states from pair sources and post-selection are restricted by graph theory.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Perfect high-dim GHZ via pair sources and post-selection is limited by a graph no-go; THESEUS circumvents it by suppressing unwanted terms with small weights, F ≈ 1 − O(ω^4) at count rate C ≈ O(ω^2), and generalizes to more photons and dimensions. Update (Dec 2026): The N=6, D=3 case of the Nov 2026 Lean proof (not yet human-reviewed) would rule out a perfect-fidelity ancilla-free graph.</p>
+<p>Perfect high-dim GHZ via pair sources and post-selection is limited by a graph no-go; THESEUS circumvents it by suppressing unwanted terms with small weights, F ≈ 1 − O(ω^4) at count rate C ≈ O(ω^2), and generalizes to more photons and dimensions. Update (Dec 2026): The N=6, D=3 case of the Nov 2026 Lean proof (not yet human-reviewed) would rule out a perfect-fidelity ancilla-free graph. Update (Dec 2026, notes of this project, not peer reviewed): the exact state can be made with 18 ancillas by the general construction. This is far more than the 2 ancillas of the Halo design.</p>
 <blockquote>&quot;THESEUS finds a solution where the fidelity scales with F ≈ 1 − O(ω^4)&quot; (Fig. 3 caption); &quot;first example that circumvents the no-go theorem&quot; (Sec. II D 1)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -69,6 +69,14 @@
 <div class="yr">2026</div>
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
+<div class="stage">Development · Claimed</div>
+<p>The general construction in the project notes also makes this state exactly, with 18 ancillas; the two-ancilla Halo design remains much cheaper.</p>
+<div class="src">Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
 <div class="stage">Where it stands · Claimed</div>
 <p>A Lean 4 proof merged in November 2026, not human-reviewed, states that no monochromatic graph exists for even N&gt;=6 and D&gt;=3. Its N=6, D=3 case would rule out a perfect-fidelity ancilla-free graph, leaving the fidelity vs count-rate trade-off as the price of avoiding ancillas.</p>
 <div class="src">rrajasek95 (GitHub) (2026). <a href="https://github.com/google-deepmind/formal-conjectures/pull/6627" target="_blank" rel="noopener"><i>The Krenn-Gu conjecture for all even N &gt;= 6 and D &gt;= 3 (Lean 4 proof)</i></a>. google-deepmind/formal-conjectures PR #6627, merged 30 Nov 2026 (machine-checked, not human-reviewed)</div>
@@ -108,10 +116,12 @@
 <li><a href="../target-states/melvin-high-dim-ghz.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>3-dim GHZ setup</span><small>Target states</small></a></li>
 <li><a href="../limits-and-complexity/krenn-gu-conjecture.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Krenn-Gu conjecture</span><small>Limits &amp; complexity</small></a></li>
 <li><a href="../target-states/halo-ghz-arbitrary-dimension.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>GHZ any dimension (ancillas)</span><small>Target states</small></a></li>
+<li><a href="../ancilla-project/ancilla-qudits.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Ancillas for qudits</span><small>Ancilla project</small></a></li>
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">
 <li>Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</li>
 <li>Huidobro-Meezs, Paiva-Ortega, Vargas-Hernández (2026). <a href="https://arxiv.org/abs/2609.08073" target="_blank" rel="noopener"><i>Bottom-Up Design of Quantum Optical Experiments Using Discrete Generative Models</i></a>. arXiv:2609.08073 (preprint, v2 Nov 2026)</li>
+<li>Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</li>
 </ul></section>
 </main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
 </body>

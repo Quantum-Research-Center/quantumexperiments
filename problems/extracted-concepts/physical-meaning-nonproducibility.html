@@ -21,7 +21,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Graph theory shows that some entangled states cannot be produced with pair sources and linear optics, but there is no physical explanation of why. Understanding this would tell experimenters which entanglement properties are hard to build, rather than only which specific states fail.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Graph theory captures the mathematical restrictions on producibility.</p>
+<p>Graph theory captures the mathematical restrictions on producibility. Update (Dec 2026, notes of this project, not peer reviewed): no state is unproducible once enough ancillas are allowed. Being unproducible is a statement about a state together with a number of ancillas.</p>
 <blockquote>&quot;What does it mean physically that some entangled quantum states cannot be created? ... a physical interpretation of these results is still missing&quot; (Conclusion)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -53,6 +53,14 @@
 <div class="yr">2026</div>
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
 <div class="body">
+<div class="stage">Development · Open</div>
+<p>The project notes show that ancillas remove every no-go. They bound the ancillas a state needs by its number of product terms, which links the cost to tensor rank from above only.</p>
+<div class="src">Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
 <div class="stage">Where it stands · Open</div>
 <p>A preprint shows two-photon sources with fixed labels cap GHZ dimension at 2 for even n&gt;4 while fixed-order sources of three or more photons do not, sharpening the resource dependence but still in mathematical terms.</p>
 <div class="src">Li, Liu (2026). <a href="https://arxiv.org/abs/2611.32673" target="_blank" rel="noopener"><i>Unbounded GHZ dimension from fixed-order multiphoton sources</i></a>. arXiv:2611.32673 (preprint)</div>
@@ -60,8 +68,8 @@
 </ol>
 </section>
 <section id="open"><h2>What is open</h2>
-<p>Whether producibility relates to an entanglement property such as entanglement of formation lacks a physical interpretation.</p>
-<p class="note"><span class="lbl">What would move it</span> The node would move with an entanglement measure or operational property that predicts producibility across the known examples, rather than a graph-theoretic criterion alone.</p>
+<p>Whether the number of ancillas a state needs relates to an entanglement property, such as entanglement of formation, is unknown.</p>
+<p class="note"><span class="lbl">What would move it</span> The node would move with an entanglement measure or operational property that predicts how many ancillas a state needs, rather than a graph-theoretic criterion alone.</p>
 </section>
 <section id="directions"><h2>Research directions</h2>
 <p class="lede">The best chance lies in testing whether some computable entanglement quantity or operational task separates the known producible and non-producible states, now that resource dependence is well mapped.</p>
@@ -73,8 +81,8 @@
 </li>
 <li>
 <div class="dhead"><h3>Relate non-producibility to tensor rank of the matching polynomial</h3><span class=kind>Theory</span></div>
-<p>Study whether the tensor-algebraic no-go for high-dimensional GHZ can be read as a statement about the tensor rank or border rank of states reachable by perfect matchings. Linking producibility to a known algebraic invariant of the state would give a state-intrinsic explanation rather than a graph-specific one.</p>
-<div class="src">Start from: <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener">AlphaProof no-go for GHZ graphs</a> (2026); <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener">Quantum experiments &amp; graphs III</a> (2019)</div>
+<p>Study whether the tensor-algebraic no-go for high-dimensional GHZ can be read as a statement about the tensor rank or border rank of states reachable by perfect matchings. Linking producibility to a known algebraic invariant of the state would give a state-intrinsic explanation rather than a graph-specific one. The project notes give one direction: for even n, a sum of r product states needs at most n·r ancillas. Whether a large rank forces many ancillas is open.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener">AlphaProof no-go for GHZ graphs</a> (2026); <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener">Quantum experiments &amp; graphs III</a> (2019); <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener">Ancilla notes (this project)</a> (2026)</div>
 </li>
 <li>
 <div class="dhead"><h3>Explain why three-photon sources lift the GHZ cap</h3><span class=kind>Theory</span></div>
@@ -90,9 +98,11 @@
 </section>
 <section><h2>Connected problems</h2><ul class="rel">
 <li><a href="../limits-and-complexity/full-classification-open.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Full producibility classification</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../ancilla-project/ancilla-every-state.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Every state with ancillas</span><small>Ancilla project</small></a></li>
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">
 <li>Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</li>
+<li>Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</li>
 </ul></section>
 </main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
 </body>

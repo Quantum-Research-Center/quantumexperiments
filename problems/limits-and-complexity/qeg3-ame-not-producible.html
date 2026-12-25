@@ -21,7 +21,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Absolutely maximally entangled (AME) states are maximally entangled across every bipartition and are useful for quantum secret sharing and error correction. This node shows which small AME states pair-source graphs can and cannot produce without extra photons. It gives concrete examples of non-producible states.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>AME(3,2) has a 4-vertex graph with trigger. AME(3,3) would need more than three disjoint perfect matchings on four vertices, which cannot exist; likewise AME(4,d), d&gt;=2.</p>
+<p>AME(3,2) has a 4-vertex graph with trigger. AME(3,3) would need more than three disjoint perfect matchings on four vertices, which cannot exist; likewise AME(4,d), d&gt;=2. Update (Dec 2026, notes of this project, not peer reviewed): with ancillas these states can be made. For AME(3,3), which can be taken as the three-level GHZ state of three particles, 13 ancillas are enough. For AME(4,3), a sum of 9 product states, 36 are enough. These numbers are upper bounds, not optimal ones.</p>
 <blockquote>&quot;one cannot experimentally produce the state |AME(3,3)&gt; in such a way. Similarly, the state |AME(4,d)&gt; with d &gt;= 2 cannot be created&quot; (Appendix D)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -41,19 +41,27 @@
 <p>Halo constructs effective multi-photon emitters from ancillary pair sources and lists AME(4,3) states as an application. This points to ancillas as the route around the no-go, which itself is unchanged for the ancilla-free case.</p>
 <div class="src">Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</div>
 </div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Development</div>
+<p>The construction in the project notes covers AME(3,3) with at most 13 ancillas and AME(4,3) with at most 36. The ancilla-free no-go is unchanged.</p>
+<div class="src">Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
+</div></li>
 </ol>
 </section>
 <section id="open"><h2>What is open</h2>
-<p>Only shown for the path-identity pair-source framework without extra ancillas.</p>
-<p class="note"><span class="lbl">What would move it</span> An explicit ancilla-based design and experiment for AME(3,3) or AME(4,d), and limits for frameworks with ancillas, would move this node.</p>
+<p>The no-go holds only without extra ancillas. The least number of ancillas for AME(3,3) and AME(4,d) is not known.</p>
+<p class="note"><span class="lbl">What would move it</span> The least number of ancillas for AME(3,3) or AME(4,d), and an experiment, would move this node.</p>
 </section>
 <section id="directions"><h2>Research directions</h2>
 <p class="lede">The ancilla-free no-go is established; effort should go into explicit ancilla-based designs for AME(3,3) and AME(4,d), lower bounds on ancillas needed, and an experiment for the producible AME(3,2) case.</p>
 <ol class="dirs">
 <li>
 <div class="dhead"><h3>Design AME(3,3) with Halo effective emitters</h3><span class=kind>Computation</span></div>
-<p>Use the Halo construction and PyTheus to find a graph with ancilla photons that produces AME(3,3), then minimize the ancilla count. An exact design would show how much extra resource this no-go actually costs.</p>
-<div class="src">Start from: <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+<p>Use the Halo construction and PyTheus to find a graph with ancilla photons that produces AME(3,3), then minimize the ancilla count. An exact design would show how much extra resource this no-go actually costs. The project notes give 13 ancillas as a starting value to improve on.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener">Ancilla notes (this project)</a> (2026)</div>
 </li>
 <li>
 <div class="dhead"><h3>Prove lower bounds on ancillas for AME states</h3><span class=kind>Theory</span></div>
@@ -69,9 +77,12 @@
 </section>
 <section><h2>Connected problems</h2><ul class="rel">
 <li><a href="../limits-and-complexity/qeg3-srv-classification.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>SRV producibility criterion</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../ancilla-project/ancilla-every-state.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Every state with ancillas</span><small>Ancilla project</small></a></li>
+<li><a href="../ancilla-project/ancilla-qudits.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Ancillas for qudits</span><small>Ancilla project</small></a></li>
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">
 <li>Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</li>
+<li>Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</li>
 </ul></section>
 </main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
 </body>

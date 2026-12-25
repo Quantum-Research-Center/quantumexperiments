@@ -21,7 +21,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Halo is a subgraph of pair sources that, under post-selection, behaves like a probabilistic source of four or more correlated photons. It gives a way to emulate multiphoton sources, which pair-only setups lack, and was found by humans studying PyTheus solutions.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Extracted by humans from pytheus solutions: an ancillary subgraph emits either four correlated photons or none when all detectors click, with cross-terms cancelling via frustrated interference. Rudimentary forms appear in earlier pioneering photonic experiments.</p>
+<p>Extracted by humans from pytheus solutions: an ancillary subgraph emits either four correlated photons or none when all detectors click, with cross-terms cancelling via frustrated interference. Rudimentary forms appear in earlier pioneering photonic experiments. Update (Dec 2026, notes of this project, not peer reviewed): the general construction for all states uses blocks of ancillas that are used completely or not at all, which resembles the all-or-none behaviour of a Halo.</p>
 <blockquote>&quot;A Halo ... is a subsystem of a linear optics setup, which effectively acts as a probabilistic multi-photon source&quot; (Concept Extraction)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -48,6 +48,14 @@
 <div class="stage">Development · Claimed</div>
 <p>The PyTheus paper documented the solutions from which Halo was extracted, making the source designs reproducible.</p>
 <div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>The blocks of ancillas in the project notes behave in a similar all-or-none way and work for any even number of particles. Whether they contain the known Halos as special cases has not been checked.</p>
+<div class="src">Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
 </div></li>
 <li>
 <div class="yr">2025</div>
@@ -95,9 +103,11 @@
 <li><a href="../representations/halo-hyperedge-representation.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Halo as hyperedge</span><small>Representations</small></a></li>
 <li><a href="../design-algorithms/halo-entanglement-swapping.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>High-dim swapping</span><small>Design algorithms</small></a></li>
 <li><a href="../limits-and-complexity/escape-graph-restrictions.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Escaping graph restrictions</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../ancilla-project/ancilla-every-state.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Every state with ancillas</span><small>Ancilla project</small></a></li>
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">
 <li>Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</li>
+<li>Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</li>
 </ul></section>
 </main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
 </body>
