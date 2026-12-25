@@ -241,7 +241,7 @@ Amplitudes to set: <b>${fmt(need)}</b><div class="bar"><i style="width:${100 * n
         b += `<polyline points="${pts.join(" ")}" fill="none" stroke="${c}" stroke-width="2.6" ${j === 1 ? 'stroke-dasharray="6 5"' : ""}/>` + (f(n, d) > 0 ? `<circle cx="${x(n)}" cy="${y(f(n, d))}" r="5" fill="${c}"/>` : "")
           + `<circle cx="480" cy="${ends[j]}" r="5" fill="${c}"/>` + T(491, ends[j] + 5, t, "", "start"); });
       return `<div class="ds">${svg(w, h, b, "growth of the bounds")}</div><div class="dc">${range(u + "n", fix ? "qubits n" : "qudits n", n, 3, hi)}${fix ? "" : range(u + "d", "levels d", d, 2, 8)}</div>
-<div class="tiles"><div><b>${fmt(d ** n)}</b>amplitudes</div><div><b>${fmt(low(n, d))}</b>ancillas at least</div><div><b>${fmt(Math.min(dec(n, d), blk(n, d)))}</b>ancillas are enough</div></div>`;
+<div class="dr">For ${n} ${fix ? "qubits" : "qudits"}: ${fmt(d ** n)} amplitudes, at least ${fmt(low(n, d))} ancillas needed, ${fmt(Math.min(dec(n, d), blk(n, d)))} are enough.</div>`;
     }, (k, v) => { s[k.at(-1)] = v; });
   },
 };

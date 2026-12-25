@@ -874,66 +874,6 @@ def qd_root():
 # Heroes and story strips (all pages)
 # =====================================================================
 
-def _hsvg(body, label, w=460, h=330):
-    return f'<div class="hero-fig"><svg viewBox="0 0 {w} {h}" role="img" aria-label="{label}">{body}</svg></div>'
-
-
-def hero_blocks():
-    """Four qubits; blue matchings use the left block, orange ones the right."""
-    q, y = [95, 185, 275, 365], 250
-    A, B = [40, 90, 140, 190], [270, 320, 370, 420]
-    b = [f'<rect x="{xs[0] - 28}" y="{y - 32}" width="206" height="64" rx="14" class="h-box"/>' for xs in (A, B)]
-    for x in q:
-        b += [line((x, 70), (h, y), "h-l") for h in A + B]
-    b += [line((x, 70), (h, y), "h-a") for x, h in zip(q, A)]
-    b += [line((x, 70), (h, y), "h-b") for x, h in zip(q, B)]
-    b += [f'<rect x="{h - 13}" y="{y - 13}" width="26" height="26" rx="5" class="h-n"/>' for h in A + B]
-    for i, x in enumerate(q):
-        b += [f'<circle cx="{x}" cy="62" r="19" class="h-q"/>', tex(x, 62, f"${i + 1}$", "ft-hd", size=17, vc=True)]
-    b.append(tex(115, 314, r"$|a_1a_2a_3a_4\rangle$", "ft-h", size=16))
-    b.append(tex(230, 314, "$+$", "ft-h", size=17))
-    b.append(tex(345, 314, r"$|b_1b_2b_3b_4\rangle$", "ft-h", size=16))
-    return _hsvg("".join(b), "Four qubits either all use the left block of ancillas or all use the right one")
-
-
-def _hero_square(m, col, row, area, side_x, side_y):
-    c, x0, y0 = 224 / m, 168, 76
-    b = []
-    for i in range(m):
-        for j in range(m):
-            cls = "h-on" if (i, j) == (row, col) else "h-c1" if i == row or j == col else "h-c"
-            b.append(f'<rect x="{x0 + j * c + 1.2:.1f}" y="{y0 + i * c + 1.2:.1f}" width="{c - 2.4:.1f}" height="{c - 2.4:.1f}" rx="2.5" class="{cls}"/>')
-        b.append(f'<rect x="{x0 + i * c + c / 2 - 8:.1f}" y="{y0 - 25}" width="16" height="16" rx="3.5" class="h-n"/>')
-        b.append(f'<rect x="{x0 - 27}" y="{y0 + i * c + c / 2 - 8:.1f}" width="16" height="16" rx="3.5" class="h-n"/>')
-    b.append(tex(x0 + 112, 34, side_x, "ft-h", size=16))
-    b.append(tex(x0 - 38, y0 + 106, side_y, "ft-h", "end", size=16))
-    b.append(tex(x0 - 38, y0 + 126, "ancillas", "ft-hm", "end", size=14))
-    b.append(tex(x0 + 112, 324, area, "ft-h", size=16))
-    return _hsvg("".join(b), "Ancillas along two sides of a square; every cell holds one amplitude", 420, 334)
-
-
-def hero_lower():
-    return _hero_square(8, 5, 2, r"$2^n$ amplitudes, one per cell", r"about $2^{n/2}$ ancillas", r"about $2^{n/2}$")
-
-
-def hero_qudit():
-    return _hero_square(9, 6, 3, r"$d^{\,n}$ amplitudes, one per cell", r"about $d^{\,n/2}$ ancillas", r"about $d^{\,n/2}$")
-
-
-def hero_index():
-    Q = [(70, 60), (180, 60), (125, 140)]
-    H = [(55, 250), (125, 250), (195, 250)]
-    b = [line(q, h, "h-l") for q in Q for h in H] + [line(a, c, "h-l") for i, a in enumerate(Q) for c in Q[i + 1:]]
-    b += [line(H[0], H[1], "h-l"), line(H[1], H[2], "h-l")]
-    b += [line(Q[0], H[0], "h-a"), line(Q[2], H[1], "h-a"), line(Q[1], H[2], "h-b")]
-    b += [f'<rect x="{x - 13}" y="{y - 13}" width="26" height="26" rx="5" class="h-n"/>' for x, y in H]
-    b += [f'<circle cx="{x}" cy="{y}" r="18" class="h-q"/>' for x, y in Q]
-    b += ['<path d="M236 158H292M280 146L293 158L280 170" class="h-w"/>',
-          tex(376, 150, r"any $|\psi\rangle$", "ft-h", size=27, vc=True), tex(376, 186, "you like", "ft-hm", size=17, vc=True),
-          tex(125, 304, "qubits and ancillas", "ft-hm", size=15)]
-    return _hsvg("".join(b), "A graph of qubits and ancillas makes any state you like", 460, 320)
-
-
 def _icon(kind):
     q = lambda x, y: f'<circle cx="{x}" cy="{y}" r="8" class="ic-q"/>'
     a = lambda x, y: f'<rect x="{x - 7}" y="{y - 7}" width="14" height="14" rx="3" class="ic-n"/>'
@@ -975,30 +915,31 @@ def _icon(kind):
     return f'<svg viewBox="0 0 215 92" aria-hidden="true">{"".join(b)}</svg>'
 
 
-def story(items, title="The argument in one minute", pair=False):
-    """Row of picture cards. pair=True: two cards side by side that are not steps, so without numbers."""
-    li = "".join(f'<li><a href="{href}">{"" if pair else f"<i>{i}</i>"}{_icon(ic)}<div class="tx"><b>{t}</b>{s}</div></a></li>'
-                 for i, (ic, t, s, href) in enumerate(items, 1))
-    return f'<div class="story{" pair" if pair else ""}">{f"<h2>{title}</h2>" if title else ""}<ol>{li}</ol></div>'
+def outline(items):
+    """Plain numbered outline of a chapter's argument; each entry links to its section."""
+    li = "".join(f'<li><a href="{href}">{t}.</a> {s}</li>' for _, t, s, href in items)
+    return f'<div class="outline"><h2>Outline of the argument</h2><ol>{li}</ol></div>'
 
 
-def story_yes():
-    return story([
-        ("blocks", "Give each term its own block", "All qubits go into the same block of ancillas. This writes one term of the state.", "proof.html#two"),
-        ("mixed", "Problem: the qubits can split up", "Some go to one block, some to another. This writes a mixture that is not in the state.", "proof.html#four"),
-        ("cancel", "Fix: let the mixtures cancel", "Well-chosen weights inside each block make the mixtures add up to zero. Only the wanted terms stay.", "proof.html#cancel")], "")
+def _drawings(items, caption):
+    return figure('<div class="fig-row">' + "".join(cell(_icon(ic), cap) for ic, cap in items) + '</div>', caption, "fig fig-ic")
 
 
-def story_count():
-    return story([
-        ("table", "Fewer are not enough", "A graph can only be tuned through its weights. With \\(k\\) ancillas there are about \\(k^2/2\\) of them, "
-         "one per pair. To fix \\(2^n\\) numbers we need \\(k^2/2 \\ge 2^n\\), roughly.", "lower.html#count"),
-        ("square", "About that many are enough", "Put ancillas along two sides of a square. Each cell is a pair, and its weight holds one number of the state. "
-         "Two sides of length \\(2^{n/2}\\) give \\(2^n\\) cells.", "lower.html#tight")], "", True)
+def idx_yes():
+    return _drawings([("blocks", "(a) one block used"), ("mixed", "(b) two blocks used"), ("cancel", "(c) cancellation")],
+        "Two qubits (circles) and two blocks of ancillas (squares). (a) All qubits use the same block, which writes one term of the state. "
+        "(b) The qubits use different blocks, which writes a mixed term that is not in the state. "
+        "(c) The weights inside a block are chosen so that the mixed terms add up to zero.")
+
+
+def idx_count():
+    return _drawings([("table", "(a) weights of a graph"), ("square", "(b) amplitudes on pairs")],
+        "(a) One cell per pair of vertices; the pairs of ancillas (dark) are about \\(k^2/2\\) of them. "
+        "(b) Ancillas along two sides of a square. Each cell is a pair of ancillas, and its weight holds one amplitude.")
 
 
 def story_proof():
-    return story([
+    return outline([
         ("product", "One product state is easy", "Give each qubit its own ancilla. There is one perfect matching.", "#product"),
         ("blocks", "One block per term", "For a sum of products, each term gets its own block of ancillas.", "#two"),
         ("mixed", "The qubits can split up", "Some qubits go to one block, some to another. This writes terms nobody wants.", "#four"),
@@ -1007,7 +948,7 @@ def story_proof():
 
 
 def story_lower():
-    return story([
+    return outline([
         ("edge", "Detecting an ancilla touches one edge", "So the most general graph can do no more than a very simple one.", "#reduce"),
         ("table", "Count the weights", "With \\(k\\) ancillas a graph has about \\(k^2/2\\) weights.", "#count"),
         ("band", "Too few weights, too few states", "A state has \\(2^n\\) amplitudes, so \\(k\\) must be at least about \\(\\sqrt2\\cdot2^{n/2}.\\)", "#bound"),
@@ -1016,7 +957,7 @@ def story_lower():
 
 
 def story_qudit():
-    return story([
+    return outline([
         ("blocks", "Every state can be made", "One block of ancillas per product term. Wrong terms cancel.", "#exist"),
         ("table", "One row per level", "A graph has fewer than \\((dn+k)^2/2\\) weights, and needs \\(d^n\\).", "#bound"),
         ("decoder", "The decoder still works", "It gets one gate per string, now \\(d^m\\) of them for \\(m\\) qudits.", "#decoder"),
@@ -1025,11 +966,9 @@ def story_qudit():
 
 
 FIGS = {
-    "hero-index": ("index.html", hero_index), "hero-proof": ("proof.html", hero_blocks),
-    "hero-lower": ("lower.html", hero_lower), "hero-qudit": ("qudit.html", hero_qudit),
     "story-proof": ("proof.html", story_proof), "story-lower": ("lower.html", story_lower),
     "story-qudit": ("qudit.html", story_qudit),
-    "idx-yes": ("index.html", story_yes), "idx-count": ("index.html", story_count),
+    "idx-yes": ("index.html", idx_yes), "idx-count": ("index.html", idx_count),
     "def1": ("reference.html", fig_def1), "def2": ("reference.html", fig_def2),
     "ch-bundle": ("proof.html", ch_bundle), "ch-product": ("proof.html", ch_product),
     "ch-strand": ("proof.html", ch_strand), "ch-n2": ("proof.html", ch_n2),
