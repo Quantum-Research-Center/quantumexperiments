@@ -21,6 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # Fills the "Active branches" pane. If it fails, the list committed in index.html is published.
+      - name: Refresh the list of active branches
+        continue-on-error: true
+        run: python3 build_branches.py
       - name: Collect site files
         run: |
           mkdir _site
