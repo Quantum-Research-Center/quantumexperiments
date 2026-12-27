@@ -1,0 +1,726 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage{amssymb,mathtools,booktabs,enumitem,tikz}
+\usetikzlibrary{calc,positioning,fit}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{construction}{Construction}{Constructions}
+\numberwithin{equation}{section}
+
+\DeclarePairedDelimiter\ket{\lvert}{\rangle}
+\DeclarePairedDelimiter\bra{\langle}{\rvert}
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathcal R}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\AME}{\mathrm{AME}}
+\newcommand{\eul}{\mathrm e}
+
+\tikzset{
+  qd/.style={circle,draw,thick,minimum size=6.2mm,inner sep=0pt,font=\small},
+  an/.style={rectangle,draw,minimum size=5.2mm,inner sep=0pt,font=\scriptsize,fill=black!6},
+  bx/.style={rectangle,draw,thick,rounded corners=1pt,minimum width=8mm,minimum height=6mm,inner sep=1pt,font=\scriptsize,fill=black!12},
+  lk/.style={black!45}, on/.style={very thick,black}}
+
+\title[Quantum graphs with ancillas]{Universality of quantum graphs with ancillas\\ and the number of ancillas required}
+\author[M. Kumar]{Mithilesh Kumar}
+\author[S. Srinivasan]{Sivakumar Srinivasan}
+\author[Rithish MR]{Rithish MR}
+\author[Ramadas N]{Ramadas N}
+% TODO: affiliations, e-mails, acknowledgements.
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+Photonic experiments built from probabilistic pair sources are described by edge-weighted, edge-coloured graphs. The state produced under post-selection is a sum over the perfect matchings of the graph. Many entangled states cannot be produced in this way without additional photons, called ancillas. We study what can be produced when ancillas are allowed. We prove that every state of $n$ qudits with $d$ levels is produced by a graph with finitely many ancillas; for even $n$, a sum of $r$ product states needs at most $nr$ of them. We then determine, up to a constant factor, the least number $\kappa_d(n)$ of ancillas with which every state of $n$ qudits can be produced: for $n\ge3$,
+\[
+  \sqrt2\,d^{n/2}-dn \;\le\; \kappa_d(n) \;\le\; \bigl(\tfrac{24}{\sqrt5}+o(1)\bigr)\,d^{n/2},
+\]
+where $24/\sqrt5<10.74$ and $o(1)\to0$ as $d^n\to\infty$. The lower bound holds for arbitrary graphs in which the ancillas have any number of levels, may be entangled with the qudits, and are either ignored or detected one at a time, with or without local corrections. Below the bound almost every state is missed, even approximately. We also treat the case in which all ancillas are projected onto a joint entangled state, where the bounds differ.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+In experiments based on path identity, photon pairs are created by several probabilistic sources, and a state is post-selected on the event that every detector registers one photon \cite{Krenn2017path}. Krenn, Gu and Zeilinger observed that such experiments correspond to graphs \cite{Krenn2017graphs}: vertices are photon paths, edges are pair sources, and each term of the post-selected state corresponds to a perfect matching. With complex edge weights the description covers linear optics with pair sources in general \cite{Gu2019II}. It is also the basis of computer programs that design experiments \cite{Krenn2021theseus,RuizGonzalez2023pytheus}.
+
+The description also yields limits. For instance, Greenberger--Horne--Zeilinger (GHZ) states of more than four photons in more than two dimensions are conjectured to be impossible without additional photons \cite{Krenn2019questions,Chandran2022,Chandran2024,Chandran2026}, and the case of $n$ photons in $d\ge n$ dimensions, with $n\ge4$ even, has recently been excluded in a preprint \cite{Krenn2026nogo}. The absolutely maximally entangled states $\AME(3,3)$ and $\AME(4,d)$ are likewise excluded \cite{Gu2019III}. Constructions that go beyond such limits use \emph{ancillas}, photons that are detected and do not belong to the target state. A well-known example is the Halo \cite{Arlt2022halo}, which gives four-photon GHZ states of any dimension. These constructions treat particular families of states. This leads to two questions.
+
+\begin{enumerate}[label=(\alph*)]
+\item Is every state of $n$ qudits produced by some graph with ancillas?
+\item If so, how many ancillas are needed?
+\end{enumerate}
+
+We answer the first question affirmatively and the second up to a constant factor.
+
+\subsection*{Results}
+Let $\kappa_d(n)$ be the least $k$ such that every state of $n$ qudits with $d$ levels is produced by a graph with $k$ ancillas. Precise definitions are given in \cref{sec:setting}.
+
+\begin{itemize}
+\item \emph{Existence} (\cref{thm:existence}). For even $n$, a sum of $r$ product states is produced with $nr$ ancillas. Hence $\kappa_d(n)$ is finite for all $n$ and $d$.
+\item \emph{Reduction} (\cref{thm:reduction}). Arbitrary graphs, whose ancillas have any number of levels and may stay entangled with the qudits, produce no more states than graphs in which every ancilla shows a single colour, as long as the ancillas are not detected jointly.
+\item \emph{Lower bound} (\cref{thm:lower}). $\kappa_d(n)\ge\sqrt2\,d^{n/2}-dn$. Below the bound almost every state is missed, and some states with all amplitudes in $\{0,1\}$ require a number of ancillas that is smaller only by a factor of order $\sqrt{n\log d}$ (\cref{thm:zero}).
+\item \emph{Upper bound} (\cref{thm:upper}). $\kappa_d(n)\le(24/\sqrt5+o(1))\,d^{n/2}$ for $n\ge3$.
+\item \emph{Joint detection} (\cref{thm:joint}). If all ancillas are projected onto one entangled state, the lower bound is weaker, and if that state may depend on the target, $n$ ancillas suffice.
+\end{itemize}
+
+The number of ancillas is thus of the order of the square root of the number $d^n$ of amplitudes. The reason is simple. A graph with $k$ ancillas has about $k^2/2$ edges between ancillas, and these can carry the amplitudes.
+
+\subsection*{Relation to other work}
+That measurement and additional photons make linear optics universal is known since the work of Knill, Laflamme and Milburn \cite{KLM2001}. Their setting uses single-photon sources and heralding, and does not give a statement about perfect matchings or a count of ancillas in the present model. Limits on post-selected linear optics without a large supply of ancillas are studied in \cite{Stanisic2017,Adcock2018}, and searches for heralded circuits with ancillas in \cite{Kim2026}. In algebraic complexity, Valiant \cite{Valiant1979} showed that every polynomial is a projection of a permanent, which is a sum over perfect matchings of a bipartite graph. The model here has an additional constraint, namely that all colours of a qudit occur at a single vertex.
+
+\subsection*{Scope}
+We consider existence and the number of ancillas. We do not consider count rates, loss, or emission of more pairs than needed. The constructions use edges whose two ends have different colours, and in general complex weights. Whether every state can be produced with monochromatic edges is open.
+
+\section{Setting}\label{sec:setting}
+
+\begin{definition}[Quantum graph]\label[definition]{def:graph}
+Let $n\ge1$, $k\ge0$ and $d\ge2$. A \emph{quantum graph} $G$ has $n$ vertices called \emph{qudits}, each with levels $0,\dots,d-1$, and $k$ vertices called \emph{ancillas}, where ancilla $h$ has some number $D_h\ge1$ of levels. Each pair $\{u,v\}$ of vertices carries a ket
+\[
+  \ket{\tau_{uv}}=\sum_{s,t}\tau^{uv}_{st}\,\ket{s}_u\ket{t}_v ,\qquad \tau^{uv}_{st}\in\C .
+\]
+A nonzero coefficient $\tau^{uv}_{st}$ is an \emph{edge} with \emph{colour} $s$ at $u$, colour $t$ at $v$, and \emph{weight} $\tau^{uv}_{st}$. The \emph{state of $G$} is
+\begin{equation}\label{eq:state}
+  \ket{\Psi_G}=\sum_{M}\;\prod_{\{u,v\}\in M}\ket{\tau_{uv}} ,
+\end{equation}
+where $M$ runs over all partitions of the $n+k$ vertices into pairs.
+\end{definition}
+
+We call the partitions $M$ in \eqref{eq:state} \emph{matchings}. Expanding the kets turns \eqref{eq:state} into a sum over the perfect matchings of the multigraph of coloured edges, each contributing the product of its weights and the ket of the colours shown by the vertices. States are not normalised, and the sum is empty if $n+k$ is odd. Physically, \eqref{eq:state} is the state post-selected on one photon in each path, at the lowest order of pair emission.
+
+\begin{definition}[Reduced graph]\label[definition]{def:reduced}
+A quantum graph is \emph{reduced} if every edge has colour $0$ at each ancilla. Then $\ket{\tau_{vh}}=\ket{t_{vh}}_v\ket0_h$ for a qudit $v$ and an ancilla $h$, with an arbitrary one-qudit ket $\ket{t_{vh}}$, and $\ket{\tau_{hh'}}=w_{hh'}\ket0\ket0$ for two ancillas. Its state has the form $\ket{\Psi_G}=\ket{\psi_G}\ket{0\cdots0}$, and we say that $G$ \emph{produces} $\ket{\psi_G}$. Let $\R_{n,k}$ be the set of nonzero states of $n$ qudits produced by reduced graphs with $k$ ancillas; $d$ is suppressed in the notation.
+\end{definition}
+
+The following facts are used throughout.
+
+\begin{lemma}\label[lemma]{lem:basic}
+\begin{enumerate}[label=(\roman*)]
+\item\label{it:parity} $\R_{n,k}$ is empty if $n+k$ is odd, and $\R_{n,k}\subseteq\R_{n,k+2}$.
+\item\label{it:scale} Multiplying all weights at a vertex $v$ by $\lambda$ multiplies the state by $\lambda$. In particular, $\R_{n,k}$ is closed under multiplication by nonzero scalars.
+\item\label{it:local} If $\ket\psi\in\R_{n,k}$ and $A_1,\dots,A_n$ are linear maps on $\C^d$, then $(A_1\otimes\dots\otimes A_n)\ket\psi$ is zero or lies in $\R_{n,k}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A matching needs an even number of vertices. Adding two ancillas joined only to each other, with weight $1$, does not change the state. This proves \ref{it:parity}. In every matching, $v$ lies in exactly one pair. So a factor $\lambda$ on all weights at $v$ appears exactly once in every term, which proves \ref{it:scale}. For the same reason a linear map $A_v$ on qudit $v$ acts on exactly one ket of each term. Hence it can be applied to the kets $\ket{\tau_{uv}}$ first, which only changes the weights at $v$ and keeps the graph reduced. This proves \ref{it:local}.
+\end{proof}
+
+\section{Every state can be produced}\label{sec:existence}
+
+The idea is to write the target as a sum of product states and to give each product its own block of ancillas. If all qudits are matched into the same block, they produce the corresponding product. Matchings that spread the qudits over several blocks produce unwanted terms. The weights inside the blocks are chosen so that these terms cancel.
+
+\subsection{The block rule}
+
+\begin{definition}[Block]\label[definition]{def:block}
+Let $m\ge1$ and $\omega=\eul^{2\pi i/m}$. A \emph{block} of size $2m$ consists of $2m$ ancillas grouped into $m$ fixed pairs, numbered $t=0,\dots,m-1$. The two ancillas of pair $t$ are joined by an edge of weight $w_t=-\omega^t$. There are no other edges inside the block.
+\end{definition}
+
+Suppose that $s$ given vertices outside the block, called \emph{guests}, are matched to $s$ different ancillas of the block. We call this a \emph{seating}. The other ancillas of the block must then be matched among themselves, which we call a \emph{closing}.
+
+\begin{lemma}[Block rule]\label[lemma]{lem:block}
+Let $N(s)$ be the sum, over all seatings of $s$ given guests in a block of size $2m$ and all closings of the remaining ancillas, of the product of the pair weights used in the closing. Then
+\[
+  N(2m)=(2m)!,\qquad N(0)=-1,\qquad N(s)=0\ \text{ for all other } s .
+\]
+\end{lemma}
+\begin{proof}
+For $s>2m$ there is no seating. If $s$ is odd, an odd number of ancillas is left and there is no closing.
+
+Let $s\le2m$ be even. Inside the block, an ancilla is joined only to its partner. So a closing exists only if the remaining ancillas form $i=(2m-s)/2$ whole pairs, and then it is unique. For each choice of these $i$ pairs, the guests can be seated on the other $s$ ancillas in $s!$ ways. Hence
+\[
+  N(s)=s!\,e_i,\qquad e_i=\sum_{0\le t_1<\dots<t_i\le m-1} w_{t_1}\cdots w_{t_i},\qquad e_0=1 .
+\]
+The numbers $e_i$ are the coefficients of the polynomial
+\[
+  P(x)=\prod_{t=0}^{m-1}(1+w_tx)=\prod_{t=0}^{m-1}(1-\omega^tx)=\sum_{i=0}^m e_ix^i .
+\]
+The $m$ distinct numbers $\omega^{-t}$ are roots of $P$ and also of $1-x^m$. Both polynomials have degree $m$ and value $1$ at $x=0$, so $P(x)=1-x^m$. Therefore $e_0=1$, $e_m=-1$, and $e_i=0$ for $0<i<m$. The case $i=0$ is $s=2m$, and the case $i=m$ is $s=0$.
+\end{proof}
+
+For $m=2$ the pair weights are $-1$ and $+1$. If two guests enter such a block, one pair is left over; it can be either pair, and the two contributions cancel. This is the case used in \cref{sec:upper}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.92]
+ \begin{scope}
+  \foreach \i in {1,...,4} \node[qd] (q\i) at (\i*1.9-.2,2.1) {$\i$};
+  \foreach \i in {1,...,4} \node[an] (a\i) at (\i*.95-.45,0) {};
+  \foreach \i in {1,...,4} \node[an] (b\i) at (\i*.95+4.15,0) {};
+  \foreach \i in {1,...,4} \foreach \j in {1,...,4} {\draw[lk] (q\i)--(a\j); \draw[lk] (q\i)--(b\j);}
+  \foreach \x in {a,b} {
+   \draw[thick] (\x1) to[bend right=45] node[below,font=\scriptsize]{$-1$} (\x2);
+   \draw[thick] (\x3) to[bend right=45] node[below,font=\scriptsize]{$+1$} (\x4);}
+  \node[font=\small] at (1.9,-1.25) {block $1$: \ $\ket{a^{(1)}_v}\ket0$};
+  \node[font=\small] at (6.5,-1.25) {block $2$: \ $\ket{a^{(2)}_v}\ket0$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The block graph of \cref{con:block} for $n=4$ and $r=2$. Circles are qudits and squares are ancillas. Each line from qudit $v$ to block $j$ carries the ket $\ket{a^{(j)}_v}\ket0$. The pair weights are $-1$ and $+1$.}
+\label{fig:block}
+\end{figure}
+
+\subsection{The block graph}
+
+\begin{construction}[Block graph]\label[construction]{con:block}
+Let $n=2m$ be even and let
+\begin{equation}\label{eq:products}
+  \ket\psi=\sum_{j=1}^r\ket{a^{(j)}_1}\ket{a^{(j)}_2}\cdots\ket{a^{(j)}_n}
+\end{equation}
+be a sum of $r$ product states. The graph has the $n$ qudits and, for each $j=1,\dots,r$, a block $B_j$ of size $n$. Each qudit $v$ is joined to every ancilla $h$ of every block $B_j$ by $\ket{\tau_{vh}}=\ket{a^{(j)}_v}_v\ket0_h$. There are no edges between qudits and none between different blocks. See \cref{fig:block}.
+\end{construction}
+
+\begin{theorem}[Existence]\label[theorem]{thm:existence}
+Let $n$ be even. The block graph for \eqref{eq:products} produces $(-1)^{r-1}\,n!\,\ket\psi$. Hence every nonzero sum of $r$ product states of $n$ qudits lies in $\R_{n,nr}$. Consequently every state of $n$ qudits is produced with
+\[
+  n\,d^{\,n-1}\ \text{ ancillas if $n$ is even, and with }\ (n+1)\,d^{\,n-1}+1\ \text{ ancillas if $n$ is odd.}
+\]
+\end{theorem}
+\begin{proof}
+\emph{Step 1: sorting the matchings.} There are no edges between qudits. So in every contributing matching each qudit $v$ is matched to an ancilla of some block $B_{f(v)}$. We call $f\colon\{1,\dots,n\}\to\{1,\dots,r\}$ the \emph{assignment} of the matching. The ket of the matching depends only on $f$, since qudit $v$ is left in $\ket{a^{(f(v))}_v}$ and every ancilla in $\ket0$. Therefore
+\[
+  \ket{\psi_G}=\sum_f W(f)\,\ket{a^{(f(1))}_1}\cdots\ket{a^{(f(n))}_n},
+\]
+where $W(f)$ is the sum, over all matchings with assignment $f$, of the product of the pair weights used.
+
+\emph{Step 2: the blocks are independent.} Fix $f$ and let $s_j=\abs{f^{-1}(j)}$. A matching with assignment $f$ consists of a seating of the $s_j$ qudits of $f^{-1}(j)$ in $B_j$ and a closing of the remaining ancillas of $B_j$, for each $j$. No edge joins two blocks, so these choices are independent, and
+\[
+  W(f)=N(s_1)\,N(s_2)\cdots N(s_r).
+\]
+
+\emph{Step 3: cancellation.} If $f$ is not constant, some block has $0<s_j<n$. Then $N(s_j)=0$ by \cref{lem:block}, and $W(f)=0$. If $f$ is constant with value $j$, then $s_j=n$ and all other $s_i$ are $0$, so $W(f)=n!\,(-1)^{r-1}$. Only the $r$ constant assignments remain, and they give $\ket{\psi_G}=(-1)^{r-1}n!\,\ket\psi$. By \cref{lem:basic}\ref{it:scale} the constant can be removed, so $\ket\psi\in\R_{n,nr}$.
+
+\emph{Step 4: number of terms.} Every state is a sum of at most $d^{\,n-1}$ product states, because
+\[
+  \ket\psi=\sum_{x\in\{0,\dots,d-1\}^{n-1}}\ket{x_1}\cdots\ket{x_{n-1}}\Bigl(\sum_{s=0}^{d-1}\psi_{xs}\ket s\Bigr).
+\]
+If fewer terms are nonzero, \cref{lem:basic}\ref{it:parity} allows us to add ancillas. This proves the claim for even $n$.
+
+\emph{Step 5: odd $n$.} The state $\ket\psi\ket0$ of $n+1$ qudits is a sum of $d^{\,n-1}$ product states. By the even case some reduced graph with $(n+1)d^{\,n-1}$ ancillas produces it. Delete all edges whose colour at the last qudit is not $0$. This keeps exactly those terms in which the last qudit shows $0$, and their sum is $\ket\psi\ket0$. The last qudit now shows only colour $0$, so it is an ancilla of a reduced graph that produces $\ket\psi$.
+\end{proof}
+
+For even $n$ the number of ancillas is $n$ times the tensor rank of the target. Step 5 gives in the same way $(n+1)r+1$ ancillas for a sum of $r$ product states of an odd number $n$ of qudits.
+
+\begin{corollary}\label[corollary]{cor:ghz}
+The state $\GHZ_n^d=\sum_{s=0}^{d-1}\ket s^{\otimes n}$ is produced with $nd$ ancillas for every even $n$, and with $(n+1)d+1$ ancillas for every odd $n$.
+\end{corollary}
+
+\begin{example}\label[example]{ex:ame}
+The state $\GHZ_3^3$ is absolutely maximally entangled, that is, an $\AME(3,3)$ state. It is produced with $13$ ancillas. The state
+\[
+  \sum_{i,j\in\mathbb Z_3}\ket i\ket j\ket{i+j}\ket{i+2j}
+\]
+is an $\AME(4,3)$ state \cite{Helwig2012} and a sum of $9$ product states, so it is produced with $36$ ancillas. Neither class of states can be produced without ancillas \cite{Gu2019III}. These numbers are upper bounds, and smaller graphs may exist. For example, a design with four ancillas is known for $\GHZ_4^4$ \cite{Arlt2022halo,RuizGonzalez2023pytheus}, where \cref{cor:ghz} gives $16$.
+\end{example}
+
+\section{Reduction to simple graphs}\label{sec:reduction}
+
+We now return to arbitrary quantum graphs. Expanding $\ket{\Psi_G}$ in the levels $c=(c_1,\dots,c_k)$ of the ancillas gives
+\begin{equation}\label{eq:expand}
+  \ket{\Psi_G}=\sum_c\ket{\psi_c}\,\ket c_{\mathrm{anc}},
+\end{equation}
+so in general the qudits and the ancillas are entangled. We consider the following ways to obtain a state $\ket\psi$ of the qudits.
+
+\begin{definition}\label[definition]{def:ways}
+A quantum graph $G$ with $\ket{\Psi_G}\neq0$ \emph{produces $\ket\psi$ without joint detection} if one of the following holds.
+\begin{enumerate}[label=(W\arabic*)]
+\item\label{W1} \emph{Ignoring the ancillas.} The reduced state of the qudits is the pure state $\ket\psi$, up to normalisation.
+\item\label{W2} \emph{Detecting the ancillas one at a time.} There are kets $\ket{\phi_h}$, one for each ancilla $h$, such that $\bigl(\bigotimes_h\bra{\phi_h}\bigr)\ket{\Psi_G}=\ket\psi$.
+\item\label{W3} \emph{Detection and local correction.} There are kets as in \ref{W2} and linear maps $A_v$ on the qudits such that $\bigl(\bigotimes_vA_v\bigr)\bigl(\bigotimes_h\bra{\phi_h}\bigr)\ket{\Psi_G}=\ket\psi$.
+\end{enumerate}
+\end{definition}
+
+In \ref{W2} and \ref{W3} the kets $\ket{\phi_h}$ describe one outcome of the detection. The choice of a measurement and of a correction may depend on earlier outcomes; each sequence of outcomes is still of the form \ref{W3}.
+
+\begin{lemma}\label[lemma]{lem:detect}
+For every quantum graph $G$ and all kets $\ket{\phi_h}$, the state $\bigl(\bigotimes_h\bra{\phi_h}\bigr)\ket{\Psi_G}$ is produced by a reduced graph on the same vertices, or is zero.
+\end{lemma}
+\begin{proof}
+In every matching each ancilla $h$ lies in exactly one pair. So $\bra{\phi_h}$ acts on exactly one ket of each product in \eqref{eq:state}, and it may be applied to the kets before the matchings are summed. For a qudit $v$ and an ancilla $h$ this leaves the one-qudit ket
+\[
+  \ket{t_{vh}}=\sum_{s}\Bigl(\sum_t\overline{\phi_{h,t}}\;\tau^{vh}_{st}\Bigr)\ket s .
+\]
+For two ancillas it leaves the number $w_{hh'}=\sum_{t,t'}\overline{\phi_{h,t}}\;\overline{\phi_{h',t'}}\;\tau^{hh'}_{tt'}$. Kets between two qudits do not change. The result is the matching sum of the reduced graph with these data.
+\end{proof}
+
+\begin{theorem}[Reduction]\label[theorem]{thm:reduction}
+A nonzero state $\ket\psi$ is produced without joint detection by a quantum graph with $k$ ancillas, having any numbers of levels, if and only if $\ket\psi\in\R_{n,k}$.
+\end{theorem}
+\begin{proof}
+If $\ket\psi\in\R_{n,k}$, a reduced graph gives $\ket{\Psi_G}=\ket\psi\ket{0\cdots0}$, and this is of all three kinds. For the converse we consider the three ways in turn.
+
+\ref{W1} If the reduced state of the qudits is pure, then $\ket{\Psi_G}=\ket\psi\ket\Phi$ for some state $\ket\Phi$ of the ancillas. Choose $c$ with $\Phi_c=\braket{c}{\Phi}\ne0$. Then $\ket{\psi_c}=\Phi_c\ket\psi$ in \eqref{eq:expand}. Since $\ket{\psi_c}$ is obtained by detecting each ancilla $h$ in $\ket{c_h}$, \cref{lem:detect} gives $\Phi_c\ket\psi\in\R_{n,k}$. Now use \cref{lem:basic}\ref{it:scale}.
+
+\ref{W2} This is \cref{lem:detect}.
+
+\ref{W3} This follows from \cref{lem:detect} and \cref{lem:basic}\ref{it:local}.
+\end{proof}
+
+\begin{remark}[Approximation]\label[remark]{rem:approx}
+Entangled ancillas do not help approximately either. Normalise $\ket{\Psi_G}$, let $p_c$ be the squared norm of $\ket{\psi_c}$, and let $F_c$ be the fidelity of the normalised $\ket{\psi_c}$ with a normalised target $\ket\psi$. If the ancillas are ignored, the fidelity with the target is $\sum_c\abs{\braket{\psi}{\psi_c}}^2=\sum_cp_cF_c\le\max_{c:\,p_c>0}F_c$. So some element $\ket{\psi_c}$ of $\R_{n,k}$ is at least as close to the target.
+\end{remark}
+
+\begin{definition}
+$\kappa_d(n)$ is the least $k$ such that $\R_{n,k}$ contains every nonzero state of $n$ qudits with $d$ levels.
+\end{definition}
+
+By \cref{thm:existence} this number is finite, and by \cref{thm:reduction} it would not change if arbitrary graphs without joint detection were allowed.
+
+\section{Lower bounds}\label{sec:lower}
+
+\subsection{Counting weights}
+
+A reduced graph is described by
+\begin{equation}\label{eq:p}
+  p=p_d(n,k)=d^2\binom n2+dnk+\binom k2
+\end{equation}
+weights: $d^2$ for each pair of qudits, $d$ for each qudit and ancilla, and one for each pair of ancillas. By \eqref{eq:state} the state is $\Phi(w)$, where
+\[
+  \Phi\colon\C^p\to\C^{d^n}
+\]
+is a polynomial map with integer coefficients.
+
+\begin{theorem}[Lower bound]\label[theorem]{thm:lower}
+Let $n+k\ge3$. The Zariski closure of $\R_{n,k}$ has dimension at most $p_d(n,k)-(n+k)+1$. If $\R_{n,k}$ contains every nonzero state, then
+\begin{equation}\label{eq:count}
+  d^2\binom n2+dnk+\binom k2-(n+k)+1\;\ge\;d^n .
+\end{equation}
+Consequently
+\[
+  \kappa_d(n)\;\ge\;\sqrt2\,d^{n/2}-dn \qquad\text{for all } n\ge1 .
+\]
+If \eqref{eq:count} fails, $\R_{n,k}$ is contained in the zero set of a nonzero polynomial $F$ on $\C^{d^n}$. In that case $\R_{n,k}$ has measure zero, and every state with $F(\psi)\ne0$ has a neighbourhood that contains no element of $\R_{n,k}$.
+\end{theorem}
+\begin{proof}
+Let $N=n+k$. For $\lambda\in(\C^*)^N$ with $\prod_v\lambda_v=1$, multiply every weight between $u$ and $v$ by $\lambda_u\lambda_v$. By \cref{lem:basic}\ref{it:scale} this does not change the state. So $\Phi$ is constant on the orbits of the torus $T=\{\lambda:\prod_v\lambda_v=1\}$, which has dimension $N-1$. Let $w$ be a point at which every pair of vertices has a nonzero weight. If $\lambda$ fixes $w$, then $\lambda_u\lambda_v=1$ for all $u\ne v$. Since $N\ge3$, applying this to three vertices shows that $\lambda_u=\pm1$, with the same sign for all $u$. So the stabiliser of $w$ is finite and its orbit has dimension $N-1$. Hence every nonempty fibre of $\Phi$ through a generic point has dimension at least $N-1$. By the theorem on the dimension of fibres, the closure of the image has dimension at most $p-(N-1)$.
+
+If $\R_{n,k}$ contains every nonzero state, the closure of the image is $\C^{d^n}$, which gives \eqref{eq:count}. The left side of \eqref{eq:count} is at most $p$, and
+\[
+  p\;\le\;\binom{dn+k}2\;<\;\tfrac12(dn+k)^2 ,
+\]
+because the weights of a reduced graph correspond to distinct pairs in a set of $dn+k$ elements, namely $d$ colours for each qudit and one for each ancilla. So $(dn+k)^2>2d^n$, which is the stated bound. For $n+k\le2$ the bound holds trivially, since then $n\le2$ and $\sqrt2\,d^{n/2}\le dn$.
+
+If \eqref{eq:count} fails, the closure of $\R_{n,k}$ is a proper Zariski-closed subset of $\C^{d^n}$, and any nonzero polynomial $F$ that vanishes on it has the stated properties. The zero set of a nonzero polynomial is closed and has measure zero.
+\end{proof}
+
+By \cref{rem:approx}, the last statement also covers graphs whose ancillas are ignored while being entangled with the qudits.
+
+\begin{remark}[Different numbers of levels]
+If qudit $v$ has $d_v$ levels, the same proof gives $k\ge\sqrt{2\,d_1d_2\cdots d_n}-(d_1+\dots+d_n)$.
+\end{remark}
+
+\subsection{Explicit and structured states}
+
+The theorem says that almost every state is missed below the bound. One such state can be written down.
+
+\begin{proposition}\label[proposition]{prop:explicit}
+Let $(q_x)$ be distinct primes, one for each string $x\in\{0,\dots,d-1\}^n$. If \eqref{eq:count} fails, the state $\ket\psi=\sum_x\eul^{\sqrt{q_x}}\ket x$ is not in $\R_{n,k}$.
+\end{proposition}
+\begin{proof}
+The map $\Phi$ is defined over $\Q$, so the closure of its image is the zero set of polynomials with rational coefficients. Hence $F$ in \cref{thm:lower} can be chosen with rational coefficients. Square roots of distinct primes are linearly independent over $\Q$. By the Lindemann--Weierstrass theorem \cite{Baker1975} the numbers $\eul^{\sqrt{q_x}}$ are algebraically independent over $\Q$, so $F(\psi)\ne0$.
+\end{proof}
+
+The amplitudes of this state are complicated. The next result shows that this is not the only reason for a state to be hard. It uses the argument of R\'onyai, Babai and Ganapathy \cite{RBG2001} on zero patterns of polynomials.
+
+\begin{theorem}[Zero patterns]\label[theorem]{thm:zero}
+Let $p=p_d(n,k)$ and $\Delta=d^n(n+k)/2$. If
+\begin{equation}\label{eq:zero}
+  \binom{\Delta+p}{p}<2^{d^n},
+\end{equation}
+there is a set $S$ of strings such that no state whose set of nonzero amplitudes is exactly $S$ lies in $\R_{n,k}$. In particular $\sum_{x\in S}\ket x\notin\R_{n,k}$. For fixed $d$ and $n\to\infty$, such a set exists whenever $n+k$ is even and
+\[
+  k\;\le\;(2-o(1))\,\frac{d^{n/2}}{\sqrt{n\log_2d}} .
+\]
+\end{theorem}
+\begin{proof}
+Assume that $n+k$ is even; otherwise $\R_{n,k}$ is empty. The amplitude $\Phi_x$ is a polynomial of degree at most $(n+k)/2$ in the $p$ weights. Let $\mathcal S$ be the family of sets $S$ that occur as the set of nonzero amplitudes of $\Phi(w)$ for some $w$, and for $S\in\mathcal S$ choose such a point $w_S$. Put $g_S=\prod_{x\in S}\Phi_x$, a polynomial of degree at most $\Delta$. Then $g_S(w_T)\neq0$ if and only if $S\subseteq T$.
+
+The polynomials $g_S$, $S\in\mathcal S$, are linearly independent. Indeed, suppose that $\sum_Sc_Sg_S=0$ and not all $c_S$ vanish. Let $T$ be minimal under inclusion with $c_T\ne0$. Evaluating at $w_T$ leaves only sets $S\subseteq T$, and among these only $S=T$ has $c_S\neq0$. So $c_Tg_T(w_T)=0$, which is a contradiction.
+
+The polynomials of degree at most $\Delta$ in $p$ variables form a space of dimension $\binom{\Delta+p}p$. Hence $\abs{\mathcal S}\le\binom{\Delta+p}p$. If this is less than the number $2^{d^n}$ of all sets of strings, some set does not occur.
+
+For the asymptotic statement, let $k=c\,d^{n/2}/\sqrt{n\log_2d}$ with a constant $0<c<2$. Then $p=(1+o(1))\,k^2/2$ and $\Delta/p=(1+o(1))\,d^n/k$, and
+\[
+  \log_2\binom{\Delta+p}p\le p\log_2\frac{\eul(\Delta+p)}p=\frac{k^2}2\,(1+o(1))\cdot\frac n2\log_2d=\frac{c^2}4\,(1+o(1))\,d^n ,
+\]
+which is less than $d^n$ for large $n$. For smaller $k$ of the same parity no further sets occur, by \cref{lem:basic}\ref{it:parity}.
+\end{proof}
+
+\Cref{thm:zero} does not name a set $S$. We have no good lower bound for a natural family of states.
+
+\subsection{Three and four qudits}\label{sec:small}
+
+For three and four qudits the count in \cref{thm:lower} can be improved, because further changes of the weights leave the state unchanged.
+
+\begin{theorem}\label[theorem]{thm:extra}
+If $n=3$ and $k$ is odd, the left side of \eqref{eq:count} can be replaced by itself minus $3d-1$. If $n=4$ and $k\ge2$ is even, it can be replaced by itself minus $3$.
+\end{theorem}
+\begin{proof}
+The dimension of the closure of the image of $\Phi$ is the rank of the derivative $\mathrm d\Phi$ at a generic point $w$. It is therefore enough to find linearly independent vectors in the kernel of $\mathrm d\Phi_w$. The torus $T$ gives an $(N-1)$-dimensional space of them: for $\mu\in\C^N$ with $\sum_v\mu_v=0$, every weight between $u$ and $v$ changes at the rate $\mu_u+\mu_v$ times itself. We look for further vectors that do not change any weight at an ancilla. Such a vector is not a nonzero vector from the torus. To see this, suppose that $\mu$ changes no weight at an ancilla. Then $\mu_v+\mu_h=0$ for all qudits $v$ and ancillas $h$, and $\mu_h+\mu_{h'}=0$ for all pairs of ancillas. If $k=1$, then $\mu_v=-\mu_h$ for all $v$, and $0=\sum\mu=(1-n)\mu_h$. If $k\ge2$, then all $\mu_h$ are equal, by the first condition, and $\mu_h+\mu_{h'}=0$ gives $\mu_h=0$. In both cases $\mu=0$.
+
+\emph{Three qudits.} A matching contains one pair of qudits or none. Collecting terms gives
+\begin{equation}\label{eq:three}
+  \ket\psi=\ket{\tau_{12}}\ket{u_3}+\ket{\tau_{13}}\ket{u_2}+\ket{\tau_{23}}\ket{u_1}+\ket T ,
+\end{equation}
+where $\ket{u_v}$ is the sum over all matchings of qudit $v$ and the ancillas. The kets $\ket{u_v}$ and $\ket T$ depend only on the weights at ancillas, and each $\ket{u_v}$ is nonzero for generic $w$. For one-qudit kets $\ket x,\ket y,\ket z$ consider the change
+\begin{align*}
+  \delta\ket{\tau_{12}}&=\ket x_1\ket{u_2}_2+\ket{u_1}_1\ket y_2,\\
+  \delta\ket{\tau_{13}}&=-\ket x_1\ket{u_3}_3+\ket{u_1}_1\ket z_3,\\
+  \delta\ket{\tau_{23}}&=-\ket y_2\ket{u_3}_3-\ket{u_2}_2\ket z_3 .
+\end{align*}
+Inserting this in \eqref{eq:three}, the terms cancel in pairs, so $\delta\ket\psi=0$. The changes depend linearly on $(x,y,z)\in\C^{3d}$. They all vanish exactly when $\ket x=a\ket{u_1}$, $\ket y=-a\ket{u_2}$ and $\ket z=a\ket{u_3}$ for some $a\in\C$. This leaves a space of dimension $3d-1$.
+
+\emph{Four qudits.} Let $W$ be the matching sum of the ancillas alone. For two qudits $u,v$ let $\ket{B_{uv}}$ be the sum over all matchings of $u$, $v$ and the ancillas in which $u$ and $v$ are not matched to each other. Then
+\[
+  \ket\psi=\sum_{uv|u'v'}\Bigl(W\ket{\tau_{uv}}\ket{\tau_{u'v'}}+\ket{\tau_{uv}}\ket{B_{u'v'}}+\ket{B_{uv}}\ket{\tau_{u'v'}}\Bigr)+\ket T ,
+\]
+where the sum runs over the three partitions $12|34$, $13|24$, $14|23$, and $W$, $\ket{B_{uv}}$ and $\ket T$ depend only on the weights at ancillas. For generic $w$ we have $W\ne0$, and the bracket equals
+\[
+  \tfrac1W\bigl(W\ket{\tau_{uv}}+\ket{B_{uv}}\bigr)\bigl(W\ket{\tau_{u'v'}}+\ket{B_{u'v'}}\bigr)-\tfrac1W\ket{B_{uv}}\ket{B_{u'v'}} .
+\]
+Changing $\ket{\tau_{uv}}$ and $\ket{\tau_{u'v'}}$ so that the first factor is multiplied by $\lambda$ and the second by $\lambda^{-1}$ leaves the state unchanged. This gives one kernel vector for each of the three partitions. They change disjoint sets of weights, so they are independent.
+\end{proof}
+
+\begin{example}
+For three qutrits and one ancilla, \eqref{eq:count} reads $33\ge27$ and gives no obstruction. \Cref{thm:extra} improves the left side to $25$. So $\kappa_3(3)\ge3$, whereas $\kappa_2(3)=1$ by \cref{prop:smalln} below.
+\end{example}
+
+\subsection{Few qudits}
+
+\begin{proposition}\label[proposition]{prop:smalln}
+$\kappa_d(1)=1$ and $\kappa_d(2)=0$ for all $d\ge2$, and $\kappa_2(3)=1$.
+\end{proposition}
+\begin{proof}
+A single vertex has no matching, and with one ancilla $h$ the state $\ket{t_{1h}}$ is arbitrary. For $n=2$ and $k=0$ the state $\ket{\tau_{12}}$ is arbitrary. For $n=3$ parity requires $k\ge1$. With one ancilla $h$ and $\ket{t_v}=\ket{t_{vh}}$ the state is
+\[
+  \ket{\tau_{12}}\ket{t_3}+\ket{\tau_{13}}\ket{t_2}+\ket{\tau_{23}}\ket{t_1},
+\]
+with all kets free. A product or biseparable state is a single term of this form. Otherwise, by the classification of D\"ur, Vidal and Cirac \cite{DVC2000}, the state is obtained by invertible local maps from $\ket{000}+\ket{111}$ or from $W=\ket{001}+\ket{010}+\ket{100}$. By \cref{lem:basic}\ref{it:local} it is enough to produce these two. For the first take $\ket{\tau_{12}}=\ket{00}$, $\ket{t_3}=\ket0$, $\ket{\tau_{13}}=\ket{11}$, $\ket{t_2}=\ket1$ and $\ket{\tau_{23}}=0$. For $W$ take $\ket{\tau_{uv}}=\ket{00}$ and $\ket{t_v}=\ket1$ for all $u,v$.
+\end{proof}
+
+The first open case is $\kappa_2(4)$. The rank computation in \cref{sec:numerics} shows that almost every state of four qubits is produced without ancillas. Whether every one is, that is, whether every state of four qubits is a sum $\ket{\tau_{12}}\ket{\tau_{34}}+\ket{\tau_{13}}\ket{\tau_{24}}+\ket{\tau_{14}}\ket{\tau_{23}}$, is not known to us.
+
+\section{Upper bound: the decoder graph}\label{sec:upper}
+
+The block graph uses up to $n\,d^{\,n-1}$ ancillas, far more than \cref{thm:lower} requires. Most weights of a large reduced graph lie between ancillas, and the block graph uses few of them. We now construct a graph that stores the amplitudes on edges between ancillas. Divide the qudits into two parts and write
+\[
+  \ket\psi=\sum_{x,y}\psi_{xy}\ket x\ket y .
+\]
+Suppose that there is one ancilla $c_x$ for each string $x$ and one block $K_y$ for each string $y$, and that the edges between $c_x$ and $K_y$ have weight $\psi_{xy}$. We need a part of the graph that leaves exactly the ancilla $c_x$ free when the first part of the qudits shows $x$.
+
+\subsection{Boxes and configurations}
+
+A \emph{box} is a block of size $4$, so its pair weights are $-1$ and $+1$. In this section every vertex outside a box $K$ that is joined to $K$ is joined to all four ancillas of $K$ by the same ket. No edge joins two different boxes.
+
+Let $G$ be a reduced graph of this kind. We compute the amplitude $\braket{x}{\psi_G}$ for a string $x$ of colours of the $n$ qudits, so that only edges with colour $x_v$ at each qudit $v$ contribute. A \emph{configuration} $\gamma$ for $x$ specifies, for every box $K$, the set $S_K$ of vertices outside $K$ that are matched into $K$, the \emph{guests} of $K$, and it specifies a matching of all other vertices outside the boxes by edges that do not meet a box. Every vertex outside the boxes is either a guest of exactly one box or matched by exactly one such edge. Let $w(\gamma)$ be the product of the weights of the edges from the guests to their boxes and of the edges that do not meet a box. The matchings with configuration $\gamma$ differ only in the seating of the guests and the closing inside each box. By \cref{lem:block},
+\begin{equation}\label{eq:config}
+  \braket{x}{\psi_G}=\sum_\gamma w(\gamma)\prod_KN(\abs{S_K}),\qquad N(4)=24,\quad N(0)=-1,\quad N(1)=N(2)=N(3)=0 .
+\end{equation}
+Only configurations in which every box has four guests or none contribute. We call these \emph{surviving}, and we call a box \emph{used} if it has four guests and \emph{idle} if it has none.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.95]
+ \foreach \o/\lab/\flag in {0/idle/0,7.2/used/1} {
+  \begin{scope}[shift={(\o,0)}]
+   \node[bx,minimum width=14mm,minimum height=9mm] (K) at (2,0) {$K$};
+   \node[an] (t1) at (0,.9) {$t_1$}; \node[an] (t2) at (0,0) {$t_2$}; \node[an] (z) at (0,-.9) {$z$};
+   \node[an] (a) at (3.7,0) {$a$}; \node[an] (c) at (5,0) {$c$};
+   \node[font=\small] at (2.4,-1.6) {\lab};
+  \end{scope}
+  \ifnum\flag=0
+   \draw[lk] (t1)--(K) (t2)--(K) (z)--(K) (a)--(K); \draw[on] (a)--(c); \draw[lk] (c)--++(.75,0);
+  \else
+   \draw[on] (t1)--(K) (t2)--(K) (z)--(K) (a)--(K); \draw[lk] (a)--(c); \draw[on] (c)--++(.75,0);
+  \fi}
+\end{tikzpicture}
+\caption{A gate. The box $K$ contains four ancillas, and each line to $K$ stands for four edges. Heavy lines are used. Left: no guest sits in $K$, and $a$ is matched to $c$. Right: $t_1$, $t_2$, $z$ and $a$ all sit in $K$, and $c$ is free to be matched further on.}
+\label{fig:gate}
+\end{figure}
+
+\subsection{Token families and gate layers}
+
+\begin{definition}[Token family]\label[definition]{def:token}
+A \emph{port} is either a pair $(v,s)$ of a qudit $v$ and a colour $s$, or an ancilla $c$ outside the boxes that has a designated \emph{partner} $a$, an ancilla outside the boxes joined to $c$ by an edge of weight $1$. In a configuration for $x$, the port $(v,s)$ is \emph{free} if $x_v=s$, and the port $c$ is \emph{free} if $c$ is not matched to its partner. Let $Q'$ be a set of qudits and $\ell$ a function of the colours $x_{Q'}$ shown by $Q'$. A set $\mathcal F$ of ports with labels is a \emph{token family for $\ell$} if in every surviving configuration for every $x$ exactly one port of $\mathcal F$ is free, and its label is $\ell(x_{Q'})$.
+\end{definition}
+
+Different ports may have the same label. For a qudit $v$, the ports $(v,0),\dots,(v,d-1)$ with labels $0,\dots,d-1$ form a token family for the colour of $v$.
+
+\begin{construction}[Gate layer]\label[construction]{con:layer}
+Let $\mathcal F_1$ and $\mathcal F_2$ be token families with label sets $L_1$ and $L_2$, for functions of disjoint sets of qudits. A \emph{gate layer} on $\mathcal F_1,\mathcal F_2$ consists of one ancilla $z$ and, for every $(x_1,x_2)\in L_1\times L_2$, a box $K_{x_1x_2}$ and two ancillas $a_{x_1x_2}$, $c_{x_1x_2}$. All its edges have weight $1$. The box $K_{x_1x_2}$ is joined to $a_{x_1x_2}$, to $z$, to every port of $\mathcal F_1$ with label $x_1$ and to every port of $\mathcal F_2$ with label $x_2$. The ancilla $a_{x_1x_2}$ is also joined to $c_{x_1x_2}$ and is its partner. Apart from edges to partners, the ports of $\mathcal F_1$ and $\mathcal F_2$ have no edges other than these, and neither do $z$ and the $a_{x_1x_2}$. The \emph{outputs} are the ports $c_{x_1x_2}$, with labels $(x_1,x_2)$. An edge at a port $(v,s)$ is an edge with colour $s$ at $v$.
+\end{construction}
+
+One box with its ancillas $a$ and $c$ is called a \emph{gate}; see \cref{fig:gate}.
+
+\begin{lemma}[Gate layer]\label[lemma]{lem:layer}
+In every surviving configuration exactly one box of a gate layer is used, namely the one whose label $(x_1,x_2)$ consists of the labels of the free ports of $\mathcal F_1$ and $\mathcal F_2$. Its guests are $a_{x_1x_2}$, $z$ and these two free ports. The outputs form a token family for the pair $(\ell_1,\ell_2)$ of the functions of $\mathcal F_1$ and $\mathcal F_2$.
+\end{lemma}
+\begin{proof}
+The ancilla $z$ is joined only to boxes of this layer, so it is a guest of one of them, say of $K_{x_1x_2}$. This box is used, so it has four guests. Its possible guests are $a_{x_1x_2}$, $z$, and the vertices of ports of $\mathcal F_1$ with label $x_1$ and of $\mathcal F_2$ with label $x_2$. A port that is not free cannot provide a guest: a qudit is then shown in a different colour, and an ancilla is matched to its partner. By hypothesis each family has exactly one free port. So there are at most four possible guests, and all four must be present. Hence the free ports have the labels $x_1$ and $x_2$.
+
+No other box of the layer is used. Its guests would have to include $z$, by the same count, but $z$ is already a guest of $K_{x_1x_2}$.
+
+In the used gate, $a_{x_1x_2}$ is a guest of the box, so it is not matched to $c_{x_1x_2}$, and this output is free. In every other gate the box is idle, so $a$ can only be matched to $c$, and that output is not free. So exactly one output is free, and its label is $(x_1,x_2)=(\ell_1,\ell_2)$.
+\end{proof}
+
+\begin{construction}[Decoder]
+A \emph{decoder} for $m$ qudits is a token family for the string they show, with one port for each of the $d^m$ strings. For $m=1$ it is the family of ports of the qudit. For $m\ge2$ it is the family of outputs of a gate layer on decoders for the first $\floor{m/2}$ and the last $\ceil{m/2}$ qudits.
+\end{construction}
+
+Each gate has $4+2=6$ ancillas. So the number $D_d(m)$ of ancillas of a decoder satisfies
+\begin{equation}\label{eq:D}
+  D_d(1)=0,\qquad D_d(m)=6\,d^m+1+D_d(\floor{m/2})+D_d(\ceil{m/2})\quad(m\ge2).
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:Dbound}
+$D_d(m)\le10\,d^m$ for all $m\ge1$ and $d\ge2$.
+\end{lemma}
+\begin{proof}
+For $m=2$ we have $D_d(2)=6d^2+1\le10d^2$. For $m=3$ we have $D_d(3)=6d^3+6d^2+2\le10d^3$, since $6d^2+2\le4d^3$ for $d\ge2$. For $m\ge4$ induction gives $D_d(m)\le6d^m+1+20\,d^{\ceil{m/2}}$. This is at most $10d^m$ if $1+20\,d^{\ceil{m/2}}\le4d^m$, which holds for $m\ge4$ and $d\ge3$, and for $m\ge6$ and $d=2$. The remaining values are $D_2(4)=147\le160$ and $D_2(5)=292\le320$.
+\end{proof}
+
+\subsection{The decoder graph}
+
+\begin{construction}[Top layer]\label[construction]{con:top}
+Let $\mathcal X$, $\mathcal Y_1$ and $\mathcal Y_2$ be token families for functions $\ell_X$, $\ell_1$ and $\ell_2$ such that $(\ell_X,\ell_1,\ell_2)$ is injective on the strings shown by the $n$ qudits. For a string $x$ with labels $\xi=\ell_X$, $\eta=(\ell_1,\ell_2)$ write $\psi_{\xi\eta}=\braket{x}{\psi}$, and put $\psi_{\xi\eta}=0$ if no string has the labels $(\xi,\eta)$. The \emph{top layer} consists of one ancilla $z$ and, for each pair $\eta=(\eta_1,\eta_2)$ of labels of $\mathcal Y_1$ and $\mathcal Y_2$, a box $K_\eta$. The box $K_\eta$ is joined with weight $1$ to $z$, to the ports of $\mathcal Y_1$ with label $\eta_1$ and to the ports of $\mathcal Y_2$ with label $\eta_2$. It is joined with weight $\psi_{\xi\eta}$ to every port of $\mathcal X$ with label $\xi$. Apart from edges to partners, there are no other edges at $z$ or at ports of the three families.
+\end{construction}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.95]
+ \node[qd] (q1) at (0,2.6) {$1$}; \node[qd] (q2) at (0,1.2) {$2$};
+ \node[draw,rounded corners,align=center,font=\small,minimum height=22mm] (D) at (2.2,1.9) {decoder\\ for $x$};
+ \draw (q1)--(q1-|D.west) (q2)--(q2-|D.west);
+ \foreach \i/\l in {0/00,1/01,2/10,3/11} {
+   \node[an,minimum width=7mm] (c\i) at (4.6,3.4-\i*1) {$c_{\l}$};
+   \draw[lk] (c\i)--(c\i-|D.east);
+   \node[bx] (k\i) at (8.2,3.4-\i*1) {$K_{\l}$};}
+ \foreach \i in {0,...,3} \foreach \j in {0,...,3} \draw[lk] (c\i)--(k\j);
+ \draw[on] (c1)--node[above,pos=.62,font=\small,fill=white,inner sep=1pt,yshift=2pt]{$\psi_{01,10}$} (k2);
+ \node[qd] (q3) at (11.2,2.6) {$3$}; \node[qd] (q4) at (11.2,1.2) {$4$};
+ \foreach \i in {0,1} \draw[lk] (q3)--(k\i);
+ \foreach \i in {2,3} \draw[on] (q3)--(k\i);
+ \foreach \i in {1,3} \draw[lk] (q4)--(k\i);
+ \foreach \i in {0,2} \draw[on] (q4)--(k\i);
+ \node[an] (z) at (8.2,-.7) {$z$}; \draw[lk] (z)--(k3);
+ \node[font=\scriptsize,anchor=west] at (8.6,-.7) {joined to all $K_y$};
+\end{tikzpicture}
+\caption{The decoder graph for four qubits. The $2^4$ amplitudes are the weights between the ancillas $c_x$ and the boxes $K_y$. If the qubits show $x=01$ and $y=10$, only $c_{01}$ is free. Heavy lines at qubits $3$ and $4$ are the edges with the colours they show. Only $K_{10}$ can receive four guests, and the edge used has weight $\psi_{01,10}$.}
+\label{fig:decoder}
+\end{figure}
+
+\begin{lemma}\label[lemma]{lem:top}
+Let $G$ be composed of gate layers, possibly splitters as in \cref{con:split}, and one top layer, such that every port is used in exactly one later layer. Then $G$ produces $C\ket\psi$, where $C\ne0$ depends only on the shape of $G$ and not on $\ket\psi$.
+\end{lemma}
+\begin{proof}
+Fix a string $x$ with labels $(\xi,\eta)$ and consider a surviving configuration for $x$. The ancilla $z$ of the top layer is a guest of some box $K_{\eta'}$. This box needs four guests, and only $z$ and the free ports of $\mathcal X$, $\mathcal Y_1$ and $\mathcal Y_2$ are available. So all four are present, and $\eta'=\eta$ by the token property. No other box of the top layer is used, since it would need $z$. The free port of $\mathcal X$ has label $\xi$, and its edges to $K_\eta$ have weight $\psi_{\xi\eta}$.
+
+By \cref{lem:layer}, and by \cref{lem:split} for splitters, the used box of every other layer and its guests are determined by $x$, and so are all pairs of an ancilla and its partner. So there is at most one surviving configuration for $x$. Conversely, these choices do define a configuration: every free port is a guest of exactly one box, namely in the layer that uses its family, and every other ancilla outside the boxes is a guest or is matched to its partner. Its weight is $\psi_{\xi\eta}$, since all other weights are $1$. By \eqref{eq:config},
+\[
+  \braket{x}{\psi_G}=24^{\,u}\,(-1)^{\,i}\,\psi_{\xi\eta}=24^{\,u}\,(-1)^{\,i}\,\braket{x}{\psi},
+\]
+where $u$ and $i$ are the numbers of used and idle boxes. Exactly one box is used in each layer, so $u$ and $i$ do not depend on $x$.
+\end{proof}
+
+For the basic version of the graph, let $\mathcal X$ be a decoder for the first $\floor{n/2}$ qudits, and let $\mathcal Y_1$ and $\mathcal Y_2$ be decoders for the two halves of the remaining $q=\ceil{n/2}$ qudits. This requires $q\ge2$, that is $n\ge3$. See \cref{fig:decoder}. The number of ancillas is
+\begin{equation}\label{eq:basic}
+  D_d(\floor{n/2})+D_d(\floor{q/2})+D_d(\ceil{q/2})+1+4d^{\,q} .
+\end{equation}
+
+\subsection{Splitting a qudit}
+
+For odd $n$ the larger part has $(n+1)/2$ qudits and $\sqrt d\cdot d^{n/2}$ strings. To avoid the factor $\sqrt d$, the middle qudit is divided between the two parts. Fix $m\in\{1,\dots,d\}$, put $m'=\ceil{d/m}$, and write each level as $s=s_1+m\,s_2$ with $0\le s_1<m$ and $0\le s_2<m'$.
+
+\begin{construction}[Splitter]\label[construction]{con:split}
+A \emph{splitter} for a qudit $v$ consists of one ancilla $z$ and, for each level $s$, a box $K_s$ and four ancillas $a_s,c_s,b_s,e_s$. The box $K_s$ is joined with weight $1$ to $(v,s)$, $z$, $a_s$ and $b_s$. The edges $a_sc_s$ and $b_se_s$ have weight $1$, and $a_s$ and $b_s$ are the partners of $c_s$ and $e_s$. There are no other edges at $v$, $z$, $a_s$ or $b_s$. The outputs are the family of ports $c_s$ with labels $s_1$ and the family of ports $e_s$ with labels $s_2$.
+\end{construction}
+
+\begin{lemma}[Splitter]\label[lemma]{lem:split}
+In every surviving configuration exactly one box of the splitter is used, namely $K_s$ for the level $s$ shown by $v$. The ports $c_s$ form a token family for $s_1$, and the ports $e_s$ form a token family for $s_2$.
+\end{lemma}
+\begin{proof}
+The ancilla $z$ is a guest of some box, which is then used. A box $K_{s'}$ has only four possible guests, so all of them are present if it is used. In particular $v$ is a guest of $K_{s'}$, so $s'$ is the level $s$ shown by $v$. No other box is used. In the used box $a_s$ and $b_s$ are guests, so $c_s$ and $e_s$ are free. For every other level, $a$ is matched to $c$ and $b$ to $e$. So exactly one port of each family is free, with label $s_1$ and $s_2$, respectively.
+\end{proof}
+
+The splitter has $8d+1$ ancillas. Let $n=2q+1$ with $q\ge1$, and apply it to the middle qudit. For the first part, combine the family for $s_1$ by a gate layer with a decoder for $\floor{q/2}$ of the first $q$ qudits, and combine the result by a second gate layer with a decoder for the other $\ceil{q/2}$ of them. This gives $\mathcal X$. For the second part, combine the family for $s_2$ by a gate layer with a decoder for $\floor{q/2}$ of the last $q$ qudits. This gives $\mathcal Y_1$. Let $\mathcal Y_2$ be a decoder for the other $\ceil{q/2}$. If $\floor{q/2}=0$, the gate layers with $\floor{q/2}$ qudits are omitted. By \cref{lem:layer,lem:split,lem:top}, this graph produces a nonzero multiple of $\ket\psi$. Its number of ancillas is
+\begin{equation}\label{eq:splitcount}
+  (6m+4m')\,d^{\,q}+8d+3+2D_d(\ceil{q/2})
+  +[q\ge2]\sum_{a\in\{m,m'\}}\bigl(6a\,d^{\floor{q/2}}+1+D_d(\floor{q/2})\bigr),
+\end{equation}
+where the sum has two terms even if $m=m'$, and $[q\ge2]$ is $1$ if $q\ge2$ and $0$ otherwise.
+
+\subsection{The upper bound}
+
+\begin{lemma}\label[lemma]{lem:const}
+Let $c_d=\min_{1\le m\le d}\,(6m+4\ceil{d/m})/\sqrt d$. Then $c_d\le24/\sqrt5$ for all $d\ge2$, with equality for $d=5$, and $c_d\to\sqrt{96}$ as $d\to\infty$.
+\end{lemma}
+\begin{proof}
+Use $\ceil{d/m}\le(d-1)/m+1$. Put $t=\sqrt{2(d-1)/3}$ and $m=\ceil t=t+\delta$ with $0\le\delta<1$. Since $4(d-1)=6t^2$,
+\[
+  6m+4\ceil{d/m}\le6(t+\delta)+\frac{6t^2}{t+\delta}+4=12t+\frac{6\delta^2}{t+\delta}+4\le\sqrt{96(d-1)}+4+\frac6{t+1} .
+\]
+The right side divided by $\sqrt d$ is less than $24/\sqrt5$ for $d\ge31$. For $2\le d\le30$ the minimum can be evaluated directly. The largest value is $24/\sqrt5\approx10.733$, at $d=5$ and $m=2$, and the next largest is $28/\sqrt7\approx10.583$, at $d=7$. The displayed inequality also gives $\limsup c_d\le\sqrt{96}$. On the other hand $6m+4d/m\ge2\sqrt{24d}=\sqrt{96d}$ for every $m$, so $c_d\ge\sqrt{96}$.
+\end{proof}
+
+\begin{theorem}[Upper bound]\label[theorem]{thm:upper}
+For $n\ge3$ and $d\ge2$, every state of $n$ qudits is produced by a reduced graph with at most $(c+o(1))\,d^{n/2}$ ancillas, where $c=10$ if $n$ is even, $c=c_d$ if $n$ is odd, and $o(1)\to0$ as $d^n\to\infty$. In particular
+\[
+  \kappa_d(n)\;\le\;\Bigl(\frac{24}{\sqrt5}+o(1)\Bigr)\,d^{n/2} .
+\]
+\end{theorem}
+\begin{proof}
+Let $n\ge4$ be even and $q=n/2$. By \eqref{eq:basic} and \eqref{eq:D} the number of ancillas is
+\[
+  10\,d^{\,q}+2+2D_d(\floor{q/2})+2D_d(\ceil{q/2}) .
+\]
+For $q=2$ this is $10d^2+2$. For $q\ge3$, \cref{lem:Dbound} bounds the last two terms by $40\,d^{\ceil{q/2}}=40\,d^{\,q-\floor{q/2}}$, and $\floor{q/2}\ge n/10$. So the number is at most $\bigl(10+O((d^n)^{-1/10})\bigr)\,d^{n/2}$.
+
+Let $n=2q+1$ be odd and choose $m$ as in the definition of $c_d$. The first term of \eqref{eq:splitcount} is $c_d\,d^{n/2}$. We compare the other terms with $d^{n/2}=d^{\,q+1/2}$. First, $8d=8\,d^{n/2}\,d^{-(n/2-1)}$, and $n/2-1\ge n/10$ for $n\ge3$. For $q=1$ the only other term is the constant $3$. Let $q\ge2$. By \cref{lem:Dbound}, $D_d(\ceil{q/2})\le10\,d^{\ceil{q/2}}$, which has exponent $\floor{q/2}+\frac12$ below $q+\frac12$. Since $m,m'\le d$, the terms $6a\,d^{\floor{q/2}}$ are at most $6\,d^{\,1+\floor{q/2}}$, with exponent $\ceil{q/2}-\frac12$ below $q+\frac12$. Both differences are at least $n/10$. The terms $D_d(\floor{q/2})$ are smaller. So the number of ancillas is at most $\bigl(c_d+O((d^n)^{-1/10})\bigr)\,d^{n/2}$, with an absolute implied constant. Finally use $10<24/\sqrt5$ and \cref{lem:const}.
+\end{proof}
+
+Together with \cref{thm:lower} this gives the main result.
+
+\begin{corollary}\label[corollary]{cor:main}
+For all $n\ge3$ and $d\ge2$,
+\[
+  \sqrt2\,d^{n/2}-dn\;\le\;\kappa_d(n)\;\le\;\Bigl(\frac{24}{\sqrt5}+o(1)\Bigr)d^{n/2},
+\]
+where $o(1)\to0$ as $d^n\to\infty$. For qubits the upper bound is $(10+o(1))\,2^{n/2}$ for even $n$ and $(7\sqrt2+o(1))\,2^{n/2}$ for odd $n$.
+\end{corollary}
+
+\Cref{tab:bounds} lists the bounds for small parameters. For small $n$ the block graph can be smaller. For four qubits it uses at most $32$ ancillas, and the decoder graph $42$.
+
+\begin{table}[t]
+\centering
+\caption{Bounds on $\kappa_d(n)$. Lower: the least $k$ of the right parity allowed by \cref{thm:lower,thm:extra}. Upper: the smaller of the block graph, $n\,d^{n-1}$ or $(n+1)d^{n-1}+1$, and the decoder graph, \eqref{eq:basic} or \eqref{eq:splitcount} with the best $m$.}
+\label{tab:bounds}
+\begin{tabular}{@{}ccrrr@{\hspace{3em}}ccrrr@{}}
+\toprule
+$d$&$n$&$d^n$&lower&upper&$d$&$n$&$d^n$&lower&upper\\
+\midrule
+2&4&16&0&32$^\dagger$&3&4&81&4&92\\
+2&5&32&1&83&3&5&243&9&219\\
+2&6&64&2&132&3&6&729&22&382\\
+2&7&128&5&189&3&8&6561&94&1032\\
+2&8&256&10&262&4&3&64&3&65\\
+2&10&1024&28&520&4&4&256&10&162\\
+2&12&4096&70&938&4&5&1024&29&451\\
+2&16&65536&332&3150&4&6&4096&70&836\\
+3&3&27&3&37&&&&&\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^\dagger$ block graph}
+\end{table}
+
+\section{Joint detection}\label{sec:joint}
+
+Suppose now that all ancillas are projected together onto one state $\ket\chi$, which may be entangled. With \eqref{eq:expand} and $\ket\chi=\sum_c\chi_c\ket c$, the qudits are left in
+\[
+  \braket\chi{\Psi_G}=\sum_c\overline{\chi_c}\,\ket{\psi_c} .
+\]
+Each $\ket{\psi_c}$ is in $\R_{n,k}$ or zero, but the sum need not be in $\R_{n,k}$. The proof of \cref{lem:detect} does not apply, because $\bra\chi$ is not a product of one factor for each ancilla. Now the number $D$ of levels of the ancillas matters.
+
+\begin{theorem}[Joint detection]\label[theorem]{thm:joint}
+Let every ancilla have $D$ levels.
+\begin{enumerate}[label=(\roman*)]
+\item\label{it:fixed} Suppose that every state of $n$ qudits is obtained by projecting the $k$ ancillas of some quantum graph onto a state $\ket\chi$ that does not depend on the target. Then $dn+Dk\ge\sqrt2\,d^{n/2}$. For $D=d$ this gives $k\ge\sqrt2\,d^{\,n/2-1}-n$.
+\item\label{it:chosen} Let $D=d$. If $\ket\chi$ may depend on the target, $n$ ancillas suffice. Fewer than $n$ do not suffice if
+\begin{equation}\label{eq:joint}
+  (2n-3)\bigl(d^2(n-1)-1\bigr)+d^{\,n-2}<d^{\,n} ,
+\end{equation}
+which holds for $d=2$, $n\ge10$; for $d=3$, $n\ge6$; for $d\in\{4,5,6\}$, $n\ge4$; and for $d\ge7$, $n\ge3$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\ref{it:fixed} All colours at ancillas can now matter. The weights correspond to pairs in a set of $dn+Dk$ elements, so there are fewer than $(dn+Dk)^2/2$ of them. For fixed $\ket\chi$ the state is a polynomial function of the weights, so their number is at least $d^n$ if every state is obtained.
+
+\ref{it:chosen} Join each qudit to its own ancilla by $\sum_s\ket s\ket s$ and add no other edges. There is one matching, and $\ket{\Psi_G}=\sum_x\ket x\ket x$. Projecting the ancillas onto $\ket\chi=\sum_x\overline{\psi_x}\ket x$ leaves $\ket\psi$.
+
+For the converse, $n+k$ must be even, so consider $k=n-2$ and $N=2n-2$. As in the proof of \cref{thm:lower}, the set of states $\ket{\Psi_G}$ has dimension at most $d^2\binom N2-(N-1)=(2n-3)(d^2(n-1)-1)$. The state $\ket\chi$ adds at most $d^{\,n-2}$ parameters. If \eqref{eq:joint} holds, these are too few. Smaller $k$ of the same parity gives a smaller number, and still $N\ge n\ge3$. The stated ranges follow by checking the smallest $n$ in each case. For larger $n$, increasing $n$ by one multiplies $d^{\,n}-d^{\,n-2}$ by $d$ and the first term of \eqref{eq:joint} by a smaller factor.
+\end{proof}
+
+In \ref{it:chosen} the measurement contains the whole target, so the cost has moved from the ancillas to the measurement. In \ref{it:fixed} the upper bound of \cref{thm:upper} still applies, with $\ket\chi=\ket{0\cdots0}$. For fixed $d$ the number of ancillas is therefore of order $d^{n/2}$ also in this case. For $D=d$ the bounds differ by a factor of order $d$, and we do not know which is closer to the truth.
+
+\section{Computer checks}\label{sec:numerics}
+
+The proofs above do not depend on computation, except for the finite checks in \cref{lem:Dbound,lem:const} and the arithmetic in \cref{thm:joint}. We used exact computations to test the constructions and to examine whether the lower bound is attained generically. The programs are in the directory \texttt{notes/ancilla} of the repository \url{https://github.com/Quantum-Research-Center/quantumexperiments}.
+
+\emph{Constructions.} The decoder graph with random integer amplitudes was evaluated by an exact sum over all perfect matchings. All $d^n$ amplitudes were correct for $(n,d)=(3,2),(4,2),(5,2),(6,2),(7,2),(3,3),(3,4),(4,3),(4,4),(5,3)$. The version with a splitter and $m=2$ was checked in the same way for $(3,3),(3,4),(3,5),(5,3)$. The block graph was checked for up to six qubits, in floating-point arithmetic, and exactly for $(n,d)=(2,3),(2,5),(4,3),(4,4)$. \Cref{lem:detect} and the kernel vectors in \cref{thm:extra} were also tested on random graphs.
+
+\emph{Generic dimension.} The dimension of the closure of $\R_{n,k}$ equals the generic rank of the derivative of $\Phi$. We computed this rank at random points modulo the prime $2^{31}-1$. Such a rank is a lower bound for the generic rank over $\C$. If it equals the upper bound from \cref{thm:lower,thm:extra}, or $d^n$, it is exact. \Cref{tab:rank} gives some results. In all cases computed with $n\ge4$, the generic dimension equals the smaller of $d^n$ and the upper bound of \cref{thm:lower,thm:extra}. For $n=3$, $d\ge4$ and $k\ge3$ it can be smaller. For example, for three ququarts and three ancillas the computed rank is $60$, while the upper bound is $64$. There is thus further redundancy that \cref{thm:extra} does not explain.
+
+\begin{table}[t]
+\centering
+\caption{Rank of the derivative of $\Phi$ at random points. ``Bound'' is the upper bound from \cref{thm:lower,thm:extra}. The rank $d^n$ means that almost every state is produced. The case marked $*$ does not reach the upper bound $\min(d^n,\text{bound})$, so there the rank is only a lower bound for the generic dimension.}
+\label{tab:rank}
+\begin{tabular}{@{}cccrrr@{\hspace{2.2em}}cccrrr@{}}
+\toprule
+$d$&$n$&$k$&bound&rank&$d^n$&$d$&$n$&$k$&bound&rank&$d^n$\\
+\midrule
+2&4&0&21&16&16&3&3&1&25&25&27\\
+2&5&1&45&32&32&3&3&3&44&27&27\\
+2&6&0&55&55&64&4&3&3&71&60*&64\\
+2&6&2&78&64&64&4&3&5&100&64&64\\
+2&7&3&120&120&128&3&4&2&71&71&81\\
+2&7&5&153&128&128&3&4&4&98&81&81\\
+2&8&8&253&253&256&3&5&7&205&205&243\\
+2&8&10&300&256&256&3&5&9&248&243&243\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open problems}
+
+\begin{enumerate}[label=\arabic*.]
+\item \emph{The constant.} For large $d^n$ the ratio $\kappa_d(n)/d^{n/2}$ lies between about $\sqrt2$ and $24/\sqrt5$. A gate with fewer than six ancillas would lower the upper bound.
+\item \emph{Specific states.} Find a natural family of states, such as graph states or AME states, with a good lower bound on the number of ancillas. For even $n$ the tensor rank times $n$ is an upper bound. Does large tensor rank force many ancillas?
+\item \emph{Few qudits.} Decide whether $\kappa_2(4)=0$, and explain the additional redundancy for three qudits.
+\item \emph{Generic dimension.} Prove or disprove that for $n\ge5$ the closure of $\R_{n,k}$ has dimension $\min\bigl(d^n,\;p_d(n,k)-(n+k)+1\bigr)$.
+\item \emph{Monochromatic edges.} The constructions use edges with colour $s$ at a qudit and $0$ at an ancilla. Can every state be produced if both ends of each edge must have the same colour?
+\item \emph{Joint detection.} Determine the number of ancillas needed for a fixed joint projection when $d$ is large.
+\item \emph{Rates.} Determine how the count rate of these constructions scales, and how it can be traded against the number of ancillas.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{Adcock2018} J.~C. Adcock, S. Morley-Short, J.~W. Silverstone and M.~G. Thompson, \emph{Hard limits on the postselectability of optical graph states}, Quantum Sci. Technol. \textbf{4} (2019), 015010, \href{https://arxiv.org/abs/1806.03263}{arXiv:1806.03263}.
+\bibitem{Arlt2022halo} S. Arlt, C. Ruiz-Gonzalez and M. Krenn, \emph{Digital discovery of a scientific concept at the core of experimental quantum optics}, Quantum Sci. Technol. \textbf{10} (2025), 015042, \href{https://arxiv.org/abs/2210.09981}{arXiv:2210.09981}.
+\bibitem{Baker1975} A. Baker, \emph{Transcendental number theory}, Cambridge University Press, 1975.
+\bibitem{Chandran2022} L.~S. Chandran and R. Gajjala, \emph{Edge-coloured graphs with only monochromatic perfect matchings and their connection to quantum physics}, \href{https://arxiv.org/abs/2202.05562}{arXiv:2202.05562}.
+\bibitem{Chandran2024} L.~S. Chandran, R. Gajjala and A.~M. Illickan, \emph{Krenn--Gu conjecture for sparse graphs}, MFCS 2024, LIPIcs \textbf{306}, 41, \href{https://arxiv.org/abs/2407.00303}{arXiv:2407.00303}.
+\bibitem{Chandran2026} L.~S. Chandran and R. Gajjala, \emph{Connectivity bounds for GHZ graphs}, \href{https://arxiv.org/abs/2610.22190}{arXiv:2610.22190}.
+\bibitem{DVC2000} W. D\"ur, G. Vidal and J.~I. Cirac, \emph{Three qubits can be entangled in two inequivalent ways}, Phys. Rev. A \textbf{62} (2000), 062314.
+\bibitem{Gu2019II} X. Gu, M. Erhard, A. Zeilinger and M. Krenn, \emph{Quantum experiments and graphs II: Quantum interference, computation, and state generation}, Proc. Natl. Acad. Sci. USA \textbf{116} (2019), 4147--4155.
+\bibitem{Gu2019III} X. Gu, L. Chen, A. Zeilinger and M. Krenn, \emph{Quantum experiments and graphs III: High-dimensional and multiparticle entanglement}, Phys. Rev. A \textbf{99} (2019), 032338, \href{https://arxiv.org/abs/1812.09558}{arXiv:1812.09558}.
+\bibitem{Helwig2012} W. Helwig, W. Cui, J.~I. Latorre, A. Riera and H.-K. Lo, \emph{Absolute maximal entanglement and quantum secret sharing}, Phys. Rev. A \textbf{86} (2012), 052335.
+\bibitem{Kim2026} J. Kim, H.~W. Lau, W.~J. Munro, J. Huh and S. Chin, \emph{Algorithmic design of heralded linear optical circuits for multipartite entanglement}, \href{https://arxiv.org/abs/2609.18002}{arXiv:2609.18002}.
+\bibitem{KLM2001} E. Knill, R. Laflamme and G.~J. Milburn, \emph{A scheme for efficient quantum computation with linear optics}, Nature \textbf{409} (2001), 46--52.
+\bibitem{Krenn2017path} M. Krenn, A. Hochrainer, M. Lahiri and A. Zeilinger, \emph{Entanglement by path identity}, Phys. Rev. Lett. \textbf{118} (2017), 080401.
+\bibitem{Krenn2017graphs} M. Krenn, X. Gu and A. Zeilinger, \emph{Quantum experiments and graphs: Multiparty states as coherent superpositions of perfect matchings}, Phys. Rev. Lett. \textbf{119} (2017), 240403.
+\bibitem{Krenn2019questions} M. Krenn, X. Gu and D. Solt\'esz, \emph{Questions on the structure of perfect matchings inspired by quantum physics}, \href{https://arxiv.org/abs/1902.06023}{arXiv:1902.06023}.
+\bibitem{Krenn2021theseus} M. Krenn, J.~S. Kottmann, N. Tischler and A. Aspuru-Guzik, \emph{Conceptual understanding through efficient automated design of quantum optical experiments}, Phys. Rev. X \textbf{11} (2021), 031044.
+\bibitem{Krenn2026nogo} M. Krenn, M. Firsching, G. Tsoukalas, R. Gajjala, X. Gu and S. Chaudhuri, \emph{A tensor-algebraic no-go theorem for high-dimensional photonic Greenberger--Horne--Zeilinger states discovered with AlphaProof Nexus}, \href{https://arxiv.org/abs/2611.26300}{arXiv:2611.26300}.
+\bibitem{RBG2001} L. R\'onyai, L. Babai and M.~K. Ganapathy, \emph{On the number of zero-patterns of a sequence of polynomials}, J. Amer. Math. Soc. \textbf{14} (2001), 717--735.
+\bibitem{RuizGonzalez2023pytheus} C. Ruiz-Gonzalez, S. Arlt, J. Petermann, S. Sayyad, T. Jaouni, E. Karimi, N. Tischler, X. Gu and M. Krenn, \emph{Digital discovery of 100 diverse quantum experiments with PyTheus}, Quantum \textbf{7} (2023), 1204, \href{https://arxiv.org/abs/2210.09980}{arXiv:2210.09980}.
+\bibitem{Stanisic2017} S. Stanisic, N. Linden, A. Montanaro and P.~S. Turner, \emph{Generating entanglement with linear optics}, Phys. Rev. A \textbf{96} (2017), 043861, \href{https://arxiv.org/abs/1702.05209}{arXiv:1702.05209}.
+\bibitem{Valiant1979} L.~G. Valiant, \emph{Completeness classes in algebra}, Proc. 11th Annual ACM Symposium on Theory of Computing (1979), 249--261.
+\end{thebibliography}
+\end{document}
