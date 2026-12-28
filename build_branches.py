@@ -13,7 +13,7 @@ import subprocess
 from pathlib import Path
 from urllib.parse import quote
 
-from build_problems import HEAD
+from build_problems import HEAD, LOGO
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "branches"
@@ -53,8 +53,8 @@ def render(branch):
 
 def main():
     names = branches()
-    out = [HEAD.format(title="Active branches · Quantum experiments", css="../problems/style.css"),
-           '<nav class="crumbs wrap"><a href="../index.html">← Back to the map</a></nav>',
+    out = [HEAD.format(title="Active branches · Quantum experiments", css="../problems/style.css", root="../"),
+           '<nav class="crumbs wrap">' + LOGO + '<a href="../index.html">← Back to the map</a></nav>',
            '<header class="mast wrap"><div class="eyebrow">Frontier map · Quantum state construction</div>'
            '<h1>Active branches</h1><p class="claim">Work in progress in the repository. Each branch is a '
            'line of research of its own, listed here with its pages.</p></header>',

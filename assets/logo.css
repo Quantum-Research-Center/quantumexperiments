@@ -1,0 +1,12 @@
+/* The Quantum Research Center logo, as in the header of quantumresearch.center (scripts/site_logo.py and styles.css there). */
+@font-face{font-family:"QRC Logo";src:url("fonts/cormorant-garamond-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+.site-logo,.site-logo:visited,.site-logo:hover{display:inline-flex;align-items:center;gap:10px;color:var(--ink);line-height:1;text-decoration:none}
+.logo-mark{flex:none;width:32px;height:32px;fill:currentColor}
+.logo-mark .logo-peak{fill:#e4572e}
+.logo-word{display:flex;flex-direction:column;gap:6px}
+.logo-name{font:600 27px/.8 "QRC Logo",Georgia,serif;letter-spacing:.005em}
+.logo-sub{font:600 8.5px/1 "Inter",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.24em;color:var(--muted);white-space:nowrap}
+/* In the row of links at the top of a page: the logo at the left, the links after it. */
+nav.crumbs{flex-wrap:wrap;align-items:center;row-gap:8px}
+nav.crumbs .site-logo{margin-right:10px}
+@media (max-width:640px){nav.crumbs .site-logo{flex-basis:100%;margin:0 0 6px}}
