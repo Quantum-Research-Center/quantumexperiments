@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agents as designers · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=ai-agents-experiment-design">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Design algorithms</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Design algorithms</div>
+<h1>AI agents as designers</h1>
+<p class="claim">Language-model agents can propose and simulate optics experiments, but experts still have to check them.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">Earlier tools search for a setup once a person has chosen the target. This node follows systems in which language-model agents also choose the target, write the search or run the simulated experiment.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>AI-Mandel reads abstracts, proposes ideas and implements them with PyTheus: 184 of 187 ideas ran successfully, and the authors selected seven as most interesting. Anubuddhi turns a plain-language request into an optical layout and simulates it; it was tested on 13 known experiments. QuOptLab lets an agent improve measurements and a chip component in a simulated laboratory.</p>
+<blockquote>&quot;numerical predictions require expert review&quot; (Abstract, Anubuddhi)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2023</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>PyTheus finds setups automatically, but a person has to state the target.</p>
+<div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>AI-Mandel let agents propose the ideas and implement them with PyTheus. People selected the interesting ones.</p>
+<div class="src">Arlt, Gu, Krenn (2025). <a href="https://arxiv.org/abs/2511.11752" target="_blank" rel="noopener"><i>Towards autonomous quantum physics research using LLM agents with access to intelligent tools</i></a>. arXiv:2511.11752 (preprint)</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>Anubuddhi designed and simulated 13 known experiments from plain-language requests. Several simulations contained serious errors.</p>
+<div class="src">Rithvik (2025). <a href="https://arxiv.org/abs/2512.15736" target="_blank" rel="noopener"><i>Anubuddhi: A Multi-Agent AI System for Designing and Simulating Quantum Optics Experiments</i></a>. arXiv:2512.15736 (preprint)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>QuOptLab closed the loop in a simulated laboratory, where the agent measured, analysed and revised its method.</p>
+<div class="src">Li, Wu, Gan, Chen, Liu (2026). <a href="https://arxiv.org/abs/2611.32000" target="_blank" rel="noopener"><i>QuOptLab: Advancing Quantum Optics Experiments with an AI Agent</i></a>. arXiv:2611.32000 (preprint)</div>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>None of the three papers reports a design made by an agent and then built in a laboratory. Anubuddhi’s authors report serious numerical errors in several simulations. How to judge automatically whether an idea is new and worthwhile is open. All three are preprints.</p>
+<p class="note"><span class="lbl">What would move it</span> A design proposed by an agent and confirmed in a real experiment would move this node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The systems produce designs that run, but their value is still judged by people and nothing has been built. The most useful next steps are reliable automatic checks and one real experiment.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Check agent designs with an exact simulator</h3><span class=kind>Computation</span></div>
+<p>Pass every proposed setup through an exact perfect-matching or Fock-space calculation before a person sees it, and record how many fail. This would show how much of the error reported for free-form simulation can be removed.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2512.15736" target="_blank" rel="noopener">Anubuddhi design agents</a> (2025); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Build one design proposed by an agent</h3><span class=kind>Experiment</span></div>
+<p>Choose one of the seven AI-Mandel ideas with the fewest photons, estimate its rate with realistic sources and carry it out. It would test whether the proposals survive contact with a laboratory.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2511.11752" target="_blank" rel="noopener">AI-Mandel research agent</a> (2025)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../design-algorithms/metadesign-code-generalization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Meta-design via code</span><small>Design algorithms</small></a></li>
+<li><a href="../design-algorithms/metadesign-open-questions.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Meta-design open problems</span><small>Design algorithms</small></a></li>
+<li><a href="../design-algorithms/pytheus-topological-optimization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Topological optimization</span><small>Design algorithms</small></a></li>
+<li><a href="../extracted-concepts/theseus-interpretable-minimal-graphs.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Understanding via minimal graphs</span><small>Extracted concepts</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Arlt, Gu, Krenn (2025). <a href="https://arxiv.org/abs/2511.11752" target="_blank" rel="noopener"><i>Towards autonomous quantum physics research using LLM agents with access to intelligent tools</i></a>. arXiv:2511.11752 (preprint)</li>
+<li>Rithvik (2025). <a href="https://arxiv.org/abs/2512.15736" target="_blank" rel="noopener"><i>Anubuddhi: A Multi-Agent AI System for Designing and Simulating Quantum Optics Experiments</i></a>. arXiv:2512.15736 (preprint)</li>
+<li>Li, Wu, Gan, Chen, Liu (2026). <a href="https://arxiv.org/abs/2611.32000" target="_blank" rel="noopener"><i>QuOptLab: Advancing Quantum Optics Experiments with an AI Agent</i></a>. arXiv:2611.32000 (preprint)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

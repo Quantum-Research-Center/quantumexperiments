@@ -155,6 +155,14 @@
     "status": "claimed"
    },
    {
+    "year": 2025,
+    "paper": "hu-ghz2025",
+    "ref": null,
+    "stage": "development",
+    "text": "Hu et al. used path exchange, modelled on the path-identity scheme, to make three- and four-photon GHZ states with three levels. Their sources emit entangled pairs, so this is a variant of the original idea.",
+    "status": "established"
+   },
+   {
     "year": 2026,
     "paper": "highprob2026",
     "ref": null,
@@ -364,6 +372,14 @@
     "ref": null,
     "stage": "development",
     "text": "The sparse-graph paper treats the weighted generalization, where cancellation is allowed, as the open Krenn-Gu conjecture and proves it for connectivity at most two and maximum degree three. The unweighted disjoint-matching limit stays the established base case.",
+    "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "hu-ghz2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Hu et al. made the four-photon GHZ state with three levels, the one high-dimensional case the limit allows, with fidelity at least 0.841.",
     "status": "established"
    }
   ],
@@ -583,6 +599,14 @@
     "stage": "evidence",
     "text": "A bulk-optics experiment showed four-photon frustrated interference controlled by a phase on a photon that is never detected, attributed to indistinguishable sources rather than entanglement.",
     "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "gu-twomode2025",
+    "ref": null,
+    "stage": "development",
+    "text": "Derived the action of a pair source on any photon-number state at any gain, and predicted a further four-crystal interference effect.",
+    "status": "claimed"
    },
    {
     "year": 2025,
@@ -890,8 +914,24 @@
     "year": 2026,
     "paper": "dicke-graphs2026",
     "ref": null,
-    "stage": "current",
+    "stage": "development",
     "text": "Herrman gave explicit graph families with auxiliary vertices that provably produce Dicke states times spectator modes, motivated by checking Dicke production being coNP-complete in general. No experiment has yet realised these constructions.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "bhatti-dicke2026",
+    "ref": null,
+    "stage": "development",
+    "text": "Gave linear-optical schemes that postselect symmetric qudit Dicke states from single photons, with and without ancillary photons.",
+    "status": "established"
+   },
+   {
+    "year": 2026,
+    "paper": "wstate-graphs2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Characterised all graphs that give W states without cancellation, and proved that checking one of the two Dicke conditions is coNP-complete.",
     "status": "claimed"
    }
   ],
@@ -975,9 +1015,17 @@
     "stage": "development",
     "text": "The construction in the project notes covers AME(3,3) with at most 13 ancillas and AME(4,3) with at most 36. The ancilla-free no-go is unchanged.",
     "status": null
+   },
+   {
+    "year": 2026,
+    "paper": "pullagurla-ame2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Pullagurla proved that no complex-weighted graph on four vertices gives AME(4,3), and gave an exact graph with four ancillas that does. We recomputed the graph and confirmed it. The number of ancillas must be even here, so only the case of two ancillas is left.",
+    "status": "claimed"
    }
   ],
-  "outlook": "The least number of ancillas for AME(3,3) or AME(4,d), and an experiment, would move this node."
+  "outlook": "Deciding whether AME(4,3) can be made with two ancillas, or an experiment, would move this node."
  },
  "full-classification-open": {
   "overview": "Beyond individual families, the goal is a complete classification of which quantum states probabilistic pair sources with linear optics and post-selection can produce. Such a classification would tell experimenters in advance which targets are reachable. It remains open.",
@@ -1007,14 +1055,6 @@
     "status": "open"
    },
    {
-    "year": 2026,
-    "paper": "connectivity-ghz2026",
-    "ref": null,
-    "stage": "development",
-    "text": "The same authors bounded GHZ dimension by vertex connectivity kappa, at most 2^(kappa-1)+C(kappa,2), plus bounds from edge connectivity and maximum degree. These remain GHZ-specific and do not classify general states.",
-    "status": "open"
-   },
-   {
     "year": 2025,
     "paper": "arlt-neverint2025",
     "ref": null,
@@ -1024,11 +1064,35 @@
    },
    {
     "year": 2026,
+    "paper": "connectivity-ghz2026",
+    "ref": null,
+    "stage": "development",
+    "text": "The same authors bounded GHZ dimension by vertex connectivity kappa, at most 2^(kappa-1)+C(kappa,2), plus bounds from edge connectivity and maximum degree. These remain GHZ-specific and do not classify general states.",
+    "status": "open"
+   },
+   {
+    "year": 2026,
     "paper": "ancilla-notes-2026",
     "ref": null,
     "stage": "development",
     "text": "The project notes prove that enough ancillas make every state, and bound how many are needed. What is left of the classification is which states each number of ancillas can reach.",
     "status": "open"
+   },
+   {
+    "year": 2026,
+    "paper": "wstate-graphs2026",
+    "ref": null,
+    "stage": "development",
+    "text": "Characterised the graphs that give W states when no terms cancel, and showed that the same question is harder for Dicke states.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "pullagurla-ame2026",
+    "ref": null,
+    "stage": "development",
+    "text": "Computed that the ancilla-free states of four three-level particles have dimension 51 of 81, and proved that AME(4,3) is not among them.",
+    "status": "claimed"
    }
   ],
   "outlook": "A criterion deciding producibility with a given number of ancillas, for arbitrary targets or for the graph states used in measurement-based computing, would settle this node."
@@ -1162,9 +1226,25 @@
     "year": 2026,
     "paper": "rajasekaran-kg2026",
     "ref": null,
-    "stage": "current",
+    "stage": "development",
     "text": "A machine-checked Lean 4 proof, not yet human-reviewed, states that no monochromatic pair-source graph exists for even N>=6 and D>=3, sharpening the contrast with hypergraphs. The proposed link of the pair-source maximum-dimension sequence to OEIS A001700 is still unproved.",
     "status": "established"
+   },
+   {
+    "year": 2026,
+    "paper": "li-liu2026",
+    "ref": null,
+    "stage": "development",
+    "text": "Version 2 (17 December 2026) replaced the earlier lower bound by the growth rate n^(r-1-o(1)) for r-photon sources and showed that 13 is the maximum on nine paths. The Lean check covers results of version 1 only.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "pullagurla-ame2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Showed that complex weights do not beat the maximum of 13 on nine paths for sources that emit a single label, and that the maximum on twelve paths in three fixed groups is 6. Several steps are computer-assisted.",
+    "status": "claimed"
    }
   ],
   "outlook": "Proving or refuting the OEIS A001700 connection, and refereed versions of the 2026 results, would complete the picture."
@@ -1293,6 +1373,14 @@
     "stage": "development",
     "text": "The project notes prove that a graph exists for every target state once enough ancillas are allowed. Non-existence results must therefore state the number of ancillas.",
     "status": null
+   },
+   {
+    "year": 2026,
+    "paper": "xia-subgraph2026",
+    "ref": null,
+    "stage": "development",
+    "text": "Used the pair-source graph as the design of a chip experiment that prepared a four-photon state with entanglement dimensions (2,4,2).",
+    "status": "claimed"
    },
    {
     "year": 2026,
@@ -1430,12 +1518,20 @@
     "year": 2023,
     "paper": "pytheus2023",
     "ref": null,
-    "stage": "current",
+    "stage": "development",
     "text": "PyTheus noted that only the three-particle three-dimensional GHZ state had been demonstrated with linear optics, and proposed graphs for higher dimensions and more particles.",
+    "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "hu-ghz2025",
+    "ref": null,
+    "stage": "current",
+    "text": "Hu et al. prepared three- and four-photon GHZ states with three levels in the path of the photons, with fidelities of at least 0.849 and 0.841. This goes past the three-photon case.",
     "status": "established"
    }
   ],
-  "outlook": "The node is settled. The next step for the field is an experiment beyond the (3,3,3) case, such as a four-particle or four-dimensional GHZ state."
+  "outlook": "The node is settled. The next step for the field is a GHZ state with four levels, which needs ancillas, or with more than four photons and three levels."
  },
  "melvin-asymmetric-entanglement": {
   "overview": "The claim is that computer search finds setups for many asymmetrically entangled multipartite states, such as Schmidt-rank vectors (4,2,2) or (10,6,5), which exist only when both particle number and dimension exceed 2. These states form a richer class than GHZ and W and were mostly unexplored experimentally.",
@@ -2675,6 +2771,14 @@
     "status": "claimed"
    },
    {
+    "year": 2025,
+    "paper": "hu-ghz2025",
+    "ref": null,
+    "stage": "development",
+    "text": "Hu et al. made the four-photon GHZ state with three levels. PyTheus designs for more levels or more photons remain untested.",
+    "status": "established"
+   },
+   {
     "year": 2026,
     "paper": "krenn-nogo2026",
     "ref": null,
@@ -3164,6 +3268,14 @@
    },
    {
     "year": 2026,
+    "paper": "bhatti-dicke2026",
+    "ref": null,
+    "stage": "development",
+    "text": "Gave postselected schemes for symmetric qudit Dicke states from single photons, with and without ancillary photons.",
+    "status": "partial"
+   },
+   {
+    "year": 2026,
     "paper": "dicke-graphs2026",
     "ref": null,
     "stage": "current",
@@ -3395,6 +3507,14 @@
     "status": "open"
    },
    {
+    "year": 2025,
+    "paper": "gu-twomode2025",
+    "ref": null,
+    "stage": "development",
+    "text": "Gave a closed formula for a pair source acting on any photon-number state at arbitrary gain, with explicit phase conditions for cancellation in small setups.",
+    "status": "claimed"
+   },
+   {
     "year": 2026,
     "paper": "metadesign2026",
     "ref": null,
@@ -3544,5 +3664,73 @@
    }
   ],
   "outlook": "A construction with one-colour edges, or a state that provably cannot be made with them, would settle this node."
+ },
+ "w-state-graph-structure": {
+  "overview": "The node asks which graphs produce W states. A complete answer tells a designer which layouts of pair sources can work before any search is run.",
+  "steps": [
+   {
+    "year": 2019,
+    "paper": "qeg3-2019",
+    "ref": null,
+    "stage": "precursor",
+    "text": "QEG III gave one explicit family of graphs for W states.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "wstate-graphs2026",
+    "ref": null,
+    "stage": "origin",
+    "text": "Gajjala, Ray and Thilikos characterised all W-state graphs without cancellation and gave a fast recognition algorithm.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "wstate-graphs2026",
+    "ref": null,
+    "stage": "current",
+    "text": "The same paper shows that the natural extension to Dicke states is coNP-complete to check. Complex weights remain open.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "A version for complex weights, or a peer-reviewed publication, would move this node."
+ },
+ "ai-agents-experiment-design": {
+  "overview": "Earlier tools search for a setup once a person has chosen the target. This node follows systems in which language-model agents also choose the target, write the search or run the simulated experiment.",
+  "steps": [
+   {
+    "year": 2023,
+    "paper": "pytheus2023",
+    "ref": null,
+    "stage": "precursor",
+    "text": "PyTheus finds setups automatically, but a person has to state the target.",
+    "status": "established"
+   },
+   {
+    "year": 2025,
+    "paper": "aimandel2025",
+    "ref": null,
+    "stage": "origin",
+    "text": "AI-Mandel let agents propose the ideas and implement them with PyTheus. People selected the interesting ones.",
+    "status": "claimed"
+   },
+   {
+    "year": 2025,
+    "paper": "anubuddhi2025",
+    "ref": null,
+    "stage": "development",
+    "text": "Anubuddhi designed and simulated 13 known experiments from plain-language requests. Several simulations contained serious errors.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "quoptlab2026",
+    "ref": null,
+    "stage": "current",
+    "text": "QuOptLab closed the loop in a simulated laboratory, where the agent measured, analysed and revised its method.",
+    "status": "claimed"
+   }
+  ],
+  "outlook": "A design proposed by an agent and confirmed in a real experiment would move this node."
  }
 }

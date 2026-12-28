@@ -1,6 +1,6 @@
 """Generic dimension of the graph-realizable set R_{n,k} of n-qubit states with k ancillas.
 
-Model (see notes/ancilla/reference.html):
+Model (see branches/ancilla/reference.html):
   system vertices 0..n-1 carry colours {0,1}; ancilla vertices n..n+k-1 are detected in colour 0.
   Edge parameters: system-system 4 weights (one per colour pair), system-ancilla 2, ancilla-ancilla 1.
   psi = sum over perfect matchings M of the product of the edge tensors of M.
@@ -9,7 +9,7 @@ psi is multilinear in the weights of each edge (an edge appears at most once in 
 d psi / d w = psi(w=1) - psi(w=0) exactly. The rank of the complex Jacobian at a random point is the
 dimension of the Zariski closure of R_{n,k} (as a cone in C^(2^n)) with probability 1.
 
-Run:  python3 notes/ancilla/realizability_rank.py
+Run:  python3 branches/ancilla/realizability_rank.py
 """
 import itertools
 import numpy as np

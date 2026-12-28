@@ -1,7 +1,7 @@
-"""Draw the proof map (dependency graph) of notes/ancilla/reference.html.
+"""Draw the proof map (dependency graph) of branches/ancilla/reference.html.
 
 Edit NODES and EDGES as the proof develops, then run from the repository root:
-    python3 notes/ancilla/proof_graph.py
+    python3 branches/ancilla/proof_graph.py
 The SVG is written into reference.html between the proof-graph markers.
 
 Columns run left to right: inputs -> lemmas and steps -> results and routes -> goals.

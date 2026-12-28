@@ -21,7 +21,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Finding an experiment for a target state can be reduced to finding a graph or hypergraph whose perfect matchings give that state. Because the mapping is exact, a negative answer also proves that no setup exists with the given resources, which makes the reduction a tool for both design and impossibility results.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>A target state corresponds to a (hyper)graph with specific perfect matchings, solvable with standard maths software; if no such graph exists, no setup with those resources exists. Affirmative QEG III answers are constructive. Update (Dec 2026, notes of this project, not peer reviewed): when the number of ancillas is unlimited, a suitable graph always exists. A search can therefore only fail for a fixed number of ancillas.</p>
+<p>A target state corresponds to a (hyper)graph with specific perfect matchings, solvable with standard maths software; if no such graph exists, no setup with those resources exists. Affirmative QEG III answers are constructive. Update (Dec 2026, notes of this project, not peer reviewed): when the number of ancillas is unlimited, a suitable graph always exists. A search can therefore only fail for a fixed number of ancillas. Update (28 Dec 2026): a silicon-chip experiment used the graph picture to prepare a four-photon state and convert it into one with entanglement dimensions (2,4,2), with fidelity 0.7801(72) (Xia et al. 2026, preprint).</p>
 <blockquote>&quot;if a solution cannot be found mathematically, there cannot be an experimental setup that produces the target state with the provided resources&quot; (Hypergraph Sec. III); QEG III: &quot;All of our affirmative answers are constructive&quot;</blockquote>
 <h3>How it got here</h3>
 <p class="path"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span> <span class="arr">→</span> <span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span></p>
@@ -40,7 +40,7 @@
 <div class="body">
 <div class="stage">Origin · Established</div>
 <p>QEG III used the bridge constructively, giving setups for GHZ, W and Dicke states and stating that all its affirmative answers are constructive.</p>
-<div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</div>
+<div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. Phys. Rev. A 99, 032338 (2019) · arXiv:1812.09558</div>
 </div></li>
 <li>
 <div class="yr">2020</div>
@@ -48,7 +48,7 @@
 <div class="body">
 <div class="stage">Development · Established</div>
 <p>The hypergraph extension stated that if no suitable (hyper)graph exists mathematically, no experimental setup with those resources exists, and noted the matching search can be done with standard maths software.</p>
-<div class="src">Gu, Chen, Krenn (2020). <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener"><i>Quantum Experiments and Hypergraphs: Multi-Photon Sources for Quantum Interference, Quantum Computation and Quantum Entanglement</i></a>. arXiv:2003.01910</div>
+<div class="src">Gu, Chen, Krenn (2020). <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener"><i>Quantum Experiments and Hypergraphs: Multi-Photon Sources for Quantum Interference, Quantum Computation and Quantum Entanglement</i></a>. Phys. Rev. A 101, 033816 (2020) · arXiv:2003.01910</div>
 </div></li>
 <li>
 <div class="yr">2021</div>
@@ -80,7 +80,15 @@
 <div class="body">
 <div class="stage">Development</div>
 <p>The project notes prove that a graph exists for every target state once enough ancillas are allowed. Non-existence results must therefore state the number of ancillas.</p>
-<div class="src">Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
+<div class="src">Working notes of this project (2026). <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>Used the pair-source graph as the design of a chip experiment that prepared a four-photon state with entanglement dimensions (2,4,2).</p>
+<div class="src">Xia, Gu, Wang, Chen, Krenn, Lu, Zhu, Ma (2026). <a href="https://arxiv.org/abs/2608.10663" target="_blank" rel="noopener"><i>Photonic realization of a subgraph extraction in a quantum random network</i></a>. arXiv:2608.10663 (preprint)</div>
 </div></li>
 <li>
 <div class="yr">2026</div>
@@ -106,7 +114,7 @@
 <li>
 <div class="dhead"><h3>Turn non-existence results into search certificates</h3><span class=kind>Computation</span></div>
 <p>Use the reduction in the negative direction: for small targets with restricted resources, exhaustively prove that no (hyper)graph has the required perfect matchings, for example with integer programming or SAT on edge supports. Such certificates would show for specific targets that no setup with those resources exists, rather than that the optimiser failed. The number of ancillas has to be part of each certificate, because with enough of them a graph always exists.</p>
-<div class="src">Start from: <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener">Quantum experiments &amp; hypergraphs</a> (2020); <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener">Quantum experiments &amp; graphs III</a> (2019); <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener">Ancilla notes (this project)</a> (2026)</div>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener">Quantum experiments &amp; hypergraphs</a> (2020); <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener">Quantum experiments &amp; graphs III</a> (2019); <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener">Ancilla notes (this project)</a> (2026)</div>
 </li>
 <li>
 <div class="dhead"><h3>Exploit structure to avoid hafnian evaluations</h3><span class=kind>Theory</span></div>
@@ -122,12 +130,13 @@
 <li><a href="../ancilla-project/ancilla-every-state.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>Every state with ancillas</span><small>Ancilla project</small></a></li>
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">
-<li>Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</li>
-<li>Gu, Chen, Krenn (2020). <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener"><i>Quantum Experiments and Hypergraphs: Multi-Photon Sources for Quantum Interference, Quantum Computation and Quantum Entanglement</i></a>. arXiv:2003.01910</li>
+<li>Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. Phys. Rev. A 99, 032338 (2019) · arXiv:1812.09558</li>
+<li>Gu, Chen, Krenn (2020). <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener"><i>Quantum Experiments and Hypergraphs: Multi-Photon Sources for Quantum Interference, Quantum Computation and Quantum Entanglement</i></a>. Phys. Rev. A 101, 033816 (2020) · arXiv:2003.01910</li>
 <li>Huidobro-Meezs, Paiva-Ortega, Vargas-Hernández (2026). <a href="https://arxiv.org/abs/2609.08073" target="_blank" rel="noopener"><i>Bottom-Up Design of Quantum Optical Experiments Using Discrete Generative Models</i></a>. arXiv:2609.08073 (preprint, v2 Nov 2026)</li>
 <li>Chaurasiya, Gu (2026). <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener"><i>Polynomial neural surrogates for designing photonic quantum experiments</i></a>. arXiv:2610.06032 (preprint)</li>
 <li>Kim, Lau, Munro, Huh, Chin (2026). <a href="https://arxiv.org/abs/2609.18002" target="_blank" rel="noopener"><i>Algorithmic Design of Heralded Linear Optical Circuits for Multipartite Entanglement</i></a>. arXiv:2609.18002 (preprint)</li>
-<li>Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</li>
+<li>Xia, Gu, Wang, Chen, Krenn, Lu, Zhu, Ma (2026). <a href="https://arxiv.org/abs/2608.10663" target="_blank" rel="noopener"><i>Photonic realization of a subgraph extraction in a quantum random network</i></a>. arXiv:2608.10663 (preprint)</li>
+<li>Working notes of this project (2026). <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</li>
 </ul></section>
 </main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
 </body>

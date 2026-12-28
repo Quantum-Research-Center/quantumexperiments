@@ -21,9 +21,10 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">The claim is that PyTheus found computer-designed setups, with ancilla photons, for GHZ states in dimensions and particle numbers never realised: three particles in d=4,5,6, four particles in d=4 and five particles in d=3,4. These targets probe how far linear optics can go in high-dimensional multipartite entanglement.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Computer-designed graphs (with ancilla photons) were found for 3-particle GHZ in d=4,5,6, 4-particle d=4 (asymptotic and exact solutions) and 5-particle GHZ in d=3,4; experimentally only |GHZ&gt;_{3,3} had been demonstrated with linear optics. Update (Dec 2026, notes of this project, not peer reviewed): the block construction makes the N-particle, d-level GHZ state with N·d ancillas for every even N, and with (N+1)·d + 1 for every odd N.</p>
+<p>Computer-designed graphs (with ancilla photons) were found for 3-particle GHZ in d=4,5,6, 4-particle d=4 (asymptotic and exact solutions) and 5-particle GHZ in d=3,4; experimentally only |GHZ&gt;_{3,3} had been demonstrated with linear optics. Update (Dec 2026, notes of this project, not peer reviewed): the block construction makes the N-particle, d-level GHZ state with N·d ancillas for every even N, and with (N+1)·d + 1 for every odd N. Update (28 Dec 2026): the four-photon GHZ state with three levels has since been made (Hu et al. 2025), so the three-particle state is no longer the only one demonstrated.</p>
 <blockquote>&quot;3-particle GHZ state for 4, 5 and 6 dimensions&quot;, &quot;5-particle GHZ state for 3 and 4 dimensions&quot; (Sec. 4.1.1); &quot;only the three-particle three-dimensional GHZ state has been demonstrated with linear optics&quot;</blockquote>
 <h3>How it got here</h3>
+<p class="path"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span> <span class="arr">→</span> <span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span> <span class="arr">→</span> <span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span></p>
 <ol class="traj">
 <li>
 <div class="yr">2018</div>
@@ -50,6 +51,14 @@
 <div class="src">Chandran, Gajjala, Illickan (2024). <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener"><i>Krenn-Gu conjecture for sparse graphs</i></a>. MFCS 2024, LIPIcs 306, 41 (2024) · arXiv:2407.00303</div>
 </div></li>
 <li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Development · Established</div>
+<p>Hu et al. made the four-photon GHZ state with three levels. PyTheus designs for more levels or more photons remain untested.</p>
+<div class="src">Hu, Huang, d’Alessandro, Cobucci, Zhang, Guo, Huang, Li, Guo, Gao, Huber, Tavakoli, Liu (2025). <a href="https://doi.org/10.1038/s41467-025-59717-y" target="_blank" rel="noopener"><i>Observation of Genuine High-dimensional Multi-partite Non-locality in Entangled Photon States</i></a>. Nat. Commun. 16, 5017 (2025) · arXiv:2505.10035</div>
+</div></li>
+<li>
 <div class="yr">2026</div>
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
@@ -63,7 +72,7 @@
 <div class="body">
 <div class="stage">Development · Claimed</div>
 <p>The project notes give a graph for every particle number and dimension, with N·d ancillas for even N. Computer-found designs can be smaller: four ancillas are enough for four particles in d=4, where the general construction uses 16.</p>
-<div class="src">Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
+<div class="src">Working notes of this project (2026). <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
 </div></li>
 <li>
 <div class="yr">2026</div>
@@ -90,7 +99,7 @@
 <li>
 <div class="dhead"><h3>Derive general-N, general-d GHZ graphs with ancilla cost</h3><span class=kind>Theory</span></div>
 <p>Generalise the PyTheus solutions analytically, as was done for NOON graphs, into families for N particles in d dimensions and count ancillas as a function of N and d. A closed-form family would replace individual numerical proposals and connect to the Halo constructions. The project notes give one such family with N·d ancillas for even N. The next step is a family that comes closer to the smaller PyTheus and Halo designs.</p>
-<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://arxiv.org/abs/2611.10685" target="_blank" rel="noopener">Analytic NOON families from PyTheus</a> (2026); <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener">Ancilla notes (this project)</a> (2026)</div>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://arxiv.org/abs/2611.10685" target="_blank" rel="noopener">Analytic NOON families from PyTheus</a> (2026); <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener">Ancilla notes (this project)</a> (2026)</div>
 </li>
 <li>
 <div class="dhead"><h3>Search for ancilla-free odd-N high-dimensional GHZ graphs</h3><span class=kind>Computation</span></div>
@@ -113,7 +122,8 @@
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">
 <li>Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</li>
-<li>Working notes of this project (2026). <a href="../../notes/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</li>
+<li>Hu, Huang, d’Alessandro, Cobucci, Zhang, Guo, Huang, Li, Guo, Gao, Huber, Tavakoli, Liu (2025). <a href="https://doi.org/10.1038/s41467-025-59717-y" target="_blank" rel="noopener"><i>Observation of Genuine High-dimensional Multi-partite Non-locality in Entangled Photon States</i></a>. Nat. Commun. 16, 5017 (2025) · arXiv:2505.10035</li>
+<li>Working notes of this project (2026). <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</li>
 </ul></section>
 </main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
 </body>

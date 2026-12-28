@@ -5,7 +5,7 @@ state phi_h must give the same qubit state as the reduced graph, with 2 weights 
 qubit-ancilla pair and 1 per ancilla pair. Also checks that n ancillas and a joint
 projection make every state (section 11). Integer arithmetic, so equality is exact.
 
-Run:  python3 notes/ancilla/general_setting.py
+Run:  python3 branches/ancilla/general_setting.py
 """
 import itertools
 import random

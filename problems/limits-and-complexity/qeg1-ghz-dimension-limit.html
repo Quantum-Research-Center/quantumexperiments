@@ -21,7 +21,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">In the graph picture of crystal networks, a GHZ state needs all perfect matchings of the graph to be disjoint. This node is the proof that, without interference between terms, three-dimensional GHZ states are possible only for four photons, and larger photon numbers allow only two dimensions. It is the first rigorous limit on what pair sources with post-selection can build.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>GHZ states need graphs whose perfect matchings are all disjoint. A constructive proof shows arbitrary n-photon 2-dim GHZ is possible, 3-dim only for n=4; for n&gt;4 only d=2 without extra Maverick terms.</p>
+<p>GHZ states need graphs whose perfect matchings are all disjoint. A constructive proof shows arbitrary n-photon 2-dim GHZ is possible, 3-dim only for n=4; for n&gt;4 only d=2 without extra Maverick terms. Update (28 Dec 2026): the allowed case, a four-photon GHZ state with three levels, has been realised in an experiment with fidelity at least 0.841(29) (Hu et al. 2025).</p>
 <blockquote>&quot;a 4-photon 3-dimensional GHZ state can be created, while for n &gt; 4, GHZ states can only be created with d = 2&quot; (Fig. 2 caption); QEG III: &quot;|GHZ43&gt; is the only high-dimensional GHZ state which can be experimentally implemented in this way&quot;</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -47,7 +47,7 @@
 <div class="body">
 <div class="stage">Evidence · Established</div>
 <p>QEG III used the result constructively and stated that the 4-photon 3-dimensional GHZ state is the only high-dimensional GHZ state realizable this way, giving explicit setups for the allowed cases.</p>
-<div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</div>
+<div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. Phys. Rev. A 99, 032338 (2019) · arXiv:1812.09558</div>
 </div></li>
 <li>
 <div class="yr">2024</div>
@@ -56,6 +56,14 @@
 <div class="stage">Development · Established</div>
 <p>The sparse-graph paper treats the weighted generalization, where cancellation is allowed, as the open Krenn-Gu conjecture and proves it for connectivity at most two and maximum degree three. The unweighted disjoint-matching limit stays the established base case.</p>
 <div class="src">Chandran, Gajjala, Illickan (2024). <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener"><i>Krenn-Gu conjecture for sparse graphs</i></a>. MFCS 2024, LIPIcs 306, 41 (2024) · arXiv:2407.00303</div>
+</div></li>
+<li>
+<div class="yr">2025</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Established</div>
+<p>Hu et al. made the four-photon GHZ state with three levels, the one high-dimensional case the limit allows, with fidelity at least 0.841.</p>
+<div class="src">Hu, Huang, d’Alessandro, Cobucci, Zhang, Guo, Huang, Li, Guo, Gao, Huber, Tavakoli, Liu (2025). <a href="https://doi.org/10.1038/s41467-025-59717-y" target="_blank" rel="noopener"><i>Observation of Genuine High-dimensional Multi-partite Non-locality in Entangled Photon States</i></a>. Nat. Commun. 16, 5017 (2025) · arXiv:2505.10035</div>
 </div></li>
 </ol>
 </section>
@@ -77,9 +85,9 @@
 <div class="src">Start from: <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener">Quantum experiments &amp; graphs I</a> (2017); <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener">AlphaProof no-go for GHZ graphs</a> (2026)</div>
 </li>
 <li>
-<div class="dhead"><h3>Demonstrate the 4-photon 3-dimensional GHZ state on chip</h3><span class=kind>Experiment</span></div>
-<p>Implement the K4 three-dimensional GHZ graph on an integrated graph-photonics platform with programmable pump phases, measuring GHZ fidelity and comparing it with the predicted absence of extra terms. Achieving it would confirm the only allowed high-dimensional ancilla-free case experimentally.</p>
-<div class="src">Start from: <a href="https://doi.org/10.1038/s41566-023-01187-z" target="_blank" rel="noopener">Quantum graph photonics chip</a> (2023); <a href="https://arxiv.org/abs/2311.16745" target="_blank" rel="noopener">On-chip four-photon GHZ</a> (2024)</div>
+<div class="dhead"><h3>Make the 4-photon 3-dimensional GHZ state on a chip</h3><span class=kind>Experiment</span></div>
+<p>The state was made in bulk optics in 2025. Implement its K4 graph on an integrated platform with programmable pump phases, and compare the fidelity and the size of unwanted terms with the bulk experiment.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1038/s41467-025-59717-y" target="_blank" rel="noopener">Three-level GHZ of 3 and 4 photons</a> (2025); <a href="https://doi.org/10.1038/s41566-023-01187-z" target="_blank" rel="noopener">Quantum graph photonics chip</a> (2023)</div>
 </li>
 </ol>
 </section>
@@ -94,7 +102,8 @@
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">
 <li>Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</li>
-<li>Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. arXiv:1812.09558</li>
+<li>Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. Phys. Rev. A 99, 032338 (2019) · arXiv:1812.09558</li>
+<li>Hu, Huang, d’Alessandro, Cobucci, Zhang, Guo, Huang, Li, Guo, Gao, Huber, Tavakoli, Liu (2025). <a href="https://doi.org/10.1038/s41467-025-59717-y" target="_blank" rel="noopener"><i>Observation of Genuine High-dimensional Multi-partite Non-locality in Entangled Photon States</i></a>. Nat. Commun. 16, 5017 (2025) · arXiv:2505.10035</li>
 </ul></section>
 </main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
 </body>

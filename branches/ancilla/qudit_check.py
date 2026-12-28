@@ -7,7 +7,7 @@
 5. The hidden symmetries for n = 3 and n = 4.
 Also prints the bounds used in the tables.
 
-Run:  python3 notes/ancilla/qudit_check.py
+Run:  python3 branches/ancilla/qudit_check.py
 """
 import itertools
 import math

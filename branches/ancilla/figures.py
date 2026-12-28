@@ -1,7 +1,7 @@
 """Draw the figures of the ancilla notes and write them into index.html, reference.html, proof.html, lower.html and qudit.html.
 
 Each figure sits between <!-- fig:NAME:start --> and <!-- fig:NAME:end --> markers.
-Run:  python3 notes/ancilla/figures.py
+Run:  python3 branches/ancilla/figures.py
 """
 import math
 import pathlib

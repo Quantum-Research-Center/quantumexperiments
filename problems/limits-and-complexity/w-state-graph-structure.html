@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structure of W-state graphs · Quantum experiments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="crumbs wrap"><a href="../../index.html?node=w-state-graph-structure">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Limits &amp; complexity</a></nav>
+<header class="mast wrap">
+<div class="eyebrow">Limits &amp; complexity</div>
+<h1>Structure of W-state graphs</h1>
+<p class="claim">The graphs that make W states without cancellation are fully characterised.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
+</header><main class="wrap page">
+<section id="problem"><h2>The problem</h2>
+<p class="lede">The node asks which graphs produce W states. A complete answer tells a designer which layouts of pair sources can work before any search is run.</p></section>
+<section id="known"><h2>What is known</h2>
+<p>Suppose all weights are positive, so that no terms cancel. Then a graph makes an n-particle W state exactly when each of its 3-connected components is a W-cone: one vertex joined to all others, with one-colour edges among the rest. Every such graph has at least one pair of vertices joined by two or more edges. A graph can be checked in time O(|V|·|E|). For Dicke states, checking one of the two conditions is coNP-complete.</p>
+<blockquote>&quot;no W-state graph is simple&quot; (Abstract, Gajjala, Ray, Thilikos 2026)</blockquote>
+<h3>How it got here</h3>
+<ol class="traj">
+<li>
+<div class="yr">2019</div>
+<div class="dot"></div>
+<div class="body">
+<div class="stage">Precursor</div>
+<p>QEG III gave one explicit family of graphs for W states.</p>
+<div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. Phys. Rev. A 99, 032338 (2019) · arXiv:1812.09558</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Origin · Claimed</div>
+<p>Gajjala, Ray and Thilikos characterised all W-state graphs without cancellation and gave a fast recognition algorithm.</p>
+<div class="src">Gajjala, Ray, Thilikos (2026). <a href="https://arxiv.org/abs/2605.04855" target="_blank" rel="noopener"><i>W-state graphs: Structure and Algorithms</i></a>. arXiv:2605.04855 (preprint)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>The same paper shows that the natural extension to Dicke states is coNP-complete to check. Complex weights remain open.</p>
+</div></li>
+</ol>
+</section>
+<section id="open"><h2>What is open</h2>
+<p>The case with complex weights, where terms can cancel, is not covered. There is no similar description for Dicke states. The result is an unrefereed preprint.</p>
+<p class="note"><span class="lbl">What would move it</span> A version for complex weights, or a peer-reviewed publication, would move this node.</p>
+</section>
+<section id="directions"><h2>Research directions</h2>
+<p class="lede">The case without cancellation is described completely. The open part is what complex weights add, and whether the result helps to find setups with few sources.</p>
+<ol class="dirs">
+<li>
+<div class="dhead"><h3>Look for W-state graphs that need cancellation</h3><span class=kind>Computation</span></div>
+<p>Search small graphs with complex weights for W states whose graph is not built from W-cones. One example would show that cancellation adds new layouts; none up to eight vertices would suggest that the characterisation extends.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2605.04855" target="_blank" rel="noopener">W-state graphs</a> (2026); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+</li>
+<li>
+<div class="dhead"><h3>Find the W-cone with the fewest sources</h3><span class=kind>Theory</span></div>
+<p>Use the characterisation to list W-cones for small n and compare the number of pair sources and the expected rate. This would give a concrete target for a first path-identity W-state experiment.</p>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2605.04855" target="_blank" rel="noopener">W-state graphs</a> (2026); <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener">Quantum experiments &amp; graphs III</a> (2019)</div>
+</li>
+</ol>
+</section>
+<section><h2>Connected problems</h2><ul class="rel">
+<li><a href="../target-states/qeg3-w-dicke-constructions.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><rect x="-3.2" y="-3.2" width="6.4" height="6.4" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg><span>W and Dicke constructions</span><small>Target states</small></a></li>
+<li><a href="../limits-and-complexity/full-classification-open.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>Full producibility classification</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../limits-and-complexity/kg-restricted-cases.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-4 A4,4 0 0 1 0,4 Z" style="fill:var(--ink)"/></svg><span>Restricted-case results</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../limits-and-complexity/hypergraph-pm-np-complete.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>NP-complete coincidence decision</span><small>Limits &amp; complexity</small></a></li>
+</ul></section>
+<section><h2>Sources on the map</h2><ul class="srcs">
+<li>Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. Phys. Rev. A 99, 032338 (2019) · arXiv:1812.09558</li>
+<li>Gajjala, Ray, Thilikos (2026). <a href="https://arxiv.org/abs/2605.04855" target="_blank" rel="noopener"><i>W-state graphs: Structure and Algorithms</i></a>. arXiv:2605.04855 (preprint)</li>
+</ul></section>
+</main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
+</body>
+</html>

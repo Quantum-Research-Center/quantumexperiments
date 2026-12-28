@@ -303,12 +303,12 @@
     ]
    },
    {
-    "title": "Demonstrate the 4-photon 3-dimensional GHZ state on chip",
-    "text": "Implement the K4 three-dimensional GHZ graph on an integrated graph-photonics platform with programmable pump phases, measuring GHZ fidelity and comparing it with the predicted absence of extra terms. Achieving it would confirm the only allowed high-dimensional ancilla-free case experimentally.",
+    "title": "Make the 4-photon 3-dimensional GHZ state on a chip",
+    "text": "The state was made in bulk optics in 2025. Implement its K4 graph on an integrated platform with programmable pump phases, and compare the fidelity and the size of unwanted terms with the bulk experiment.",
     "kind": "experiment",
     "builds_on": [
-     "bao2023boya",
-     "chen2024ghzchip"
+     "hu-ghz2025",
+     "bao2023boya"
     ]
    }
   ]
@@ -785,8 +785,17 @@
   ]
  },
  "qeg3-ame-not-producible": {
-  "summary": "The ancilla-free no-go is established; effort should go into explicit ancilla-based designs for AME(3,3) and AME(4,d), lower bounds on ancillas needed, and an experiment for the producible AME(3,2) case.",
+  "summary": "For AME(4,3) the ancilla-free no-go now covers complex weights, and four ancillas are enough. The next question is whether two ancillas already suffice; explicit designs for AME(3,3) and larger d, and an experiment, are also missing.",
   "directions": [
+   {
+    "title": "Decide whether AME(4,3) needs two or four ancillas",
+    "text": "A graph with four ancillas is known, zero ancillas are impossible, and the number must be even. Search for complex weights on six vertices, or prove that none exist. The closure of the six-vertex model has dimension 71 of 81, so a proof by exclusion looks possible.",
+    "kind": "theory",
+    "builds_on": [
+     "pullagurla-ame2026",
+     "qeg3-2019"
+    ]
+   },
    {
     "title": "Design AME(3,3) with Halo effective emitters",
     "text": "Use the Halo construction and PyTheus to find a graph with ancilla photons that produces AME(3,3), then minimize the ancilla count. An exact design would show how much extra resource this no-go actually costs. The project notes give 13 ancillas as a starting value to improve on.",
@@ -1134,15 +1143,16 @@
   ]
  },
  "melvin-high-dim-ghz": {
-  "summary": "The design is settled and was realised in 2018; the promising effort is moving past the (3,3,3) case to four-particle or four-dimensional GHZ experiments using later computer designs.",
+  "summary": "The design was realised in 2018, and a four-photon GHZ state with three levels followed in 2025. The next targets are four levels, or more than four photons, and both need ancillas or approximate designs.",
   "directions": [
    {
-    "title": "Realise a four-particle three-dimensional GHZ experiment",
-    "text": "Choose the most resource-efficient design from THESEUS or PyTheus for a four-photon GHZ state in d = 3 and build it with OAM or path encoding, heralded where possible. A certified genuine four-partite three-dimensional GHZ would be the first step beyond the MELVIN target.",
+    "title": "Realise a GHZ state beyond four photons with three levels",
+    "text": "The four-photon state with three levels was made in 2025. Choose the cheapest ancilla-assisted design for four levels or for six photons, estimate its rate with realistic sources, and compare it with the approximate six-photon designs. A certified state would be the first beyond the ancilla-free limit.",
     "kind": "experiment",
     "builds_on": [
-     "theseus2021",
-     "pytheus2023"
+     "hu-ghz2025",
+     "halo2022",
+     "theseus2021"
     ]
    },
    {
@@ -3062,6 +3072,51 @@
     "kind": "computation",
     "builds_on": [
      "ancilla-notes-2026"
+    ]
+   }
+  ]
+ },
+ "w-state-graph-structure": {
+  "summary": "The case without cancellation is described completely. The open part is what complex weights add, and whether the result helps to find setups with few sources.",
+  "directions": [
+   {
+    "title": "Look for W-state graphs that need cancellation",
+    "text": "Search small graphs with complex weights for W states whose graph is not built from W-cones. One example would show that cancellation adds new layouts; none up to eight vertices would suggest that the characterisation extends.",
+    "kind": "computation",
+    "builds_on": [
+     "wstate-graphs2026",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Find the W-cone with the fewest sources",
+    "text": "Use the characterisation to list W-cones for small n and compare the number of pair sources and the expected rate. This would give a concrete target for a first path-identity W-state experiment.",
+    "kind": "theory",
+    "builds_on": [
+     "wstate-graphs2026",
+     "qeg3-2019"
+    ]
+   }
+  ]
+ },
+ "ai-agents-experiment-design": {
+  "summary": "The systems produce designs that run, but their value is still judged by people and nothing has been built. The most useful next steps are reliable automatic checks and one real experiment.",
+  "directions": [
+   {
+    "title": "Check agent designs with an exact simulator",
+    "text": "Pass every proposed setup through an exact perfect-matching or Fock-space calculation before a person sees it, and record how many fail. This would show how much of the error reported for free-form simulation can be removed.",
+    "kind": "computation",
+    "builds_on": [
+     "anubuddhi2025",
+     "pytheus2023"
+    ]
+   },
+   {
+    "title": "Build one design proposed by an agent",
+    "text": "Choose one of the seven AI-Mandel ideas with the fewest photons, estimate its rate with realistic sources and carry it out. It would test whether the proposals survive contact with a laboratory.",
+    "kind": "experiment",
+    "builds_on": [
+     "aimandel2025"
     ]
    }
   ]

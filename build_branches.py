@@ -1,7 +1,7 @@
-"""Fill the "Active branches" pane of index.html from the git branches of the repository.
+"""Write branches/index.html, the page that lists the active git branches and their pages.
 
 Every branch on origin except main is listed. The pages of branch X are the HTML files in
-notes/X/ (a "/" in the branch name becomes "-"), named by their <title>. Only pages present
+branches/X/ (a "/" in the branch name becomes "-"), named by their <title>. Only pages present
 in the working tree are listed, since the site is published from main. To retire a branch,
 delete it on origin and run this script again.
 
@@ -13,10 +13,11 @@ import subprocess
 from pathlib import Path
 from urllib.parse import quote
 
+from build_problems import HEAD
+
 ROOT = Path(__file__).resolve().parent
-INDEX = ROOT / "index.html"
+OUT = ROOT / "branches"
 REPO = "https://github.com/Quantum-Research-Center/quantumexperiments"
-START, END = "<!-- branches:start -->", "<!-- branches:end -->"
 
 
 def branches():
@@ -42,24 +43,25 @@ def pages(folder):
 
 def render(branch):
     slug = branch.replace("/", "-")
-    items = "".join(
-        f'\n        <li><a href="notes/{quote(slug)}/{quote(name)}">{html.escape(title)}</a></li>'
-        for name, title in pages(ROOT / "notes" / slug))
-    body = (f"\n      <ul>{items}\n      </ul>" if items
-            else '\n      <p class="hint">No pages on the site yet.</p>')
-    return (f'    <div class="branch">\n      <h3>{html.escape(branch)}</h3>{body}\n'
-            f'      <a class="src" href="{REPO}/tree/{quote(branch)}">Branch on GitHub</a>\n    </div>')
+    items = "\n".join(
+        f'<li><a href="{quote(slug)}/{quote(name)}">{html.escape(title)}</a></li>'
+        for name, title in pages(OUT / slug))
+    body = f'<ul>\n{items}\n</ul>' if items else "<p>No pages on the site yet.</p>"
+    return (f"<section><h2>{html.escape(branch)}</h2>\n{body}\n"
+            f'<p class="hint"><a href="{REPO}/tree/{quote(branch)}">Branch on GitHub</a></p></section>')
 
 
 def main():
     names = branches()
-    text = INDEX.read_text(encoding="utf-8")
-    if text.count(START) != 1 or text.count(END) != 1:
-        raise SystemExit("index.html must contain each branch marker exactly once")
-    before, rest = text.split(START)
-    after = rest.split(END)[1]
-    block = "\n".join(map(render, names)) or '    <p class="hint">No active branches.</p>'
-    INDEX.write_text(f"{before}{START}\n{block}\n    {END}{after}", encoding="utf-8")
+    out = [HEAD.format(title="Active branches · Quantum experiments", css="../problems/style.css"),
+           '<nav class="crumbs wrap"><a href="../index.html">← Back to the map</a></nav>',
+           '<header class="mast wrap"><div class="eyebrow">Frontier map · Quantum state construction</div>'
+           '<h1>Active branches</h1><p class="claim">Work in progress in the repository. Each branch is a '
+           'line of research of its own, listed here with its pages.</p></header>',
+           '<main class="wrap page">',
+           *(map(render, names) if names else ["<p>No active branches.</p>"]),
+           "</main></body>\n</html>\n"]
+    (OUT / "index.html").write_text("\n".join(out), encoding="utf-8")
     print("Active branches:", ", ".join(names) or "none")
 
 

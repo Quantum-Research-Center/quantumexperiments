@@ -1,10 +1,10 @@
 """Decoder construction: every n-qubit state with about 10 * 2^(n/2) ancillas.
 
-Builds the graph of notes/ancilla/lower.html section 6 for random integer states and
+Builds the graph of branches/ancilla/lower.html section 6 for random integer states and
 computes its state by an exact sum over all perfect matchings (integer arithmetic).
 Also prints the lower and upper bounds on kappa(n).
 
-Run:  python3 notes/ancilla/decoder_construction.py
+Run:  python3 branches/ancilla/decoder_construction.py
 """
 import itertools
 import math

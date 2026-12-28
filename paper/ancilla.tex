@@ -662,7 +662,7 @@ In \ref{it:chosen} the measurement contains the whole target, so the cost has mo
 
 \section{Computer checks}\label{sec:numerics}
 
-The proofs above do not depend on computation, except for the finite checks in \cref{lem:Dbound,lem:const} and the arithmetic in \cref{thm:joint}. We used exact computations to test the constructions and to examine whether the lower bound is attained generically. The programs are in the directory \texttt{notes/ancilla} of the repository \url{https://github.com/Quantum-Research-Center/quantumexperiments}.
+The proofs above do not depend on computation, except for the finite checks in \cref{lem:Dbound,lem:const} and the arithmetic in \cref{thm:joint}. We used exact computations to test the constructions and to examine whether the lower bound is attained generically. The programs are in the directory \texttt{branches/ancilla} of the repository \url{https://github.com/Quantum-Research-Center/quantumexperiments}.
 
 \emph{Constructions.} The decoder graph with random integer amplitudes was evaluated by an exact sum over all perfect matchings. All $d^n$ amplitudes were correct for $(n,d)=(3,2),(4,2),(5,2),(6,2),(7,2),(3,3),(3,4),(4,3),(4,4),(5,3)$. The version with a splitter and $m=2$ was checked in the same way for $(3,3),(3,4),(3,5),(5,3)$. The block graph was checked for up to six qubits, in floating-point arithmetic, and exactly for $(n,d)=(2,3),(2,5),(4,3),(4,4)$. \Cref{lem:detect} and the kernel vectors in \cref{thm:extra} were also tested on random graphs.
 
