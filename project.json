@@ -1,0 +1,13 @@
+{
+  "title": "Quantum experiments",
+  "objective": "To understand which entangled states of light can be created, and to find the experiments that create them. Graphs give states and experiments a common language, in which a computer can search and a theorem can say where the search must fail.",
+  "description": "A map of the claims in this field, each linked to the publications behind it and marked as settled, partly settled or open.",
+  "question": "How are experiments that build entangled photonic states represented, designed by computers, and bounded by theory?",
+  "places": [
+    "photonic-qubits",
+    "ghz-states",
+    "graph-states",
+    "hongoumandel-effect",
+    "entanglement-swapping"
+  ]
+}
