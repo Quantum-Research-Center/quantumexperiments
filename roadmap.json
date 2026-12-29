@@ -1,0 +1,147 @@
+{
+  "updated": "29 December 2026",
+  "goal": "We know that every state can be made with enough ancillas, and that the number needed for all n-qubit states grows like \\(2^{n/2}\\). The next aim is to say how many ancillas a given state needs.",
+  "stages": [
+    {
+      "title": "Secure what we have",
+      "text": "Two short tasks that decide what we can claim.",
+      "questions": [
+        {
+          "id": "novelty",
+          "title": "Are our results already known?",
+          "kind": "Literature",
+          "start": true,
+          "why": "The notes prove two results: every state can be made, and the number of ancillas grows like \\(2^{n/2}\\). Whether they are new decides how we present them.",
+          "have": "Both proofs are written out for qubits and for \\(d\\) levels. We have not compared them with earlier work.",
+          "first": "Look for the block construction, or its GHZ case with \\(nd\\) ancillas, in the Halo paper and in the work on the Krenn–Gu conjecture with ancillas.",
+          "done": "Each of the two results has either a citation to an earlier proof or a short account of the closest earlier work. Someone outside the project has checked the proofs.",
+          "nodes": ["ancilla-every-state", "ancilla-count"],
+          "notes": [["reference.html#next", "Reference: next steps"]]
+        },
+        {
+          "id": "one-colour",
+          "title": "Are one-colour edges enough?",
+          "kind": "Theory",
+          "start": true,
+          "why": "Our construction uses edges with different colours at their two ends. Many graph results, including the Krenn–Gu conjecture, allow only edges with the same colour at both ends.",
+          "have": "Preparing this roadmap gave an argument that seems to settle the question. The answer depends on how the ancillas are detected. If every ancilla is detected in a fixed colour, the answer is no. The vertices showing 1 are matched among themselves, so their number is even. The number of 1s among the qubits is then always even or always odd, and a state such as \\(|0\\rangle + |1\\rangle\\) cannot be made. If the ancillas are detected in \\(|0\\rangle + |1\\rangle\\), the answer is yes. An edge \\(|00\\rangle\\) of weight \\(\\alpha\\) and an edge \\(|11\\rangle\\) of weight \\(\\beta\\) then leave the qubit in \\(\\alpha|0\\rangle + \\beta|1\\rangle\\), which is all the block construction needs. Both cases agree with a computer check on small graphs.",
+          "first": "Write both cases as a proof in the notes and have it checked.",
+          "done": "The proof is in the notes and the map entry is no longer marked open.",
+          "nodes": ["ancilla-one-colour-edges"],
+          "notes": [["proof.html#whole", "Chapter 1: the whole graph"]]
+        }
+      ]
+    },
+    {
+      "title": "Settle the smallest cases",
+      "text": "Here exact answers are within reach of a computer search followed by a proof.",
+      "questions": [
+        {
+          "id": "four-qubits",
+          "title": "Can every four-qubit state be made without ancillas?",
+          "kind": "Computation",
+          "start": true,
+          "why": "Four qubits is the first case where the exact number \\(\\kappa(4)\\) is not known. For one, two and three qubits it is 1, 0 and 1.",
+          "have": "Computations show that almost every state needs no ancilla. Local maps on the qubits do not change what a graph can make, so only the nine known families of four-qubit states have to be checked.",
+          "first": "For each family, solve numerically for \\(|\\psi\\rangle = |\\tau_{12}\\rangle|\\tau_{34}\\rangle + |\\tau_{13}\\rangle|\\tau_{24}\\rangle + |\\tau_{14}\\rangle|\\tau_{23}\\rangle\\). Start with special states such as \\(|W_4\\rangle\\).",
+          "done": "Every family has exact edge weights, which gives \\(\\kappa(4) = 0\\), or one state is proved impossible, which gives \\(\\kappa(4) \\ge 2\\).",
+          "nodes": ["ancilla-four-qubits"],
+          "notes": [["reference.html#small", "Reference: small n"]]
+        },
+        {
+          "id": "five-qubits",
+          "title": "Which five-qubit states have to be checked?",
+          "kind": "Theory",
+          "needs": ["four-qubits"],
+          "why": "Up to local maps, a typical four-qubit state is described by 4 parameters. The same check for five qubits needs a list of representatives with as few parameters as possible.",
+          "have": "Counting dimensions gives \\(2^n - 3n\\) parameters for a typical state of \\(n \\ge 4\\) qubits: 4 for four qubits, 17 for five and 46 for six. We confirmed this numerically up to eight qubits. A list like the nine families is therefore not realistic for five qubits.",
+          "first": "Use the Kempf–Ness theorem. It says that a class whose orbit is closed contains a state in which every single qubit is maximally mixed. Find out whether these states can serve as representatives, and list the classes they leave out.",
+          "done": "There is a set of representatives, with the classes it misses, that is small enough to test for \\(\\kappa(5)\\).",
+          "nodes": ["reachability-entanglement-classes"],
+          "notes": [["reference.html#small", "Reference: small n"]]
+        },
+        {
+          "id": "two-ancillas",
+          "title": "Are two ancillas enough for AME(4,3) and GHZ(4,4)?",
+          "kind": "Computation",
+          "why": "These are two well-known states that cannot be made without ancillas. A proof that two are not enough would be a first exact ancilla count for a named state of this kind.",
+          "have": "For both states zero ancillas are impossible and four are enough. The number must be even, so two is the only open case.",
+          "first": "Search for complex weights on six vertices. If the search fails, look for a polynomial that vanishes on all states made with two ancillas but not on the target.",
+          "done": "For each state there is a graph with two ancillas or a proof that none exists.",
+          "nodes": ["qeg3-ame-not-producible", "ghz44-needs-ancilla"],
+          "notes": []
+        }
+      ]
+    },
+    {
+      "title": "Close the gap",
+      "text": "For large even \\(n\\) the number of ancillas lies between about \\(1.4\\cdot 2^{n/2}\\) and \\(10\\cdot 2^{n/2}\\).",
+      "questions": [
+        {
+          "id": "smaller-gate",
+          "title": "Is there a gate with fewer than six ancillas?",
+          "kind": "Computation",
+          "why": "The upper bound comes from a graph built out of many copies of one small gate. Each ancilla saved in the gate lowers the constant 10.",
+          "have": "The gate has six ancillas. We have not searched for the smallest one.",
+          "first": "Write down exactly what the gate must do as equations for its weights, then search graphs with five, four and three ancillas.",
+          "done": "There is a smaller gate and a new constant, or a proof that six is the least for a gate of this type.",
+          "nodes": ["ancilla-constant"],
+          "notes": [["lower.html#tight", "Chapter 2: the gate"], ["lower.html#size", "Chapter 2: size"]]
+        },
+        {
+          "id": "wasted-weights",
+          "title": "Is rescaling the only waste?",
+          "kind": "Theory",
+          "why": "The lower bound counts weights and subtracts those that do not change the state. If more weights were wasted, the lower bound would go up.",
+          "have": "For qubits, rescaling the vertices was the only waste in all 14 cases computed. For three qudits with at least three ancillas there is more, and we cannot explain it.",
+          "first": "Find the extra symmetries for three qutrits with three ancillas, where 11 more directions are wasted. Then look for a proof that qubits have none.",
+          "done": "The dimension of the set of states is proved for all \\(n\\) and \\(k\\), or there is a counterexample for qubits.",
+          "nodes": ["ancilla-qudits", "ancilla-count"],
+          "notes": [["qudit.html#hidden", "Chapter 3: extra redundancy"], ["lower.html#exact", "Chapter 2: small numbers"]]
+        }
+      ]
+    },
+    {
+      "title": "Go beyond counting",
+      "text": "These need new ideas. The small cases should come first.",
+      "questions": [
+        {
+          "id": "joint-detection",
+          "title": "Does joint detection save half the ancillas?",
+          "kind": "Theory",
+          "needs": ["smaller-gate"],
+          "why": "All bounds so far assume that ancillas are ignored or detected one at a time. Detecting them together in one entangled state is more powerful.",
+          "have": "For a fixed joint detection the lower bound is half as large. In computations, almost every state of eight qubits needs 6 ancillas instead of 10. We have no construction that uses this.",
+          "first": "Redesign the gate and the decoder so that pairs of ancillas are detected in an entangled state.",
+          "done": "There is a construction with a smaller constant than the best one for separate detection, or a better lower bound.",
+          "nodes": ["ancilla-count"],
+          "notes": [["lower.html#joint", "Chapter 2: joint detection"], ["qudit.html#joint", "Chapter 3: joint detection"]]
+        },
+        {
+          "id": "named-states",
+          "title": "Which named states need many ancillas?",
+          "kind": "Theory",
+          "needs": ["two-ancillas"],
+          "why": "We know that almost every state needs about \\(2^{n/2}\\) ancillas, but we cannot prove it for any state that people use. This is the main question of the roadmap and probably the hardest.",
+          "have": "GHZ states with \\(d\\) levels need at most \\(nd\\) ancillas for even \\(n\\). For \\(n = d = 4\\) this gives 16, while a known design uses 4. We have no good lower bound for a natural family.",
+          "first": "Take GHZ states, for which the answer without ancillas is best understood, and extend those impossibility proofs to graphs with ancillas.",
+          "done": "There is a family of states with a proved lower bound that grows with \\(n\\) or \\(d\\).",
+          "nodes": ["full-classification-open", "physical-meaning-nonproducibility"],
+          "notes": [["lower.html#which", "Chapter 2: which states are hard?"]]
+        },
+        {
+          "id": "count-rates",
+          "title": "What do ancillas cost in count rate?",
+          "kind": "Experiment",
+          "needs": ["two-ancillas"],
+          "why": "The notes count ancillas but not how often an experiment succeeds. Every two ancillas need one more photon pair at the same time.",
+          "have": "If each source emits a pair with small probability \\(p\\), a graph with \\(n\\) qubits and \\(k\\) ancillas has a rate that scales like \\(p^{(n+k)/2}\\). The prefactor depends on the weights and has not been studied.",
+          "first": "Compute the rate and the fidelity of the known four-ancilla designs for AME(4,3) and GHZ(4,4) at realistic source strengths.",
+          "done": "There is a table of small states with ancillas, rate and fidelity, and a recommendation for one experiment.",
+          "nodes": ["halo-ghz-arbitrary-dimension", "ghz44-needs-ancilla"],
+          "notes": []
+        }
+      ]
+    }
+  ]
+}

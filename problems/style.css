@@ -75,3 +75,35 @@ footer{padding-block:20px 36px;color:var(--muted);font-size:12px}
 .list a b{color:var(--ink)}
 .list a:hover b{color:var(--accent)}
 @media (max-width:600px){.traj li{grid-template-columns:44px 18px minmax(0,1fr)}.traj li::before{left:61px}}
+
+/* Active branches with the roadmap in a side pane, and the roadmap page (build_branches.py) */
+.two .wrap{max-width:1100px}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px 20px;margin-block:22px}
+.pane h2{margin:0 0 4px}
+.pane .stage{font-size:13px;font-weight:600;margin:16px 0 4px}
+.pane ol{list-style:none;margin:0;padding:0}
+.pane li a{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:5px 0;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.4}
+.pane li a:hover span{color:var(--accent)}
+.num{font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+.start{display:inline-block;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:0 8px;white-space:nowrap}
+@media (min-width:900px){
+  .two main.page{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:44px;align-items:start}
+  .two main.page>.branches section:last-child{border-bottom:0}
+}
+.flow{display:block;width:100%;height:auto;margin-top:6px}
+.flow rect{fill:var(--panel);stroke:var(--line)}
+.flow .first rect{stroke:var(--accent);stroke-width:1.8}
+.flow a:hover rect{stroke:var(--accent)}
+.flow a:focus-visible{outline:none}.flow a:focus-visible rect{stroke:var(--accent);stroke-width:3}
+.flow text{font:13px var(--f-body);fill:var(--ink)}
+.flow .head{font-weight:600}
+.flow .n{font-family:var(--f-mono);fill:var(--accent)}
+.flow path{fill:none;stroke:var(--muted);stroke-width:1.4}
+.flow marker path{fill:var(--muted);stroke:none}
+@media (max-width:700px){.flow{display:none}}
+.q{padding-top:20px;margin-top:20px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.page .q h3{font-family:var(--f-display);font-size:18px;line-height:1.35;margin:0 0 4px}
+.q .tags{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 14px}
+.q .facts dt{font:600 13px/1.5 var(--f-body);text-transform:none;letter-spacing:0;color:var(--ink)}
+.q .facts dd{max-width:72ch}
+.q>.hint{margin:14px 0 0}
