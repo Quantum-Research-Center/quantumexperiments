@@ -1449,7 +1449,7 @@
    "label": "Krenn-Gu conjecture",
    "status": "claimed",
    "category": "limits",
-   "known": "Equivalent to: no pair-source post-selected linear-optics experiment makes a GHZ state with d > 2 and n > 4 photons at perfect fidelity without extra resources. K4 with dimension 3 is the only known graph with matching index ≥ 3 despite large computational searches. Update (Dec 2026): A machine-checked Lean 4 proof covering all even N>=6 and D>=3, the full conjecture, was merged into DeepMind's formal-conjectures repository on 30 Nov 2026. Separately, Krenn et al. (2026) prove no complex-weighted GHZ graph exists for even N>=4 with D>=N. Update (Dec 2026, notes of this project, not peer reviewed): the conjecture concerns graphs without ancillas. With ancillas, and with edges that may have two colours, GHZ states of every dimension can be made.",
+   "known": "Equivalent to: no pair-source post-selected linear-optics experiment makes a GHZ state with d > 2 and n > 4 photons at perfect fidelity without extra resources. K4 with dimension 3 is the only known graph with matching index ≥ 3 despite large computational searches. Update (Dec 2026): A machine-checked Lean 4 proof covering all even N>=6 and D>=3, the full conjecture, was merged into DeepMind's formal-conjectures repository on 30 Nov 2026. Separately, Krenn et al. (2026) prove no complex-weighted GHZ graph exists for even N>=4 with D>=N. Update (Dec 2026, notes of this project, not peer reviewed): the conjecture concerns graphs without ancillas. With ancillas, GHZ states of every dimension can be made. One-colour edges are enough if the ancillas are detected in superpositions of their levels.",
    "unknown": "The Lean proof is AI-assisted and has not been reviewed by a human expert or peer-reviewed, and no paper interprets it; its physical meaning is not yet understood.",
    "papers": [
     "krenngu2024",
@@ -2168,7 +2168,7 @@
    "status": "claimed",
    "category": "ancilla",
    "known": "Every state is a sum of product states. Each product term gets its own block of ancillas, and the weights inside a block are chosen so that all mixed terms cancel. For even n, a sum of r product states needs n·r ancillas. This gives at most n·2^(n-1) ancillas for even n and (n+1)·2^(n-1)+1 for odd n.",
-   "unknown": "The result has not been compared with the literature or checked by others. The construction uses edges with different colours at their two ends, and complex weights from six qubits on. Count rates are not considered.",
+   "unknown": "The proof has not been checked by others. Universal schemes with single photons were known before (Fiurášek, Massar and Cerf 2003; Shahandeh and others 2016); a short search found no such result for pair sources. The construction uses complex weights from six qubits on. Its count rate is very small, because many pairs must be emitted at the same time.",
    "papers": [
     "ancilla-notes-2026"
    ],
@@ -2273,22 +2273,22 @@
   },
   {
    "id": "ancilla-one-colour-edges",
-   "title": "Can every state still be made if each edge has the same colour at both ends?",
+   "title": "One-colour edges are enough for every state if the ancillas are detected in superpositions.",
    "label": "One-colour edges only",
-   "status": "open",
+   "status": "claimed",
    "category": "ancilla",
-   "known": "The constructions in the project notes use edges with different colours at their two ends.",
-   "unknown": "It is not known whether every state can be made with one-colour edges only, for any number of ancillas.",
+   "known": "Suppose both ends of every edge must have the same colour. If each ancilla is detected in an equal superposition of its levels, such as |0⟩ + |1⟩, every state can be made, with the same number of ancillas as before. If the ancillas are detected in fixed colours, some states cannot be made with any number of ancillas. The vertices that show 1 are matched among themselves, so the number of 1s among the qubits is always even or always odd, and |0⟩ + |1⟩ is excluded.",
+   "unknown": "The proof has not been checked by others. Which states can be made with ancillas in fixed colours has not been worked out.",
    "papers": [
     "ancilla-notes-2026"
    ],
-   "evidence": "Listed among the next steps in the project reference.",
+   "evidence": "Short proof in the project reference; checked by summing over all coloured matchings on small graphs with up to five levels.",
    "related": [
     "ancilla-every-state",
     "krenn-gu-conjecture"
    ],
-   "notes": "branches/ancilla/reference.html#next",
-   "notes_title": "Reference: next steps"
+   "notes": "branches/ancilla/reference.html#onecolour",
+   "notes_title": "Reference: one-colour edges"
   }
  ]
 }

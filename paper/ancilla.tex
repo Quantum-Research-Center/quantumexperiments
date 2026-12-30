@@ -45,7 +45,7 @@
 \author[S. Srinivasan]{Sivakumar Srinivasan}
 \author[Rithish MR]{Rithish MR}
 \author[Ramadas N]{Ramadas N}
-% TODO: affiliations, e-mails, acknowledgements.
+\thanks{All authors: Krea University. Corresponding author: Mithilesh Kumar, \href{mailto:mithilesh.kumar@krea.edu.in}{\nolinkurl{mithilesh.kumar@krea.edu.in}}.}
 \date{\today}
 
 \begin{document}
@@ -55,7 +55,7 @@ Photonic experiments built from probabilistic pair sources are described by edge
 \[
   \sqrt2\,d^{n/2}-dn \;\le\; \kappa_d(n) \;\le\; \bigl(\tfrac{24}{\sqrt5}+o(1)\bigr)\,d^{n/2},
 \]
-where $24/\sqrt5<10.74$ and $o(1)\to0$ as $d^n\to\infty$. The lower bound holds for arbitrary graphs in which the ancillas have any number of levels, may be entangled with the qudits, and are either ignored or detected one at a time, with or without local corrections. Below the bound almost every state is missed, even approximately. We also treat the case in which all ancillas are projected onto a joint entangled state, where the bounds differ.
+where $24/\sqrt5<10.74$ and $o(1)\to0$ as $d^n\to\infty$. The lower bound holds for arbitrary graphs in which the ancillas have any number of levels, may be entangled with the qudits, and are either ignored or detected one at a time, with or without local corrections. Below the bound almost every state is missed, even approximately. The upper bound also holds if both ends of every edge must have the same colour, provided that the ancillas are detected in superpositions of their levels. We also treat the case in which all ancillas are projected onto a joint entangled state, where the bounds differ.
 \end{abstract}
 \maketitle
 
@@ -63,7 +63,7 @@ where $24/\sqrt5<10.74$ and $o(1)\to0$ as $d^n\to\infty$. The lower bound holds 
 
 In experiments based on path identity, photon pairs are created by several probabilistic sources, and a state is post-selected on the event that every detector registers one photon \cite{Krenn2017path}. Krenn, Gu and Zeilinger observed that such experiments correspond to graphs \cite{Krenn2017graphs}: vertices are photon paths, edges are pair sources, and each term of the post-selected state corresponds to a perfect matching. With complex edge weights the description covers linear optics with pair sources in general \cite{Gu2019II}. It is also the basis of computer programs that design experiments \cite{Krenn2021theseus,RuizGonzalez2023pytheus}.
 
-The description also yields limits. For instance, Greenberger--Horne--Zeilinger (GHZ) states of more than four photons in more than two dimensions are conjectured to be impossible without additional photons \cite{Krenn2019questions,Chandran2022,Chandran2024,Chandran2026}, and the case of $n$ photons in $d\ge n$ dimensions, with $n\ge4$ even, has recently been excluded in a preprint \cite{Krenn2026nogo}. The absolutely maximally entangled states $\AME(3,3)$ and $\AME(4,d)$ are likewise excluded \cite{Gu2019III}. Constructions that go beyond such limits use \emph{ancillas}, photons that are detected and do not belong to the target state. A well-known example is the Halo \cite{Arlt2022halo}, which gives four-photon GHZ states of any dimension. These constructions treat particular families of states. This leads to two questions.
+The description also yields limits. For instance, Greenberger--Horne--Zeilinger (GHZ) states of more than four photons in more than two dimensions were conjectured to be impossible without additional photons \cite{Krenn2019questions,Chandran2022,Chandran2024,Chandran2026}. A recent preprint excludes the case of $n$ photons in $d\ge n$ dimensions, with $n\ge4$ even \cite{Krenn2026nogo}. For all even $n\ge6$ and all $d\ge3$ there is a proof that has been checked by computer in Lean but, according to its author, not reviewed by a human expert \cite{Lean2026}. The absolutely maximally entangled states $\AME(3,3)$ and $\AME(4,d)$ are likewise excluded \cite{Gu2019III}; for $\AME(4,3)$ and arbitrary complex weights see \cite{Pullagurla2026}. Constructions that go beyond such limits use \emph{ancillas}, photons that are detected and do not belong to the target state. A well-known example is the Halo \cite{Arlt2022halo}, which gives four-photon GHZ states of any dimension. These constructions treat particular families of states. This leads to two questions.
 
 \begin{enumerate}[label=(\alph*)]
 \item Is every state of $n$ qudits produced by some graph with ancillas?
@@ -80,16 +80,19 @@ Let $\kappa_d(n)$ be the least $k$ such that every state of $n$ qudits with $d$ 
 \item \emph{Reduction} (\cref{thm:reduction}). Arbitrary graphs, whose ancillas have any number of levels and may stay entangled with the qudits, produce no more states than graphs in which every ancilla shows a single colour, as long as the ancillas are not detected jointly.
 \item \emph{Lower bound} (\cref{thm:lower}). $\kappa_d(n)\ge\sqrt2\,d^{n/2}-dn$. Below the bound almost every state is missed, and some states with all amplitudes in $\{0,1\}$ require a number of ancillas that is smaller only by a factor of order $\sqrt{n\log d}$ (\cref{thm:zero}).
 \item \emph{Upper bound} (\cref{thm:upper}). $\kappa_d(n)\le(24/\sqrt5+o(1))\,d^{n/2}$ for $n\ge3$.
+\item \emph{Monochromatic edges} (\cref{prop:mono}). Both constructions work with edges that have the same colour at both ends, if every ancilla is detected in a superposition of its levels. If the ancillas are detected in fixed levels, some states cannot be produced with any number of ancillas.
 \item \emph{Joint detection} (\cref{thm:joint}). If all ancillas are projected onto one entangled state, the lower bound is weaker, and if that state may depend on the target, $n$ ancillas suffice.
 \end{itemize}
 
 The number of ancillas is thus of the order of the square root of the number $d^n$ of amplitudes. The reason is simple. A graph with $k$ ancillas has about $k^2/2$ edges between ancillas, and these can carry the amplitudes.
 
 \subsection*{Relation to other work}
-That measurement and additional photons make linear optics universal is known since the work of Knill, Laflamme and Milburn \cite{KLM2001}. Their setting uses single-photon sources and heralding, and does not give a statement about perfect matchings or a count of ancillas in the present model. Limits on post-selected linear optics without a large supply of ancillas are studied in \cite{Stanisic2017,Adcock2018}, and searches for heralded circuits with ancillas in \cite{Kim2026}. In algebraic complexity, Valiant \cite{Valiant1979} showed that every polynomial is a projection of a permanent, which is a sum over perfect matchings of a bipartite graph. The model here has an additional constraint, namely that all colours of a qudit occur at a single vertex.
+That measurement and additional photons make linear optics universal is known since the work of Knill, Laflamme and Milburn \cite{KLM2001}. Universal schemes for the preparation of states have also been given. Fiur\'a\v{s}ek, Massar and Cerf \cite{Fiurasek2003} generate arbitrary multimode entangled states of light probabilistically from single photons, coherent beams, passive linear optics and photon counting. Shahandeh, Lund, Ralph and Vanner \cite{Shahandeh2016} generate multi-qubit states in single-rail encoding from single photons with heralding. So it is not new that linear optics with measurements can prepare every state. These schemes start from other sources than photon pairs, and they do not give a statement about perfect matchings or a count of ancillas in the present model. The main point of this paper is the number of ancillas.
+
+Counting parameters is a standard way to bound the set of accessible states. Tichy, Mintert and Buchleitner \cite{Tichy2013} use it to bound the dimension of the manifold of states that interference of bosons or fermions can create. \Cref{thm:lower} applies the same idea to graphs with ancillas. Limits on post-selected linear optics without a large supply of ancillas are studied in \cite{Stanisic2017,Adcock2018}, and searches for heralded circuits with ancillas in \cite{Kim2026}. In algebraic complexity, Valiant \cite{Valiant1979} showed that every polynomial is a projection of a permanent, which is a sum over perfect matchings of a bipartite graph. The model here has an additional constraint, namely that all colours of a qudit occur at a single vertex.
 
 \subsection*{Scope}
-We consider existence and the number of ancillas. We do not consider count rates, loss, or emission of more pairs than needed. The constructions use edges whose two ends have different colours, and in general complex weights. Whether every state can be produced with monochromatic edges is open.
+We consider existence and the number of ancillas. The constructions are not proposals for experiments: they need many photons at the same time, and their count rates are very small. \Cref{sec:rates} estimates these rates. We do not analyse loss or the emission of more pairs than needed. The constructions use complex weights in general.
 
 \section{Setting}\label{sec:setting}
 
@@ -227,7 +230,7 @@ The state $\GHZ_3^3$ is absolutely maximally entangled, that is, an $\AME(3,3)$ 
 \[
   \sum_{i,j\in\mathbb Z_3}\ket i\ket j\ket{i+j}\ket{i+2j}
 \]
-is an $\AME(4,3)$ state \cite{Helwig2012} and a sum of $9$ product states, so it is produced with $36$ ancillas. Neither class of states can be produced without ancillas \cite{Gu2019III}. These numbers are upper bounds, and smaller graphs may exist. For example, a design with four ancillas is known for $\GHZ_4^4$ \cite{Arlt2022halo,RuizGonzalez2023pytheus}, where \cref{cor:ghz} gives $16$.
+is an $\AME(4,3)$ state \cite{Helwig2012} and a sum of $9$ product states, so it is produced with $36$ ancillas. Neither state can be produced without ancillas \cite{Gu2019III,Pullagurla2026}. These numbers are upper bounds, and smaller graphs can exist. A graph with four ancillas is known for $\AME(4,3)$ \cite{Pullagurla2026}; we have confirmed it by an exact computation. A design with four ancillas is also known for $\GHZ_4^4$ \cite{Arlt2022halo,RuizGonzalez2023pytheus}, where \cref{cor:ghz} gives $16$. By parity, the least number of ancillas for each of these two four-particle states is $2$ or $4$.
 \end{example}
 
 \section{Reduction to simple graphs}\label{sec:reduction}
@@ -631,6 +634,43 @@ $d$&$n$&$d^n$&lower&upper&$d$&$n$&$d^n$&lower&upper\\
 {\footnotesize $^\dagger$ block graph}
 \end{table}
 
+\section{Monochromatic edges}\label{sec:mono}
+
+In much of the literature on GHZ states, and in particular in the Krenn--Gu conjecture, both ends of an edge have the same colour. We call such an edge \emph{monochromatic}. The reduced graphs above contain edges with colour $s$ at a qudit and $0$ at an ancilla. We now ask what can be produced if every edge is monochromatic. The answer depends on how the ancillas are detected.
+
+\begin{proposition}[Monochromatic edges]\label[proposition]{prop:mono}
+Consider quantum graphs whose ancillas have $d$ levels and whose edges are all monochromatic.
+\begin{enumerate}[label=(\roman*)]
+\item\label{it:monofixed} If every ancilla $h$ is detected in a fixed level $\ket{c_h}$, then for $n\ge1$ the state $\ket0^{\otimes(n-1)}(\ket0+\ket1)$ is not produced, for any number of ancillas.
+\item\label{it:monosup} If every ancilla is detected in $\ket+=\sum_{t=0}^{d-1}\ket t$, then every state produced by a reduced graph with $k$ ancillas and no edges between qudits is produced with $k$ ancillas. In particular \cref{thm:existence,thm:upper} hold for monochromatic edges, with the same numbers of ancillas.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\ref{it:monofixed} Let $x$ be a string with nonzero amplitude, and fix a matching that contributes to it. All its edges are monochromatic, so the vertices that show colour $1$ are matched among themselves, and their number is even. The number of ancillas among them is fixed by the detection. Hence the number of qudits that show $1$ has the same parity for every such string $x$. In the given state this number takes both values $0$ and $1$.
+
+\ref{it:monosup} Let a reduced graph be given by the kets $\ket{t_{vh}}=\sum_st^{vh}_s\ket s$ and the weights $w_{hh'}$. Consider the graph with the monochromatic kets
+\[
+  \ket{\tau_{vh}}=\sum_{s=0}^{d-1}t^{vh}_s\,\ket s_v\ket s_h,\qquad \ket{\tau_{hh'}}=w_{hh'}\,\ket0_h\ket0_{h'} .
+\]
+Since $\braket{+}{s}=1$ for every $s$, applying $\bra+$ to each ancilla turns these into $\ket{t_{vh}}$ and $w_{hh'}$. By the argument in the proof of \cref{lem:detect}, the state left on the qudits is the state of the reduced graph.
+
+The block graph and the decoder graph have no edges between qudits. This includes the graphs for odd $n$. In step 5 of the proof of \cref{thm:existence} a qudit becomes an ancilla, and it is joined only to ancillas. The splitter is joined to a qudit only at its boxes.
+\end{proof}
+
+Detection in $\ket+$ is of the form \ref{W2}, so the lower bound of \cref{thm:lower} applies here as well. The number of ancillas for monochromatic edges with this detection is therefore also of order $d^{n/2}$.
+
+\section{Count rates}\label{sec:rates}
+
+The results above concern the number of ancillas and not the probability of success. The following estimate shows how the two are related. Scale the weights of a graph so that the largest has absolute value $1$, and let every source emit a pair with probability of order $p\ll1$, so that an edge of weight $w$ contributes the amplitude $\sqrt p\,w$. A matching has $(n+k)/2$ edges. To lowest order in $p$, the probability that all $n+k$ detectors register one photon in the required states is
+\begin{equation}\label{eq:rate}
+  p^{(n+k)/2}\,\bigl\|\ket{\psi_G}\bigr\|^2 .
+\end{equation}
+Two more ancillas thus cost one factor of $p$, up to the change of the norm.
+
+Consider the decoder graph of \eqref{eq:basic}. It consists of $n-3$ gate layers and one top layer, and one box is used in each. If the target is scaled so that its largest amplitude is $1$, the proof of \cref{lem:top} gives $\|\ket{\psi_G}\|^2=24^{\,2(n-2)}\|\ket\psi\|^2\le576^{\,n-2}\,d^n$. This grows only exponentially in $n$, while the exponent $(n+k)/2$ in \eqref{eq:rate} is itself of order $d^{n/2}$. For small $p$ the rate therefore decreases doubly exponentially in $n$. The block graph has the same defect, since it uses even more ancillas for a general state.
+
+In this sense the constructions prove what is possible and do not describe a practical experiment. The lower bound shows that part of this cost cannot be avoided for lowest-order post-selection with small $p$: for almost every state, every graph needs $k\ge\sqrt2\,d^{n/2}-dn$, and with it $(n+k)/2$ simultaneous pairs. For particular states of a few particles the known designs need far fewer ancillas, and there the trade-off between ancillas and count rate is a practical question. When $p$ is not small, the emission of additional pairs also has to be taken into account.
+
 \section{Joint detection}\label{sec:joint}
 
 Suppose now that all ancillas are projected together onto one state $\ket\chi$, which may be entangled. With \eqref{eq:expand} and $\ket\chi=\sum_c\chi_c\ket c$, the qudits are left in
@@ -664,7 +704,7 @@ In \ref{it:chosen} the measurement contains the whole target, so the cost has mo
 
 The proofs above do not depend on computation, except for the finite checks in \cref{lem:Dbound,lem:const} and the arithmetic in \cref{thm:joint}. We used exact computations to test the constructions and to examine whether the lower bound is attained generically. The programs are in the directory \texttt{branches/ancilla} of the repository \url{https://github.com/Quantum-Research-Center/quantumexperiments}.
 
-\emph{Constructions.} The decoder graph with random integer amplitudes was evaluated by an exact sum over all perfect matchings. All $d^n$ amplitudes were correct for $(n,d)=(3,2),(4,2),(5,2),(6,2),(7,2),(3,3),(3,4),(4,3),(4,4),(5,3)$. The version with a splitter and $m=2$ was checked in the same way for $(3,3),(3,4),(3,5),(5,3)$. The block graph was checked for up to six qubits, in floating-point arithmetic, and exactly for $(n,d)=(2,3),(2,5),(4,3),(4,4)$. \Cref{lem:detect} and the kernel vectors in \cref{thm:extra} were also tested on random graphs.
+\emph{Constructions.} The decoder graph with random integer amplitudes was evaluated by an exact sum over all perfect matchings. All $d^n$ amplitudes were correct for $(n,d)=(3,2),(4,2),(5,2),(6,2),(7,2),(3,3),(3,4),(4,3),(4,4),(5,3)$. The version with a splitter and $m=2$ was checked in the same way for $(3,3),(3,4),(3,5),(5,3)$. The block graph was checked for up to six qubits, in floating-point arithmetic, and exactly for $(n,d)=(2,3),(2,5),(4,3),(4,4)$. The construction in \cref{prop:mono}\ref{it:monosup} was tested on block graphs with monochromatic edges for $(n,d)=(2,3),(2,5),(4,2),(4,3)$. \Cref{lem:detect} and the kernel vectors in \cref{thm:extra} were also tested on random graphs.
 
 \emph{Generic dimension.} The dimension of the closure of $\R_{n,k}$ equals the generic rank of the derivative of $\Phi$. We computed this rank at random points modulo the prime $2^{31}-1$. Such a rank is a lower bound for the generic rank over $\C$. If it equals the upper bound from \cref{thm:lower,thm:extra}, or $d^n$, it is exact. \Cref{tab:rank} gives some results. In all cases computed with $n\ge4$, the generic dimension equals the smaller of $d^n$ and the upper bound of \cref{thm:lower,thm:extra}. For $n=3$, $d\ge4$ and $k\ge3$ it can be smaller. For example, for three ququarts and three ancillas the computed rank is $60$, while the upper bound is $64$. There is thus further redundancy that \cref{thm:extra} does not explain.
 
@@ -692,13 +732,18 @@ $d$&$n$&$k$&bound&rank&$d^n$&$d$&$n$&$k$&bound&rank&$d^n$\\
 
 \begin{enumerate}[label=\arabic*.]
 \item \emph{The constant.} For large $d^n$ the ratio $\kappa_d(n)/d^{n/2}$ lies between about $\sqrt2$ and $24/\sqrt5$. A gate with fewer than six ancillas would lower the upper bound.
-\item \emph{Specific states.} Find a natural family of states, such as graph states or AME states, with a good lower bound on the number of ancillas. For even $n$ the tensor rank times $n$ is an upper bound. Does large tensor rank force many ancillas?
+\item \emph{Specific states.} Find a natural family of states, such as graph states or AME states, with a good lower bound on the number of ancillas. As a first case, decide whether two ancillas suffice for $\AME(4,3)$ or for $\GHZ_4^4$. For even $n$ the tensor rank times $n$ is an upper bound. Does large tensor rank force many ancillas?
 \item \emph{Few qudits.} Decide whether $\kappa_2(4)=0$, and explain the additional redundancy for three qudits.
 \item \emph{Generic dimension.} Prove or disprove that for $n\ge5$ the closure of $\R_{n,k}$ has dimension $\min\bigl(d^n,\;p_d(n,k)-(n+k)+1\bigr)$.
-\item \emph{Monochromatic edges.} The constructions use edges with colour $s$ at a qudit and $0$ at an ancilla. Can every state be produced if both ends of each edge must have the same colour?
 \item \emph{Joint detection.} Determine the number of ancillas needed for a fixed joint projection when $d$ is large.
-\item \emph{Rates.} Determine how the count rate of these constructions scales, and how it can be traded against the number of ancillas.
+\item \emph{Rates.} For small $n$, find the graph with the largest count rate for a given state, and determine how the rate can be traded against the number of ancillas and the fidelity.
 \end{enumerate}
+
+\section*{Author contributions}
+% TODO (authors): state who did what, for example "M.K. ... S.S. ... R.M. ... R.N. ...",
+% and state what the authors have checked themselves.
+\emph{Use of AI.} The AI model Claude (Anthropic) was used in this work: to develop and write proofs, to write the programs and carry out the computations of \cref{sec:numerics}, to search the literature, and to draft the text and the figures.
+% TODO (authors): acknowledgements and funding, if any.
 
 \begin{thebibliography}{99}
 \bibitem{Adcock2018} J.~C. Adcock, S. Morley-Short, J.~W. Silverstone and M.~G. Thompson, \emph{Hard limits on the postselectability of optical graph states}, Quantum Sci. Technol. \textbf{4} (2019), 015010, \href{https://arxiv.org/abs/1806.03263}{arXiv:1806.03263}.
@@ -708,6 +753,7 @@ $d$&$n$&$k$&bound&rank&$d^n$&$d$&$n$&$k$&bound&rank&$d^n$\\
 \bibitem{Chandran2024} L.~S. Chandran, R. Gajjala and A.~M. Illickan, \emph{Krenn--Gu conjecture for sparse graphs}, MFCS 2024, LIPIcs \textbf{306}, 41, \href{https://arxiv.org/abs/2407.00303}{arXiv:2407.00303}.
 \bibitem{Chandran2026} L.~S. Chandran and R. Gajjala, \emph{Connectivity bounds for GHZ graphs}, \href{https://arxiv.org/abs/2610.22190}{arXiv:2610.22190}.
 \bibitem{DVC2000} W. D\"ur, G. Vidal and J.~I. Cirac, \emph{Three qubits can be entangled in two inequivalent ways}, Phys. Rev. A \textbf{62} (2000), 062314.
+\bibitem{Fiurasek2003} J. Fiur\'a\v{s}ek, S. Massar and N.~J. Cerf, \emph{Conditional generation of arbitrary multimode entangled states of light with linear optics}, Phys. Rev. A \textbf{68} (2003), 042325, \href{https://arxiv.org/abs/quant-ph/0304005}{arXiv:quant-ph/0304005}.
 \bibitem{Gu2019II} X. Gu, M. Erhard, A. Zeilinger and M. Krenn, \emph{Quantum experiments and graphs II: Quantum interference, computation, and state generation}, Proc. Natl. Acad. Sci. USA \textbf{116} (2019), 4147--4155.
 \bibitem{Gu2019III} X. Gu, L. Chen, A. Zeilinger and M. Krenn, \emph{Quantum experiments and graphs III: High-dimensional and multiparticle entanglement}, Phys. Rev. A \textbf{99} (2019), 032338, \href{https://arxiv.org/abs/1812.09558}{arXiv:1812.09558}.
 \bibitem{Helwig2012} W. Helwig, W. Cui, J.~I. Latorre, A. Riera and H.-K. Lo, \emph{Absolute maximal entanglement and quantum secret sharing}, Phys. Rev. A \textbf{86} (2012), 052335.
@@ -718,9 +764,13 @@ $d$&$n$&$k$&bound&rank&$d^n$&$d$&$n$&$k$&bound&rank&$d^n$\\
 \bibitem{Krenn2019questions} M. Krenn, X. Gu and D. Solt\'esz, \emph{Questions on the structure of perfect matchings inspired by quantum physics}, \href{https://arxiv.org/abs/1902.06023}{arXiv:1902.06023}.
 \bibitem{Krenn2021theseus} M. Krenn, J.~S. Kottmann, N. Tischler and A. Aspuru-Guzik, \emph{Conceptual understanding through efficient automated design of quantum optical experiments}, Phys. Rev. X \textbf{11} (2021), 031044.
 \bibitem{Krenn2026nogo} M. Krenn, M. Firsching, G. Tsoukalas, R. Gajjala, X. Gu and S. Chaudhuri, \emph{A tensor-algebraic no-go theorem for high-dimensional photonic Greenberger--Horne--Zeilinger states discovered with AlphaProof Nexus}, \href{https://arxiv.org/abs/2611.26300}{arXiv:2611.26300}.
+\bibitem{Lean2026} \emph{The Krenn--Gu conjecture for all even $N\ge6$ and $D\ge3$}, Lean~4 proof by the GitHub user \texttt{rrajasek95}, registered in Google DeepMind's \emph{Formal Conjectures}, \href{https://github.com/google-deepmind/formal-conjectures/pull/6627}{pull request 6627}, 2026.
+\bibitem{Pullagurla2026} A.~R. Pullagurla, \emph{Ancilla-free photonic pair sources cannot produce $|\mathrm{AME}(4,3)\rangle$, and complex weights do not raise the three-photon GHZ ceilings}, preprint, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24576893}{doi:10.5281/zenodo.24576893}.
 \bibitem{RBG2001} L. R\'onyai, L. Babai and M.~K. Ganapathy, \emph{On the number of zero-patterns of a sequence of polynomials}, J. Amer. Math. Soc. \textbf{14} (2001), 717--735.
 \bibitem{RuizGonzalez2023pytheus} C. Ruiz-Gonzalez, S. Arlt, J. Petermann, S. Sayyad, T. Jaouni, E. Karimi, N. Tischler, X. Gu and M. Krenn, \emph{Digital discovery of 100 diverse quantum experiments with PyTheus}, Quantum \textbf{7} (2023), 1204, \href{https://arxiv.org/abs/2210.09980}{arXiv:2210.09980}.
+\bibitem{Shahandeh2016} F. Shahandeh, A.~P. Lund, T.~C. Ralph and M.~R. Vanner, \emph{Arbitrary multi-qubit generation}, New J. Phys. \textbf{18} (2016), 103020, \href{https://arxiv.org/abs/1606.06792}{arXiv:1606.06792}.
 \bibitem{Stanisic2017} S. Stanisic, N. Linden, A. Montanaro and P.~S. Turner, \emph{Generating entanglement with linear optics}, Phys. Rev. A \textbf{96} (2017), 043861, \href{https://arxiv.org/abs/1702.05209}{arXiv:1702.05209}.
+\bibitem{Tichy2013} M.~C. Tichy, F. Mintert and A. Buchleitner, \emph{Limits to multipartite entanglement generation with bosons and fermions}, Phys. Rev. A \textbf{87} (2013), 022319, \href{https://arxiv.org/abs/1210.2920}{arXiv:1210.2920}.
 \bibitem{Valiant1979} L.~G. Valiant, \emph{Completeness classes in algebra}, Proc. 11th Annual ACM Symposium on Theory of Computing (1979), 249--261.
 \end{thebibliography}
 \end{document}

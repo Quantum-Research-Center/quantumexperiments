@@ -3064,12 +3064,12 @@
   ]
  },
  "ancilla-one-colour-edges": {
-  "summary": "Small cases can show which answer to expect.",
+  "summary": "The main question is answered in the notes. What remains is a check, and the case of ancillas in fixed colours.",
   "directions": [
    {
-    "title": "Test small cases",
-    "text": "Search for one-colour graphs with ancillas that make generic states of two and three qubits, and look for an obstruction if none are found.",
-    "kind": "computation",
+    "title": "Describe the states for fixed colours",
+    "text": "With one-colour edges and ancillas in fixed colours, the edges of colour 0 and of colour 1 form two separate matchings. So each amplitude is a product of two matching sums. Use this to describe which states can be made, beyond the condition on the number of 1s.",
+    "kind": "theory",
     "builds_on": [
      "ancilla-notes-2026"
     ]

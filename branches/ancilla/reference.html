@@ -80,7 +80,7 @@ window.MathJax = {tex: {inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]
   <h1>Definitions and results</h1>
   <p class="claim">Every definition, lemma and theorem of these notes, stated exactly, with its status and the checks behind it.</p>
   <span class="hint">This page is for looking things up. If you are new here, start with the <a href="index.html">overview</a>.</span></div></div>
-  <nav class="toc" aria-label="On this page"><a href="#setting">Definitions</a><a href="#hypothesis">H and H′</a><a href="#facts">Basic facts</a><a href="#construction">Every state (H)</a><a href="#gap">How many (H′)</a><a href="#qudits">Qudits</a><a href="#small">Small n</a><a href="#proofmap">Proof map</a><a href="#map">On the research map</a><a href="#next">Next steps</a><a href="#refs">References</a></nav>
+  <nav class="toc" aria-label="On this page"><a href="#setting">Definitions</a><a href="#hypothesis">H and H′</a><a href="#facts">Basic facts</a><a href="#construction">Every state (H)</a><a href="#gap">How many (H′)</a><a href="#qudits">Qudits</a><a href="#onecolour">One-colour edges</a><a href="#small">Small n</a><a href="#proofmap">Proof map</a><a href="#map">On the research map</a><a href="#next">Next steps</a><a href="#refs">References</a></nav>
 </header>
 <main class="wrap page" data-levels="2" data-norail>
 <section id="setting"><h2>Setting</h2>
@@ -227,7 +227,7 @@ window.MathJax = {tex: {inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]
 </ol>
 <p>The first three, and the selector examples in the <a href="proof.html">chapter</a>, are checked by <code>page_examples()</code> in <a href="selector_construction.py"><code>selector_construction.py</code></a>.</p></div>
 <p>Physically, \(|\psi_G\rangle\) is the state left on the system detectors after postselecting on exactly one photon per detector and on each ancilla detector clicking in its fixed mode, at the lowest order of pair emission. In the language of the map: complex weights, bichromatic edges and ancillas as in PyTheus, with postselection rather than heralding. Expansion (1) is the perfect-matching expansion of the existing framework, with every ancilla fixed to colour 0.</p>
-<p>Two variants we keep in mind but do not assume: monochromatic edges only (as in the Krenn–Gu conjecture), and qudits with \(d\) colours.</p>
+<p>Two variants are treated further below: qudits with \(d\) colours (<a href="#qudits">Theorem 10</a>), and graphs in which every edge has one colour, as in the Krenn–Gu conjecture (<a href="#onecolour">Proposition 11</a>).</p>
 </section>
 
 <section id="hypothesis"><h2>Hypothesis</h2>
@@ -321,8 +321,8 @@ so \(\kappa(n) \ge (1-o(1))\,2^{(n+1)/2}\). For small \(n\) this gives \(\kappa(
 
 <h3>Remarks</h3>
 <ul>
-<li><b>What it uses.</b> Only definition (1) and the roots-of-unity identity \(\prod_t(1-\omega^t x) = 1 - x^m\). It does not need Lemma 2, an orbit classification or any optics. It does need complex weights for \(n \ge 6\) (for \(n \le 4\), \(\omega = \pm 1\) and the weights are real) and bichromatic edges (colour 1 at \(v\), colour 0 at the ancilla).</li>
-<li><b>Qudits and GHZ.</b> The proof never uses that the local dimension is 2. With \(d\) colours and \(a^{(j)}_v = |j\rangle\), it builds the \(n\)-party, \(d\)-level GHZ state with \(nd\) ancillas for every even \(n\), which bears on the <a href="../../problems/target-states/halo-ghz-arbitrary-dimension.html">Halo GHZ node</a> and on <a href="../../problems/limits-and-complexity/ghz44-needs-ancilla.html">GHZ(4,4)</a>. Whether this is already in the literature still needs checking.</li>
+<li><b>What it uses.</b> Only definition (1) and the roots-of-unity identity \(\prod_t(1-\omega^t x) = 1 - x^m\). It does not need Lemma 2, an orbit classification or any optics. It does need complex weights for \(n \ge 6\) (for \(n \le 4\), \(\omega = \pm 1\) and the weights are real) and bichromatic edges (colour 1 at \(v\), colour 0 at the ancilla). One-colour edges are enough if the ancillas are detected differently (<a href="#onecolour">Proposition 11</a>).</li>
+<li><b>Qudits and GHZ.</b> The proof never uses that the local dimension is 2. With \(d\) colours and \(a^{(j)}_v = |j\rangle\), it builds the \(n\)-party, \(d\)-level GHZ state with \(nd\) ancillas for every even \(n\), which bears on the <a href="../../problems/target-states/halo-ghz-arbitrary-dimension.html">Halo GHZ node</a> and on <a href="../../problems/limits-and-complexity/ghz44-needs-ancilla.html">GHZ(4,4)</a>. We have not found this family in the literature so far.</li>
 <li><b>Physical reading.</b> Each block is a set of ancilla detectors whose "all-ancilla" events interfere destructively unless the block is used fully or not at all, the same mechanism as the <a href="../../problems/target-states/theseus-heralded-states.html">heralded-vacuum cancellations</a> found by THESEUS. The count rate is not considered here.</li>
 </ul>
 
@@ -359,6 +359,26 @@ so \(\kappa(n) \ge (1-o(1))\,2^{(n+1)/2}\). For small \(n\) this gives \(\kappa(
 <li><b>New part.</b> For odd \(n\) the decoder graph loses a factor \(\sqrt d\). A <a href="qudit.html#split">splitter</a> that turns the middle qudit into two tokens removes it.</li>
 <li><b>New effect.</b> For \(n = 3\) and \(n = 4\) vertex scaling is not the only redundancy (<a href="qudit.html#hidden">§5</a>). For example, three qutrits need at least 3 ancillas, although one is enough for three qubits.</li>
 </ul>
+</section>
+
+<section id="onecolour"><h2>One-colour edges</h2>
+<p class="ask">Can every state still be made if both ends of each edge must have the same colour?</p>
+<p>The answer depends on how the ancillas are detected.</p>
+<div id="prop11" class="box thm"><span class="lbl">Proposition 11 (one-colour edges) <span class="tag ok">proved</span></span>
+<p>Let every edge have the same colour at both ends.</p>
+<ol>
+<li><b>Ancillas detected in fixed colours: no.</b> The state \(|0\cdots0\rangle\,(|0\rangle+|1\rangle)\) cannot be made, for any number of ancillas.</li>
+<li><b>Ancillas detected in \(|+\rangle=|0\rangle+|1\rangle\): yes.</b> Every state can be made, with the same numbers of ancillas as in Theorems 6 and 9.</li>
+</ol>
+<p>For \(d\) levels the same holds with \(|+\rangle=|0\rangle+|1\rangle+\cdots+|d-1\rangle\) and the numbers of Theorem 10.</p></div>
+<details class="pf" open><summary><b>Proof.</b></summary><div class="bd"><div class="proof">
+<p><b>Part 1.</b> Take a string that appears in the state, and a matching that writes it. Every edge has one colour, so the vertices that show 1 are matched among themselves. Their number is therefore even. The colours of the ancillas are fixed by the detection, so the number of ancillas that show 1 is the same for every string. Hence the number of qubits that show 1 is either even for every string or odd for every string. In \(|0\cdots0\rangle(|0\rangle+|1\rangle)\) this number is 0 in one string and 1 in the other, so this state cannot be made.</p>
+<p><b>Part 2.</b> In both constructions there are no edges between qubits. So only two kinds of pairs have to be replaced.</p>
+<p>A qubit \(v\) and an ancilla \(h\) are joined by \((\alpha|0\rangle+\beta|1\rangle)_v|0\rangle_h\). Use the one-colour edges \(\alpha|0\rangle_v|0\rangle_h+\beta|1\rangle_v|1\rangle_h\) instead. Since \(\langle+|0\rangle=\langle+|1\rangle=1\), detecting \(h\) in \(|+\rangle\) leaves</p>
+\[ {}_h\langle+|\,\bigl(\alpha|0\rangle_v|0\rangle_h+\beta|1\rangle_v|1\rangle_h\bigr) \;=\; \alpha|0\rangle_v+\beta|1\rangle_v . \]
+<p>Two ancillas are joined by \(w\,|0\rangle|0\rangle\). This edge already has one colour, and detection in \(|+\rangle|+\rangle\) leaves the number \(w\).</p>
+<p>Each ancilla lies in exactly one pair of every matching. So the detection can be applied to the pairs first, and the matchings summed afterwards. The sum is then the same as in the original graph, and it gives the same state. ∎</p></div></div></details>
+<p>Checked on block graphs with up to five levels by a sum over all coloured matchings: <a href="monochromatic_check.py"><code>monochromatic_check.py</code></a>.</p>
 </section>
 
 <section id="small"><h2>Small n</h2>
@@ -454,6 +474,7 @@ so \(\kappa(n) \ge (1-o(1))\,2^{(n+1)/2}\). For small \(n\) this gives \(\kappa(
 <div class="box"><span class="lbl">At a glance</span>
 <p><b>Proved:</b> H, for every \(n\). Theorem 6 builds any state of tensor rank \(r\) with \(nr\) ancillas, using one block of \(n\) ancillas per product term, tuned so that split matchings cancel. Corollary 8 turns this into \(\kappa(n) \le n\,2^{n-1}\).</p>
 <p><b>Bounds on \(\kappa(n)\):</b> between about \(1.4\cdot2^{n/2}\) (Proposition 4, by counting) and about \(10\cdot2^{n/2}\) (Theorem 9, the decoder graph). Exact values: \(\kappa(1)=1\), \(\kappa(2)=0\), \(\kappa(3)=1\).</p>
+<p><b>One-colour edges:</b> enough for every state if the ancillas are detected in \(|0\rangle+|1\rangle\), but not if they are detected in fixed colours (Proposition 11).</p>
 <p><b>Open:</b> the constant in H′, whether \(\kappa(4) = 0\), and whether the vertex-scaling gauge is the only redundancy.</p></div>
 </section>
 
@@ -475,12 +496,11 @@ so \(\kappa(n) \ge (1-o(1))\,2^{(n+1)/2}\). For small \(n\) this gives \(\kappa(
 <section id="next"><h2>Next steps</h2>
 <p class="ask">What should be done next?</p>
 <ol class="steps">
-<li><b>Literature check.</b> Look for Theorems 6 and 9, or the GHZ case with \(nd\) ancillas, in the Halo paper and in the work on the Krenn–Gu conjecture with ancillas.</li>
+<li><b>Literature check.</b> Earlier schemes prepare every state with linear optics from single photons (<a href="https://arxiv.org/abs/quant-ph/0304005">Fiurášek, Massar and Cerf 2003</a>, <a href="https://arxiv.org/abs/1606.06792">Shahandeh and others 2016</a>). A short search found no earlier result on the number of ancillas for pair sources. An expert has not checked this yet.</li>
 <li><b>The constant.</b> It lies between \(\sqrt2\) and \(10\). Search for gates with fewer than six ancillas.</li>
 <li><b>Named states.</b> Find a lower bound for a natural family of states. Counting only shows that hard states exist.</li>
 <li><b>Exact small values.</b> Decide \(\kappa(4)\) family by family (least squares on the three-term form, then symbolic checks for the nullcone), then \(\kappa(5)\) and \(\kappa(6)\).</li>
 <li><b>Is the gauge the only redundancy?</b> For qubits, prove that the generic dimension is \(\min(2^n, p-n-k+1)\), or find a counterexample. For \(d \ge 3\) levels the analogous formula is false for \(n = 3\) and \(4\); it held in all cases tried with \(n \ge 5\).</li>
-<li><b>Monochromatic edges.</b> The construction needs bichromatic edges. Decide whether H holds for monochromatic graphs, where Lemma 2 also fails.</li>
 </ol>
 <p class="hint">Scope: H and H′ are about existence and ancilla count, not count rates.</p>
 </section>

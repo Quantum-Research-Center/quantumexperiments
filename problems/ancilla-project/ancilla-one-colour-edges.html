@@ -16,38 +16,38 @@
 <header class="mast wrap">
 <div class="eyebrow">Ancilla project</div>
 <h1>One-colour edges only</h1>
-<p class="claim">Can every state still be made if each edge has the same colour at both ends?</p>
-<div class="meta-row"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span><span class="hint">Posed as an unresolved question.</span></div>
-<p class="claim" style="margin-top:12px">In the project notes: <a href="../../branches/ancilla/reference.html#next">Reference: next steps</a></p>
+<p class="claim">One-colour edges are enough for every state if the ancillas are detected in superpositions.</p>
+<div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
+<p class="claim" style="margin-top:12px">In the project notes: <a href="../../branches/ancilla/reference.html#onecolour">Reference: one-colour edges</a></p>
 <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
 </header><main class="wrap page">
 <section id="problem"><h2>The problem</h2>
-<p class="lede">The Krenn-Gu conjecture concerns graphs in which each edge has a single colour. The same restriction could be placed on graphs with ancillas, and the proof in the notes does not cover it.</p></section>
+<p class="lede">The Krenn-Gu conjecture concerns graphs in which each edge has a single colour. The same restriction could be placed on graphs with ancillas, and the first proof in the notes did not cover it. The answer turns out to depend on how the ancillas are detected.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>The constructions in the project notes use edges with different colours at their two ends.</p>
-<blockquote>Listed among the next steps in the project reference.</blockquote>
+<p>Suppose both ends of every edge must have the same colour. If each ancilla is detected in an equal superposition of its levels, such as |0⟩ + |1⟩, every state can be made, with the same number of ancillas as before. If the ancillas are detected in fixed colours, some states cannot be made with any number of ancillas. The vertices that show 1 are matched among themselves, so the number of 1s among the qubits is always even or always odd, and |0⟩ + |1⟩ is excluded.</p>
+<blockquote>Short proof in the project reference; checked by summing over all coloured matchings on small graphs with up to five levels.</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
 <li>
 <div class="yr">2026</div>
-<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
-<div class="stage">Origin · Open</div>
-<p>The project notes prove the general result with two-coloured edges and leave the one-colour case open.</p>
+<div class="stage">Origin · Claimed</div>
+<p>The project notes first proved the general result with two-coloured edges. They now show that one-colour edges are enough when the ancillas are detected in superpositions of their levels, and that they are not enough when the ancillas are detected in fixed colours.</p>
 <div class="src">Working notes of this project (2026). <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
 </div></li>
 </ol>
 </section>
 <section id="open"><h2>What is open</h2>
-<p>It is not known whether every state can be made with one-colour edges only, for any number of ancillas.</p>
-<p class="note"><span class="lbl">What would move it</span> A construction with one-colour edges, or a state that provably cannot be made with them, would settle this node.</p>
+<p>The proof has not been checked by others. Which states can be made with ancillas in fixed colours has not been worked out.</p>
+<p class="note"><span class="lbl">What would move it</span> An independent check of the short proof would settle this node.</p>
 </section>
 <section id="directions"><h2>Research directions</h2>
-<p class="lede">Small cases can show which answer to expect.</p>
+<p class="lede">The main question is answered in the notes. What remains is a check, and the case of ancillas in fixed colours.</p>
 <ol class="dirs">
 <li>
-<div class="dhead"><h3>Test small cases</h3><span class=kind>Computation</span></div>
-<p>Search for one-colour graphs with ancillas that make generic states of two and three qubits, and look for an obstruction if none are found.</p>
+<div class="dhead"><h3>Describe the states for fixed colours</h3><span class=kind>Theory</span></div>
+<p>With one-colour edges and ancillas in fixed colours, the edges of colour 0 and of colour 1 form two separate matchings. So each amplitude is a product of two matching sums. Use this to describe which states can be made, beyond the condition on the number of 1s.</p>
 <div class="src">Start from: <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener">Ancilla notes (this project)</a> (2026)</div>
 </li>
 </ol>

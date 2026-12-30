@@ -2217,7 +2217,7 @@
     "paper": "ancilla-notes-2026",
     "ref": null,
     "stage": "development",
-    "text": "The project notes show that the GHZ limit disappears with ancillas. They do not bear on the conjecture itself, which has no ancillas, and leave the case of ancillas with one-colour edges open.",
+    "text": "The project notes show that the GHZ limit disappears with ancillas. They do not bear on the conjecture itself, which has no ancillas. One-colour edges are enough if the ancillas are detected in superpositions of their levels.",
     "status": "claimed"
    },
    {
@@ -3577,7 +3577,7 @@
     "status": "claimed"
    }
   ],
-  "outlook": "An independent check of the proof, and a search of the literature for an earlier version of it, would settle this node."
+  "outlook": "An independent check of the proof, and a fuller search of the literature for an earlier version of it, would settle this node."
  },
  "ancilla-count": {
   "overview": "Once ancillas make every state reachable, the question is what this costs. A state of n qubits has 2^n amplitudes, and the least number of ancillas that is enough for all of them turns out to grow like the square root of that number.",
@@ -3652,18 +3652,18 @@
   "outlook": "A check of the nine four-qubit families would settle this node."
  },
  "ancilla-one-colour-edges": {
-  "overview": "The Krenn-Gu conjecture concerns graphs in which each edge has a single colour. The same restriction could be placed on graphs with ancillas, and the proof in the notes does not cover it.",
+  "overview": "The Krenn-Gu conjecture concerns graphs in which each edge has a single colour. The same restriction could be placed on graphs with ancillas, and the first proof in the notes did not cover it. The answer turns out to depend on how the ancillas are detected.",
   "steps": [
    {
     "year": 2026,
     "paper": "ancilla-notes-2026",
     "ref": null,
     "stage": "origin",
-    "text": "The project notes prove the general result with two-coloured edges and leave the one-colour case open.",
-    "status": "open"
+    "text": "The project notes first proved the general result with two-coloured edges. They now show that one-colour edges are enough when the ancillas are detected in superpositions of their levels, and that they are not enough when the ancillas are detected in fixed colours.",
+    "status": "claimed"
    }
   ],
-  "outlook": "A construction with one-colour edges, or a state that provably cannot be made with them, would settle this node."
+  "outlook": "An independent check of the short proof would settle this node."
  },
  "w-state-graph-structure": {
   "overview": "The node asks which graphs produce W states. A complete answer tells a designer which layouts of pair sources can work before any search is run.",

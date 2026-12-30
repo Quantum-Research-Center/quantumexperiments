@@ -60,6 +60,11 @@ def questions(road):
     return [(n, i, q) for n, (i, q) in enumerate(flat, 1)]
 
 
+def badge(q):
+    """Answered questions have the fields "answer" and "left" in place of "have", "first" and "done"."""
+    return "Answered" if "answer" in q else "Start here" if q.get("start") else ""
+
+
 def pane(road):
     """The roadmap as a side pane: the titles only, linked to the full page."""
     out = ['<aside class="pane" aria-labelledby="roadmap"><h2 id="roadmap"><a href="roadmap.html">Roadmap</a></h2>',
@@ -67,7 +72,7 @@ def pane(road):
     for i, stage in enumerate(road["stages"]):
         out.append(f'<p class="stage">{esc(stage["title"])}</p><ol>')
         for n, _, q in (x for x in questions(road) if x[1] == i):
-            start = ' <b class="start">Start here</b>' if q.get("start") else ""
+            start = f' <b class="start">{mark}</b>' if (mark := badge(q)) else ""
             out.append(f'<li><a href="roadmap.html#{q["id"]}"><b class="num">{n}</b>'
                        f'<span>{esc(q["title"])}{start}</span></a></li>')
         out.append("</ol>")
@@ -86,7 +91,8 @@ def flow(road):
         lines = textwrap.wrap(q["title"], 21)
         y0 = y + h / 2 + 4.5 - 8.5 * (len(lines) - 1)
         text = "".join(f'<tspan x="{x + 32}" y="{y0 + 17 * k:g}">{esc(t)}</tspan>' for k, t in enumerate(lines))
-        boxes.append(f'<a href="#{q["id"]}"{" class=" + chr(34) + "first" + chr(34) if q.get("start") else ""}>'
+        state = ' class="answered"' if "answer" in q else ' class="first"' if q.get("start") else ""
+        boxes.append(f'<a href="#{q["id"]}"{state}>'
                      f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9"/>'
                      f'<text class="n" x="{x + 11}" y="{y0:g}">{n}</text><text>{text}</text></a>')
     for _, _, q in questions(road):
@@ -125,22 +131,23 @@ def roadmap_page(road):
            '<header class="mast wrap"><div class="eyebrow">Quantum experiments</div><h1>Roadmap</h1>'
            f'<p class="claim">{esc(road["goal"])}</p>'
            f'<div class="meta-row"><span class="hint">{len(number)} questions in {len(road["stages"])} stages. '
-           f'Updated {esc(road["updated"])}.</span></div></header>',
+           f'{sum("answer" in q for _, q in number.values())} answered. Updated {esc(road["updated"])}.</span></div></header>',
            '<main class="wrap page">',
-           '<section><h2>The order of work</h2><p>Questions marked “Start here” come first. '
+           '<section><h2>The order of work</h2><p>Questions marked “Start here” come first. Faded questions are answered. '
            'An arrow means that a question builds on an earlier one. The others can be taken in any order.</p>'
            + flow(road) + '</section>']
     for i, stage in enumerate(road["stages"]):
         out.append(f'<section><h2>{esc(stage["title"])}</h2><p style="margin:0">{esc(stage["text"])}</p>')
         for n, _, q in (x for x in questions(road) if x[1] == i):
             tags = [f'<span class="kind">{esc(q["kind"])}</span>']
-            if q.get("start"):
-                tags.insert(0, '<b class="start">Start here</b>')
+            if badge(q):
+                tags.insert(0, f'<b class="start">{badge(q)}</b>')
             for need in q.get("needs", []):
                 m, other = number[need]
                 tags.append(f'<span class="hint">Builds on <a href="#{need}">question {m}</a></span>')
             facts = "".join(f"<div><dt>{name}</dt><dd>{esc(q[key])}</dd></div>" for name, key in (
-                ("Why it matters", "why"), ("What we have", "have"), ("First step", "first"), ("Answered when", "done")))
+                ("Why it matters", "why"), ("Answer", "answer"), ("What is left", "left"),
+                ("What we have", "have"), ("First step", "first"), ("Answered when", "done")) if key in q)
             links = [f'<a href="../problems/{page_path(claims[c])}">{esc(claims[c]["label"])}</a>' for c in q["nodes"]]
             links += [f'<a href="ancilla/{u}">{esc(t)}</a>' for u, t in q["notes"]]
             out.append(f'<article class="q" id="{q["id"]}"><h3><span class="num">{n}</span>&ensp;{esc(q["title"])}</h3>'

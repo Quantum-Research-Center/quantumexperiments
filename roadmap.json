@@ -1,10 +1,10 @@
 {
-  "updated": "29 December 2026",
+  "updated": "30 December 2026",
   "goal": "We know that every state can be made with enough ancillas, and that the number needed for all n-qubit states grows like \\(2^{n/2}\\). The next aim is to say how many ancillas a given state needs.",
   "stages": [
     {
       "title": "Secure what we have",
-      "text": "Two short tasks that decide what we can claim.",
+      "text": "These decide what we can claim.",
       "questions": [
         {
           "id": "novelty",
@@ -12,8 +12,8 @@
           "kind": "Literature",
           "start": true,
           "why": "The notes prove two results: every state can be made, and the number of ancillas grows like \\(2^{n/2}\\). Whether they are new decides how we present them.",
-          "have": "Both proofs are written out for qubits and for \\(d\\) levels. We have not compared them with earlier work.",
-          "first": "Look for the block construction, or its GHZ case with \\(nd\\) ancillas, in the Halo paper and in the work on the Krenn–Gu conjecture with ancillas.",
+          "have": "Both proofs are written out for qubits and for \\(d\\) levels. Universal schemes that start from single photons were known before (Fiurášek, Massar and Cerf 2003; Shahandeh and others 2016). A short search found no earlier result on the number of ancillas for pair sources.",
+          "first": "Ask an expert in algebraic complexity whether a similar square-root count is known there. Then look for the block construction, or its GHZ case with \\(nd\\) ancillas, in the Halo paper and in the work on the Krenn–Gu conjecture with ancillas.",
           "done": "Each of the two results has either a citation to an earlier proof or a short account of the closest earlier work. Someone outside the project has checked the proofs.",
           "nodes": ["ancilla-every-state", "ancilla-count"],
           "notes": [["reference.html#next", "Reference: next steps"]]
@@ -22,13 +22,11 @@
           "id": "one-colour",
           "title": "Are one-colour edges enough?",
           "kind": "Theory",
-          "start": true,
           "why": "Our construction uses edges with different colours at their two ends. Many graph results, including the Krenn–Gu conjecture, allow only edges with the same colour at both ends.",
-          "have": "Preparing this roadmap gave an argument that seems to settle the question. The answer depends on how the ancillas are detected. If every ancilla is detected in a fixed colour, the answer is no. The vertices showing 1 are matched among themselves, so their number is even. The number of 1s among the qubits is then always even or always odd, and a state such as \\(|0\\rangle + |1\\rangle\\) cannot be made. If the ancillas are detected in \\(|0\\rangle + |1\\rangle\\), the answer is yes. An edge \\(|00\\rangle\\) of weight \\(\\alpha\\) and an edge \\(|11\\rangle\\) of weight \\(\\beta\\) then leave the qubit in \\(\\alpha|0\\rangle + \\beta|1\\rangle\\), which is all the block construction needs. Both cases agree with a computer check on small graphs.",
-          "first": "Write both cases as a proof in the notes and have it checked.",
-          "done": "The proof is in the notes and the map entry is no longer marked open.",
+          "answer": "It depends on how the ancillas are detected. In a fixed colour, no: the vertices that show 1 are matched among themselves, so the number of 1s among the qubits is always even or always odd, and \\(|0\\rangle + |1\\rangle\\) cannot be made. In \\(|0\\rangle + |1\\rangle\\), yes: every state can be made, with the same number of ancillas as before.",
+          "left": "The proof is short and is written in the notes. It still has to be checked by someone else.",
           "nodes": ["ancilla-one-colour-edges"],
-          "notes": [["proof.html#whole", "Chapter 1: the whole graph"]]
+          "notes": [["reference.html#onecolour", "Reference: one-colour edges"]]
         }
       ]
     },
@@ -135,7 +133,7 @@
           "kind": "Experiment",
           "needs": ["two-ancillas"],
           "why": "The notes count ancillas but not how often an experiment succeeds. Every two ancillas need one more photon pair at the same time.",
-          "have": "If each source emits a pair with small probability \\(p\\), a graph with \\(n\\) qubits and \\(k\\) ancillas has a rate that scales like \\(p^{(n+k)/2}\\). The prefactor depends on the weights and has not been studied.",
+          "have": "If each source emits a pair with small probability \\(p\\), a graph with \\(n\\) qubits and \\(k\\) ancillas has a rate that scales like \\(p^{(n+k)/2}\\). The prefactor depends on the weights and has not been studied. For the general constructions the rate falls extremely fast with \\(n\\), so they are not proposals for experiments.",
           "first": "Compute the rate and the fidelity of the known four-ancilla designs for AME(4,3) and GHZ(4,4) at realistic source strengths.",
           "done": "There is a table of small states with ancillas, rate and fidelity, and a recommendation for one experiment.",
           "nodes": ["halo-ghz-arbitrary-dimension", "ghz44-needs-ancilla"],
