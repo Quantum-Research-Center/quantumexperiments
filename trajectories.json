@@ -3594,12 +3594,20 @@
     "year": 2026,
     "paper": "ancilla-notes-2026",
     "ref": null,
-    "stage": "current",
+    "stage": "development",
     "text": "A second construction, the decoder graph, closed the gap up to a constant factor. The lower bound was extended to general graphs with separately detected ancillas.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "current",
+    "text": "A third construction, the core graph, lowered the upper bound from about 10·2^(n/2) to about 1.5·2^(n/2). It starts from a graph with state zero and shows that small changes of the weights reach every small state.",
     "status": "claimed"
    }
   ],
-  "outlook": "A smaller gate for the decoder graph, or a lower bound that uses more than counting weights, would narrow the gap."
+  "outlook": "A graph that uses all pairs of ancillas, or a lower bound that uses more than counting weights, would settle the constant."
  },
  "ancilla-qudits": {
   "overview": "Path-identity experiments are often used for high-dimensional entanglement, so the ancilla results should not be limited to two levels. The question is how both change when every photon has d levels.",
@@ -3611,12 +3619,20 @@
     "stage": "origin",
     "text": "The project notes carry the construction, the reduction and the counting bound over to d levels, and add a splitter for an odd number of qudits.",
     "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "current",
+    "text": "The core graph gives the constant 1.5 for every number of levels, and small exact cases: every state of three qutrits needs at most 5 ancillas, every state of four qutrits at most 8.",
+    "status": "claimed"
    }
   ],
   "outlook": "An explanation of the extra redundancy for three qudits would sharpen the lower bound for small n."
  },
  "ancilla-constant": {
-  "overview": "The lower and upper bounds on the number of ancillas agree in growth but differ by a factor of about 7.",
+  "overview": "The lower and upper bounds on the number of ancillas agree in growth, and their constants now differ by about 6 per cent.",
   "steps": [
    {
     "year": 2026,
@@ -3625,9 +3641,17 @@
     "stage": "origin",
     "text": "The question arose when the decoder graph matched the growth of the counting bound but not its constant.",
     "status": "open"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "current",
+    "text": "The core graph lowered the upper constant from about 10 to 1.5. The lower constant is √2, about 1.41.",
+    "status": "open"
    }
   ],
-  "outlook": "A gate with fewer than six ancillas would lower the upper bound directly."
+  "outlook": "If all pairs of ancillas in the core graph could be used, the constant would be √2."
  },
  "ancilla-four-qubits": {
   "overview": "Four qubits is the first case where the exact number of ancillas is not known. Without ancillas, a four-qubit graph state is a sum of three terms, one for each way to pair up the qubits, so the question is whether every state has this form.",
@@ -3646,6 +3670,14 @@
     "ref": null,
     "stage": "origin",
     "text": "The project notes settled one, two and three qubits, and reduced four qubits to a check of the nine families.",
+    "status": "open"
+   },
+   {
+    "year": 2026,
+    "paper": "ancilla-notes-2026",
+    "ref": null,
+    "stage": "current",
+    "text": "A computer-assisted proof showed that two ancillas are enough for every four-qubit state.",
     "status": "open"
    }
   ],

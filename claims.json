@@ -916,8 +916,8 @@
    "label": "AME states limits",
    "status": "established",
    "category": "limits",
-   "known": "AME(3,2) has a 4-vertex graph with trigger. AME(3,3) would need more than three disjoint perfect matchings on four vertices, which cannot exist; likewise AME(4,d), d>=2. Update (Dec 2026, notes of this project, not peer reviewed): with ancillas these states can be made. For AME(3,3), which can be taken as the three-level GHZ state of three particles, 13 ancillas are enough. For AME(4,3), a sum of 9 product states, 36 are enough. These numbers are upper bounds, not optimal ones. Update (28 Dec 2026): a preprint proves the AME(4,3) no-go for arbitrary complex weights, so cancellations do not help either, and gives an exact graph for AME(4,3) with 4 ancillas (Pullagurla 2026). We recomputed that graph exactly: its 105 perfect matchings give the state on all 81 basis kets. This is far below the 36 ancillas of our general construction.",
-   "unknown": "The no-go holds only without extra ancillas. For AME(4,3) at most 4 ancillas are needed, and whether 2 are enough is open. The least numbers for AME(3,3) and for AME(4,d) with d >= 4 are not known.",
+   "known": "AME(3,2) has a 4-vertex graph with trigger. AME(3,3) would need more than three disjoint perfect matchings on four vertices, which cannot exist; likewise AME(4,d), d>=2. Update (Dec 2026, notes of this project, not peer reviewed): with ancillas these states can be made. For AME(3,3), which can be taken as the three-level GHZ state of three particles, 13 ancillas are enough. For AME(4,3), a sum of 9 product states, 36 are enough. These numbers are upper bounds, not optimal ones: a computer-assisted proof shows that 5 ancillas are enough for every state of three qutrits, and 8 for every state of four. Update (28 Dec 2026): a preprint proves the AME(4,3) no-go for arbitrary complex weights, so cancellations do not help either, and gives an exact graph for AME(4,3) with 4 ancillas (Pullagurla 2026). We recomputed that graph exactly: its 105 perfect matchings give the state on all 81 basis kets. This is far below the 36 ancillas of our general construction.",
+   "unknown": "The no-go holds only without extra ancillas. For AME(4,3) at most 4 ancillas are needed, and whether 2 are enough is open. For AME(3,3) at most 5 are needed. The least numbers for AME(3,3) and for AME(4,d) with d >= 4 are not known.",
    "papers": [
     "qeg3-2019",
     "pullagurla-ame2026",
@@ -936,7 +936,7 @@
    "label": "Full producibility classification",
    "status": "open",
    "category": "limits",
-   "known": "Many families are settled (GHZ, W, Dicke, SRV, some AME). Update (Dec 2026): Progress without a classification: the GHZ dimension of simple n-vertex graphs is below n/sqrt(2) (Chandran, Gajjala 2024), and vertex-connectivity bounds appeared in 2026. Update (Dec 2026, notes of this project, not peer reviewed): with enough ancillas every state of n qubits, or of n qudits, is producible. The number of ancillas needed for all n-qubit states grows like 2^(n/2). The classification question is therefore about a limited number of ancillas. Update (28 Dec 2026): the W-state graphs without cancellation are fully characterised (Gajjala, Ray, Thilikos 2026). For four particles with three levels, the states reachable without ancillas form a set of dimension 51 out of 81, so almost all such states need ancillas (Pullagurla 2026).",
+   "known": "Many families are settled (GHZ, W, Dicke, SRV, some AME). Update (Dec 2026): Progress without a classification: the GHZ dimension of simple n-vertex graphs is below n/sqrt(2) (Chandran, Gajjala 2024), and vertex-connectivity bounds appeared in 2026. Update (Dec 2026, notes of this project, not peer reviewed): with enough ancillas every state of n qubits, or of n qudits, is producible. The number of ancillas needed for all n-qubit states grows like 2^(n/2), with a constant between about 1.41 and 1.5. The classification question is therefore about a limited number of ancillas. Update (28 Dec 2026): the W-state graphs without cancellation are fully characterised (Gajjala, Ray, Thilikos 2026). For four particles with three levels, the states reachable without ancillas form a set of dimension 51 out of 81, so almost all such states need ancillas (Pullagurla 2026).",
    "unknown": "Which states can be made with a given number of ancillas is not known, not even with none. Related questions are summarised elsewhere (Krenn, Gu, Soltesz). Which graph states (MBQC resources) are producible without ancillas is also open.",
    "papers": [
     "qeg3-2019",
@@ -2193,12 +2193,12 @@
    "label": "Number of ancillas",
    "status": "claimed",
    "category": "ancilla",
-   "known": "Lower bound: a graph with k ancillas has about k²/2 weights, and it needs about as many as the 2^n amplitudes, so k is at least about 1.4·2^(n/2). Upper bound: a decoder graph stores the amplitudes on edges between ancillas and uses about 10·2^(n/2). The lower bound also holds when ancillas are ignored or detected one at a time in any states.",
-   "unknown": "The constant is open. Detecting the ancillas jointly in an entangled state is a different case with a weaker lower bound.",
+   "known": "Lower bound: a graph with k ancillas has about k²/2 weights, and it needs about as many as the 2^n amplitudes, so k is at least about 1.4·2^(n/2). Upper bound: about 1.5·2^(n/2) are enough. The proof finds a graph whose state is zero and can be moved in every direction by small changes of the weights. A simpler decoder graph, which stores the amplitudes on edges between ancillas, uses about 10·2^(n/2). The lower bound also holds when ancillas are ignored or detected one at a time in any states.",
+   "unknown": "The exact constant is open, between about 1.41 and 1.5. Detecting the ancillas jointly in an entangled state is a different case with a weaker lower bound. The proofs have not been checked by others.",
    "papers": [
     "ancilla-notes-2026"
    ],
-   "evidence": "Both bounds are proved in chapter 2 of the project notes; the decoder graph was checked exactly for three to seven qubits.",
+   "evidence": "The bounds are proved in chapters 2 and 4 of the project notes. Both graphs were checked exactly for small cases.",
    "related": [
     "ancilla-every-state",
     "ancilla-constant",
@@ -2215,12 +2215,12 @@
    "label": "Ancillas for qudits",
    "status": "claimed",
    "category": "ancilla",
-   "known": "Every state of n qudits with d levels can be made. For n of at least 3, the number of ancillas needed is at least √2·d^(n/2) − dn and at most about 11·d^(n/2). Odd n needs an extra part that splits the middle qudit between two halves. Three qutrits need at least 3 ancillas, although three qubits need only one.",
+   "known": "Every state of n qudits with d levels can be made. For n of at least 3, the number of ancillas needed is at least √2·d^(n/2) − dn and at most about 1.5·d^(n/2) when d^n is large. For every state of three qutrits 3 or 5 ancillas are needed, although three qubits need only one.",
    "unknown": "For three qudits and at least three ancillas, computations show more redundant weights than the proof explains.",
    "papers": [
     "ancilla-notes-2026"
    ],
-   "evidence": "Full proof in chapter 3 of the project notes; decoder graphs were checked exactly for small n and d.",
+   "evidence": "Full proofs in chapters 3 and 4 of the project notes; the graphs were checked exactly for small n and d.",
    "related": [
     "ancilla-count",
     "ancilla-every-state",
@@ -2235,21 +2235,21 @@
   },
   {
    "id": "ancilla-constant",
-   "title": "What is the exact constant in the number of ancillas, between about 1.4 and 10 times 2^(n/2)?",
+   "title": "What is the exact constant in the number of ancillas, between about 1.41 and 1.5 times 2^(n/2)?",
    "label": "Ancilla-count constant",
    "status": "open",
    "category": "ancilla",
-   "known": "For large n the least number of ancillas lies between about 1.4·2^(n/2) and about 10·2^(n/2). The decoder graph uses six ancillas for each string of the first half of the qubits and four for each string of the second half, plus smaller terms.",
-   "unknown": "It is not known which bound is closer to the truth, or whether counting weights gives the right answer.",
+   "known": "For large n the least number of ancillas lies between √2·2^(n/2), about 1.41·2^(n/2), and about 1.5·2^(n/2). The same constants hold for d levels, with d^(n/2). The upper bound was about 10 until the core graph was found.",
+   "unknown": "It is not known whether counting weights gives the right answer, which would be √2. The core graph does not use about one ninth of its pairs of ancillas; a graph that used all of them would reach √2.",
    "papers": [
     "ancilla-notes-2026"
    ],
-   "evidence": "Open question in chapter 2 of the project notes.",
+   "evidence": "Bounds in chapters 2 and 4 of the project notes.",
    "related": [
     "ancilla-count"
    ],
-   "notes": "branches/ancilla/lower.html#open",
-   "notes_title": "How many ancillas are needed? What is left"
+   "notes": "branches/ancilla/sharp.html#open",
+   "notes_title": "A smaller graph: what is left"
   },
   {
    "id": "ancilla-four-qubits",
@@ -2257,12 +2257,12 @@
    "label": "4 qubits, no ancillas?",
    "status": "open",
    "category": "ancilla",
-   "known": "One qubit needs one ancilla, two qubits need none, and three qubits need one. For four qubits, computations show that almost every state can be made without ancillas.",
+   "known": "One qubit needs one ancilla, two qubits need none, and three qubits need one. For four qubits, computations show that almost every state can be made without ancillas, and a computer-assisted proof shows that two ancillas are enough for every state. So the number is 0 or 2.",
    "unknown": "Special states outside the generic case still need to be checked. The states can be sorted into nine known families, and each has to be tested.",
    "papers": [
     "ancilla-notes-2026"
    ],
-   "evidence": "Exact values for up to three qubits are proved in the project reference; the generic four-qubit case is numerical.",
+   "evidence": "Exact values for up to three qubits are proved in the project reference; the bound for four qubits is in chapter 4; the generic four-qubit case is numerical.",
    "related": [
     "ancilla-count",
     "pytheus-state-catalogue",

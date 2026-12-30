@@ -50,6 +50,7 @@ table.num th{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;l
 .proof::before{content:"Proof. ";font-style:italic}
 .page code{font-family:var(--f-mono);font-size:13px}
 table.num.intu th,table.num.intu td{text-align:left}
+table.num.words th,table.num.words td{text-align:left}.note-page .tw table.num.words tbody td{font-family:var(--f-body);color:var(--ink)}
 
 /* chapter figures */
 .fk{stroke:var(--muted);stroke-width:1.6;stroke-linecap:round}

@@ -227,6 +227,12 @@ Amplitudes to set: <b>${fmt(need)}</b><div class="bar"><i style="width:${100 * n
       const m2 = Math.ceil(d / m), h = (p + 1) >> 1, low = h === p ? 0 : [m, m2].reduce((t, a) => t + D(p - h, d) + 6 * a * d ** (p - h) + 1, 0);
       return 8 * d + 1 + low + 2 * D(h, d) + 6 * m * d ** p + 2 + 4 * m2 * d ** p; };
     const dec = (n, d) => { let b = size(n, d, 1); if (n % 2) for (let m = 2; m < d; m++) b = Math.min(b, size(n, d, m)); return b; };
+    const even = x => x + x % 2, tri = {}, sumEven = M => { const h = M >> 1; return M % 2 ? (h + 1) * (h + 1) * 2 : 2 * h * (h + 1); };
+    const core = (n, d) => { const key = n + "," + d; if (key in tri) return tri[key]; let best = 0;
+      for (let a = 1; a < n; a++) for (let b = 1; b <= a && a + b < n; b++) for (let c = 1; c <= a && a + b + c < n; c++) { const e = n - a - b - c; if (e > b) continue;
+        const M = d ** a, N = d ** b, t = D(a, d) + D(b, d) + D(c, d) + D(e, d) + M * even(N) + sumEven(M) + 2 * (M + 1) + even(M + 1); if (!best || t < best) best = t; }
+      return tri[key] = best; };
+    const known = { "4,2": 2, "5,2": 3, "6,2": 4, "3,3": 5, "4,3": 8, "3,4": 9 };
     const low = (n, d) => { const ok = k => d * d * n * (n - 1) / 2 + d * n * k + k * (k - 1) / 2 - n - k + 1 - (n === 3 ? 3 * d - 1 : n === 4 && k > 1 ? 3 : 0) >= d ** n;
       let k = Math.max(0, Math.floor(Math.sqrt(2 * d ** n) - d * n) - 4); if ((n + k) % 2) k++; while (!ok(k)) k += 2; return k; };
     const blk = (n, d) => n % 2 ? (n + 1) * d ** (n - 1) + 1 : n * d ** (n - 1);
@@ -235,13 +241,13 @@ Amplitudes to set: <b>${fmt(need)}</b><div class="bar"><i style="width:${100 * n
       for (let e = 0; e < top; e += 2) b += L(46, y(10 ** e), 464, y(10 ** e), "fax") + T(38, y(10 ** e) + 5, e ? `10<tspan dy="-6" font-size="11">${e}</tspan>` : "1", "m", "end");
       for (let i = 4; i <= hi; i += 2) b += T(x(i), 288, i, "m");
       b += T(480, 288, fix ? "qubits n" : "qudits n", "m", "start") + `<line x1="${x(n)}" y1="12" x2="${x(n)}" y2="264" stroke="var(--muted)" stroke-dasharray="3 4"/>`;
-      const rows = [["first construction", blk, "var(--c1)"], ["amplitudes", (i, e) => e ** i, "var(--muted)"], ["decoder graph", dec, "var(--accent)"], ["at least", low, "var(--c2)"]];
-      const ends = rows.map(r => y(r[1](hi, d))); for (let i = 1; i < 4; i++) ends[i] = Math.max(ends[i], ends[i - 1] + 19);
+      const rows = [["first construction", blk, "var(--c1)"], ["amplitudes", (i, e) => e ** i, "var(--muted)"], ["decoder graph", dec, "var(--muted2,#8a63d2)"], ["core graph", core, "var(--accent)"], ["at least", low, "var(--c2)"]];
+      const ends = rows.map(r => y(r[1](hi, d))); for (let i = 1; i < rows.length; i++) ends[i] = Math.max(ends[i], ends[i - 1] + 19);
       rows.forEach(([t, f, c], j) => { const pts = []; for (let i = 3; i <= hi; i++) if (f(i, d) > 0) pts.push(`${x(i).toFixed(1)},${y(f(i, d)).toFixed(1)}`);
         b += `<polyline points="${pts.join(" ")}" fill="none" stroke="${c}" stroke-width="2.6" ${j === 1 ? 'stroke-dasharray="6 5"' : ""}/>` + (f(n, d) > 0 ? `<circle cx="${x(n)}" cy="${y(f(n, d))}" r="5" fill="${c}"/>` : "")
           + `<circle cx="480" cy="${ends[j]}" r="5" fill="${c}"/>` + T(491, ends[j] + 5, t, "", "start"); });
       return `<div class="ds">${svg(w, h, b, "growth of the bounds")}</div><div class="dc">${range(u + "n", fix ? "qubits n" : "qudits n", n, 3, hi)}${fix ? "" : range(u + "d", "levels d", d, 2, 8)}</div>
-<div class="dr">For ${n} ${fix ? "qubits" : "qudits"}: ${fmt(d ** n)} amplitudes, at least ${fmt(low(n, d))} ancillas needed, ${fmt(Math.min(dec(n, d), blk(n, d)))} are enough.</div>`;
+<div class="dr">For ${n} ${fix ? "qubits" : "qudits"}: ${fmt(d ** n)} amplitudes, at least ${fmt(low(n, d))} ancillas needed, ${fmt(known[n + "," + d] || Math.min(dec(n, d), blk(n, d), core(n, d) || Infinity))} are enough.</div>`;
     }, (k, v) => { s[k.at(-1)] = v; });
   },
 };

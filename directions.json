@@ -879,7 +879,7 @@
    },
    {
     "title": "Relate non-producibility to tensor rank of the matching polynomial",
-    "text": "Study whether the tensor-algebraic no-go for high-dimensional GHZ can be read as a statement about the tensor rank or border rank of states reachable by perfect matchings. Linking producibility to a known algebraic invariant of the state would give a state-intrinsic explanation rather than a graph-specific one. The project notes give one direction: for even n, a sum of r product states needs at most n\u00b7r ancillas. Whether a large rank forces many ancillas is open.",
+    "text": "Study whether the tensor-algebraic no-go for high-dimensional GHZ can be read as a statement about the tensor rank or border rank of states reachable by perfect matchings. Linking producibility to a known algebraic invariant of the state would give a state-intrinsic explanation rather than a graph-specific one. The project notes give one direction: for even n, a sum of r product states needs at most n·r ancillas. Whether a large rank forces many ancillas is open.",
     "kind": "theory",
     "builds_on": [
      "krenn-nogo2026",
@@ -2197,7 +2197,7 @@
    },
    {
     "title": "Derive general-N, general-d GHZ graphs with ancilla cost",
-    "text": "Generalise the PyTheus solutions analytically, as was done for NOON graphs, into families for N particles in d dimensions and count ancillas as a function of N and d. A closed-form family would replace individual numerical proposals and connect to the Halo constructions. The project notes give one such family with N\u00b7d ancillas for even N. The next step is a family that comes closer to the smaller PyTheus and Halo designs.",
+    "text": "Generalise the PyTheus solutions analytically, as was done for NOON graphs, into families for N particles in d dimensions and count ancillas as a function of N and d. A closed-form family would replace individual numerical proposals and connect to the Halo constructions. The project notes give one such family with N·d ancillas for even N. The next step is a family that comes closer to the smaller PyTheus and Halo designs.",
     "kind": "theory",
     "builds_on": [
      "pytheus2023",
@@ -2977,7 +2977,7 @@
   "directions": [
    {
     "title": "Compare with earlier constructions",
-    "text": "Check the Halo paper and the work on the Krenn-Gu conjecture with ancillas for the same construction, or for its GHZ special case with n\u00b7d ancillas.",
+    "text": "Check the Halo paper and the work on the Krenn-Gu conjecture with ancillas for the same construction, or for its GHZ special case with n·d ancillas.",
     "kind": "synthesis",
     "builds_on": [
      "halo2022"
@@ -2994,7 +2994,7 @@
   ]
  },
  "ancilla-count": {
-  "summary": "The growth is settled in the notes. What remains is the constant and the cost of specific states.",
+  "summary": "The growth is settled in the notes. What remains is the exact constant, between 1.41 and 1.5, and the cost of specific states.",
   "directions": [
    {
     "title": "Find lower bounds for named states",
@@ -3027,7 +3027,7 @@
    },
    {
     "title": "Compare with known GHZ designs",
-    "text": "The block construction makes the n-party, d-level GHZ state with n\u00b7d ancillas for even n. Compare this with Halo designs and find the least number.",
+    "text": "The block construction makes the n-party, d-level GHZ state with n·d ancillas for even n. Compare this with Halo designs and find the least number.",
     "kind": "computation",
     "builds_on": [
      "ancilla-notes-2026",
@@ -3037,11 +3037,19 @@
   ]
  },
  "ancilla-constant": {
-  "summary": "The most direct route is a smaller gate, which can be searched for by computer.",
+  "summary": "The bounds are close. The question is whether the lower one can be reached.",
   "directions": [
    {
-    "title": "Search for smaller gates",
-    "text": "Search small weighted graphs for a gate that does the same job with fewer than six ancillas.",
+    "title": "Use all pairs of ancillas",
+    "text": "In the core graph the products of two elements of the last group are not used. Find a graph for four particles in which almost all products of two elements are independent.",
+    "kind": "theory",
+    "builds_on": [
+     "ancilla-notes-2026"
+    ]
+   },
+   {
+    "title": "Search small core graphs",
+    "text": "For four particles with few levels, search by computer for zeros with a surjective derivative and as few ancillas as possible, and look for a pattern.",
     "kind": "computation",
     "builds_on": [
      "ancilla-notes-2026"

@@ -1,6 +1,6 @@
 {
   "updated": "30 December 2026",
-  "goal": "We know that every state can be made with enough ancillas, and that the number needed for all n-qubit states grows like \\(2^{n/2}\\). The next aim is to say how many ancillas a given state needs.",
+  "goal": "We know that every state can be made with enough ancillas, and that the number needed for all n-qubit states is close to \\(1.4\\cdot2^{n/2}\\) to \\(1.5\\cdot2^{n/2}\\) for large \\(n\\). The next aim is to say how many ancillas a given state needs.",
   "stages": [
     {
       "title": "Secure what we have",
@@ -11,7 +11,7 @@
           "title": "Are our results already known?",
           "kind": "Literature",
           "start": true,
-          "why": "The notes prove two results: every state can be made, and the number of ancillas grows like \\(2^{n/2}\\). Whether they are new decides how we present them.",
+          "why": "The notes prove two results: every state can be made, and the number of ancillas grows like \\(2^{n/2}\\), with a constant between 1.41 and 1.5. Whether they are new decides how we present them.",
           "have": "Both proofs are written out for qubits and for \\(d\\) levels. Universal schemes that start from single photons were known before (Fiurášek, Massar and Cerf 2003; Shahandeh and others 2016). A short search found no earlier result on the number of ancillas for pair sources.",
           "first": "Ask an expert in algebraic complexity whether a similar square-root count is known there. Then look for the block construction, or its GHZ case with \\(nd\\) ancillas, in the Halo paper and in the work on the Krenn–Gu conjecture with ancillas.",
           "done": "Each of the two results has either a citation to an earlier proof or a short account of the closest earlier work. Someone outside the project has checked the proofs.",
@@ -40,11 +40,11 @@
           "kind": "Computation",
           "start": true,
           "why": "Four qubits is the first case where the exact number \\(\\kappa(4)\\) is not known. For one, two and three qubits it is 1, 0 and 1.",
-          "have": "Computations show that almost every state needs no ancilla. Local maps on the qubits do not change what a graph can make, so only the nine known families of four-qubit states have to be checked.",
-          "first": "For each family, solve numerically for \\(|\\psi\\rangle = |\\tau_{12}\\rangle|\\tau_{34}\\rangle + |\\tau_{13}\\rangle|\\tau_{24}\\rangle + |\\tau_{14}\\rangle|\\tau_{23}\\rangle\\). Start with special states such as \\(|W_4\\rangle\\).",
-          "done": "Every family has exact edge weights, which gives \\(\\kappa(4) = 0\\), or one state is proved impossible, which gives \\(\\kappa(4) \\ge 2\\).",
+          "have": "Computations show that almost every state needs no ancilla. Local maps on the qubits do not change what a graph can make, so only the nine known families of four-qubit states have to be checked. Two ancillas are enough for every state (computer-assisted proof), so \\(\\kappa(4)\\) is 0 or 2. The state \\(|W_4\\rangle\\) needs none.",
+          "first": "For each family, solve numerically for \\(|\\psi\\rangle = |\\tau_{12}\\rangle|\\tau_{34}\\rangle + |\\tau_{13}\\rangle|\\tau_{24}\\rangle + |\\tau_{14}\\rangle|\\tau_{23}\\rangle\\). Start with the special members of each family.",
+          "done": "Every family has exact edge weights, which gives \\(\\kappa(4) = 0\\), or one state is proved impossible, which gives \\(\\kappa(4) = 2\\).",
           "nodes": ["ancilla-four-qubits"],
-          "notes": [["reference.html#small", "Reference: small n"]]
+          "notes": [["reference.html#small", "Reference: small n"], ["sharp.html#few", "Chapter 4: few qudits"]]
         },
         {
           "id": "five-qubits",
@@ -52,7 +52,7 @@
           "kind": "Theory",
           "needs": ["four-qubits"],
           "why": "Up to local maps, a typical four-qubit state is described by 4 parameters. The same check for five qubits needs a list of representatives with as few parameters as possible.",
-          "have": "Counting dimensions gives \\(2^n - 3n\\) parameters for a typical state of \\(n \\ge 4\\) qubits: 4 for four qubits, 17 for five and 46 for six. We confirmed this numerically up to eight qubits. A list like the nine families is therefore not realistic for five qubits.",
+          "have": "We know that \\(\\kappa(5)\\) is 1 or 3. Counting dimensions gives \\(2^n - 3n\\) parameters for a typical state of \\(n \\ge 4\\) qubits: 4 for four qubits, 17 for five and 46 for six. We confirmed this numerically up to eight qubits. A list like the nine families is therefore not realistic for five qubits.",
           "first": "Use the Kempf–Ness theorem. It says that a class whose orbit is closed contains a state in which every single qubit is maximally mixed. Find out whether these states can serve as representatives, and list the classes they leave out.",
           "done": "There is a set of representatives, with the classes it misses, that is small enough to test for \\(\\kappa(5)\\).",
           "nodes": ["reachability-entanglement-classes"],
@@ -73,18 +73,30 @@
     },
     {
       "title": "Close the gap",
-      "text": "For large even \\(n\\) the number of ancillas lies between about \\(1.4\\cdot 2^{n/2}\\) and \\(10\\cdot 2^{n/2}\\).",
+      "text": "For large \\(n\\) the number of ancillas lies between about \\(1.41\\cdot 2^{n/2}\\) and \\(1.5\\cdot 2^{n/2}\\).",
       "questions": [
         {
           "id": "smaller-gate",
-          "title": "Is there a gate with fewer than six ancillas?",
-          "kind": "Computation",
-          "why": "The upper bound comes from a graph built out of many copies of one small gate. Each ancilla saved in the gate lowers the constant 10.",
-          "have": "The gate has six ancillas. We have not searched for the smallest one.",
-          "first": "Write down exactly what the gate must do as equations for its weights, then search graphs with five, four and three ancillas.",
-          "done": "There is a smaller gate and a new constant, or a proof that six is the least for a gate of this type.",
+          "title": "Can the constant 10 be lowered?",
+          "kind": "Theory",
+          "why": "The first upper bound was about \\(10\\cdot2^{n/2}\\), about seven times the lower bound.",
+          "answer": "Yes, to \\(\\tfrac32\\). A graph whose state is zero can be enough: if small changes of its weights move the state in every direction, it makes every small state, and therefore every state. The core graph has this property.",
+          "left": "The proof is written in the notes and in the paper. It still has to be checked by someone else.",
+          "nodes": ["ancilla-constant", "ancilla-count"],
+          "notes": [["sharp.html", "Chapter 4: a smaller graph"]]
+        },
+        {
+          "id": "sqrt-two",
+          "title": "Is the constant exactly \\(\\sqrt2\\)?",
+          "kind": "Theory",
+          "start": true,
+          "needs": ["smaller-gate"],
+          "why": "Counting weights gives the lower bound \\(\\sqrt2\\cdot2^{n/2}\\). If it can be reached, counting is the whole answer.",
+          "have": "The core graph for four particles with \\(M\\) levels has about \\(\\tfrac32M^2\\) ancillas. They give about \\(\\tfrac98M^4\\) products of two elements, but only \\(M^4\\) are needed. The unused ones are the products inside the last group.",
+          "first": "Give the elements of the last group extra terms so that their products with each other fill part of the cells. Test this by computer for four to eight levels.",
+          "done": "There is a graph with \\((\\sqrt2+o(1))\\,2^{n/2}\\) ancillas, or a proof that the constant is larger than \\(\\sqrt2\\).",
           "nodes": ["ancilla-constant"],
-          "notes": [["lower.html#tight", "Chapter 2: the gate"], ["lower.html#size", "Chapter 2: size"]]
+          "notes": [["sharp.html#open", "Chapter 4: what is left"], ["sharp.html#all", "Chapter 4: all directions"]]
         },
         {
           "id": "wasted-weights",
@@ -110,7 +122,7 @@
           "needs": ["smaller-gate"],
           "why": "All bounds so far assume that ancillas are ignored or detected one at a time. Detecting them together in one entangled state is more powerful.",
           "have": "For a fixed joint detection the lower bound is half as large. In computations, almost every state of eight qubits needs 6 ancillas instead of 10. We have no construction that uses this.",
-          "first": "Redesign the gate and the decoder so that pairs of ancillas are detected in an entangled state.",
+          "first": "Try the idea of the core graph with ancillas that are detected in entangled pairs, and test small cases by computer.",
           "done": "There is a construction with a smaller constant than the best one for separate detection, or a better lower bound.",
           "nodes": ["ancilla-count"],
           "notes": [["lower.html#joint", "Chapter 2: joint detection"], ["qudit.html#joint", "Chapter 3: joint detection"]]

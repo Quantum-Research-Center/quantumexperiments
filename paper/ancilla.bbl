@@ -1,0 +1,192 @@
+\begin{thebibliography}{10}
+
+\bibitem{Krenn2017path}
+Mario Krenn, Armin Hochrainer, Mayukh Lahiri, and Anton Zeilinger.
+\newblock ``Entanglement by path identity''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevLett.118.080401}{Physical
+  Review Letters {\bf 118}, 080401}~(2017).
+
+\bibitem{Krenn2017graphs}
+Mario Krenn, Xuemei Gu, and Anton Zeilinger.
+\newblock ``Quantum experiments and graphs: Multiparty states as coherent
+  superpositions of perfect matchings''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevLett.119.240403}{Physical
+  Review Letters {\bf 119}, 240403}~(2017).
+
+\bibitem{Gu2019II}
+Xuemei Gu, Manuel Erhard, Anton Zeilinger, and Mario Krenn.
+\newblock ``Quantum experiments and graphs {II}: Quantum interference,
+  computation, and state generation''.
+\newblock \href{https://dx.doi.org/10.1073/pnas.1815884116}{Proceedings of the
+  National Academy of Sciences {\bf 116}, 4147--4155}~(2019).
+
+\bibitem{Krenn2021theseus}
+Mario Krenn, Jakob~S. Kottmann, Nora Tischler, and Al{\'a}n Aspuru-Guzik.
+\newblock ``Conceptual understanding through efficient automated design of
+  quantum optical experiments''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevX.11.031044}{Physical Review
+  X {\bf 11}, 031044}~(2021).
+
+\bibitem{RuizGonzalez2023pytheus}
+Carlos Ruiz-Gonzalez, S{\"o}ren Arlt, Jan Petermann, Sharareh Sayyad, Tareq
+  Jaouni, Ebrahim Karimi, Nora Tischler, Xuemei Gu, and Mario Krenn.
+\newblock ``Digital discovery of 100 diverse quantum experiments with
+  {PyTheus}''.
+\newblock \href{https://dx.doi.org/10.22331/q-2023-12-12-1204}{Quantum {\bf 7},
+  1204}~(2023).
+\newblock  \href{http://arxiv.org/abs/2210.09980}{arXiv:2210.09980}.
+
+\bibitem{Krenn2019questions}
+Mario Krenn, Xuemei Gu, and D{\'a}niel Solt{\'e}sz.
+\newblock ``Questions on the structure of perfect matchings inspired by quantum
+  physics''.
+\newblock In Proceedings of the 2nd Croatian Combinatorial Days.
+\newblock \href{https://dx.doi.org/10.5592/CO/CCD.2018.05}{Pages 57--70}.
+\newblock ~(2019).
+\newblock  \href{http://arxiv.org/abs/1902.06023}{arXiv:1902.06023}.
+
+\bibitem{Chandran2022}
+L.~Sunil Chandran and Rishikesh Gajjala.
+\newblock ``Edge-coloured graphs with only monochromatic perfect matchings and
+  their connection to quantum physics''~(2022).
+\newblock  \href{http://arxiv.org/abs/2202.05562}{arXiv:2202.05562}.
+
+\bibitem{Chandran2024}
+L.~Sunil Chandran, Rishikesh Gajjala, and Abraham~M. Illickan.
+\newblock ``{Krenn--Gu} conjecture for sparse graphs''.
+\newblock In 49th International Symposium on Mathematical Foundations of
+  Computer Science (MFCS 2024).
+\newblock \href{https://dx.doi.org/10.4230/LIPIcs.MFCS.2024.41}{Volume 306 of
+  LIPIcs, pages 41:1--41:15}.
+\newblock ~(2024).
+\newblock  \href{http://arxiv.org/abs/2407.00303}{arXiv:2407.00303}.
+
+\bibitem{Chandran2026}
+L.~Sunil Chandran and Rishikesh Gajjala.
+\newblock ``Connectivity bounds for {GHZ} graphs''~(2026).
+\newblock  \href{http://arxiv.org/abs/2610.22190}{arXiv:2610.22190}.
+
+\bibitem{Krenn2026nogo}
+Mario Krenn, Moritz Firsching, George Tsoukalas, Rishikesh Gajjala, Xuemei Gu,
+  and Swarat Chaudhuri.
+\newblock ``A tensor-algebraic no-go theorem for high-dimensional photonic
+  {Greenberger--Horne--Zeilinger} states discovered with {AlphaProof
+  Nexus}''~(2026).
+\newblock  \href{http://arxiv.org/abs/2611.26300}{arXiv:2611.26300}.
+
+\bibitem{Lean2026}
+{rrajasek95 (GitHub user)}.
+\newblock ``The {Krenn--Gu} conjecture for all even ${N}\ge6$ and ${D}\ge3$''.
+\newblock Lean~4 proof,
+  \href{https://github.com/google-deepmind/formal-conjectures/pull/6627}{pull
+  request 6627} to \emph{Formal Conjectures}, Google DeepMind~(2026).
+
+\bibitem{Gu2019III}
+Xuemei Gu, Lijun Chen, Anton Zeilinger, and Mario Krenn.
+\newblock ``Quantum experiments and graphs. {III}. {High}-dimensional and
+  multiparticle entanglement''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.99.032338}{Physical Review
+  A {\bf 99}, 032338}~(2019).
+\newblock  \href{http://arxiv.org/abs/1812.09558}{arXiv:1812.09558}.
+
+\bibitem{Pullagurla2026}
+Aditya~Reddy Pullagurla.
+\newblock ``Ancilla-free photonic pair sources cannot produce
+  $|\mathrm{AME}(4,3)\rangle$, and complex weights do not raise the
+  three-photon {GHZ} ceilings''.
+\newblock Preprint, \href{https://doi.org/10.5281/zenodo.24576893}{Zenodo,
+  doi:10.5281/zenodo.24576893}~(2026).
+
+\bibitem{Arlt2022halo}
+S{\"o}ren Arlt, Carlos Ruiz-Gonzalez, and Mario Krenn.
+\newblock ``Emulating multiparticle emitters with pair-sources: digital
+  discovery of a quantum optics building block''.
+\newblock \href{https://dx.doi.org/10.1088/2058-9565/ad904f}{Quantum Science
+  and Technology {\bf 10}, 015042}~(2025).
+\newblock  \href{http://arxiv.org/abs/2210.09981}{arXiv:2210.09981}.
+
+\bibitem{KLM2001}
+E.~Knill, R.~Laflamme, and G.~J. Milburn.
+\newblock ``A scheme for efficient quantum computation with linear optics''.
+\newblock \href{https://dx.doi.org/10.1038/35051009}{Nature {\bf 409},
+  46--52}~(2001).
+
+\bibitem{Fiurasek2003}
+J.~Fiur{\'a}{\v{s}}ek, S.~Massar, and N.~J. Cerf.
+\newblock ``Conditional generation of arbitrary multimode entangled states of
+  light with linear optics''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.68.042325}{Physical Review
+  A {\bf 68}, 042325}~(2003).
+\newblock
+  \href{http://arxiv.org/abs/quant-ph/0304005}{arXiv:quant-ph/0304005}.
+
+\bibitem{Shahandeh2016}
+Farid Shahandeh, Austin~P. Lund, Timothy~C. Ralph, and Michael~R. Vanner.
+\newblock ``Arbitrary multi-qubit generation''.
+\newblock \href{https://dx.doi.org/10.1088/1367-2630/18/10/103020}{New Journal
+  of Physics {\bf 18}, 103020}~(2016).
+\newblock  \href{http://arxiv.org/abs/1606.06792}{arXiv:1606.06792}.
+
+\bibitem{Tichy2013}
+Malte~C. Tichy, Florian Mintert, and Andreas Buchleitner.
+\newblock ``Limits to multipartite entanglement generation with bosons and
+  fermions''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.87.022319}{Physical Review
+  A {\bf 87}, 022319}~(2013).
+\newblock  \href{http://arxiv.org/abs/1210.2920}{arXiv:1210.2920}.
+
+\bibitem{Stanisic2017}
+Stasja Stanisic, Noah Linden, Ashley Montanaro, and Peter~S. Turner.
+\newblock ``Generating entanglement with linear optics''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.96.043861}{Physical Review
+  A {\bf 96}, 043861}~(2017).
+\newblock  \href{http://arxiv.org/abs/1702.05209}{arXiv:1702.05209}.
+
+\bibitem{Adcock2018}
+Jeremy~C. Adcock, Sam Morley-Short, Joshua~W. Silverstone, and Mark~G.
+  Thompson.
+\newblock ``Hard limits on the postselectability of optical graph states''.
+\newblock \href{https://dx.doi.org/10.1088/2058-9565/aae950}{Quantum Science
+  and Technology {\bf 4}, 015010}~(2019).
+\newblock  \href{http://arxiv.org/abs/1806.03263}{arXiv:1806.03263}.
+
+\bibitem{Kim2026}
+Jaehee Kim, Hon~Wai Lau, William~J. Munro, Joonsuk Huh, and Seungbeom Chin.
+\newblock ``Algorithmic design of heralded linear optical circuits for
+  multipartite entanglement''~(2026).
+\newblock  \href{http://arxiv.org/abs/2609.18002}{arXiv:2609.18002}.
+
+\bibitem{Valiant1979}
+L.~G. Valiant.
+\newblock ``Completeness classes in algebra''.
+\newblock In Proceedings of the 11th Annual ACM Symposium on Theory of
+  Computing.
+\newblock \href{https://dx.doi.org/10.1145/800135.804419}{Pages 249--261}.
+\newblock ~(1979).
+
+\bibitem{Helwig2012}
+Wolfram Helwig, Wei Cui, Jos{\'e}~Ignacio Latorre, Arnau Riera, and Hoi-Kwong
+  Lo.
+\newblock ``Absolute maximal entanglement and quantum secret sharing''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.86.052335}{Physical Review
+  A {\bf 86}, 052335}~(2012).
+
+\bibitem{Baker1975}
+Alan Baker.
+\newblock ``Transcendental number theory''.
+\newblock \href{https://dx.doi.org/10.1017/CBO9780511565977}{Cambridge
+  University Press}. ~(1975).
+
+\bibitem{RBG2001}
+Lajos R{\'o}nyai, L{\'a}szl{\'o} Babai, and Murali~K. Ganapathy.
+\newblock ``On the number of zero-patterns of a sequence of polynomials''.
+\newblock \href{https://dx.doi.org/10.1090/S0894-0347-01-00367-8}{Journal of
+  the American Mathematical Society {\bf 14}, 717--735}~(2001).
+
+\bibitem{DVC2000}
+W.~D{\"u}r, G.~Vidal, and J.~I. Cirac.
+\newblock ``Three qubits can be entangled in two inequivalent ways''.
+\newblock \href{https://dx.doi.org/10.1103/PhysRevA.62.062314}{Physical Review
+  A {\bf 62}, 062314}~(2000).
+
+\end{thebibliography}

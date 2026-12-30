@@ -16,16 +16,16 @@
 <header class="mast wrap">
 <div class="eyebrow">Ancilla project</div>
 <h1>Ancilla-count constant</h1>
-<p class="claim">What is the exact constant in the number of ancillas, between about 1.4 and 10 times 2^(n/2)?</p>
+<p class="claim">What is the exact constant in the number of ancillas, between about 1.41 and 1.5 times 2^(n/2)?</p>
 <div class="meta-row"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span><span class="hint">Posed as an unresolved question.</span></div>
-<p class="claim" style="margin-top:12px">In the project notes: <a href="../../branches/ancilla/lower.html#open">How many ancillas are needed? What is left</a></p>
+<p class="claim" style="margin-top:12px">In the project notes: <a href="../../branches/ancilla/sharp.html#open">A smaller graph: what is left</a></p>
 <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
 </header><main class="wrap page">
 <section id="problem"><h2>The problem</h2>
-<p class="lede">The lower and upper bounds on the number of ancillas agree in growth but differ by a factor of about 7.</p></section>
+<p class="lede">The lower and upper bounds on the number of ancillas agree in growth, and their constants now differ by about 6 per cent.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>For large n the least number of ancillas lies between about 1.4·2^(n/2) and about 10·2^(n/2). The decoder graph uses six ancillas for each string of the first half of the qubits and four for each string of the second half, plus smaller terms.</p>
-<blockquote>Open question in chapter 2 of the project notes.</blockquote>
+<p>For large n the least number of ancillas lies between √2·2^(n/2), about 1.41·2^(n/2), and about 1.5·2^(n/2). The same constants hold for d levels, with d^(n/2). The upper bound was about 10 until the core graph was found.</p>
+<blockquote>Bounds in chapters 2 and 4 of the project notes.</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
 <li>
@@ -36,18 +36,30 @@
 <p>The question arose when the decoder graph matched the growth of the counting bound but not its constant.</p>
 <div class="src">Working notes of this project (2026). <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
 </div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Open</div>
+<p>The core graph lowered the upper constant from about 10 to 1.5. The lower constant is √2, about 1.41.</p>
+</div></li>
 </ol>
 </section>
 <section id="open"><h2>What is open</h2>
-<p>It is not known which bound is closer to the truth, or whether counting weights gives the right answer.</p>
-<p class="note"><span class="lbl">What would move it</span> A gate with fewer than six ancillas would lower the upper bound directly.</p>
+<p>It is not known whether counting weights gives the right answer, which would be √2. The core graph does not use about one ninth of its pairs of ancillas; a graph that used all of them would reach √2.</p>
+<p class="note"><span class="lbl">What would move it</span> If all pairs of ancillas in the core graph could be used, the constant would be √2.</p>
 </section>
 <section id="directions"><h2>Research directions</h2>
-<p class="lede">The most direct route is a smaller gate, which can be searched for by computer.</p>
+<p class="lede">The bounds are close. The question is whether the lower one can be reached.</p>
 <ol class="dirs">
 <li>
-<div class="dhead"><h3>Search for smaller gates</h3><span class=kind>Computation</span></div>
-<p>Search small weighted graphs for a gate that does the same job with fewer than six ancillas.</p>
+<div class="dhead"><h3>Use all pairs of ancillas</h3><span class=kind>Theory</span></div>
+<p>In the core graph the products of two elements of the last group are not used. Find a graph for four particles in which almost all products of two elements are independent.</p>
+<div class="src">Start from: <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener">Ancilla notes (this project)</a> (2026)</div>
+</li>
+<li>
+<div class="dhead"><h3>Search small core graphs</h3><span class=kind>Computation</span></div>
+<p>For four particles with few levels, search by computer for zeros with a surjective derivative and as few ancillas as possible, and look for a pattern.</p>
 <div class="src">Start from: <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener">Ancilla notes (this project)</a> (2026)</div>
 </li>
 </ol>

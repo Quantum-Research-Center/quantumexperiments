@@ -45,6 +45,9 @@ NODES = {
     "conj":  (2, "Gauge-only conjecture", r"generic dim \(=\min(2^n,\,p-n-k+1)\)", "open", "numtable"),
     "th9":   (2, "Theorem 9", r"\(\kappa(n)\le(10+o(1))\cdot 2^{n/2}\)", "proved", "thm9"),
 
+    "th12":  (2, "Theorem 12", r"\(\kappa(n)\le(\tfrac32+o(1))\cdot 2^{n/2}\)", "proved", "thm12"),
+    "p13":   (2, "Proposition 13", r"\(\kappa(4)\le2,\ \kappa(5)\le3,\ \kappa(6)\le4\)", "proved", "prop13"),
+
     "th10":  (2, r"Theorem 10: \(d\) levels", r"\(\kappa_d(n)=\Theta(d^{n/2})\)", "proved", "thm10"),
 
     "H":     (3, "H: existence", r"proved for all \(n\) (Cor. 8)", "proved", "hypothesis"),
@@ -63,7 +66,7 @@ EDGES = [
     ("l5", "th9", "uses", ""),
     ("c8", "H", "uses", "all n"), ("p3", "H", "uses", "exact for n ≤ 3"),
     ("p4", "Hp", "uses", "lower"), ("conj", "Hp", "alt", "generic"),
-    ("n4", "Hp", "alt", "κ(4)"), ("th9", "Hp", "uses", "upper"),
+    ("n4", "Hp", "alt", "κ(4)"), ("th12", "Hp", "uses", "upper"), ("th9", "th12", "uses", ""), ("def", "p13", "uses", ""), ("p13", "Hp", "uses", "small n"),
     ("l5", "th10", "uses", ""), ("l7", "th10", "uses", "odd n"), ("gauge", "th10", "uses", "lower"),
 ]
 
@@ -79,7 +82,7 @@ GAP = 14
 TOP = 30
 
 
-PLAIN = [(r"\operatorname{rank}", "rank "), (r"\kappa", "κ"), (r"\psi", "ψ"), (r"\Theta", "Θ"), (r"\min", "min"),
+PLAIN = [(r"\operatorname{rank}", "rank "), (r"\tfrac32", "3/2"), (r"\kappa", "κ"), (r"\psi", "ψ"), (r"\Theta", "Θ"), (r"\min", "min"),
          (r"\gtrsim", " ≳ "), (r"\le", " ≤ "), (r"\ge", "≥ "), (r"\to", " → "), (r"\in", " ∈ "), (r"\cdot ", "·"), (r"\cdot", "·"),
          (r"\,", " "), (r"\ ", " "), (r"\(", ""), (r"\)", ""), ("=", " = ")]
 

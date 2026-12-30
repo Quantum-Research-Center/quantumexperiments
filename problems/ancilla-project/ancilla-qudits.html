@@ -24,8 +24,8 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Path-identity experiments are often used for high-dimensional entanglement, so the ancilla results should not be limited to two levels. The question is how both change when every photon has d levels.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Every state of n qudits with d levels can be made. For n of at least 3, the number of ancillas needed is at least √2·d^(n/2) − dn and at most about 11·d^(n/2). Odd n needs an extra part that splits the middle qudit between two halves. Three qutrits need at least 3 ancillas, although three qubits need only one.</p>
-<blockquote>Full proof in chapter 3 of the project notes; decoder graphs were checked exactly for small n and d.</blockquote>
+<p>Every state of n qudits with d levels can be made. For n of at least 3, the number of ancillas needed is at least √2·d^(n/2) − dn and at most about 1.5·d^(n/2) when d^n is large. For every state of three qutrits 3 or 5 ancillas are needed, although three qubits need only one.</p>
+<blockquote>Full proofs in chapters 3 and 4 of the project notes; the graphs were checked exactly for small n and d.</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
 <li>
@@ -35,6 +35,13 @@
 <div class="stage">Origin · Claimed</div>
 <p>The project notes carry the construction, the reduction and the counting bound over to d levels, and add a splitter for an odd number of qudits.</p>
 <div class="src">Working notes of this project (2026). <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>The core graph gives the constant 1.5 for every number of levels, and small exact cases: every state of three qutrits needs at most 5 ancillas, every state of four qutrits at most 8.</p>
 </div></li>
 </ol>
 </section>

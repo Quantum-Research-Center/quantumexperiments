@@ -24,8 +24,8 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Four qubits is the first case where the exact number of ancillas is not known. Without ancillas, a four-qubit graph state is a sum of three terms, one for each way to pair up the qubits, so the question is whether every state has this form.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>One qubit needs one ancilla, two qubits need none, and three qubits need one. For four qubits, computations show that almost every state can be made without ancillas.</p>
-<blockquote>Exact values for up to three qubits are proved in the project reference; the generic four-qubit case is numerical.</blockquote>
+<p>One qubit needs one ancilla, two qubits need none, and three qubits need one. For four qubits, computations show that almost every state can be made without ancillas, and a computer-assisted proof shows that two ancillas are enough for every state. So the number is 0 or 2.</p>
+<blockquote>Exact values for up to three qubits are proved in the project reference; the bound for four qubits is in chapter 4; the generic four-qubit case is numerical.</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
 <li>
@@ -43,6 +43,13 @@
 <div class="stage">Origin · Open</div>
 <p>The project notes settled one, two and three qubits, and reduced four qubits to a check of the nine families.</p>
 <div class="src">Working notes of this project (2026). <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Open</div>
+<p>A computer-assisted proof showed that two ancillas are enough for every four-qubit state.</p>
 </div></li>
 </ol>
 </section>

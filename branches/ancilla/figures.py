@@ -1,4 +1,4 @@
-"""Draw the figures of the ancilla notes and write them into index.html, reference.html, proof.html, lower.html and qudit.html.
+"""Draw the figures of the ancilla notes and write them into index.html, reference.html, proof.html, lower.html, qudit.html and sharp.html.
 
 Each figure sits between <!-- fig:NAME:start --> and <!-- fig:NAME:end --> markers.
 Run:  python3 branches/ancilla/figures.py
@@ -915,6 +915,58 @@ def _icon(kind):
     return f'<svg viewBox="0 0 215 92" aria-hidden="true">{"".join(b)}</svg>'
 
 
+def sh_core():
+    """Core graph for M = 2: three groups of pairs around their hubs."""
+    b = []
+    hubs = [(110, 150), (330, 150), (550, 150), (680, 150)]
+    for i, p in enumerate(hubs):
+        for q in hubs[i + 1:]:
+            sag = 26 + 0.09 * (q[0] - p[0])
+            b.append(f'<path d="M{p[0]},{p[1] + 12} Q{(p[0] + q[0]) / 2},{p[1] + 12 + 2 * sag:.0f} {q[0]},{q[1] + 12}" class="fk" fill="none"/>')
+    for g, (x, y) in enumerate(hubs[:3]):
+        n = [2, 2, 3][g]
+        w = 66
+        x0 = x - w * (n - 1) / 2
+        b.append(f'<rect x="{x0 - 36}" y="26" width="{w * (n - 1) + 72}" height="74" rx="9" class="fblock{" fblock-hl" if g == 2 else ""}"/>')
+        for i in range(n):
+            cx = x0 + w * i
+            b.append(line((cx - 14, 76), (x, y - 12), "fk"))
+            b.append(line((cx - 14, 76), (cx + 14, 50), "fpair"))
+            b.append(vertex(cx - 14, 76, "c", "anc"))
+            b.append(vertex(cx + 14, 50, "a", "anc"))
+        b.append(text(x, 18, [r"group $0$", r"group $1$", r"group $M=2$"][g]))
+    for i, p in enumerate(hubs):
+        b.append(vertex(*p, f"y_{i}", "anc"))
+    return figure(svg(730, 252, "".join(b), "Core graph: pairs of ancillas in groups, joined to hubs"),
+                  "The ancillas of the core graph for \\(M = 2\\). Each group consists of pairs \\(c, a\\), and the last pair of each group is "
+                  "the spare one. Every \\(c\\) is joined to the hub of its group. The hubs are all joined to each other. "
+                  "The edges to the four qudits are not drawn.")
+
+
+def sh_cells():
+    M, c, x0, y0 = 6, 36, 66, 22
+    b = []
+    for x in range(M):
+        for y in range(M):
+            b.append(f'<rect x="{x0 + x * c}" y="{y0 + (M - 1 - y) * c}" width="{c}" height="{c}" class="fq fq-{"qa" if x >= y else "qq"}"/>')
+    for i in range(M):
+        b.append(text(x0 + (i + .5) * c, y0 + M * c + 18, f"${i}$"))
+        b.append(text(x0 - 12, y0 + (M - i - .5) * c + 5, f"${i}$"))
+    b.append(text(x0 + M * c / 2, y0 + M * c + 40, "$z_1$", "ft-ket"))
+    b.append(text(x0 - 40, y0 + M * c / 2 + 5, "$z_3$", "ft-ket"))
+    lx = 30
+    for i, (cls, t, u) in enumerate([("qq", r"$z_1<z_3$", r"group $p=z_1$ times group $p'=z_3$"),
+                                     ("qa", r"$z_1\ge z_3$", r"$|z_1\rangle_1|z_3\rangle_3$ of group $M$ times group $p<M$")]):
+        yy = y0 + M * c + 78 + 56 * i
+        b.append(f'<rect x="{lx}" y="{yy - 13}" width="16" height="16" class="fq fq-{cls}"/>')
+        b.append(text(lx + 26, yy, t, "ft-ket", "start"))
+        b.append(text(lx + 26, yy + 24, u, "ft-note", "start"))
+    return figure(svg(350, y0 + M * c + 172, "".join(b), "Cells for the values of z1 and z3"),
+                  "The cells for \\(M = 6\\), and the products that fill them. The groups \\(p < M\\) have \\(M^2\\) ancillas together. "
+                  "Group \\(M\\) needs one element for each cell with \\(z_1 \\ge z_3\\), which is about half of the \\(M^2\\) cells. "
+                  "This is where \\(1 + \\tfrac12 = \\tfrac32\\) comes from.")
+
+
 def outline(items):
     """Plain numbered outline of a chapter's argument; each entry links to its section."""
     li = "".join(f'<li><a href="{href}">{t}.</a> {s}</li>' for _, t, s, href in items)
@@ -965,7 +1017,18 @@ def story_qudit():
         ("square", "Square root of the amplitudes", "About \\(d^{n/2}\\) ancillas are needed, and about that many are enough.", "#result")])
 
 
+def story_sharp():
+    return outline([
+        ("zero", "Look for a graph that makes nothing", "If its state is zero and can be moved in every direction, then every state can be made.", "#idea"),
+        ("edge", "Directions come from pairs of ancillas", "Changing the weight between two ancillas adds the state of the graph without them.", "#delete"),
+        ("core", "Build the core graph", "Pairs of ancillas around a few hubs, for four qudits.", "#core"),
+        ("hubs", "The hubs cancel", "This makes the state zero. After deleting two ancillas it leaves one simple product.", "#zero"),
+        ("cells", "The products fill everything", "Sort the basis states into cells and fill them one by one.", "#all"),
+        ("tokens", "Four tokens instead of four qudits", "The gates of the earlier chapters extend the result to any number of qudits.", "#general")])
+
+
 FIGS = {
+    "story-sharp": ("sharp.html", story_sharp), "sh-core": ("sharp.html", sh_core), "sh-cells": ("sharp.html", sh_cells),
     "story-proof": ("proof.html", story_proof), "story-lower": ("lower.html", story_lower),
     "story-qudit": ("qudit.html", story_qudit),
     "idx-yes": ("index.html", idx_yes), "idx-count": ("index.html", idx_count),
