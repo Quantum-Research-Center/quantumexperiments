@@ -39,6 +39,11 @@ jobs:
             echo "<!doctype html><meta charset=utf-8><title>Moved</title><meta http-equiv=refresh content='1;url=$to'><script>location.replace('$to'+location.hash)</script><a href='$to'>This page has moved</a>" > "_site/notes/ancilla/$(basename "$f")"
           done
           touch _site/.nojekyll
+      # The bar, breadcrumb and appearance setting of quantumresearch.center, on every page that is not a redirect.
+      # The site builds both files (scripts/project_bar.py in its repository) and a change there needs no deploy here.
+      - name: Add the site's bar
+        run: |
+          grep -rLZiE --include='*.html' 'http-equiv="?refresh' _site | xargs -0 sed -i 's#</head>#<link rel="stylesheet" href="/assets/project-bar.css"><script src="/assets/project-bar.js" data-project="Quantum experiments"></script></head>#'
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
