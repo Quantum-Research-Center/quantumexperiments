@@ -322,9 +322,12 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 
 // Maths in the data is TeX in \( \). plain() gives its text form, as in build_problems.py;
 // tex() sets the maths of an element whose content changed after MathJax's first pass.
-const SIGNS={eta:"η",pi:"π",varepsilon:"ε",psi:"ψ",Psi:"Ψ",phi:"φ",Phi:"Φ",rho:"ρ",sigma:"σ",tau:"τ",lambda:"λ",mu:"μ",kappa:"κ",alpha:"α",beta:"β",hbar:"ℏ",ell:"ℓ",le:"≤",ge:"≥",ne:"≠",approx:"≈",sim:"~",times:"×",cdot:"·",pm:"±",otimes:"⊗",to:"→",langle:"⟨",rangle:"⟩",dagger:"†",infty:"∞"};
-const plain=s=>String(s??"").replace(/\\\((.*?)\\\)/g,(_,t)=>t.replace(/\\sqrt ?\{?(\w+)\}?/g,"√$1").replace(/\\(?:mathrm|mathbb|mathcal|mathsf|operatorname) ?\{?([\w*]+)\}?/g,"$1")
-  .replace(/\\([A-Za-z]+) ?/g,(_,n)=>SIGNS[n]??n).replace(/\^\*/g,"*").replace(/\\[,;]/g," ").replace(/[\\{}_]/g,""));
+const SIGNS={eta:"η",pi:"π",varepsilon:"ε",psi:"ψ",Psi:"Ψ",phi:"φ",Phi:"Φ",rho:"ρ",sigma:"σ",tau:"τ",mu:"μ",kappa:"κ",alpha:"α",beta:"β",hbar:"ℏ",ell:"ℓ",le:"≤",ge:"≥",ne:"≠",approx:"≈",sim:"~",times:"×",cdot:"·",pm:"±",otimes:"⊗",to:"→",langle:"⟨",rangle:"⟩",dagger:"†",infty:"∞",lambda:"λ",gamma:"γ",Gamma:"Γ",delta:"δ",Delta:"Δ",epsilon:"ε",theta:"θ",Theta:"Θ",Lambda:"Λ",nu:"ν",xi:"ξ",Sigma:"Σ",chi:"χ",omega:"ω",Omega:"Ω",Pi:"Π",varphi:"φ",leq:"≤",geq:"≥",neq:"≠",ll:"≪",gg:"≫",equiv:"≡",cong:"≅",propto:"∝",mapsto:"↦",oplus:"⊕",circ:"°",partial:"∂",nabla:"∇",sum:"∑",prod:"∏",int:"∫",subset:"⊂",subseteq:"⊆",cap:"∩",cup:"∪",dots:"…",ldots:"…",cdots:"…",left:"",right:"",quad:" ",displaystyle:"",in:"∈",notin:"∉",sqrt:"√",vee:"∨",wedge:"∧",perp:"⊥",bigoplus:"⊕",bigotimes:"⊗",ce:"",vec:"",hat:"",bar:"",tilde:"",big:"",mathbf:"",mathfrak:"",mathcal:"",mathbb:"",mathrm:""};
+const plain=s=>String(s??"").replace(/\\\((.*?)\\\)/g,(_,t)=>{
+  t=t.replace(/(\\[A-Za-z]+)(?=\\)/g,"$1 ");
+  return t.replace(/\\[td]?frac ?(\d)(\w)/g,"$1/$2").replace(/\\[td]?frac ?\{([^{}]*)\}\{([^{}]*)\}/g,"$1/$2").replace(/\\sqrt ?\{?(\w+)\}?/g,"√$1")
+    .replace(/\\(?:ce|text|mathrm|mathbb|mathbf|mathcal|mathsf|operatorname) ?\{?([\w*]+)\}?/g,"$1").replace(/\\([A-Za-z]+) ?/g,(_,n)=>SIGNS[n]??n).replace(/\^\*/g,"*")
+    .replace(/\\[,;]/g," ").replace(/[\\{}_$]/g,"")});
 function tex(el){const M=window.MathJax; if(!M?.typesetPromise||!el.textContent.includes("\\(")) return;
   M.startup.promise=M.startup.promise.then(()=>M.typesetPromise([el])).catch(e=>console.error(e))}
 // SVG text cannot hold MathJax's output. setLabel() writes the text form, and for a label with maths it then shows in its

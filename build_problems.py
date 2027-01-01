@@ -69,9 +69,17 @@ STAGES = {
 
 
 SIGNS = {"eta": "η", "pi": "π", "varepsilon": "ε", "psi": "ψ", "Psi": "Ψ", "phi": "φ", "Phi": "Φ", "rho": "ρ",
-         "sigma": "σ", "tau": "τ", "lambda": "λ", "mu": "μ", "kappa": "κ", "alpha": "α", "beta": "β", "hbar": "ℏ",
-         "ell": "ℓ", "le": "≤", "ge": "≥", "ne": "≠", "approx": "≈", "sim": "~", "times": "×", "cdot": "·", "pm": "±",
-         "otimes": "⊗", "to": "→", "langle": "⟨", "rangle": "⟩", "dagger": "†", "infty": "∞"}
+         "sigma": "σ", "tau": "τ", "mu": "μ", "kappa": "κ", "alpha": "α", "beta": "β", "hbar": "ℏ", "ell": "ℓ",
+         "le": "≤", "ge": "≥", "ne": "≠", "approx": "≈", "sim": "~", "times": "×", "cdot": "·", "pm": "±",
+         "otimes": "⊗", "to": "→", "langle": "⟨", "rangle": "⟩", "dagger": "†", "infty": "∞", "lambda": "λ",
+         "gamma": "γ", "Gamma": "Γ", "delta": "δ", "Delta": "Δ", "epsilon": "ε", "theta": "θ", "Theta": "Θ",
+         "Lambda": "Λ", "nu": "ν", "xi": "ξ", "Sigma": "Σ", "chi": "χ", "omega": "ω", "Omega": "Ω", "Pi": "Π",
+         "varphi": "φ", "leq": "≤", "geq": "≥", "neq": "≠", "ll": "≪", "gg": "≫", "equiv": "≡", "cong": "≅",
+         "propto": "∝", "mapsto": "↦", "oplus": "⊕", "circ": "°", "partial": "∂", "nabla": "∇", "sum": "∑",
+         "prod": "∏", "int": "∫", "subset": "⊂", "subseteq": "⊆", "cap": "∩", "cup": "∪", "dots": "…", "ldots": "…",
+         "cdots": "…", "left": "", "right": "", "quad": " ", "displaystyle": "", "in": "∈", "notin": "∉",
+         "sqrt": "√", "vee": "∨", "wedge": "∧", "perp": "⊥", "bigoplus": "⊕", "bigotimes": "⊗", "ce": "", "vec": "", "hat": "",
+         "bar": "", "tilde": "", "big": "", "mathbf": "", "mathfrak": "", "mathcal": "", "mathbb": "", "mathrm": ""}
 TEX = re.compile(r"\\\(.*?\\\)")
 # What must not stand outside TeX: mathematical symbols, Greek letters, raised and lowered digits, fractions, single-letter variables.
 BARE = re.compile(r"[√∑∏∫∇⊗⊕≤≥≠≈∈∞∂†±×°ℏħΑ-ω²³¹⁰-₟⟨⟩‖^]|[<>]=|->|\$|\b\d/\d|(?<![\w’'.-])[b-gj-ln-rt-z](?!\.?[\w’'-])")
@@ -87,10 +95,13 @@ def esc(s):
 def plain(s):
     """Text form of a string with TeX in it, where HTML cannot go: \\(1/\\sqrt2\\) -> 1/√2. index.html has the same function."""
     def math(m):
-        t = re.sub(r"\\sqrt ?\{?(\w+)\}?", r"√\1", m[1])
-        t = re.sub(r"\\(?:mathrm|mathbb|mathcal|mathsf|operatorname) ?\{?([\w*]+)\}?", r"\1", t)
+        t = re.sub(r"(\\[A-Za-z]+)(?=\\)", r"\1 ", m[1])  # \in\mathcal H: a macro ends where the next begins
+        t = re.sub(r"\\[td]?frac ?(\d)(\w)", r"\1/\2", t)
+        t = re.sub(r"\\[td]?frac ?\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t)
+        t = re.sub(r"\\sqrt ?\{?(\w+)\}?", r"√\1", t)
+        t = re.sub(r"\\(?:ce|text|mathrm|mathbb|mathbf|mathcal|mathsf|operatorname) ?\{?([\w*]+)\}?", r"\1", t)
         t = re.sub(r"\\([A-Za-z]+) ?", lambda n: SIGNS.get(n[1], n[1]), t).replace("^*", "*")
-        return re.sub(r"[\\{}_]", "", re.sub(r"\\[,;]", " ", t))
+        return re.sub(r"[\\{}_$]", "", re.sub(r"\\[,;]", " ", t))
     return re.sub(r"\\\((.*?)\\\)", math, str(s))
 
 
