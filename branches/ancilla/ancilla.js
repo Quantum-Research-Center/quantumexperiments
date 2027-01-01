@@ -59,13 +59,17 @@ const sub = (a, b) => `${a}<tspan dy="4" font-size="11">${b}</tspan>`;
 const hot = (k, label, body) => `<g role="button" tabindex="0" class="hot" data-k="${k}" aria-label="${label}">${body}</g>`;
 const svg = (w, h, body, label) => `<svg viewBox="0 0 ${w} ${h}" style="max-width:${w * 1.15}px" role="group" aria-label="${label}">${body}</svg>`;
 const fmt = x => Math.abs(x) < 1e7 ? Math.round(x).toLocaleString("en-US").replace(/,/g, "\u202f")
-  : (([m, e]) => `${(+m).toFixed(1)}·10<sup>${+e}</sup>`)(x.toExponential(3).split("e"));
+  : (([m, e]) => M(`${(+m).toFixed(1)}\\cdot10^{${+e}}`))(x.toExponential(3).split("e"));
+/* TeX in the demos is set by the page's MathJax: with the page at first, and again after each redraw */
+const M = s => `\\(${s}\\)`;
+const KET = s => M(`|${s}\\rangle`);
+const set = el => { const J = window.MathJax; if (J?.typeset && el.textContent.includes("\\(")) J.startup.promise.then(() => J.typeset([el])); };
 /* a demo redraws itself from its state and keeps keyboard focus on the same control */
 function demo(el, title, hint, draw, act) {
   el.className = "demo";
   el.innerHTML = `<div class="dh"><b>${title}</b><span>${hint}</span></div><div class="body"></div>`;
   const body = $(".body", el);
-  const go = () => { const f = document.activeElement, k = body.contains(f) && f.dataset.k; body.innerHTML = draw();
+  const go = () => { const f = document.activeElement, k = body.contains(f) && f.dataset.k; window.MathJax?.typesetClear?.([body]); body.innerHTML = draw(); set(body);
     if (k) $(`[data-k="${k}"]`, body)?.focus({ preventScroll: true }); };
   const fire = e => { const t = e.target.closest("[data-k]"); if (t && t.tagName !== "INPUT") { act(t.dataset.k); go(); } };
   body.addEventListener("click", fire);
@@ -85,13 +89,13 @@ const VIZ = {
     const G = {
       ghz: { title: "Four qubits, four edges", v: { 1: [70, 50], 2: [250, 50], 3: [70, 190], 4: [250, 190] }, h: 240,
         e: { 12: "00", 34: "00", 13: "11", 24: "11" }, m: [["12", "34"], ["13", "24"]],
-        end: "Both matchings together: the graph makes <b>|0000⟩ + |1111⟩</b>. This is the four-qubit GHZ state." },
+        end: `Both matchings together: the graph makes <b>${KET("0000")} + ${KET("1111")}</b>. This is the four-qubit GHZ state.` },
       w: { title: "Three qubits and one ancilla", v: { 1: [50, 200], 2: [170, 38], 3: [290, 200], a: [170, 140] }, h: 240,
         e: { 12: "00", 13: "00", 23: "00", "1a": "10", "2a": "10", "3a": "10" }, m: [["12", "3a"], ["13", "2a"], ["23", "1a"]],
-        end: "All three matchings together: <b>|001⟩ + |010⟩ + |100⟩</b>. This is the W state. The ancilla always shows 0, so it is left out." },
+        end: `All three matchings together: <b>${KET("001")} + ${KET("010")} + ${KET("100")}</b>. This is the W state. The ancilla always shows 0, so it is left out.` },
     }[el.dataset.g], s = { i: 0 }, n = G.m.length, qs = Object.keys(G.v).filter(v => v !== "a");
     const shows = m => { const r = {}; for (const k of m) { r[k[0]] = G.e[k][0]; r[k[1]] = G.e[k][1]; } return r; };
-    const ket = m => { const r = shows(m); return `|${qs.map(q => r[q]).join("")}⟩`; };
+    const ket = m => { const r = shows(m); return KET(qs.map(q => r[q]).join("")); };
     demo(el, G.title, "Step through the perfect matchings. The bold edges are the ones chosen.", () => {
       const all = s.i === n, m = all ? [] : G.m[s.i], r = shows(m); let b = "";
       for (const [k, c] of Object.entries(G.e)) { const [x1, y1] = G.v[k[0]], [x2, y2] = G.v[k[1]], mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
@@ -125,11 +129,11 @@ const VIZ = {
       });
       s.f.forEach((j, i) => { const x = 145 + 90 * i; b += L(x, 48, ax[j][seats[j]++], y - 13, "l" + "AB"[j]);
         b += hot(i, `qubit ${i + 1} is in block ${"AB"[j]}, move it`, Q(x, 32, i + 1, "pick" + "AB"[j], 17)); });
-      const v = W(s.f), pure = new Set(s.f).size === 1, ket = `|${s.f.map((j, i) => `${"ab"[j]}<sub>${i + 1}</sub>`).join("")}⟩`;
+      const v = W(s.f), pure = new Set(s.f).size === 1, ket = M(s.f.map((j, i) => `|${"ab"[j]}_${i + 1}\\rangle`).join(""));
       const all = [...Array(16).keys()].map(m => [0, 1, 2, 3].map(i => m >> (3 - i) & 1));
       return `<div class="ds">${svg(560, 262, b, "four qubits and two blocks")}</div>
 <div class="dc">${seg("w", "Pair weights", [[0, "+1, +1"], [1, "−1, +1"]], s.tuned)}</div>
-<div class="dr ${pure ? "good" : v ? "badd" : ""}"><b>${String(v).replace("-", "−")} · ${ket}</b><br>${pure ? "Everyone in the same block: this is a term of the target state."
+<div class="dr ${pure ? "good" : v ? "badd" : ""}"><b>${M(v)} · ${ket}</b><br>${pure ? "Everyone in the same block: this is a term of the target state."
   : v ? "A mixed term that nobody asked for, and it does not vanish. Try the other pair weights." : "A mixed term, and it contributes nothing."}</div>
 <div class="dh" style="padding-top:12px"><span>All 16 ways to choose. Green: wanted. Red: unwanted and alive. Grey: zero.</span></div><div style="height:9px"></div>
 <div class="all16">${all.map(f => `<button type="button" data-k="f:${f.join("")}" aria-pressed="${f.join() === s.f.join()}" class="${new Set(f).size === 1 ? "keep" : W(f) ? "leak" : ""}">${word(f)}</button>`).join("")}</div>`;
@@ -174,20 +178,20 @@ const VIZ = {
   // the two layers that hold the amplitudes
   whole(el) {
     const d = +el.dataset.d, n = d * d, lab = i => `${Math.floor(i / d)}${i % d}`, s = { x: 1, y: d === 2 ? 2 : 6 }, w = 660, st = w / n;
-    demo(el, "Each pair of strings has its own line", "Click an ancilla in the upper row (x) and a box in the lower row (y).", () => {
+    demo(el, "Each pair of strings has its own line", "Click an ancilla in the upper row (\\(x\\)) and a box in the lower row (\\(y\\)).", () => {
       const X = i => st * (i + .5); let b = "";
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== s.x || j !== s.y) b += L(X(i), 59, X(j), 170, "fk-faint");
       b += L(X(s.x), 59, X(s.y), 170, "fm-on");
       for (let i = 0; i < n; i++) b += T(X(i), 22, lab(i), i === s.x ? "on" : "m") + hot("x:" + i, `x = ${lab(i)}`, A(X(i), 46, "", i === s.x ? "fblock-hl" : ""))
         + hot("y:" + i, `y = ${lab(i)}`, `<rect x="${X(i) - 25}" y="170" width="50" height="38" rx="8" class="fblock ${i === s.y ? "fblock-hl" : ""}"/>` + T(X(i), 194, lab(i), i === s.y ? "on" : ""));
-      return `<div class="ds">${svg(w, 216, b, "outputs and boxes")}</div><div class="dr">When the first half shows <b>x = ${lab(s.x)}</b> and the second <b>y = ${lab(s.y)}</b>, the only usable line carries the weight <b>ψ<sub>${lab(s.x)},${lab(s.y)}</sub></b>. Here ${n} ancillas and ${n} boxes hold all ${n * n} amplitudes.</div>`;
+      return `<div class="ds">${svg(w, 216, b, "outputs and boxes")}</div><div class="dr">When the first half shows <b>${M("x=" + lab(s.x))}</b> and the second <b>${M("y=" + lab(s.y))}</b>, the only usable line carries the weight <b>${M(`\\psi_{${lab(s.x)},${lab(s.y)}}`)}</b>. Here ${n} ancillas and ${n} boxes hold all ${n * n} amplitudes.</div>`;
     }, k => { const [q, v] = k.split(":"); s[q] = +v; });
   },
 
   // one qudit becomes two tokens
   split(el) {
     const s = { s: 2 };
-    demo(el, "One qudit in, two tokens out", "Choose the level s of a qudit with d = 4 levels, written as s = s₁ + 2 s₂.", () => {
+    demo(el, "One qudit in, two tokens out", "Choose the level \\(s\\) of a qudit with \\(d=4\\) levels, written as \\(s=s_1+2s_2\\).", () => {
       const X = [85, 245, 405, 565]; let b = "";
       X.forEach((x, i) => [265, 385].forEach(sx => { if (i !== s.s) b += L(sx, 46, x, 122, "fk-faint"); }));
       [265, 385].forEach(sx => b += L(sx, 46, X[s.s], 122, "fm-on"));
@@ -195,7 +199,7 @@ const VIZ = {
         [[-34, "c", i % 2, 1], [34, "e", i >> 1, 2]].forEach(([dx, l, v, j]) => b += L(x + dx, 164, x + dx, 196, o ? "fm-on" : "fk") + A(x + dx, 209, sub(l, i)) + T(x + dx, 246, `${sub("s", j)}<tspan dy="-4"> = ${v}</tspan>`, o ? "on" : "m")); });
       b += Q(265, 31, "v") + A(385, 31, "z");
       return `<div class="ds">${svg(650, 258, b, "splitter")}</div><div class="dc">${seg("s", "The qudit shows", [0, 1, 2, 3].map(i => [i, i]), s.s)}</div>
-<div class="dr">Two ancillas are free: <b>c<sub>${s.s}</sub></b> tells the first half that s₁ = <b>${s.s % 2}</b>, and <b>e<sub>${s.s}</sub></b> tells the second half that s₂ = <b>${s.s >> 1}</b>.</div>`;
+<div class="dr">Two ancillas are free: <b>${M("c_" + s.s)}</b> tells the first half that <b>${M("s_1=" + s.s % 2)}</b>, and <b>${M("e_" + s.s)}</b> tells the second half that <b>${M("s_2=" + (s.s >> 1))}</b>.</div>`;
     }, k => { s.s = +k.slice(2); });
   },
 

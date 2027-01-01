@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -16,7 +17,7 @@
 <header class="mast wrap">
 <div class="eyebrow">Ancilla project</div>
 <h1>Ancilla-count constant</h1>
-<p class="claim">What is the exact constant in the number of ancillas, between about 1.41 and 1.5 times 2^(n/2)?</p>
+<p class="claim">What is the exact constant in the number of ancillas, between about 1.41 and 1.5 times \(2^{n/2}\)?</p>
 <div class="meta-row"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span><span class="hint">Posed as an unresolved question.</span></div>
 <p class="claim" style="margin-top:12px">In the project notes: <a href="../../branches/ancilla/sharp.html#open">A smaller graph: what is left</a></p>
 <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
@@ -24,7 +25,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">The lower and upper bounds on the number of ancillas agree in growth, and their constants now differ by about 6 per cent.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>For large n the least number of ancillas lies between √2·2^(n/2), about 1.41·2^(n/2), and about 1.5·2^(n/2). The same constants hold for d levels, with d^(n/2). The upper bound was about 10 until the core graph was found.</p>
+<p>For large \(n\) the least number of ancillas lies between \(\sqrt{2}\cdot2^{n/2}\), about \(1.41\cdot2^{n/2}\), and about \(1.5\cdot2^{n/2}\). The same constants hold for \(d\) levels, with \(d^{n/2}\). The upper bound was about 10 until the core graph was found.</p>
 <blockquote>Bounds in chapters 2 and 4 of the project notes.</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -41,13 +42,13 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
 <div class="body">
 <div class="stage">Where it stands · Open</div>
-<p>The core graph lowered the upper constant from about 10 to 1.5. The lower constant is √2, about 1.41.</p>
+<p>The core graph lowered the upper constant from about 10 to 1.5. The lower constant is \(\sqrt{2}\), about 1.41.</p>
 </div></li>
 </ol>
 </section>
 <section id="open"><h2>What is open</h2>
-<p>It is not known whether counting weights gives the right answer, which would be √2. The core graph does not use about one ninth of its pairs of ancillas; a graph that used all of them would reach √2.</p>
-<p class="note"><span class="lbl">What would move it</span> If all pairs of ancillas in the core graph could be used, the constant would be √2.</p>
+<p>It is not known whether counting weights gives the right answer, which would be \(\sqrt{2}\). The core graph does not use about one ninth of its pairs of ancillas; a graph that used all of them would reach \(\sqrt{2}\).</p>
+<p class="note"><span class="lbl">What would move it</span> If all pairs of ancillas in the core graph could be used, the constant would be \(\sqrt{2}\).</p>
 </section>
 <section id="directions"><h2>Research directions</h2>
 <p class="lede">The bounds are close. The question is whether the lower one can be reached.</p>

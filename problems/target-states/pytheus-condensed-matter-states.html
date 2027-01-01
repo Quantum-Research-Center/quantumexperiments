@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -21,9 +22,9 @@
 <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
 </header><main class="wrap page">
 <section id="problem"><h2>The problem</h2>
-<p class="lede">The claim is that photonic setups can prepare small instances of condensed-matter ground states such as Majumdar-Ghosh, AKLT, Fredkin/Dyck-word, Motzkin and spin-1/2 blockade states. Such setups would let photonic experiments simulate and study these many-body states.</p></section>
+<p class="lede">The claim is that photonic setups can prepare small instances of condensed-matter ground states such as Majumdar-Ghosh, AKLT, Fredkin/Dyck-word, Motzkin and spin-\(1/2\) blockade states. Such setups would let photonic experiments simulate and study these many-body states.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>PyTheus found small-system graphs for ground states of spin-1/2 wires (Rydberg-blockade-like), Majumdar-Ghosh, Fredkin/Dyck-word, Motzkin and AKLT models.</p>
+<p>PyTheus found small-system graphs for ground states of spin-\(1/2\) wires (Rydberg-blockade-like), Majumdar-Ghosh, Fredkin/Dyck-word, Motzkin and AKLT models.</p>
 <blockquote>Sec. 4.5: &quot;Majumdar-Gosh&quot;, &quot;Dyck Words&quot;, &quot;Affleck-Kennedy-Lieb-Tasaki Model&quot;, &quot;Motzkin with three letters&quot;</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -40,7 +41,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Origin · Claimed</div>
-<p>PyTheus found graphs for small fixed sizes of spin-1/2 blockade, Majumdar-Ghosh, Fredkin/Dyck-word, Motzkin and AKLT ground states, leaving general sizes open.</p>
+<p>PyTheus found graphs for small fixed sizes of spin-\(1/2\) blockade, Majumdar-Ghosh, Fredkin/Dyck-word, Motzkin and AKLT ground states, leaving general sizes open.</p>
 <div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
 </div></li>
 <li>
@@ -48,7 +49,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Where it stands · Claimed</div>
-<p>Meta-design found general-N constructions for the spin-1/2 blockade and Majumdar-Ghosh states, verified numerically, but not for AKLT, Dyck or Motzkin.</p>
+<p>Meta-design found general-\(N\) constructions for the spin-\(1/2\) blockade and Majumdar-Ghosh states, verified numerically, but not for AKLT, Dyck or Motzkin.</p>
 <div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
 </div></li>
 </ol>
@@ -61,8 +62,8 @@
 <p class="lede">The most promising effort is finding general constructions for AKLT, Dyck and Motzkin ground states, or showing why they need ancillas, and demonstrating one small instance such as a Majumdar-Ghosh state.</p>
 <ol class="dirs">
 <li>
-<div class="dhead"><h3>Find a general-N AKLT photonic construction</h3><span class=kind>Theory</span></div>
-<p>Use the matrix-product structure of the AKLT state to design graph gadgets per site (spin-1 as a qutrit from two virtual qubits) and check numerically whether they compose for growing N. A verified construction, or an obstruction tied to perfect-matching rules, would resolve the AKLT case.</p>
+<div class="dhead"><h3>Find a general-\(N\) AKLT photonic construction</h3><span class=kind>Theory</span></div>
+<p>Use the matrix-product structure of the AKLT state to design graph gadgets per site (spin-1 as a qutrit from two virtual qubits) and check numerically whether they compose for growing \(N\). A verified construction, or an obstruction tied to perfect-matching rules, would resolve the AKLT case.</p>
 <div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026)</div>
 </li>
 <li>

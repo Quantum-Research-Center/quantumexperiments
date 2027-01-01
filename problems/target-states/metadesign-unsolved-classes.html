@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -23,8 +24,8 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">The node tracks the photonic state families for which meta-design did not find verified general constructions, including Dicke, AKLT, Dyck and Motzkin states. It records whether the failures come from model limits or from physics, which matters for knowing which families can be built at all.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>14 of 20 classes were not solved: 6 match the first three states but extrapolate differently (e.g. Dyck 1), 8 fail even within N&lt;=2. GHZ3d x GHZ3d is not achievable at six particles without ancillas. Update (Dec 2026): General-N photonic Dicke constructions now exist: a heralded linear-optical scheme (Kang et al. 2026) and explicit graph families with proofs, using auxiliary modes (Herrman 2026). Update (Dec 2026, notes of this project, not peer reviewed): every state in these families, for every N, has an explicit graph with ancillas. The number of ancillas in that general construction is about N for each product term, so it grows quickly with N. Update (28 Dec 2026): symmetric Dicke states of qubits and qudits can also be postselected from N independent single photons without ancillary photons (Bhatti, Munro, Chin 2026). That scheme uses single-photon sources, not the pair sources of the graph picture.</p>
-<blockquote>&quot;could be either too complex for the model ... or generalizations cannot exist at all for physical reasons&quot;; &quot;GHZ3d x GHZ3d state is not achievable in the six-particle case without additional ancillary photons&quot;</blockquote>
+<p>14 of 20 classes were not solved: 6 match the first three states but extrapolate differently (e.g. Dyck 1), 8 fail even within \(N\le2\). GHZ3d \(\times\) GHZ3d is not achievable at six particles without ancillas. Update (Dec 2026): General-\(N\) photonic Dicke constructions now exist: a heralded linear-optical scheme (Kang et al. 2026) and explicit graph families with proofs, using auxiliary modes (Herrman 2026). Update (Dec 2026, notes of this project, not peer reviewed): every state in these families, for every \(N\), has an explicit graph with ancillas. The number of ancillas in that general construction is about \(N\) for each product term, so it grows quickly with \(N\). Update (28 Dec 2026): symmetric Dicke states of qubits and qudits can also be postselected from \(N\) independent single photons without ancillary photons (Bhatti, Munro, Chin 2026). That scheme uses single-photon sources, not the pair sources of the graph picture.</p>
+<blockquote>&quot;could be either too complex for the model ... or generalizations cannot exist at all for physical reasons&quot;; &quot;GHZ3d \(\times\) GHZ3d state is not achievable in the six-particle case without additional ancillary photons&quot;</blockquote>
 <h3>How it got here</h3>
 <p class="path"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span> <span class="arr">→</span> <span class="st st-partial"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg> Partial</span></p>
 <ol class="traj">
@@ -41,7 +42,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
 <div class="body">
 <div class="stage">Origin · Open</div>
-<p>Meta-design solved 6 of 20 classes; of the rest, 6 matched the first states but extrapolated differently and 8 failed even for small N. It noted that a GHZ3d x GHZ3d state is not achievable with six particles without ancillas, and that failures may reflect model limits or physics.</p>
+<p>Meta-design solved 6 of 20 classes; of the rest, 6 matched the first states but extrapolated differently and 8 failed even for small \(N\). It noted that a GHZ3d \(\times\) GHZ3d state is not achievable with six particles without ancillas, and that failures may reflect model limits or physics.</p>
 <div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
 </div></li>
 <li>
@@ -49,7 +50,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Development · Partial</div>
-<p>Kang et al. gave a heralded linear-optical scheme for arbitrary Dicke states, providing a general-N Dicke construction outside meta-design.</p>
+<p>Kang et al. gave a heralded linear-optical scheme for arbitrary Dicke states, providing a general-\(N\) Dicke construction outside meta-design.</p>
 <div class="src">Kang, Kim, Munro, Chin, Huh (2026). <a href="https://arxiv.org/abs/2512.20881" target="_blank" rel="noopener"><i>Heralded Linear Optical Generation of Dicke States</i></a>. New J. Phys. 28, 054501 (2026) · arXiv:2512.20881</div>
 </div></li>
 <li>
@@ -87,7 +88,7 @@
 <ol class="dirs">
 <li>
 <div class="dhead"><h3>Prove impossibility results for ancilla-free AKLT or Motzkin</h3><span class=kind>Theory</span></div>
-<p>Adapt the perfect-matching counting arguments used for GHZ no-go results to Dyck, Motzkin or AKLT targets at small N to show no ancilla-free graph exists. A proof would show at least some meta-design failures reflect physics, not model limits.</p>
+<p>Adapt the perfect-matching counting arguments used for GHZ no-go results to Dyck, Motzkin or AKLT targets at small \(N\) to show no ancilla-free graph exists. A proof would show at least some meta-design failures reflect physics, not model limits.</p>
 <div class="src">Start from: <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026); <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener">AlphaProof no-go for GHZ graphs</a> (2026)</div>
 </li>
 <li>
@@ -97,12 +98,12 @@
 </li>
 <li>
 <div class="dhead"><h3>Search for ancilla-free Dicke constructions</h3><span class=kind>Theory</span></div>
-<p>The 2026 Dicke families need auxiliary modes or heralding; search exhaustively at small n for ancilla-free Dicke graphs or try to prove none exist, noting that checking Dicke production is coNP-complete in general. Either outcome settles the remaining Dicke question.</p>
+<p>The 2026 Dicke families need auxiliary modes or heralding; search exhaustively at small \(n\) for ancilla-free Dicke graphs or try to prove none exist, noting that checking Dicke production is coNP-complete in general. Either outcome settles the remaining Dicke question.</p>
 <div class="src">Start from: <a href="https://arxiv.org/abs/2609.22564" target="_blank" rel="noopener">Dicke state graphs</a> (2026); <a href="https://arxiv.org/abs/2512.20881" target="_blank" rel="noopener">Heralded Dicke states</a> (2026)</div>
 </li>
 <li>
-<div class="dhead"><h3>Explain the GHZ3d x GHZ3d six-particle failure</h3><span class=kind>Theory</span></div>
-<p>Relate the reported impossibility of GHZ3d x GHZ3d at six particles without ancillas to the monochromatic-graph no-go results and determine the minimal ancilla count. This would give one unsolved class a definitive answer. The construction in the project notes gives an upper bound of 54 ancillas, since the state is a sum of 9 product states of six particles.</p>
+<div class="dhead"><h3>Explain the GHZ3d \(\times\) GHZ3d six-particle failure</h3><span class=kind>Theory</span></div>
+<p>Relate the reported impossibility of GHZ3d \(\times\) GHZ3d at six particles without ancillas to the monochromatic-graph no-go results and determine the minimal ancilla count. This would give one unsolved class a definitive answer. The construction in the project notes gives an upper bound of 54 ancillas, since the state is a sum of 9 product states of six particles.</p>
 <div class="src">Start from: <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026); <a href="https://github.com/google-deepmind/formal-conjectures/pull/6627" target="_blank" rel="noopener">Lean proof of Krenn-Gu</a> (2026); <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener">Ancilla notes (this project)</a> (2026)</div>
 </li>
 </ol>

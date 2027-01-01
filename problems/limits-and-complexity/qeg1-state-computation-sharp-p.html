@@ -9,22 +9,23 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
 <nav class="crumbs wrap"><a class="site-logo" href="https://quantumresearch.center/"><svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="10" y="41" width="2.4" height="18" rx="1.2" opacity=".35"/><rect x="19.5" y="35" width="4" height="30" rx="2" opacity=".6"/><rect x="31" y="28" width="6.5" height="44" rx="3.25"/><rect x="45" y="20" width="10" height="60" rx="5" class="logo-peak"/><rect x="62.5" y="28" width="6.5" height="44" rx="3.25"/><rect x="76.5" y="35" width="4" height="30" rx="2" opacity=".6"/><rect x="87.6" y="41" width="2.4" height="18" rx="1.2" opacity=".35"/></svg><span class="logo-word"><span class="logo-name">Quantum</span> <span class="logo-sub">Research Center</span></span></a><a href="../../index.html?node=qeg1-state-computation-sharp-p">← Show on the map</a><a href="../index.html">All problems</a><a href="index.html">Limits &amp; complexity</a></nav>
 <header class="mast wrap">
 <div class="eyebrow">Limits &amp; complexity</div>
-<h1>Output state is #P-complete</h1>
-<p class="claim">Computing the output state of a crystal-network setup is #P-complete.</p>
+<h1>Output state is \(\#\mathsf P\)-complete</h1>
+<p class="claim">Computing the output state of a crystal-network setup is \(\#\mathsf P\)-complete.</p>
 <div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
 <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
 </header><main class="wrap page">
 <section id="problem"><h2>The problem</h2>
-<p class="lede">Each term of a crystal-network output state corresponds to a perfect matching of the experiment graph, so computing the state means summing perfect matchings. This node records that this task is #P-complete (permanent for bipartite graphs, hafnian in general). It sets the computational cost of simulating and designing such experiments.</p></section>
+<p class="lede">Each term of a crystal-network output state corresponds to a perfect matching of the experiment graph, so computing the state means summing perfect matchings. This node records that this task is \(\#\mathsf P\)-complete (permanent for bipartite graphs, hafnian in general). It sets the computational cost of simulating and designing such experiments.</p></section>
 <section id="known"><h2>What is known</h2>
 <p>Counting terms equals counting perfect matchings: the permanent for bipartite graphs and the hafnian for general graphs, with no known efficient deterministic approximation.</p>
-<blockquote>&quot;Calculating the final quantum state is in the complexity class #P-complete, thus cannot be done efficiently&quot; (Abstract)</blockquote>
+<blockquote>&quot;Calculating the final quantum state is in the complexity class \(\#\mathsf P\)-complete, thus cannot be done efficiently&quot; (Abstract)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
 <li>
@@ -32,7 +33,7 @@
 <div class="dot"></div>
 <div class="body">
 <div class="stage">Precursor</div>
-<p>Valiant proved that computing the permanent of a 0-1 matrix is #P-complete, introducing the class #P. This is the hardness result that later transfers to counting perfect matchings in experiment graphs.</p>
+<p>Valiant proved that computing the permanent of a 0-1 matrix is \(\#\mathsf P\)-complete, introducing the class \(\#\mathsf P\). This is the hardness result that later transfers to counting perfect matchings in experiment graphs.</p>
 <div class="src">L. G. Valiant (1979). <a href="https://doi.org/10.1016/0304-3975(79)90044-6" target="_blank" rel="noopener"><i>The complexity of computing the permanent</i></a>. Theoretical Computer Science 8(2), 189-201</div>
 </div></li>
 <li>
@@ -40,7 +41,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Origin · Established</div>
-<p>QEG I identified n-fold coincidence terms with perfect matchings and concluded that calculating the final quantum state is #P-complete, via the permanent for bipartite graphs and the hafnian for general graphs. It left open how to extract or approximate this count experimentally.</p>
+<p>QEG I identified \(n\)-fold coincidence terms with perfect matchings and concluded that calculating the final quantum state is \(\#\mathsf P\)-complete, via the permanent for bipartite graphs and the hafnian for general graphs. It left open how to extract or approximate this count experimentally.</p>
 <div class="src">Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</div>
 </div></li>
 <li>
@@ -48,7 +49,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Development · Established</div>
-<p>QEG II extended the mapping to complex-weighted graphs covering all linear-optical pair-source setups and stated that computing outputs of crystal networks is #P-hard via the hafnian, linking the result to sampling-based quantum advantage.</p>
+<p>QEG II extended the mapping to complex-weighted graphs covering all linear-optical pair-source setups and stated that computing outputs of crystal networks is \(\#\mathsf P\)-hard via the hafnian, linking the result to sampling-based quantum advantage.</p>
 <div class="src">Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</div>
 </div></li>
 <li>
@@ -56,7 +57,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Evidence · Established</div>
-<p>A programmable silicon graph-photonics chip measured output distributions proportional to |hafnian|^2 of graph adjacency matrices, showing that the hard quantity can be physically sampled rather than computed.</p>
+<p>A programmable silicon graph-photonics chip measured output distributions proportional to \(|\operatorname{hafnian}|^2\) of graph adjacency matrices, showing that the hard quantity can be physically sampled rather than computed.</p>
 <div class="src">Bao, Fu, Pramanik, Mao, Chi, et al., Wang (2023). <a href="https://doi.org/10.1038/s41566-023-01187-z" target="_blank" rel="noopener"><i>Very-large-scale integrated quantum graph photonics</i></a>. Nat. Photon. 17, 573-581 (2023)</div>
 </div></li>
 <li>
@@ -64,7 +65,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Development · Established</div>
-<p>The meta-design paper quantified the practical consequence: one loss evaluation needs hafnian-type computation whose cost grows from 486 FLOP at N = 4 to about 2x10^19 at N = 20, motivating design methods that avoid per-target optimization.</p>
+<p>The meta-design paper quantified the practical consequence: one loss evaluation needs hafnian-type computation whose cost grows from 486 FLOP at \(N = 4\) to about \(2\times10^{19}\) at \(N = 20\), motivating design methods that avoid per-target optimization.</p>
 <div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
 </div></li>
 </ol>

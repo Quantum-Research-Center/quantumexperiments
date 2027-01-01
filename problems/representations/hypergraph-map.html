@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -16,14 +17,14 @@
 <header class="mast wrap">
 <div class="eyebrow">Representations</div>
 <h1>Hypergraph-experiment map</h1>
-<p class="claim">Hypergraphs model experiments with probabilistic n-photon sources via path identity.</p>
+<p class="claim">Hypergraphs model experiments with probabilistic \(n\)-photon sources via path identity.</p>
 <div class="meta-row"><span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span><span class="hint">Proved, derived or demonstrated, with a source.</span></div>
 <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
 </header><main class="wrap page">
 <section id="problem"><h2>The problem</h2>
-<p class="lede">The claim is that experiments with probabilistic n-photon sources can be modelled as hypergraphs: each hyperedge is a source (n=1 attenuated laser, n=2 SPDC, n&gt;=3 multi-photon), each vertex an output path, and N-fold coincidences are hypergraph perfect matchings. This lets the graph method handle sources beyond pairs, which changes which states are reachable.</p></section>
+<p class="lede">The claim is that experiments with probabilistic \(n\)-photon sources can be modelled as hypergraphs: each hyperedge is a source (\(n=1\) attenuated laser, \(n=2\) SPDC, \(n\ge3\) multi-photon), each vertex an output path, and \(N\)-fold coincidences are hypergraph perfect matchings. This lets the graph method handle sources beyond pairs, which changes which states are reachable.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Hyperedges are n-photon sources (n=1 attenuated laser, n=2 SPDC, n&gt;=3 multi-photon), vertices are paths; N-fold coincidences are hypergraph perfect matchings, with complex weights for interference.</p>
+<p>Hyperedges are \(n\)-photon sources (\(n=1\) attenuated laser, \(n=2\) SPDC, \(n\ge3\) multi-photon), vertices are paths; \(N\)-fold coincidences are hypergraph perfect matchings, with complex weights for interference.</p>
 <blockquote>&quot;Every hyperedge represents a correlated photon source, and every vertex stands for an optical output path&quot; (Abstract); &quot;It would be very interesting to understand whether even more complex sources, such as cascaded SPDC ... can also be described&quot; (Conclusion)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -40,7 +41,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Origin · Established</div>
-<p>Gu, Chen and Krenn defined the hypergraph picture with complex weights for interference and showed that deciding whether a setup gives any N-fold coincidence is NP-complete. They left open whether cascaded SPDC fits and how this relates to hypergraph states.</p>
+<p>Gu, Chen and Krenn defined the hypergraph picture with complex weights for interference and showed that deciding whether a setup gives any \(N\)-fold coincidence is NP-complete. They left open whether cascaded SPDC fits and how this relates to hypergraph states.</p>
 <div class="src">Gu, Chen, Krenn (2020). <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener"><i>Quantum Experiments and Hypergraphs: Multi-Photon Sources for Quantum Interference, Quantum Computation and Quantum Entanglement</i></a>. Phys. Rev. A 101, 033816 (2020) · arXiv:2003.01910</div>
 </div></li>
 <li>
@@ -56,7 +57,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Where it stands · Established</div>
-<p>A 2026 preprint used hypergraphs with fixed r&gt;=3 sources to show arbitrarily large GHZ dimension, in contrast with pair sources. The questions on cascaded SPDC and on hypergraph states remain open.</p>
+<p>A 2026 preprint used hypergraphs with fixed \(r\ge3\) sources to show arbitrarily large GHZ dimension, in contrast with pair sources. The questions on cascaded SPDC and on hypergraph states remain open.</p>
 <div class="src">Li, Liu (2026). <a href="https://arxiv.org/abs/2611.32673" target="_blank" rel="noopener"><i>Unbounded GHZ dimension from fixed-order multiphoton sources</i></a>. arXiv:2611.32673 (preprint, v2 Dec 2026)</div>
 </div></li>
 </ol>
@@ -75,12 +76,12 @@
 </li>
 <li>
 <div class="dhead"><h3>Clarify the relation to hypergraph states</h3><span class=kind>Synthesis</span></div>
-<p>Compare hypergraph perfect-matching states with hypergraph states defined by multi-qubit controlled-Z gates, and determine which hypergraph states are producible by matching-based setups for small vertex numbers. A small classification table would settle whether the shared name reflects a real correspondence.</p>
+<p>Compare hypergraph perfect-matching states with hypergraph states defined by multi-qubit controlled-\(Z\) gates, and determine which hypergraph states are producible by matching-based setups for small vertex numbers. A small classification table would settle whether the shared name reflects a real correspondence.</p>
 <div class="src">Start from: <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener">Quantum experiments &amp; hypergraphs</a> (2020); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
 </li>
 <li>
 <div class="dhead"><h3>Verify the unbounded GHZ-dimension construction independently</h3><span class=kind>Computation</span></div>
-<p>Reimplement the 2026 preprint construction for fixed r&gt;=3 sources, check the claimed disjoint perfect matchings by computer for growing sizes, and compute source counts per GHZ dimension. Since the result is an unrefereed preprint, an independent check, plus resource scaling, would make it usable for the hypergraph map.</p>
+<p>Reimplement the 2026 preprint construction for fixed \(r\ge3\) sources, check the claimed disjoint perfect matchings by computer for growing sizes, and compute source counts per GHZ dimension. Since the result is an unrefereed preprint, an independent check, plus resource scaling, would make it usable for the hypergraph map.</p>
 <div class="src">Start from: <a href="https://arxiv.org/abs/2611.32673" target="_blank" rel="noopener">Unbounded GHZ from multiphoton sources</a> (2026); <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener">Quantum experiments &amp; hypergraphs</a> (2020)</div>
 </li>
 <li>

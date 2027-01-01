@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -23,7 +24,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Neural networks trained to predict properties of small quantum graphs were inverted to generate new graphs, and these exceeded the best examples in the training data. This suggests learned models can propose designs beyond what they were shown.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>For 4-qubit graphs, networks trained to predict GHZ/W fidelity or tr(rho_M^2) were inverted; dreamed graphs consistently exceed the initial distribution&#x27;s upper bound, despite training only on examples with property values below 0.5.</p>
+<p>For 4-qubit graphs, networks trained to predict GHZ/W fidelity or \(\operatorname{tr}(\rho_M^2)\) were inverted; dreamed graphs consistently exceed the initial distribution&#x27;s upper bound, despite training only on examples with property values below 0.5.</p>
 <blockquote>&quot;most dreamed examples exceed the upper bound of the original dataset&quot; (Fig. 3); &quot;only seeing configurations having property values below 0.50&quot; (Sec. 3.1)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -40,7 +41,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Origin · Claimed</div>
-<p>Networks trained on 4-vertex, 2-dimensional graphs to predict GHZ or W fidelity, or tr(rho_M^2), were inverted; most dreamed graphs exceeded the upper bound of the training set, which contained only property values below 0.5. The result was shown only for 4-vertex qubit graphs.</p>
+<p>Networks trained on 4-vertex, 2-dimensional graphs to predict GHZ or W fidelity, or \(\operatorname{tr}(\rho_M^2)\), were inverted; most dreamed graphs exceeded the upper bound of the training set, which contained only property values below 0.5. The result was shown only for 4-vertex qubit graphs.</p>
 <div class="src">Jaouni, Arlt, Ruiz-Gonzalez, Karimi, Gu, Krenn (2024). <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener"><i>Deep quantum graph dreaming: deciphering neural network insights into quantum experiments</i></a>. Mach. Learn.: Sci. Technol. 5, 015029 (2024)</div>
 </div></li>
 <li>
@@ -67,7 +68,7 @@
 </li>
 <li>
 <div class="dhead"><h3>Test regularisation proposed for dreaming</h3><span class=kind>Computation</span></div>
-<p>Compare plain inversion with the alpha-norm and jitter regularisation the authors suggest, measuring the fraction of dreamed graphs that exceed the training bound once checked exactly. This would show whether the proposed fixes are needed for larger graphs.</p>
+<p>Compare plain inversion with the \(\alpha\)-norm and jitter regularisation the authors suggest, measuring the fraction of dreamed graphs that exceed the training bound once checked exactly. This would show whether the proposed fixes are needed for larger graphs.</p>
 <div class="src">Start from: <a href="https://doi.org/10.1088/2632-2153/ad2628" target="_blank" rel="noopener">Deep quantum graph dreaming</a> (2024)</div>
 </li>
 <li>

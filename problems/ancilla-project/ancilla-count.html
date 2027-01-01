@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -16,15 +17,15 @@
 <header class="mast wrap">
 <div class="eyebrow">Ancilla project</div>
 <h1>Number of ancillas</h1>
-<p class="claim">The number of ancillas needed to make all n-qubit states grows like 2^(n/2).</p>
+<p class="claim">The number of ancillas needed to make all \(n\)-qubit states grows like \(2^{n/2}\).</p>
 <div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
 <p class="claim" style="margin-top:12px">In the project notes: <a href="../../branches/ancilla/lower.html">How many ancillas are needed?</a></p>
 <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
 </header><main class="wrap page">
 <section id="problem"><h2>The problem</h2>
-<p class="lede">Once ancillas make every state reachable, the question is what this costs. A state of n qubits has 2^n amplitudes, and the least number of ancillas that is enough for all of them turns out to grow like the square root of that number.</p></section>
+<p class="lede">Once ancillas make every state reachable, the question is what this costs. A state of \(n\) qubits has \(2^n\) amplitudes, and the least number of ancillas that is enough for all of them turns out to grow like the square root of that number.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Lower bound: a graph with k ancillas has about k²/2 weights, and it needs about as many as the 2^n amplitudes, so k is at least about 1.4·2^(n/2). Upper bound: about 1.5·2^(n/2) are enough. The proof finds a graph whose state is zero and can be moved in every direction by small changes of the weights. A simpler decoder graph, which stores the amplitudes on edges between ancillas, uses about 10·2^(n/2). The lower bound also holds when ancillas are ignored or detected one at a time in any states.</p>
+<p>Lower bound: a graph with \(k\) ancillas has about \(k^2/2\) weights, and it needs about as many as the \(2^n\) amplitudes, so \(k\) is at least about \(1.4\cdot2^{n/2}\). Upper bound: about \(1.5\cdot2^{n/2}\) are enough. The proof finds a graph whose state is zero and can be moved in every direction by small changes of the weights. A simpler decoder graph, which stores the amplitudes on edges between ancillas, uses about \(10\cdot2^{n/2}\). The lower bound also holds when ancillas are ignored or detected one at a time in any states.</p>
 <blockquote>The bounds are proved in chapters 2 and 4 of the project notes. Both graphs were checked exactly for small cases.</blockquote>
 <h3>How it got here</h3>
 <p class="path"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span> <span class="arr">→</span> <span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span></p>
@@ -34,7 +35,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
 <div class="body">
 <div class="stage">Origin · Open</div>
-<p>A first construction used about n·2^(n-1) ancillas, far above the counting lower bound of about 1.4·2^(n/2).</p>
+<p>A first construction used about \(n\cdot2^{n-1}\) ancillas, far above the counting lower bound of about \(1.4\cdot2^{n/2}\).</p>
 <div class="src">Working notes of this project (2026). <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
 </div></li>
 <li>
@@ -49,7 +50,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Where it stands · Claimed</div>
-<p>A third construction, the core graph, lowered the upper bound from about 10·2^(n/2) to about 1.5·2^(n/2). It starts from a graph with state zero and shows that small changes of the weights reach every small state.</p>
+<p>A third construction, the core graph, lowered the upper bound from about \(10\cdot2^{n/2}\) to about \(1.5\cdot2^{n/2}\). It starts from a graph with state zero and shows that small changes of the weights reach every small state.</p>
 </div></li>
 </ol>
 </section>

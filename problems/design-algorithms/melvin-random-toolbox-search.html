@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -23,7 +24,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">MELVIN designed quantum optics experiments by randomly assembling optical elements from a toolbox, computing the output state symbolically, and keeping setups that met user criteria. It was an early demonstration that computers can find new entangled-state experiments, but random search scales poorly.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>MELVIN randomly assembles setups from a toolbox, computes the output state symbolically, checks user criteria (e.g. Schmidt-rank vector, maximal entanglement), then simplifies and reports hits. In ~150 h on a notebook it found 51 setups for genuinely different entangled states.</p>
+<p>MELVIN randomly assembles setups from a toolbox, computes the output state symbolically, checks user criteria (e.g. Schmidt-rank vector, maximal entanglement), then simplifies and reports hits. In \(\sim150\) h on a notebook it found 51 setups for genuinely different entangled states.</p>
 <blockquote>&quot;assembles new experiments by arranging elements randomly&quot;; &quot;finds 51 experiments for states that are entangled in genuinely different ways&quot; (Algorithm; Example 1)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -62,8 +63,8 @@
 </ol>
 </section>
 <section id="open"><h2>What is open</h2>
-<p>Random search scales poorly (~10^15 to 10^22 configurations); proposed improvements include evolutionary, RL, entropy-based methods as improvements.</p>
-<p class="note"><span class="lbl">What would move it</span> The method is established and superseded for speed. Its legacy question is whether search spaces of 10^15 to 10^22 configurations can be explored with guarantees rather than heuristics.</p>
+<p>Random search scales poorly (\(\sim10^{15}\) to \(10^{22}\) configurations); proposed improvements include evolutionary, RL, entropy-based methods as improvements.</p>
+<p class="note"><span class="lbl">What would move it</span> The method is established and superseded for speed. Its legacy question is whether search spaces of \(10^{15}\) to \(10^{22}\) configurations can be explored with guarantees rather than heuristics.</p>
 </section>
 <section id="directions"><h2>Research directions</h2>
 <p class="lede">The method is superseded for speed; the remaining value is as a baseline and as a source of questions about exploring huge discrete setup spaces with guarantees.</p>
@@ -75,7 +76,7 @@
 </li>
 <li>
 <div class="dhead"><h3>Map toolbox setups onto graphs for exact coverage</h3><span class=kind>Theory</span></div>
-<p>Translate MELVIN-style bulk-optics setups into the graph picture and use graph symmetry reduction to count how many distinct output states the 10^15 to 10^22 configurations actually produce. Showing that the effective space is far smaller would explain why random search worked at all and suggest exhaustive enumeration for small cases.</p>
+<p>Translate MELVIN-style bulk-optics setups into the graph picture and use graph symmetry reduction to count how many distinct output states the \(10^{15}\) to \(10^{22}\) configurations actually produce. Showing that the effective space is far smaller would explain why random search worked at all and suggest exhaustive enumeration for small cases.</p>
 <div class="src">Start from: <a href="https://arxiv.org/abs/1509.02749" target="_blank" rel="noopener">MELVIN</a> (2016); <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener">Quantum experiments &amp; graphs I</a> (2017)</div>
 </li>
 <li>

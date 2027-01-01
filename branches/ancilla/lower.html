@@ -212,12 +212,12 @@ window.MathJax = {tex: {inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]
 
 <section id="exact"><h2>7. Small numbers of qubits</h2>
 <p class="ask">What the bound gives for small \(n\).</p>
-<p>Theorem A gives the row "at least" below. The row "0/1 states" is Theorem B; it only becomes useful for larger \(n\).</p>
+<p>Theorem A gives the row "at least" below. The row "\(0/1\) states" is Theorem B; it only becomes useful for larger \(n\).</p>
 <div class="tw"><table class="num">
-<thead><tr><th>n</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>12</th><th>16</th><th>20</th></tr></thead>
+<thead><tr><th>\(n\)</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>12</th><th>16</th><th>20</th></tr></thead>
 <tbody>
 <tr><td>at least (Thm A)</td><td>0</td><td>1</td><td>2</td><td>5</td><td>10</td><td>17</td><td>28</td><td>70</td><td>332</td><td>1410</td></tr>
-<tr><td>0/1 states (Thm B)</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>10</td><td>82</td><td>368</td></tr>
+<tr><td>\(0/1\) states (Thm B)</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>10</td><td>82</td><td>368</td></tr>
 </tbody></table></div>
 <p><b>Can the counting be improved?</b> Only if more weights are wasted than section 4 found. For small cases they are not. We computed the dimension of the set of states exactly (as a rank in arithmetic modulo a prime, which can only be too small, so when it meets the upper bound of Theorem A it is the true value). In all 14 cases tried, including \((n,k) = (7,5)\), \((8,8)\) and \((8,10)\), it equals \(\min\bigl(2^n,\; p - (n+k) + 1\bigr)\). So for \(n = 4, \dots, 8\) the numbers \(0, 1, 2, 5, 10\) are exactly what <em>almost every</em> state needs. Special states may need more.</p>
 <p>Code: <a href="generic_rank_exact.c"><code>generic_rank_exact.c</code></a>.</p>
@@ -505,7 +505,7 @@ window.MathJax = {tex: {inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]
 <p>So \(\kappa(n) = \Theta(2^{n/2})\): the lower bound is the truth up to a constant factor.</p></div>
 <p>The chapter <a href="sharp.html">A smaller graph</a> improves the constant from \(10\) to \(\tfrac32\).</p>
 <div class="tw"><table class="num">
-<thead><tr><th>n</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>10</th><th>12</th><th>16</th></tr></thead>
+<thead><tr><th>\(n\)</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>10</th><th>12</th><th>16</th></tr></thead>
 <tbody>
 <tr><td>at least</td><td>0</td><td>1</td><td>2</td><td>5</td><td>10</td><td>28</td><td>70</td><td>332</td></tr>
 <tr><td>decoder graph</td><td>42</td><td>83</td><td>132</td><td>189</td><td>262</td><td>520</td><td>938</td><td>3150</td></tr>
@@ -538,7 +538,7 @@ window.MathJax = {tex: {inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]
 <p>The bound is half of the one in Theorem A, but it grows in the same way. A product state is a special case of \(|\chi\rangle\), so with a suitable fixed \(|\chi\rangle\) the decoder graph still works. The number needed therefore stays \(\Theta(2^{n/2})\).</p>
 <p><b>Does joint detection really save ancillas?</b> For small \(n\), yes. For a random fixed \(|\chi\rangle\) we computed the dimension of the set of states exactly, as in section 7. The least \(k\) that reaches almost every state is:</p>
 <div class="tw"><table class="num">
-<thead><tr><th>n</th><th>6</th><th>7</th><th>8</th></tr></thead>
+<thead><tr><th>\(n\)</th><th>6</th><th>7</th><th>8</th></tr></thead>
 <tbody>
 <tr><td>detected one at a time</td><td>2</td><td>5</td><td>10</td></tr>
 <tr><td>detected jointly, random \(|\chi\rangle\)</td><td>2</td><td>3</td><td>6</td></tr>
@@ -576,6 +576,6 @@ window.MathJax = {tex: {inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]
 <p class="nextup">Next chapter: <a href="qudit.html">From qubits to qudits</a>. Previous chapter: <a href="proof.html">Every state from a graph</a>.</p>
 </main>
 <footer class="wrap">Chapter of the working notes on the <code>ancilla</code> branch. <a href="index.html">Back to the notes</a>.</footer>
-<script src="ancilla.js?v=12"></script>
+<script src="ancilla.js?v=13"></script>
 </body>
 </html>

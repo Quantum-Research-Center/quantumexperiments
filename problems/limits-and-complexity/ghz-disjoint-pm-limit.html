@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -23,7 +24,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">A GHZ state from a graph requires all perfect matchings to be disjoint. This node is the graph-theory fact that no graph beyond four vertices has exactly three disjoint perfect matchings, which is why 3-dimensional GHZ fails beyond four photons without ancillas. It is the combinatorial core of the GHZ limits.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>A GHZ state requires all perfect matchings to be disjoint; it was previously shown (cited) that graphs with &gt;4 vertices cannot have only three disjoint PMs, so e.g. 6-photon 3-dim GHZ without ancillas leaves a &#x27;Maverick&#x27; term and only asymptotic solutions exist. Ancillas or weights circumvent this. Update (Dec 2026, notes of this project, not peer reviewed): with ancillas and weights that cancel unwanted matchings, the limit disappears for every dimension and every number of particles.</p>
+<p>A GHZ state requires all perfect matchings to be disjoint; it was previously shown (cited) that graphs with \(&gt;4\) vertices cannot have only three disjoint PMs, so e.g. 6-photon 3-dim GHZ without ancillas leaves a &#x27;Maverick&#x27; term and only asymptotic solutions exist. Ancillas or weights circumvent this. Update (Dec 2026, notes of this project, not peer reviewed): with ancillas and weights that cancel unwanted matchings, the limit disappears for every dimension and every number of particles.</p>
 <blockquote>&quot;impossible to construct a graph of more than four vertices with only three disjoint perfect matchings [33, 34]&quot; (Sec. 2.1.1); &quot;Maverick term&quot;</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -40,7 +41,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Evidence · Established</div>
-<p>THESEUS found only approximate 6-photon high-dimensional GHZ designs, suppressing the unwanted term with small weights, with fidelity 1 - O(w^4) at count rate O(w^2), consistent with the limit.</p>
+<p>THESEUS found only approximate 6-photon high-dimensional GHZ designs, suppressing the unwanted term with small weights, with fidelity \(1 - O(w^4)\) at count rate \(O(w^2)\), consistent with the limit.</p>
 <div class="src">Krenn, Kottmann, Tischler, Aspuru-Guzik (2021). <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener"><i>Conceptual Understanding through Efficient Automated Design of Quantum Optical Experiments</i></a>. Phys. Rev. X 11, 031044 (2021)</div>
 </div></li>
 <li>
@@ -48,7 +49,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Development · Established</div>
-<p>Halo explained the ancilla solutions as effective multi-photon emitters, giving |GHZ&gt;^3_6 with two ancillas and generalizing it to |GHZ&gt;^3_(6+2n).</p>
+<p>Halo explained the ancilla solutions as effective multi-photon emitters, giving \(|\mathrm{GHZ}\rangle^3_6\) with two ancillas and generalizing it to \(|\mathrm{GHZ}\rangle^3_{6+2n}\).</p>
 <div class="src">Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</div>
 </div></li>
 <li>
@@ -76,18 +77,18 @@
 <p class="lede">The combinatorial fact is settled; useful work is extending it to counting results (how many disjoint matchings graphs of given size can have) and quantifying the cost of asymptotic and ancilla workarounds.</p>
 <ol class="dirs">
 <li>
-<div class="dhead"><h3>Characterize graphs with k disjoint perfect matchings</h3><span class=kind>Theory</span></div>
-<p>Describe which graphs on n vertices have exactly k pairwise disjoint perfect matchings and no others, for k=2,3, extending the matching-index characterizations. This sharpens the combinatorial core of all GHZ limits.</p>
+<div class="dhead"><h3>Characterize graphs with \(k\) disjoint perfect matchings</h3><span class=kind>Theory</span></div>
+<p>Describe which graphs on \(n\) vertices have exactly \(k\) pairwise disjoint perfect matchings and no others, for \(k=2,3\), extending the matching-index characterizations. This sharpens the combinatorial core of all GHZ limits.</p>
 <div class="src">Start from: <a href="https://doi.org/10.22331/q-2024-07-03-1396" target="_blank" rel="noopener">Constructability bounds</a> (2024); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
 </li>
 <li>
 <div class="dhead"><h3>Bound fidelity of asymptotic 6-photon 3-dimensional GHZ</h3><span class=kind>Theory</span></div>
-<p>Prove that the fidelity 1-O(w^4) at count rate O(w^2) tradeoff found by THESEUS is optimal for ancilla-free graphs, or find a better scaling. This would make the approximate workaround quantitative.</p>
+<p>Prove that the fidelity \(1-O(w^4)\) at count rate \(O(w^2)\) tradeoff found by THESEUS is optimal for ancilla-free graphs, or find a better scaling. This would make the approximate workaround quantitative.</p>
 <div class="src">Start from: <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener">THESEUS</a> (2021)</div>
 </li>
 <li>
 <div class="dhead"><h3>Compare ancilla families for 3-dimensional GHZ</h3><span class=kind>Computation</span></div>
-<p>Compute count rates for the Halo family GHZ(3, 6+2n) and alternative PyTheus designs under realistic gain and loss. This identifies the most practical way around the limit for experiments.</p>
+<p>Compute count rates for the Halo family GHZ(3, \(6+2n\)) and alternative PyTheus designs under realistic gain and loss. This identifies the most practical way around the limit for experiments.</p>
 <div class="src">Start from: <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022); <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026)</div>
 </li>
 </ol>

@@ -108,3 +108,5 @@ footer{padding-block:20px 36px;color:var(--muted);font-size:12px}
 .q .facts dt{font:600 13px/1.5 var(--f-body);text-transform:none;letter-spacing:0;color:var(--ink)}
 .q .facts dd{max-width:72ch}
 .q>.hint{margin:14px 0 0}
+/* A formula wider than a narrow screen scrolls in its own line (the class is set by the site's MathJax configuration) */
+.wide-inline{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden}

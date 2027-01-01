@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -23,7 +24,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">The node asks which graphs produce W states. A complete answer tells a designer which layouts of pair sources can work before any search is run.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Suppose all weights are positive, so that no terms cancel. Then a graph makes an n-particle W state exactly when each of its 3-connected components is a W-cone: one vertex joined to all others, with one-colour edges among the rest. Every such graph has at least one pair of vertices joined by two or more edges. A graph can be checked in time O(|V|·|E|). For Dicke states, checking one of the two conditions is coNP-complete.</p>
+<p>Suppose all weights are positive, so that no terms cancel. Then a graph makes an \(n\)-particle W state exactly when each of its 3-connected components is a W-cone: one vertex joined to all others, with one-colour edges among the rest. Every such graph has at least one pair of vertices joined by two or more edges. A graph can be checked in time \(O(|V|\cdot|E|)\). For Dicke states, checking one of the two conditions is coNP-complete.</p>
 <blockquote>&quot;no W-state graph is simple&quot; (Abstract, Gajjala, Ray, Thilikos 2026)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -66,7 +67,7 @@
 </li>
 <li>
 <div class="dhead"><h3>Find the W-cone with the fewest sources</h3><span class=kind>Theory</span></div>
-<p>Use the characterisation to list W-cones for small n and compare the number of pair sources and the expected rate. This would give a concrete target for a first path-identity W-state experiment.</p>
+<p>Use the characterisation to list W-cones for small \(n\) and compare the number of pair sources and the expected rate. This would give a concrete target for a first path-identity W-state experiment.</p>
 <div class="src">Start from: <a href="https://arxiv.org/abs/2605.04855" target="_blank" rel="noopener">W-state graphs</a> (2026); <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener">Quantum experiments &amp; graphs III</a> (2019)</div>
 </li>
 </ol>

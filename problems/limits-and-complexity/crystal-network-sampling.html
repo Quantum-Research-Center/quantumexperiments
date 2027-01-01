@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -16,15 +17,15 @@
 <header class="mast wrap">
 <div class="eyebrow">Limits &amp; complexity</div>
 <h1>Hafnian sampling via crystals</h1>
-<p class="claim">Crystal-network coincidence probabilities are #P-hard, with higher rates than BosonSampling.</p>
+<p class="claim">Crystal-network coincidence probabilities are \(\#\mathsf P\)-hard, with higher rates than BosonSampling.</p>
 <div class="meta-row"><span class="st st-partial"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg> Partial</span><span class="hint">Settled in some cases only.</span></div>
 <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
 </header><main class="wrap page">
 <section id="problem"><h2>The problem</h2>
-<p class="lede">Because crystal-network coincidence probabilities are hafnians of the experiment graph, such networks are candidates for sampling-based quantum advantage. This node covers the claim that they would be #P-hard to simulate and could reach much higher count rates than BosonSampling. It connects state-construction hardware to quantum-advantage experiments.</p></section>
+<p class="lede">Because crystal-network coincidence probabilities are hafnians of the experiment graph, such networks are candidates for sampling-based quantum advantage. This node covers the claim that they would be \(\#\mathsf P\)-hard to simulate and could reach much higher count rates than BosonSampling. It connects state-construction hardware to quantum-advantage experiments.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Outputs require summing weighted perfect matchings (permanent/hafnian), which is #P-hard; an estimate predicts count rates about 350x and 25,000x higher than two Scattershot BosonSampling experiments. Update (Dec 2026): A graph-based silicon chip measured distributions proportional to |hafnian|^2 of graph adjacency matrices (Bao et al. 2023).</p>
-<blockquote>&quot;computing the results of such experiments is #P-hard&quot; (Abstract); &quot;an important question is how these systems compete under realistic experimental situations&quot; (Conclusion)</blockquote>
+<p>Outputs require summing weighted perfect matchings (permanent/hafnian), which is \(\#\mathsf P\)-hard; an estimate predicts count rates about 350x and 25,000x higher than two Scattershot BosonSampling experiments. Update (Dec 2026): A graph-based silicon chip measured distributions proportional to \(|\operatorname{hafnian}|^2\) of graph adjacency matrices (Bao et al. 2023).</p>
+<blockquote>&quot;computing the results of such experiments is \(\#\mathsf P\)-hard&quot; (Abstract); &quot;an important question is how these systems compete under realistic experimental situations&quot; (Conclusion)</blockquote>
 <h3>How it got here</h3>
 <p class="path"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span> <span class="arr">→</span> <span class="st st-partial"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg> Partial</span></p>
 <ol class="traj">
@@ -41,7 +42,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Origin · Claimed</div>
-<p>QEG II showed crystal-network outputs require summing weighted perfect matchings, which is #P-hard, and estimated count rates about 350x and 25,000x higher than two Scattershot BosonSampling experiments. It flagged competitiveness under realistic conditions as the main open question.</p>
+<p>QEG II showed crystal-network outputs require summing weighted perfect matchings, which is \(\#\mathsf P\)-hard, and estimated count rates about 350x and 25,000x higher than two Scattershot BosonSampling experiments. It flagged competitiveness under realistic conditions as the main open question.</p>
 <div class="src">Gu, Erhard, Zeilinger, Krenn (2019). <a href="https://doi.org/10.1073/pnas.1815884116" target="_blank" rel="noopener"><i>Quantum experiments and graphs II: Quantum interference, computation, and state generation</i></a>. PNAS 116(10), 4147-4155 (2019)</div>
 </div></li>
 <li>
@@ -49,7 +50,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Evidence · Partial</div>
-<p>A silicon chip with about 2,500 components, built on the graph picture, measured distributions proportional to |hafnian|^2 of programmed graph adjacency matrices. This confirms the physical mapping, but did not demonstrate the predicted count-rate advantage or a hardness regime.</p>
+<p>A silicon chip with about 2,500 components, built on the graph picture, measured distributions proportional to \(|\operatorname{hafnian}|^2\) of programmed graph adjacency matrices. This confirms the physical mapping, but did not demonstrate the predicted count-rate advantage or a hardness regime.</p>
 <div class="src">Bao, Fu, Pramanik, Mao, Chi, et al., Wang (2023). <a href="https://doi.org/10.1038/s41566-023-01187-z" target="_blank" rel="noopener"><i>Very-large-scale integrated quantum graph photonics</i></a>. Nat. Photon. 17, 573-581 (2023)</div>
 </div></li>
 </ol>
@@ -79,7 +80,7 @@
 </ol>
 </section>
 <section><h2>Connected problems</h2><ul class="rel">
-<li><a href="../limits-and-complexity/qeg1-state-computation-sharp-p.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Output state is #P-complete</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../limits-and-complexity/qeg1-state-computation-sharp-p.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Output state is \(\#\mathsf P\)-complete</span><small>Limits &amp; complexity</small></a></li>
 <li><a href="../limits-and-complexity/hypergraph-pm-np-complete.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>NP-complete coincidence decision</span><small>Limits &amp; complexity</small></a></li>
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">

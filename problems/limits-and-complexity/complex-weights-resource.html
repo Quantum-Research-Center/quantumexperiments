@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -23,8 +24,8 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Edge weights in experiment graphs encode pump amplitudes and phases. This node claims that some simple 4-qubit states need golden-ratio real weights or complex weights, so weight choice is a design resource. It matters for which phases and amplitudes an experiment must control.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Scanning all 65535 4-qubit states with coefficients in {0,1}, ±1 weights suffice for most, but some (e.g. |0011&gt;+|0100&gt;+|0111&gt;+|1000&gt;, family of 64) need golden-ratio real weights or an alternative complex-weighted graph with fewer edges.</p>
-<blockquote>&quot;Graphs with ±1 weights suffice to produce most of the states&quot;; &quot;the weights to produce the state (29) make use of the Golden Ratio&quot; (Sec. 4.1.5)</blockquote>
+<p>Scanning all 65535 4-qubit states with coefficients in {0,1}, \(\pm1\) weights suffice for most, but some (e.g. \(|0011\rangle+|0100\rangle+|0111\rangle+|1000\rangle\), family of 64) need golden-ratio real weights or an alternative complex-weighted graph with fewer edges.</p>
+<blockquote>&quot;Graphs with \(\pm1\) weights suffice to produce most of the states&quot;; &quot;the weights to produce the state (29) make use of the Golden Ratio&quot; (Sec. 4.1.5)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
 <li>
@@ -40,7 +41,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Origin · Claimed</div>
-<p>Scanning all 65535 4-qubit states with coefficients in {0,1}, PyTheus found that +-1 weights suffice for most, but a family of 64 states such as |0011&gt;+|0100&gt;+|0111&gt;+|1000&gt; needs golden-ratio real weights or an alternative complex-weighted graph with fewer edges.</p>
+<p>Scanning all 65535 4-qubit states with coefficients in {0,1}, PyTheus found that +-1 weights suffice for most, but a family of 64 states such as \(|0011\rangle+|0100\rangle+|0111\rangle+|1000\rangle\) needs golden-ratio real weights or an alternative complex-weighted graph with fewer edges.</p>
 <div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
 </div></li>
 <li>
@@ -48,7 +49,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Development · Claimed</div>
-<p>For high-dimensional GHZ states the 2026 no-go showed that complex weights do not help for even N &gt;= 4 with D &gt;= N, marking a case where weights are not enough. No general characterization of weight requirements followed.</p>
+<p>For high-dimensional GHZ states the 2026 no-go showed that complex weights do not help for even \(N \ge 4\) with \(D \ge N\), marking a case where weights are not enough. No general characterization of weight requirements followed.</p>
 <div class="src">Krenn, Firsching, Tsoukalas, Gajjala, Gu, Chaudhuri (2026). <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener"><i>A Tensor-Algebraic No-Go Theorem for High-Dimensional Photonic Greenberger-Horne-Zeilinger States Discovered with AlphaProof Nexus</i></a>. arXiv:2611.26300 (preprint)</div>
 </div></li>
 </ol>

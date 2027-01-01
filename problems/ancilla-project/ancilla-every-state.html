@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -16,15 +17,15 @@
 <header class="mast wrap">
 <div class="eyebrow">Ancilla project</div>
 <h1>Every state with ancillas</h1>
-<p class="claim">With enough ancillas, a quantum graph can make every n-qubit state.</p>
+<p class="claim">With enough ancillas, a quantum graph can make every \(n\)-qubit state.</p>
 <div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
 <p class="claim" style="margin-top:12px">In the project notes: <a href="../../branches/ancilla/proof.html">Every state from a graph</a></p>
 <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
 </header><main class="wrap page">
 <section id="problem"><h2>The problem</h2>
-<p class="lede">Without ancillas many states are provably out of reach of quantum graphs, and computer searches add ancillas when they get stuck. The question is whether ancillas always solve this: is there, for each n, a number of ancillas that is enough for every state of n qubits?</p></section>
+<p class="lede">Without ancillas many states are provably out of reach of quantum graphs, and computer searches add ancillas when they get stuck. The question is whether ancillas always solve this: is there, for each \(n\), a number of ancillas that is enough for every state of \(n\) qubits?</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Every state is a sum of product states. Each product term gets its own block of ancillas, and the weights inside a block are chosen so that all mixed terms cancel. For even n, a sum of r product states needs n·r ancillas. This gives at most n·2^(n-1) ancillas for even n and (n+1)·2^(n-1)+1 for odd n.</p>
+<p>Every state is a sum of product states. Each product term gets its own block of ancillas, and the weights inside a block are chosen so that all mixed terms cancel. For even \(n\), a sum of \(r\) product states needs \(n\cdot r\) ancillas. This gives at most \(n\cdot2^{n-1}\) ancillas for even \(n\) and \((n+1)\cdot2^{n-1}+1\) for odd \(n\).</p>
 <blockquote>Full proof in chapter 1 of the project notes; checked by summing over all perfect matchings for up to six qubits.</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -49,7 +50,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Origin · Claimed</div>
-<p>The project notes give an explicit graph for every n-qubit state, with one block of ancillas per product term, and prove that all unwanted matchings cancel.</p>
+<p>The project notes give an explicit graph for every \(n\)-qubit state, with one block of ancillas per product term, and prove that all unwanted matchings cancel.</p>
 <div class="src">Working notes of this project (2026). <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
 </div></li>
 </ol>
@@ -63,7 +64,7 @@
 <ol class="dirs">
 <li>
 <div class="dhead"><h3>Compare with earlier constructions</h3><span class=kind>Synthesis</span></div>
-<p>Check the Halo paper and the work on the Krenn-Gu conjecture with ancillas for the same construction, or for its GHZ special case with n·d ancillas.</p>
+<p>Check the Halo paper and the work on the Krenn-Gu conjecture with ancillas for the same construction, or for its GHZ special case with \(n\cdot d\) ancillas.</p>
 <div class="src">Start from: <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022)</div>
 </li>
 <li>

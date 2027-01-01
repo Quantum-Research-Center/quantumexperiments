@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -21,9 +22,9 @@
 <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
 </header><main class="wrap page">
 <section id="problem"><h2>The problem</h2>
-<p class="lede">The claim is that explicit graph families give path-identity setups for arbitrary W states and general Dicke states: book graphs for W, complete graphs for symmetric Dicke states and joined complete graphs for general D_n^m. W and Dicke states are permutation-symmetric resources for metrology and networking, and having general-n recipes avoids case-by-case searches.</p></section>
+<p class="lede">The claim is that explicit graph families give path-identity setups for arbitrary W states and general Dicke states: book graphs for W, complete graphs for symmetric Dicke states and joined complete graphs for general \(D_n^m\). W and Dicke states are permutation-symmetric resources for metrology and networking, and having general-\(n\) recipes avoids case-by-case searches.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>n-particle W states come from book graphs (Oliver_n graphs); symmetric Dicke states D_n^{n/2} from complete graphs K_n; general D_n^m from joined K_{n-m} and K_m, with pump power equalising amplitudes. Update (28 Dec 2026): the graphs that give W states without cancellation are now fully characterised, and checking a proposed Dicke graph is hard in general (Gajjala, Ray, Thilikos 2026). Outside the pair-source picture, symmetric Dicke states of qudits can be postselected from independent single photons (Bhatti, Munro, Chin 2026).</p>
+<p>\(n\)-particle W states come from book graphs (Oliver\(_n\) graphs); symmetric Dicke states \(D_n^{n/2}\) from complete graphs \(K_n\); general \(D_n^m\) from joined \(K_{n-m}\) and \(K_m\), with pump power equalising amplitudes. Update (28 Dec 2026): the graphs that give W states without cancellation are now fully characterised, and checking a proposed Dicke graph is hard in general (Gajjala, Ray, Thilikos 2026). Outside the pair-source picture, symmetric Dicke states of qudits can be postselected from independent single photons (Bhatti, Munro, Chin 2026).</p>
 <blockquote>&quot;We find experimental setups for Greenberger-Horne-Zeilinger states, W states, general Dicke states&quot; (Abstract); &quot;We answer the question affirmatively&quot; (General Dicke states)</blockquote>
 <h3>How it got here</h3>
 <p class="path"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span> <span class="arr">→</span> <span class="st st-established"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg> Established</span> <span class="arr">→</span> <span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span></p>
@@ -41,7 +42,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Origin · Claimed</div>
-<p>QEG III gave n-particle W setups from book graphs, symmetric Dicke states D_n^{n/2} from complete graphs K_n, and general D_n^m from joined K_{n-m} and K_m, with pump power equalising amplitudes.</p>
+<p>QEG III gave \(n\)-particle W setups from book graphs, symmetric Dicke states \(D_n^{n/2}\) from complete graphs \(K_n\), and general \(D_n^m\) from joined \(K_{n-m}\) and \(K_m\), with pump power equalising amplitudes.</p>
 <div class="src">Gu, Chen, Zeilinger, Krenn (2019). <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs III: High-Dimensional and Multi-Particle Entanglement</i></a>. Phys. Rev. A 99, 032338 (2019) · arXiv:1812.09558</div>
 </div></li>
 <li>
@@ -103,12 +104,12 @@
 <ol class="dirs">
 <li>
 <div class="dhead"><h3>Verify the book-graph and complete-graph families symbolically</h3><span class=kind>Theory</span></div>
-<p>Compute the perfect-matching state of the Oliver_n book graphs and joined K_{n-m}, K_m graphs symbolically for general n, or numerically up to n around 10, including the pump-power weights claimed to equalise amplitudes. A clean proof or a counterexample would move the node from claimed to established or refuted.</p>
+<p>Compute the perfect-matching state of the Oliver\(_n\) book graphs and joined \(K_{n-m}\), \(K_m\) graphs symbolically for general \(n\), or numerically up to \(n\) around 10, including the pump-power weights claimed to equalise amplitudes. A clean proof or a counterexample would move the node from claimed to established or refuted.</p>
 <div class="src">Start from: <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener">Quantum experiments &amp; graphs III</a> (2019)</div>
 </li>
 <li>
 <div class="dhead"><h3>Compare QEG III Dicke graphs with 2026 constructions</h3><span class=kind>Synthesis</span></div>
-<p>Put the QEG III joined-complete-graph Dicke setups side by side with Herrman&#x27;s auxiliary-vertex families and the heralded scheme of Kang et al., counting sources, photons, ancillas and success probability per n. The result would show which construction is cheapest for each n and whether QEG III&#x27;s postselected recipes are superseded.</p>
+<p>Put the QEG III joined-complete-graph Dicke setups side by side with Herrman&#x27;s auxiliary-vertex families and the heralded scheme of Kang et al., counting sources, photons, ancillas and success probability per \(n\). The result would show which construction is cheapest for each \(n\) and whether QEG III&#x27;s postselected recipes are superseded.</p>
 <div class="src">Start from: <a href="https://arxiv.org/abs/2609.22564" target="_blank" rel="noopener">Dicke state graphs</a> (2026); <a href="https://arxiv.org/abs/2512.20881" target="_blank" rel="noopener">Heralded Dicke states</a> (2026)</div>
 </li>
 <li>
@@ -118,7 +119,7 @@
 </li>
 <li>
 <div class="dhead"><h3>Build a five- or six-photon Dicke state from a recipe</h3><span class=kind>Experiment</span></div>
-<p>Implement the smallest nontrivial complete-graph Dicke construction, for example D_4^2 or D_6^3, with coherently pumped sources and measure fidelity against the target Dicke state. Success would be the first experimental test of these graph recipes.</p>
+<p>Implement the smallest nontrivial complete-graph Dicke construction, for example \(D_4^2\) or \(D_6^3\), with coherently pumped sources and measure fidelity against the target Dicke state. Success would be the first experimental test of these graph recipes.</p>
 <div class="src">Start from: <a href="https://arxiv.org/abs/1812.09558" target="_blank" rel="noopener">Quantum experiments &amp; graphs III</a> (2019)</div>
 </li>
 </ol>

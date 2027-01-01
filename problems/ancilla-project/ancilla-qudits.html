@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -16,16 +17,16 @@
 <header class="mast wrap">
 <div class="eyebrow">Ancilla project</div>
 <h1>Ancillas for qudits</h1>
-<p class="claim">Both ancilla results extend to qudits: with d levels the number of ancillas grows like d^(n/2).</p>
+<p class="claim">Both ancilla results extend to qudits: with \(d\) levels the number of ancillas grows like \(d^{n/2}\).</p>
 <div class="meta-row"><span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span><span class="hint">A proposal or recent result, not yet independently confirmed.</span></div>
 <p class="claim" style="margin-top:12px">In the project notes: <a href="../../branches/ancilla/qudit.html">From qubits to qudits</a></p>
 <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#known">What is known</a><a href="#open">What is open</a><a href="#directions">Research directions</a></nav>
 </header><main class="wrap page">
 <section id="problem"><h2>The problem</h2>
-<p class="lede">Path-identity experiments are often used for high-dimensional entanglement, so the ancilla results should not be limited to two levels. The question is how both change when every photon has d levels.</p></section>
+<p class="lede">Path-identity experiments are often used for high-dimensional entanglement, so the ancilla results should not be limited to two levels. The question is how both change when every photon has \(d\) levels.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Every state of n qudits with d levels can be made. For n of at least 3, the number of ancillas needed is at least √2·d^(n/2) − dn and at most about 1.5·d^(n/2) when d^n is large. For every state of three qutrits 3 or 5 ancillas are needed, although three qubits need only one.</p>
-<blockquote>Full proofs in chapters 3 and 4 of the project notes; the graphs were checked exactly for small n and d.</blockquote>
+<p>Every state of \(n\) qudits with \(d\) levels can be made. For \(n\) of at least 3, the number of ancillas needed is at least \(\sqrt2\cdot d^{n/2}-dn\) and at most about \(1.5\cdot d^{n/2}\) when \(d^n\) is large. For every state of three qutrits 3 or 5 ancillas are needed, although three qubits need only one.</p>
+<blockquote>Full proofs in chapters 3 and 4 of the project notes; the graphs were checked exactly for small \(n\) and \(d\).</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
 <li>
@@ -33,7 +34,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Origin · Claimed</div>
-<p>The project notes carry the construction, the reduction and the counting bound over to d levels, and add a splitter for an odd number of qudits.</p>
+<p>The project notes carry the construction, the reduction and the counting bound over to \(d\) levels, and add a splitter for an odd number of qudits.</p>
 <div class="src">Working notes of this project (2026). <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</div>
 </div></li>
 <li>
@@ -47,10 +48,10 @@
 </section>
 <section id="open"><h2>What is open</h2>
 <p>For three qudits and at least three ancillas, computations show more redundant weights than the proof explains.</p>
-<p class="note"><span class="lbl">What would move it</span> An explanation of the extra redundancy for three qudits would sharpen the lower bound for small n.</p>
+<p class="note"><span class="lbl">What would move it</span> An explanation of the extra redundancy for three qudits would sharpen the lower bound for small \(n\).</p>
 </section>
 <section id="directions"><h2>Research directions</h2>
-<p class="lede">The general bounds are written out. Open points concern small n and joint detection.</p>
+<p class="lede">The general bounds are written out. Open points concern small \(n\) and joint detection.</p>
 <ol class="dirs">
 <li>
 <div class="dhead"><h3>Explain the redundancy for three qudits</h3><span class=kind>Theory</span></div>
@@ -59,7 +60,7 @@
 </li>
 <li>
 <div class="dhead"><h3>Compare with known GHZ designs</h3><span class=kind>Computation</span></div>
-<p>The block construction makes the n-party, d-level GHZ state with n·d ancillas for even n. Compare this with Halo designs and find the least number.</p>
+<p>The block construction makes the \(n\)-party, \(d\)-level GHZ state with \(n\cdot d\) ancillas for even \(n\). Compare this with Halo designs and find the least number.</p>
 <div class="src">Start from: <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener">Ancilla notes (this project)</a> (2026); <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022)</div>
 </li>
 </ol>

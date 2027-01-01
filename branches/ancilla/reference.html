@@ -267,7 +267,7 @@ so \(\kappa(n) \ge (1-o(1))\,2^{(n+1)/2}\). For small \(n\) this gives \(\kappa(
 <p>The rank of the Jacobian of (1) at random weights equals, with probability 1, the dimension of the closure of \(R_{n,k}\). Full dimension \(2^n\) means almost every state is realizable. It does not yet mean every state is, which is the harder part (compare W in Proposition 3).</p>
 <div id="numtable">
 <div class="tw"><table class="num">
-<thead><tr><th>n</th><th>k</th><th>params p</th><th>bound p−n−k+1</th><th>generic dim</th><th>2<sup>n</sup></th><th>almost all states?</th></tr></thead>
+<thead><tr><th>\(n\)</th><th>k</th><th>params p</th><th>bound p−n−k+1</th><th>generic dim</th><th>2<sup>n</sup></th><th>almost all states?</th></tr></thead>
 <tbody>
 <tr><td>3</td><td>1</td><td>18</td><td>15</td><td>8</td><td>8</td><td>yes</td></tr>
 <tr><td>4</td><td>0</td><td>24</td><td>21</td><td>16</td><td>16</td><td>yes</td></tr>
@@ -345,7 +345,7 @@ so \(\kappa(n) \ge (1-o(1))\,2^{(n+1)/2}\). For small \(n\) this gives \(\kappa(
 <p>Checked by an exact sum over all perfect matchings for \(n = 3, \dots, 7\): <a href="decoder_construction.py"><code>decoder_construction.py</code></a>.</p>
 <p><b>The bound does not depend on how the ancillas are used.</b> The chapter starts from the most general graph, with four weights on every pair and ancillas that may stay entangled with the qubits. Ignoring the ancillas, or detecting them one at a time in any states, reduces to the model of Definition 1 (<a href="lower.html#reduce">§2</a>). Only a joint projection onto an entangled ancilla state is different; for a fixed one, at least about \(2^{n/2}/\sqrt2\) ancillas are needed (<a href="lower.html#joint">§11</a>).</p>
 <p>The chapter also strengthens the lower bound: below it, almost every state is missed even approximately, and some states with all amplitudes 0 or 1 need at least about \(2\cdot2^{n/2}/\sqrt n\) ancillas.</p>
-<h3 id="sharp">The constant 3/2</h3>
+<h3 id="sharp">The constant \(3/2\)</h3>
 <div id="thm12" class="box thm"><span class="lbl">Theorem 12 (core graph) <span class="tag ok">proved</span></span>
 <p>For \(n \ge 3\) qudits with \(d \ge 2\) levels, where \(d = 2\) is the case of qubits,</p>
 \[ \sqrt2\,d^{n/2} - dn \;\le\; \kappa_d(n) \;\le\; \bigl(\tfrac32 + o(1)\bigr)\,d^{n/2} . \]
@@ -505,7 +505,7 @@ so \(\kappa(n) \ge (1-o(1))\,2^{(n+1)/2}\). For small \(n\) this gives \(\kappa(
 <li><a href="../../problems/target-states/halo-ghz-arbitrary-dimension.html"><span>GHZ of any dimension with ancillas (Halo)</span><small>claimed; compare Theorem 6</small></a></li>
 <li><a href="../../problems/limits-and-complexity/qeg3-ame-not-producible.html"><span>AME states not producible without ancillas</span><small>established</small></a></li>
 <li><a href="../../problems/limits-and-complexity/krenn-gu-conjecture.html"><span>Krenn–Gu conjecture</span><small>the ancilla-free GHZ limit</small></a></li>
-<li><a href="../../problems/representations/complex-weight-graphs.html"><span>Complex weights describe all pair-source linear optics</span><small>needed for n ≥ 6 in Theorem 6</small></a></li>
+<li><a href="../../problems/representations/complex-weight-graphs.html"><span>Complex weights describe all pair-source linear optics</span><small>needed for \(n\ge6\) in Theorem 6</small></a></li>
 <li><a href="../../problems/target-states/pytheus-state-catalogue.html"><span>PyTheus state catalogue (all nine 4-qubit families)</span><small>evidence for small n</small></a></li>
 <li><a href="../../problems/target-states/theseus-heralded-states.html"><span>Heralded states, incl. graph-search heralded circuits</span><small>same cancellation mechanism</small></a></li>
 </ul>
@@ -564,6 +564,6 @@ so \(\kappa(n) \ge (1-o(1))\,2^{(n+1)/2}\). For small \(n\) this gives \(\kappa(
   });
 })();
 </script>
-<script src="ancilla.js?v=12"></script>
+<script src="ancilla.js?v=13"></script>
 </body>
 </html>

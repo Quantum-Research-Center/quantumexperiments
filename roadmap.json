@@ -1,6 +1,6 @@
 {
   "updated": "30 December 2026",
-  "goal": "We know that every state can be made with enough ancillas, and that the number needed for all n-qubit states is close to \\(1.4\\cdot2^{n/2}\\) to \\(1.5\\cdot2^{n/2}\\) for large \\(n\\). The next aim is to say how many ancillas a given state needs.",
+  "goal": "We know that every state can be made with enough ancillas, and that the number needed for all \\(n\\)-qubit states is close to \\(1.4\\cdot2^{n/2}\\) to \\(1.5\\cdot2^{n/2}\\) for large \\(n\\). The next aim is to say how many ancillas a given state needs.",
   "stages": [
     {
       "title": "Secure what we have",
@@ -44,7 +44,7 @@
           "first": "For each family, solve numerically for \\(|\\psi\\rangle = |\\tau_{12}\\rangle|\\tau_{34}\\rangle + |\\tau_{13}\\rangle|\\tau_{24}\\rangle + |\\tau_{14}\\rangle|\\tau_{23}\\rangle\\). Start with the special members of each family.",
           "done": "Every family has exact edge weights, which gives \\(\\kappa(4) = 0\\), or one state is proved impossible, which gives \\(\\kappa(4) = 2\\).",
           "nodes": ["ancilla-four-qubits"],
-          "notes": [["reference.html#small", "Reference: small n"], ["sharp.html#few", "Chapter 4: few qudits"]]
+          "notes": [["reference.html#small", "Reference: small \\(n\\)"], ["sharp.html#few", "Chapter 4: few qudits"]]
         },
         {
           "id": "five-qubits",
@@ -56,11 +56,11 @@
           "first": "Use the Kempf–Ness theorem. It says that a class whose orbit is closed contains a state in which every single qubit is maximally mixed. Find out whether these states can serve as representatives, and list the classes they leave out.",
           "done": "There is a set of representatives, with the classes it misses, that is small enough to test for \\(\\kappa(5)\\).",
           "nodes": ["reachability-entanglement-classes"],
-          "notes": [["reference.html#small", "Reference: small n"]]
+          "notes": [["reference.html#small", "Reference: small \\(n\\)"]]
         },
         {
           "id": "two-ancillas",
-          "title": "Are two ancillas enough for AME(4,3) and GHZ(4,4)?",
+          "title": "Are two ancillas enough for \\(\\mathrm{AME}(4,3)\\) and GHZ(4,4)?",
           "kind": "Computation",
           "why": "These are two well-known states that cannot be made without ancillas. A proof that two are not enough would be a first exact ancilla count for a named state of this kind.",
           "have": "For both states zero ancillas are impossible and four are enough. The number must be even, so two is the only open case.",
@@ -146,7 +146,7 @@
           "needs": ["two-ancillas"],
           "why": "The notes count ancillas but not how often an experiment succeeds. Every two ancillas need one more photon pair at the same time.",
           "have": "If each source emits a pair with small probability \\(p\\), a graph with \\(n\\) qubits and \\(k\\) ancillas has a rate that scales like \\(p^{(n+k)/2}\\). The prefactor depends on the weights and has not been studied. For the general constructions the rate falls extremely fast with \\(n\\), so they are not proposals for experiments.",
-          "first": "Compute the rate and the fidelity of the known four-ancilla designs for AME(4,3) and GHZ(4,4) at realistic source strengths.",
+          "first": "Compute the rate and the fidelity of the known four-ancilla designs for \\(\\mathrm{AME}(4,3)\\) and GHZ(4,4) at realistic source strengths.",
           "done": "There is a table of small states with ancillas, rate and fidelity, and a recommendation for one experiment.",
           "nodes": ["halo-ghz-arbitrary-dimension", "ghz44-needs-ancilla"],
           "notes": []

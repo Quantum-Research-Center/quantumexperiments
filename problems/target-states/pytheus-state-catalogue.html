@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -23,7 +24,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">The claim is that PyTheus found graphs for representatives of all nine four-qubit SLOCC families, logical-zero states of the 5-, 7- and 9-qubit codes, odd-qubit two-excitation Dicke states, a high-dimensional Bell gem and other states. A catalogue like this shows how broad the graph method is and gives starting points for experiments.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>PyTheus produced graphs for representatives of all nine Verstraete 4-qubit entanglement families, logical-0 states of the 5-, 7- and 9-qubit (Laflamme, Steane, Shor) codes, odd-qubit 2-excitation Dicke states, a high-dimensional Bell gem, the Yeo-Chua state and maximally entangled/high-SRV states. Update (Dec 2026): Later PyTheus searches added an SRV(4,2,2) state across three sites, a logical Bell state in the [[4,1,2]] code and qutrit-code states with never-interacting photons (2025), and analytic all-N rules were derived for PyTheus NOON graphs (2026). Update (Dec 2026, notes of this project, not peer reviewed): every state in the catalogue, and every other n-qubit state, has a graph with ancillas. The value of the catalogue is that its graphs are small.</p>
+<p>PyTheus produced graphs for representatives of all nine Verstraete 4-qubit entanglement families, logical-0 states of the 5-, 7- and 9-qubit (Laflamme, Steane, Shor) codes, odd-qubit 2-excitation Dicke states, a high-dimensional Bell gem, the Yeo-Chua state and maximally entangled/high-SRV states. Update (Dec 2026): Later PyTheus searches added an \(\mathrm{SRV}(4,2,2)\) state across three sites, a logical Bell state in the [[4,1,2]] code and qutrit-code states with never-interacting photons (2025), and analytic all-\(N\) rules were derived for PyTheus NOON graphs (2026). Update (Dec 2026, notes of this project, not peer reviewed): every state in the catalogue, and every other \(n\)-qubit state, has a graph with ancillas. The value of the catalogue is that its graphs are small.</p>
 <blockquote>&quot;Nine Ways to Entangle Four Qubits&quot; (4.1.2); &quot;graphs for producing each of the logical 0 states for 5, 7, and 9 physical qubits&quot; (Fig. 16); &quot;a pair of Dicke states with an odd number of qubits and two excitations&quot;</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -48,7 +49,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Development · Claimed</div>
-<p>Meta-design attempted general-N constructions for 20 state classes and solved 6, while Dicke-type and several condensed-matter classes were not solved.</p>
+<p>Meta-design attempted general-\(N\) constructions for 20 state classes and solved 6, while Dicke-type and several condensed-matter classes were not solved.</p>
 <div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
 </div></li>
 <li>
@@ -64,7 +65,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Development · Claimed</div>
-<p>PyTheus searches by Arlt, Krenn and Gu added multi-site states with photons that never interact, including an SRV(4,2,2) state across three locations, a logical Bell state in the [[4,1,2]] code and hybrid qutrit-code states.</p>
+<p>PyTheus searches by Arlt, Krenn and Gu added multi-site states with photons that never interact, including an \(\mathrm{SRV}(4,2,2)\) state across three locations, a logical Bell state in the [[4,1,2]] code and hybrid qutrit-code states.</p>
 <div class="src">Arlt, Krenn, Gu (2025). <a href="https://arxiv.org/abs/2510.10707" target="_blank" rel="noopener"><i>Automated discovery of high-dimensional multipartite entanglement with photons that never interacted</i></a>. arXiv:2510.10707 (preprint, v2 Jan 2026)</div>
 </div></li>
 <li>
@@ -72,7 +73,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Development · Claimed</div>
-<p>Mahmoudi, Ahmadi and Nouroozi derived closed-form weight rules for PyTheus NOON graphs at any photon number, a general-N construction of the kind the catalogue lacked, checked against 43 stored PyTheus solutions.</p>
+<p>Mahmoudi, Ahmadi and Nouroozi derived closed-form weight rules for PyTheus NOON graphs at any photon number, a general-\(N\) construction of the kind the catalogue lacked, checked against 43 stored PyTheus solutions.</p>
 <div class="src">Mahmoudi, Ahmadi, Nouroozi (2026). <a href="https://arxiv.org/abs/2611.10685" target="_blank" rel="noopener"><i>From Machine-Discovered Graphs to Analytic NOON State Families</i></a>. arXiv:2611.10685 (preprint)</div>
 </div></li>
 <li>
@@ -88,20 +89,20 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Where it stands · Claimed</div>
-<p>Herrman gave provable graph families with auxiliary vertices producing Dicke states times spectator modes. General-N constructions for most other catalogue states, and experiments for any of them, are still missing.</p>
+<p>Herrman gave provable graph families with auxiliary vertices producing Dicke states times spectator modes. General-\(N\) constructions for most other catalogue states, and experiments for any of them, are still missing.</p>
 <div class="src">Herrman (2026). <a href="https://arxiv.org/abs/2609.22564" target="_blank" rel="noopener"><i>Generating Dicke State Graphs</i></a>. arXiv:2609.22564 (preprint)</div>
 </div></li>
 </ol>
 </section>
 <section id="open"><h2>What is open</h2>
-<p>Most are numerical proposals without experimental realization or general-N constructions.</p>
-<p class="note"><span class="lbl">What would move it</span> Experimental realisation of catalogue entries, or general-N rules for the code states and SLOCC representatives, would advance this node.</p>
+<p>Most are numerical proposals without experimental realization or general-\(N\) constructions.</p>
+<p class="note"><span class="lbl">What would move it</span> Experimental realisation of catalogue entries, or general-\(N\) rules for the code states and SLOCC representatives, would advance this node.</p>
 </section>
 <section id="directions"><h2>Research directions</h2>
-<p class="lede">The most promising effort is turning numerical catalogue entries into general-N analytic families, as was done for NOON states, and experimentally realising a few small entries such as a code logical state.</p>
+<p class="lede">The most promising effort is turning numerical catalogue entries into general-\(N\) analytic families, as was done for NOON states, and experimentally realising a few small entries such as a code logical state.</p>
 <ol class="dirs">
 <li>
-<div class="dhead"><h3>Derive general-N rules for code logical states</h3><span class=kind>Theory</span></div>
+<div class="dhead"><h3>Derive general-\(N\) rules for code logical states</h3><span class=kind>Theory</span></div>
 <p>Study the PyTheus graphs for the 5-, 7- and 9-qubit logical zero states and the [[4,1,2]] logical Bell state to find structure that extends to code families, following the NOON analysis that recovered closed-form weights from stored solutions. A verified family for, say, Shor-type codes would add a scalable entry to the catalogue.</p>
 <div class="src">Start from: <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://arxiv.org/abs/2611.10685" target="_blank" rel="noopener">Analytic NOON families from PyTheus</a> (2026)</div>
 </li>

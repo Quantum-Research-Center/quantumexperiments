@@ -115,18 +115,10 @@ def flow(road):
             f'<path d="M0,0L8,4L0,8Z"/></marker></defs>{heads}{"".join(arrows)}{"".join(boxes)}</svg>')
 
 
-MATHJAX = r"""<script>
-window.MathJax = {tex: {inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]]}};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-</head>"""
-
-
 def roadmap_page(road):
     claims = {c["id"]: c for c in json.loads((ROOT / "claims.json").read_text(encoding="utf-8"))["claims"]}
     number = {q["id"]: (n, q) for n, _, q in questions(road)}
-    out = [HEAD.format(title="Roadmap · Quantum experiments", css="../problems/style.css", root="../")
-           .replace("</head>", MATHJAX),
+    out = [HEAD.format(title="Roadmap · Quantum experiments", css="../problems/style.css", root="../"),
            '<nav class="crumbs wrap">' + LOGO + '<a href="index.html">← Active branches</a><a href="../index.html">The map</a></nav>',
            '<header class="mast wrap"><div class="eyebrow">Quantum experiments</div><h1>Roadmap</h1>'
            f'<p class="claim">{esc(road["goal"])}</p>'

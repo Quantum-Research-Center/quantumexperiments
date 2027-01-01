@@ -21,7 +21,7 @@
     "paper": "pathid2017",
     "ref": null,
     "stage": "origin",
-    "text": "Krenn, Hochrainer, Lahiri and Zeilinger stated the two ingredients, superposition of pair origins and identical output paths, and showed that N-fold post-selection then yields entangled states without any entangled source. The paper gave feasible schemes for GHZ, W and high-dimensional states, found by analysing output of the Melvin search algorithm.",
+    "text": "Krenn, Hochrainer, Lahiri and Zeilinger stated the two ingredients, superposition of pair origins and identical output paths, and showed that \\(N\\)-fold post-selection then yields entangled states without any entangled source. The paper gave feasible schemes for GHZ, W and high-dimensional states, found by analysing output of the Melvin search algorithm.",
     "status": "claimed"
    },
    {
@@ -61,21 +61,21 @@
     "paper": "wang2025bell",
     "ref": null,
     "stage": "current",
-    "text": "A Bell test on four-photon frustrated interference found a violation above 4 sigma, attributed to path-identity indistinguishability rather than entanglement in the sources. Temporal coherence in general multiphoton experiments and the relation to other entanglement-by-indistinguishability methods are still not fully treated.",
+    "text": "A Bell test on four-photon frustrated interference found a violation above \\(4\\sigma\\), attributed to path-identity indistinguishability rather than entanglement in the sources. Temporal coherence in general multiphoton experiments and the relation to other entanglement-by-indistinguishability methods are still not fully treated.",
     "status": "established"
    }
   ],
   "outlook": "The principle is settled. What remains is a full treatment of temporal coherence for general multiphoton setups and a clear comparison with other indistinguishability-based schemes, ideally backed by larger multiphoton experiments."
  },
  "pathid-arbitrary-2photon-highdim": {
-  "overview": "The claim is that path identity alone can produce any two-photon entangled state of any dimension d, by placing d crystals in sequence with mode and phase shifters between them. It matters because it gives a route to tailored high-dimensional two-photon states, including non-maximally entangled and mixed ones, from Gaussian pair sources.",
+  "overview": "The claim is that path identity alone can produce any two-photon entangled state of any dimension \\(d\\), by placing \\(d\\) crystals in sequence with mode and phase shifters between them. It matters because it gives a route to tailored high-dimensional two-photon states, including non-maximally entangled and mixed ones, from Gaussian pair sources.",
   "steps": [
    {
     "year": 2017,
     "paper": "pathid2017",
     "ref": null,
     "stage": "origin",
-    "text": "The path-identity paper showed that d crystals in sequence, with mode and phase shifters between them, give an arbitrary d-dimensional two-photon state, and that at least d layers are needed. Pump power sets the amplitudes and partial pump coherence gives mixed states.",
+    "text": "The path-identity paper showed that \\(d\\) crystals in sequence, with mode and phase shifters between them, give an arbitrary \\(d\\)-dimensional two-photon state, and that at least \\(d\\) layers are needed. Pump power sets the amplitudes and partial pump coherence gives mixed states.",
     "status": "claimed"
    },
    {
@@ -83,7 +83,7 @@
     "paper": "kysela2020",
     "ref": null,
     "stage": "evidence",
-    "text": "Kysela et al. demonstrated three-dimensional OAM entanglement with coherently pumped sources and described how dimensions can be added one at a time. This confirmed the scheme for d = 3 with maximally entangled targets.",
+    "text": "Kysela et al. demonstrated three-dimensional OAM entanglement with coherently pumped sources and described how dimensions can be added one at a time. This confirmed the scheme for \\(d = 3\\) with maximally entangled targets.",
     "status": "partial"
    },
    {
@@ -95,10 +95,10 @@
     "status": "partial"
    }
   ],
-  "outlook": "An experiment with d > 3 and a deliberately non-maximally entangled or mixed two-photon target would move the node toward established, as would a clear account of how the 2025 fidelity limits scale with d."
+  "outlook": "An experiment with \\(d > 3\\) and a deliberately non-maximally entangled or mixed two-photon target would move the node toward established, as would a clear account of how the 2025 fidelity limits scale with \\(d\\)."
  },
  "pathid-multiphoton-ghz-w": {
-  "overview": "The claim is that path identity can produce n-photon polarization GHZ states and a four-photon W state from separable photon pairs, without polarizing beam splitters for erasure. GHZ and W states are the two inequivalent classes of genuine three-qubit entanglement, so having a single mechanism for both is useful for multiphoton experiments.",
+  "overview": "The claim is that path identity can produce \\(n\\)-photon polarization GHZ states and a four-photon W state from separable photon pairs, without polarizing beam splitters for erasure. GHZ and W states are the two inequivalent classes of genuine three-qubit entanglement, so having a single mechanism for both is useful for multiphoton experiments.",
   "steps": [
    {
     "year": 2000,
@@ -119,7 +119,7 @@
     "paper": "pathid2017",
     "ref": null,
     "stage": "origin",
-    "text": "The path-identity paper gave schemes for 4-photon and n-photon polarization GHZ states and a 4-photon W state using only separable pairs, with GHZ efficiency matching the standard polarization method.",
+    "text": "The path-identity paper gave schemes for 4-photon and \\(n\\)-photon polarization GHZ states and a 4-photon W state using only separable pairs, with GHZ efficiency matching the standard polarization method.",
     "status": "claimed"
    },
    {
@@ -127,7 +127,7 @@
     "paper": "qeg3-2019",
     "ref": null,
     "stage": "development",
-    "text": "QEG III used the graph picture to give setups for arbitrary n-particle W states and Dicke states, extending the 4-photon W proposal to general n on paper.",
+    "text": "QEG III used the graph picture to give setups for arbitrary \\(n\\)-particle W states and Dicke states, extending the 4-photon W proposal to general \\(n\\) on paper.",
     "status": "claimed"
    },
    {
@@ -143,7 +143,7 @@
     "paper": "chen2024ghzchip",
     "ref": null,
     "stage": "evidence",
-    "text": "Four coherently pumped micro-ring sources with an on-chip parity sorter produced a four-photon GHZ state with fidelity 0.729 and showed nonlocality. This is a hybrid of path identity and parity sorting rather than the pure scheme, and larger-n GHZ states remain proposals.",
+    "text": "Four coherently pumped micro-ring sources with an on-chip parity sorter produced a four-photon GHZ state with fidelity 0.729 and showed nonlocality. This is a hybrid of path identity and parity sorting rather than the pure scheme, and larger-\\(n\\) GHZ states remain proposals.",
     "status": "partial"
    },
    {
@@ -174,14 +174,14 @@
   "outlook": "An experimental W state by path identity, or a GHZ state with more than four photons from separable pairs, would advance this node."
  },
  "pathid-highdim-multiphoton-overclaim": {
-  "overview": "Entanglement by path identity suggested that stacking more layers of crystals would give n-photon states entangled in d = n-1 dimensions. This node records that the general scaling claim did not survive: for six photons the natural construction produces an unwanted extra term. It matters because it marks where intuition about adding crystals stops working for high-dimensional GHZ states.",
+  "overview": "Entanglement by path identity suggested that stacking more layers of crystals would give \\(n\\)-photon states entangled in \\(d = n-1\\) dimensions. This node records that the general scaling claim did not survive: for six photons the natural construction produces an unwanted extra term. It matters because it marks where intuition about adding crystals stops working for high-dimensional GHZ states.",
   "steps": [
    {
     "year": 2017,
     "paper": "pathid2017",
     "ref": null,
     "stage": "origin",
-    "text": "The path-identity paper gave schemes for GHZ, W and high-dimensional GHZ states and stated that adding layers allows arbitrary n-photon states entangled in d = n-1 dimensions. The 4-photon 3-dimensional GHZ construction was the explicit example behind this extrapolation.",
+    "text": "The path-identity paper gave schemes for GHZ, W and high-dimensional GHZ states and stated that adding layers allows arbitrary \\(n\\)-photon states entangled in \\(d = n-1\\) dimensions. The 4-photon 3-dimensional GHZ construction was the explicit example behind this extrapolation.",
     "status": "claimed"
    },
    {
@@ -197,7 +197,7 @@
     "paper": "qeg3-2019",
     "ref": null,
     "stage": "evidence",
-    "text": "QEG III restated that the 4-photon 3-dimensional GHZ state is the only high-dimensional GHZ state that can be made this way, closing off the n-1 dimension scaling for pair sources without ancillas.",
+    "text": "QEG III restated that the 4-photon 3-dimensional GHZ state is the only high-dimensional GHZ state that can be made this way, closing off the \\(n-1\\) dimension scaling for pair sources without ancillas.",
     "status": "refuted"
    }
   ],
@@ -286,7 +286,7 @@
   "outlook": "A concrete proposal or experiment that realises source indistinguishability for pairs of non-photonic excitations, for example in superconducting circuits or atoms, would move this node."
  },
  "graph-perfect-matching-map": {
-  "overview": "The claim is that every path-identity setup corresponds to an undirected graph, and every undirected graph to a setup: paths are vertices, crystals are edges, and each n-fold coincidence term is a perfect matching. This bridge lets graph theory answer questions about which entangled photonic states can be built, and it underlies the later computer-design tools.",
+  "overview": "The claim is that every path-identity setup corresponds to an undirected graph, and every undirected graph to a setup: paths are vertices, crystals are edges, and each \\(n\\)-fold coincidence term is a perfect matching. This bridge lets graph theory answer questions about which entangled photonic states can be built, and it underlies the later computer-design tools.",
   "steps": [
    {
     "year": 2017,
@@ -309,7 +309,7 @@
     "paper": "hypergraph2020",
     "ref": null,
     "stage": "development",
-    "text": "The map was extended to hypergraphs, where each hyperedge is a probabilistic n-photon source and coincidences are hypergraph perfect matchings.",
+    "text": "The map was extended to hypergraphs, where each hyperedge is a probabilistic \\(n\\)-photon source and coincidences are hypergraph perfect matchings.",
     "status": "established"
    },
    {
@@ -325,7 +325,7 @@
     "paper": "bao2023boya",
     "ref": null,
     "stage": "evidence",
-    "text": "A silicon chip with about 2,500 components was built directly on the graph picture and measured distributions proportional to |hafnian|^2 of graph adjacency matrices.",
+    "text": "A silicon chip with about 2,500 components was built directly on the graph picture and measured distributions proportional to \\(|\\operatorname{hafnian}|^2\\) of graph adjacency matrices.",
     "status": "established"
    },
    {
@@ -347,7 +347,7 @@
     "paper": "qeg1-2017",
     "ref": null,
     "stage": "origin",
-    "text": "QEG I gave a constructive proof that arbitrary n-photon 2-dimensional GHZ states can be built, while 3-dimensional GHZ states exist only for n = 4; for n > 4 extra Maverick terms appear. The proof covers graphs whose perfect matchings are disjoint, i.e. no cancellation between terms.",
+    "text": "QEG I gave a constructive proof that arbitrary \\(n\\)-photon 2-dimensional GHZ states can be built, while 3-dimensional GHZ states exist only for \\(n = 4\\); for \\(n > 4\\) extra Maverick terms appear. The proof covers graphs whose perfect matchings are disjoint, i.e. no cancellation between terms.",
     "status": "established"
    },
    {
@@ -393,7 +393,7 @@
     "paper": "qeg1-2017",
     "ref": null,
     "stage": "origin",
-    "text": "The graph mapping showed that a GHZ state can appear only when all perfect matchings contributing to it are disjoint; otherwise cross-layer matchings add further terms. The complete graph K2n illustrates this: it has (2n)!/(n!2^n) perfect matchings, of which only 2n-1 are GHZ-like.",
+    "text": "The graph mapping showed that a GHZ state can appear only when all perfect matchings contributing to it are disjoint; otherwise cross-layer matchings add further terms. The complete graph \\(K_{2n}\\) illustrates this: it has \\((2n)!/(n!\\,2^n)\\) perfect matchings, of which only 2n-1 are GHZ-like.",
     "status": "established"
    },
    {
@@ -424,7 +424,7 @@
   "outlook": "The existence of Maverick terms is settled. What remains is the precise limit on cancelling them, which is the Krenn-Gu conjecture on GHZ dimension tracked in neighbouring nodes."
  },
  "qeg1-state-computation-sharp-p": {
-  "overview": "Each term of a crystal-network output state corresponds to a perfect matching of the experiment graph, so computing the state means summing perfect matchings. This node records that this task is #P-complete (permanent for bipartite graphs, hafnian in general). It sets the computational cost of simulating and designing such experiments.",
+  "overview": "Each term of a crystal-network output state corresponds to a perfect matching of the experiment graph, so computing the state means summing perfect matchings. This node records that this task is \\(\\#\\mathsf P\\)-complete (permanent for bipartite graphs, hafnian in general). It sets the computational cost of simulating and designing such experiments.",
   "steps": [
    {
     "year": 1979,
@@ -437,7 +437,7 @@
      "url": "https://doi.org/10.1016/0304-3975(79)90044-6"
     },
     "stage": "precursor",
-    "text": "Valiant proved that computing the permanent of a 0-1 matrix is #P-complete, introducing the class #P. This is the hardness result that later transfers to counting perfect matchings in experiment graphs.",
+    "text": "Valiant proved that computing the permanent of a 0-1 matrix is \\(\\#\\mathsf P\\)-complete, introducing the class \\(\\#\\mathsf P\\). This is the hardness result that later transfers to counting perfect matchings in experiment graphs.",
     "status": "open"
    },
    {
@@ -445,7 +445,7 @@
     "paper": "qeg1-2017",
     "ref": null,
     "stage": "origin",
-    "text": "QEG I identified n-fold coincidence terms with perfect matchings and concluded that calculating the final quantum state is #P-complete, via the permanent for bipartite graphs and the hafnian for general graphs. It left open how to extract or approximate this count experimentally.",
+    "text": "QEG I identified \\(n\\)-fold coincidence terms with perfect matchings and concluded that calculating the final quantum state is \\(\\#\\mathsf P\\)-complete, via the permanent for bipartite graphs and the hafnian for general graphs. It left open how to extract or approximate this count experimentally.",
     "status": "established"
    },
    {
@@ -453,7 +453,7 @@
     "paper": "qeg2-2019",
     "ref": null,
     "stage": "development",
-    "text": "QEG II extended the mapping to complex-weighted graphs covering all linear-optical pair-source setups and stated that computing outputs of crystal networks is #P-hard via the hafnian, linking the result to sampling-based quantum advantage.",
+    "text": "QEG II extended the mapping to complex-weighted graphs covering all linear-optical pair-source setups and stated that computing outputs of crystal networks is \\(\\#\\mathsf P\\)-hard via the hafnian, linking the result to sampling-based quantum advantage.",
     "status": "established"
    },
    {
@@ -461,7 +461,7 @@
     "paper": "bao2023boya",
     "ref": null,
     "stage": "evidence",
-    "text": "A programmable silicon graph-photonics chip measured output distributions proportional to |hafnian|^2 of graph adjacency matrices, showing that the hard quantity can be physically sampled rather than computed.",
+    "text": "A programmable silicon graph-photonics chip measured output distributions proportional to \\(|\\operatorname{hafnian}|^2\\) of graph adjacency matrices, showing that the hard quantity can be physically sampled rather than computed.",
     "status": "established"
    },
    {
@@ -469,7 +469,7 @@
     "paper": "metadesign2026",
     "ref": null,
     "stage": "development",
-    "text": "The meta-design paper quantified the practical consequence: one loss evaluation needs hafnian-type computation whose cost grows from 486 FLOP at N = 4 to about 2x10^19 at N = 20, motivating design methods that avoid per-target optimization.",
+    "text": "The meta-design paper quantified the practical consequence: one loss evaluation needs hafnian-type computation whose cost grows from 486 FLOP at \\(N = 4\\) to about \\(2\\times10^{19}\\) at \\(N = 20\\), motivating design methods that avoid per-target optimization.",
     "status": "established"
    }
   ],
@@ -483,7 +483,7 @@
     "paper": "qeg1-2017",
     "ref": null,
     "stage": "origin",
-    "text": "QEG I showed that merging two graphs via a 3-dimensional Bell-state measurement gives a 6-photon 3-dimensional GHZ state and that multigraphs give W and Schmidt-rank-vector states. It listed weighted graphs, hypergraphs, n-factorizations and non-destructive merging as open extensions.",
+    "text": "QEG I showed that merging two graphs via a 3-dimensional Bell-state measurement gives a 6-photon 3-dimensional GHZ state and that multigraphs give W and Schmidt-rank-vector states. It listed weighted graphs, hypergraphs, \\(n\\)-factorizations and non-destructive merging as open extensions.",
     "status": "open"
    },
    {
@@ -499,7 +499,7 @@
     "paper": "hypergraph2020",
     "ref": null,
     "stage": "development",
-    "text": "Gu, Chen and Krenn developed the hypergraph extension, with hyperedges standing for probabilistic n-photon sources, and found GHZ dimensions beyond the pair-source limit.",
+    "text": "Gu, Chen and Krenn developed the hypergraph extension, with hyperedges standing for probabilistic \\(n\\)-photon sources, and found GHZ dimensions beyond the pair-source limit.",
     "status": "partial"
    },
    {
@@ -507,7 +507,7 @@
     "paper": "halo2022",
     "ref": null,
     "stage": "current",
-    "text": "The Halo construction showed that ancillary pair-source subgraphs can act as effective hyperedges and used them for 2^k-dimensional entanglement swapping, which relates to merging by measurement. Merging with non-destructive measurements and n-factorizations with several photons per arm are still not developed.",
+    "text": "The Halo construction showed that ancillary pair-source subgraphs can act as effective hyperedges and used them for \\(2^k\\)-dimensional entanglement swapping, which relates to merging by measurement. Merging with non-destructive measurements and \\(n\\)-factorizations with several photons per arm are still not developed.",
     "status": "partial"
    }
   ],
@@ -521,7 +521,7 @@
     "paper": "qeg2-2019",
     "ref": null,
     "stage": "origin",
-    "text": "Gu, Erhard, Zeilinger and Krenn introduced complex weights and showed that phase shifters, beam splitters and mode changes act as graph operations. They identified multiphoton frustrated pair creation and showed that computing outputs is #P-hard via the hafnian.",
+    "text": "Gu, Erhard, Zeilinger and Krenn introduced complex weights and showed that phase shifters, beam splitters and mode changes act as graph operations. They identified multiphoton frustrated pair creation and showed that computing outputs is \\(\\#\\mathsf P\\)-hard via the hafnian.",
     "status": "established"
    },
    {
@@ -553,7 +553,7 @@
     "paper": "bao2023boya",
     "ref": null,
     "stage": "current",
-    "text": "A programmable chip built on the graph picture measured distributions proportional to |hafnian|^2 of graph adjacency matrices, tying the complex-weight description to measured data.",
+    "text": "A programmable chip built on the graph picture measured distributions proportional to \\(|\\operatorname{hafnian}|^2\\) of graph adjacency matrices, tying the complex-weight description to measured data.",
     "status": "established"
    }
   ],
@@ -613,14 +613,14 @@
     "paper": "wang2025bell",
     "ref": null,
     "stage": "current",
-    "text": "Analysing four-photon frustrated interference as a Bell test gave a violation above 4 sigma, with the correlations attributed to path-identity indistinguishability.",
+    "text": "Analysing four-photon frustrated interference as a Bell test gave a violation above \\(4\\sigma\\), with the correlations attributed to path-identity indistinguishability.",
     "status": "established"
    }
   ],
   "outlook": "The effect is observed. Next steps are larger photon numbers and using the interference as a controlled resource in on-chip state generation."
  },
  "crystal-network-sampling": {
-  "overview": "Because crystal-network coincidence probabilities are hafnians of the experiment graph, such networks are candidates for sampling-based quantum advantage. This node covers the claim that they would be #P-hard to simulate and could reach much higher count rates than BosonSampling. It connects state-construction hardware to quantum-advantage experiments.",
+  "overview": "Because crystal-network coincidence probabilities are hafnians of the experiment graph, such networks are candidates for sampling-based quantum advantage. This node covers the claim that they would be \\(\\#\\mathsf P\\)-hard to simulate and could reach much higher count rates than BosonSampling. It connects state-construction hardware to quantum-advantage experiments.",
   "steps": [
    {
     "year": 2017,
@@ -641,7 +641,7 @@
     "paper": "qeg2-2019",
     "ref": null,
     "stage": "origin",
-    "text": "QEG II showed crystal-network outputs require summing weighted perfect matchings, which is #P-hard, and estimated count rates about 350x and 25,000x higher than two Scattershot BosonSampling experiments. It flagged competitiveness under realistic conditions as the main open question.",
+    "text": "QEG II showed crystal-network outputs require summing weighted perfect matchings, which is \\(\\#\\mathsf P\\)-hard, and estimated count rates about 350x and 25,000x higher than two Scattershot BosonSampling experiments. It flagged competitiveness under realistic conditions as the main open question.",
     "status": "claimed"
    },
    {
@@ -649,7 +649,7 @@
     "paper": "bao2023boya",
     "ref": null,
     "stage": "evidence",
-    "text": "A silicon chip with about 2,500 components, built on the graph picture, measured distributions proportional to |hafnian|^2 of programmed graph adjacency matrices. This confirms the physical mapping, but did not demonstrate the predicted count-rate advantage or a hardness regime.",
+    "text": "A silicon chip with about 2,500 components, built on the graph picture, measured distributions proportional to \\(|\\operatorname{hafnian}|^2\\) of programmed graph adjacency matrices. This confirms the physical mapping, but did not demonstrate the predicted count-rate advantage or a hardness regime.",
     "status": "partial"
    }
   ],
@@ -778,7 +778,7 @@
   "outlook": "A formalism covering feed-forward and deterministic emitters, or an experiment that beats a graph no-go with fewer photons than ancilla-based designs, would move this question."
  },
  "multi-photon-per-path-open": {
-  "overview": "The graph theory of path-identity experiments counts only n-fold coincidences with exactly one photon per path, which correspond to perfect matchings. A description allowing several photons per path would need a more general matching theory, and would cover states such as N00N states and multi-pair effects.",
+  "overview": "The graph theory of path-identity experiments counts only \\(n\\)-fold coincidences with exactly one photon per path, which correspond to perfect matchings. A description allowing several photons per path would need a more general matching theory, and would cover states such as N00N states and multi-pair effects.",
   "steps": [
    {
     "year": 2019,
@@ -831,7 +831,7 @@
     "paper": "halo2022",
     "ref": null,
     "stage": "development",
-    "text": "Halo-based constructions gave 2^k-dimensional entanglement swapping between particles without a common source, carrying the graph treatment of swapping into higher dimensions.",
+    "text": "Halo-based constructions gave \\(2^k\\)-dimensional entanglement swapping between particles without a common source, carrying the graph treatment of swapping into higher dimensions.",
     "status": "established"
    },
    {
@@ -862,7 +862,7 @@
   "outlook": "The graphical description is settled. A general graph treatment of high-dimensional and multi-particle Bell-state measurements remains to be worked out."
  },
  "qeg3-w-dicke-constructions": {
-  "overview": "The claim is that explicit graph families give path-identity setups for arbitrary W states and general Dicke states: book graphs for W, complete graphs for symmetric Dicke states and joined complete graphs for general D_n^m. W and Dicke states are permutation-symmetric resources for metrology and networking, and having general-n recipes avoids case-by-case searches.",
+  "overview": "The claim is that explicit graph families give path-identity setups for arbitrary W states and general Dicke states: book graphs for W, complete graphs for symmetric Dicke states and joined complete graphs for general \\(D_n^m\\). W and Dicke states are permutation-symmetric resources for metrology and networking, and having general-\\(n\\) recipes avoids case-by-case searches.",
   "steps": [
    {
     "year": 2000,
@@ -883,7 +883,7 @@
     "paper": "qeg3-2019",
     "ref": null,
     "stage": "origin",
-    "text": "QEG III gave n-particle W setups from book graphs, symmetric Dicke states D_n^{n/2} from complete graphs K_n, and general D_n^m from joined K_{n-m} and K_m, with pump power equalising amplitudes.",
+    "text": "QEG III gave \\(n\\)-particle W setups from book graphs, symmetric Dicke states \\(D_n^{n/2}\\) from complete graphs \\(K_n\\), and general \\(D_n^m\\) from joined \\(K_{n-m}\\) and \\(K_m\\), with pump power equalising amplitudes.",
     "status": "claimed"
    },
    {
@@ -967,7 +967,7 @@
     "paper": "qeg3-2019",
     "ref": null,
     "stage": "origin",
-    "text": "QEG III proved that SRV(A,B,C) is producible without extra particles if 1+min(1+(A-B),C)+min(1+(A-C),B-1) >= A, so SRV(6,3,3) is possible and SRV(6,3,2) is not. The paper states this answers a question open for three years.",
+    "text": "QEG III proved that \\(\\mathrm{SRV}(A,B,C)\\) is producible without extra particles if \\(1+\\min(1+(A-B),C)+\\min(1+(A-C),B-1)\\ge A\\), so \\(\\mathrm{SRV}(6,3,3)\\) is possible and \\(\\mathrm{SRV}(6,3,2)\\) is not. The paper states this answers a question open for three years.",
     "status": "established"
    },
    {
@@ -975,7 +975,7 @@
     "paper": "hypergraph2020",
     "ref": null,
     "stage": "development",
-    "text": "The hypergraph paper showed that with attenuated-laser single photons plus SPDC pairs the SRV results carry over when p1^2 << p2, extending the criterion beyond pure pair sources.",
+    "text": "The hypergraph paper showed that with attenuated-laser single photons plus SPDC pairs the SRV results carry over when \\(p_1^2\\ll p_2\\), extending the criterion beyond pure pair sources.",
     "status": "established"
    },
    {
@@ -997,7 +997,7 @@
     "paper": "qeg3-2019",
     "ref": null,
     "stage": "origin",
-    "text": "QEG III gave a 4-vertex graph with trigger for AME(3,2). It showed AME(3,3) would need more than three disjoint perfect matchings on four vertices, which cannot exist, and that AME(4,d) with d >= 2 is likewise excluded in the ancilla-free path-identity framework.",
+    "text": "QEG III gave a 4-vertex graph with trigger for \\(\\mathrm{AME}(3,2)\\). It showed \\(\\mathrm{AME}(3,3)\\) would need more than three disjoint perfect matchings on four vertices, which cannot exist, and that \\(\\mathrm{AME}(4,d)\\) with \\(d \\ge 2\\) is likewise excluded in the ancilla-free path-identity framework.",
     "status": "established"
    },
    {
@@ -1005,7 +1005,7 @@
     "paper": "halo2022",
     "ref": null,
     "stage": "development",
-    "text": "Halo constructs effective multi-photon emitters from ancillary pair sources and lists AME(4,3) states as an application. This points to ancillas as the route around the no-go, which itself is unchanged for the ancilla-free case.",
+    "text": "Halo constructs effective multi-photon emitters from ancillary pair sources and lists \\(\\mathrm{AME}(4,3)\\) states as an application. This points to ancillas as the route around the no-go, which itself is unchanged for the ancilla-free case.",
     "status": "established"
    },
    {
@@ -1013,7 +1013,7 @@
     "paper": "ancilla-notes-2026",
     "ref": null,
     "stage": "development",
-    "text": "The construction in the project notes covers AME(3,3) with at most 13 ancillas and AME(4,3) with at most 36. The ancilla-free no-go is unchanged.",
+    "text": "The construction in the project notes covers \\(\\mathrm{AME}(3,3)\\) with at most 13 ancillas and \\(\\mathrm{AME}(4,3)\\) with at most 36. The ancilla-free no-go is unchanged.",
     "status": null
    },
    {
@@ -1021,11 +1021,11 @@
     "paper": "pullagurla-ame2026",
     "ref": null,
     "stage": "current",
-    "text": "Pullagurla proved that no complex-weighted graph on four vertices gives AME(4,3), and gave an exact graph with four ancillas that does. We recomputed the graph and confirmed it. The number of ancillas must be even here, so only the case of two ancillas is left.",
+    "text": "Pullagurla proved that no complex-weighted graph on four vertices gives \\(\\mathrm{AME}(4,3)\\), and gave an exact graph with four ancillas that does. We recomputed the graph and confirmed it. The number of ancillas must be even here, so only the case of two ancillas is left.",
     "status": "claimed"
    }
   ],
-  "outlook": "Deciding whether AME(4,3) can be made with two ancillas, or an experiment, would move this node."
+  "outlook": "Deciding whether \\(\\mathrm{AME}(4,3)\\) can be made with two ancillas, or an experiment, would move this node."
  },
  "full-classification-open": {
   "overview": "Beyond individual families, the goal is a complete classification of which quantum states probabilistic pair sources with linear optics and post-selection can produce. Such a classification would tell experimenters in advance which targets are reachable. It remains open.",
@@ -1051,7 +1051,7 @@
     "paper": "chandran-gajjala-q2024",
     "ref": null,
     "stage": "development",
-    "text": "Chandran and Gajjala introduced local sparsification and bounded the GHZ dimension of simple n-vertex graphs below n/sqrt(2), even with bichromatic edges, a general structural constraint rather than a family-by-family result.",
+    "text": "Chandran and Gajjala introduced local sparsification and bounded the GHZ dimension of simple \\(n\\)-vertex graphs below \\(n/\\sqrt2\\), even with bichromatic edges, a general structural constraint rather than a family-by-family result.",
     "status": "open"
    },
    {
@@ -1067,7 +1067,7 @@
     "paper": "connectivity-ghz2026",
     "ref": null,
     "stage": "development",
-    "text": "The same authors bounded GHZ dimension by vertex connectivity kappa, at most 2^(kappa-1)+C(kappa,2), plus bounds from edge connectivity and maximum degree. These remain GHZ-specific and do not classify general states.",
+    "text": "The same authors bounded GHZ dimension by vertex connectivity \\(\\kappa\\), at most \\(2^{\\kappa-1}+C(\\kappa,2)\\), plus bounds from edge connectivity and maximum degree. These remain GHZ-specific and do not classify general states.",
     "status": "open"
    },
    {
@@ -1091,7 +1091,7 @@
     "paper": "pullagurla-ame2026",
     "ref": null,
     "stage": "development",
-    "text": "Computed that the ancilla-free states of four three-level particles have dimension 51 of 81, and proved that AME(4,3) is not among them.",
+    "text": "Computed that the ancilla-free states of four three-level particles have dimension 51 of 81, and proved that \\(\\mathrm{AME}(4,3)\\) is not among them.",
     "status": "claimed"
    }
   ],
@@ -1113,7 +1113,7 @@
     "paper": "qeg3-2019",
     "ref": null,
     "stage": "origin",
-    "text": "QEG III identified non-producible states, including some Schmidt-rank-vector states, AME(3,3) and AME(4,d), and asked what it means physically that some states cannot be created, noting that a physical interpretation is missing. Possible links to properties such as entanglement of formation were raised without an answer.",
+    "text": "QEG III identified non-producible states, including some Schmidt-rank-vector states, \\(\\mathrm{AME}(3,3)\\) and \\(\\mathrm{AME}(4,d)\\), and asked what it means physically that some states cannot be created, noting that a physical interpretation is missing. Possible links to properties such as entanglement of formation were raised without an answer.",
     "status": "open"
    },
    {
@@ -1137,14 +1137,14 @@
     "paper": "li-liu2026",
     "ref": null,
     "stage": "current",
-    "text": "A preprint shows two-photon sources with fixed labels cap GHZ dimension at 2 for even n>4 while fixed-order sources of three or more photons do not, sharpening the resource dependence but still in mathematical terms.",
+    "text": "A preprint shows two-photon sources with fixed labels cap GHZ dimension at 2 for even \\(n>4\\) while fixed-order sources of three or more photons do not, sharpening the resource dependence but still in mathematical terms.",
     "status": "open"
    }
   ],
   "outlook": "The node would move with an entanglement measure or operational property that predicts how many ancillas a state needs, rather than a graph-theoretic criterion alone."
  },
  "hypergraph-map": {
-  "overview": "The claim is that experiments with probabilistic n-photon sources can be modelled as hypergraphs: each hyperedge is a source (n=1 attenuated laser, n=2 SPDC, n>=3 multi-photon), each vertex an output path, and N-fold coincidences are hypergraph perfect matchings. This lets the graph method handle sources beyond pairs, which changes which states are reachable.",
+  "overview": "The claim is that experiments with probabilistic \\(n\\)-photon sources can be modelled as hypergraphs: each hyperedge is a source (\\(n=1\\) attenuated laser, \\(n=2\\) SPDC, \\(n\\ge3\\) multi-photon), each vertex an output path, and \\(N\\)-fold coincidences are hypergraph perfect matchings. This lets the graph method handle sources beyond pairs, which changes which states are reachable.",
   "steps": [
    {
     "year": 2010,
@@ -1165,7 +1165,7 @@
     "paper": "hypergraph2020",
     "ref": null,
     "stage": "origin",
-    "text": "Gu, Chen and Krenn defined the hypergraph picture with complex weights for interference and showed that deciding whether a setup gives any N-fold coincidence is NP-complete. They left open whether cascaded SPDC fits and how this relates to hypergraph states.",
+    "text": "Gu, Chen and Krenn defined the hypergraph picture with complex weights for interference and showed that deciding whether a setup gives any \\(N\\)-fold coincidence is NP-complete. They left open whether cascaded SPDC fits and how this relates to hypergraph states.",
     "status": "established"
    },
    {
@@ -1181,7 +1181,7 @@
     "paper": "li-liu2026",
     "ref": null,
     "stage": "current",
-    "text": "A 2026 preprint used hypergraphs with fixed r>=3 sources to show arbitrarily large GHZ dimension, in contrast with pair sources. The questions on cascaded SPDC and on hypergraph states remain open.",
+    "text": "A 2026 preprint used hypergraphs with fixed \\(r\\ge3\\) sources to show arbitrarily large GHZ dimension, in contrast with pair sources. The questions on cascaded SPDC and on hypergraph states remain open.",
     "status": "established"
    }
   ],
@@ -1219,7 +1219,7 @@
     "paper": "li-liu2026",
     "ref": null,
     "stage": "evidence",
-    "text": "Li and Liu showed that sources with fixed r>=3 reach arbitrarily large GHZ dimension, while fixed-label two-photon sources cap the dimension at 2 for even n>4. This is an unrefereed preprint.",
+    "text": "Li and Liu showed that sources with fixed \\(r\\ge3\\) reach arbitrarily large GHZ dimension, while fixed-label two-photon sources cap the dimension at 2 for even \\(n>4\\). This is an unrefereed preprint.",
     "status": "established"
    },
    {
@@ -1227,7 +1227,7 @@
     "paper": "rajasekaran-kg2026",
     "ref": null,
     "stage": "development",
-    "text": "A machine-checked Lean 4 proof, not yet human-reviewed, states that no monochromatic pair-source graph exists for even N>=6 and D>=3, sharpening the contrast with hypergraphs. The proposed link of the pair-source maximum-dimension sequence to OEIS A001700 is still unproved.",
+    "text": "A machine-checked Lean 4 proof, not yet human-reviewed, states that no monochromatic pair-source graph exists for even \\(N\\ge6\\) and \\(D\\ge3\\), sharpening the contrast with hypergraphs. The proposed link of the pair-source maximum-dimension sequence to OEIS A001700 is still unproved.",
     "status": "established"
    },
    {
@@ -1235,7 +1235,7 @@
     "paper": "li-liu2026",
     "ref": null,
     "stage": "development",
-    "text": "Version 2 (17 December 2026) replaced the earlier lower bound by the growth rate n^(r-1-o(1)) for r-photon sources and showed that 13 is the maximum on nine paths. The Lean check covers results of version 1 only.",
+    "text": "Version 2 (17 December 2026) replaced the earlier lower bound by the growth rate \\(n^{r-1-o(1)}\\) for \\(r\\)-photon sources and showed that 13 is the maximum on nine paths. The Lean check covers results of version 1 only.",
     "status": "claimed"
    },
    {
@@ -1265,7 +1265,7 @@
     "paper": "hypergraph2020",
     "ref": null,
     "stage": "origin",
-    "text": "Treating each source as a hyperedge, the paper showed that one single photon plus pair sources give odd-m GHZ and W states with probability p1 p2 rather than p2^2, and that SRV results carry over if p1^2 << p2. A 3-dimensional 3-particle GHZ design has a Maverick term that is suppressed when p1^3 << p1 p2.",
+    "text": "Treating each source as a hyperedge, the paper showed that one single photon plus pair sources give odd-\\(m\\) GHZ and W states with probability \\(p_1p_2\\) rather than \\(p_2^2\\), and that SRV results carry over if \\(p_1^2\\ll p_2\\). A 3-dimensional 3-particle GHZ design has a Maverick term that is suppressed when \\(p_1^3\\ll p_1p_2\\).",
     "status": "claimed"
    },
    {
@@ -1280,7 +1280,7 @@
   "outlook": "The constructions remain theoretical. An experiment combining an attenuated laser with SPDC to make an odd-photon GHZ or W state, with the predicted Maverick suppression, would move the node."
  },
  "hypergraph-pm-np-complete": {
-  "overview": "With multi-photon sources, experiments map to hypergraphs and coincidences correspond to hypergraph perfect matchings. This node shows that even deciding whether a setup gives any N-fold coincidence is NP-complete, unlike the polynomial graph case. It sets a computational barrier for designing multi-photon-source experiments.",
+  "overview": "With multi-photon sources, experiments map to hypergraphs and coincidences correspond to hypergraph perfect matchings. This node shows that even deciding whether a setup gives any \\(N\\)-fold coincidence is NP-complete, unlike the polynomial graph case. It sets a computational barrier for designing multi-photon-source experiments.",
   "steps": [
    {
     "year": 1972,
@@ -1293,7 +1293,7 @@
      "url": "https://doi.org/10.1007/978-1-4684-2001-2_9"
     },
     "stage": "precursor",
-    "text": "Karp's list of 21 NP-complete problems includes 3-dimensional matching, which underlies the NP-completeness of perfect matching in k-uniform hypergraphs with k >= 3.",
+    "text": "Karp's list of 21 NP-complete problems includes 3-dimensional matching, which underlies the NP-completeness of perfect matching in \\(k\\)-uniform hypergraphs with \\(k \\ge 3\\).",
     "status": "open"
    },
    {
@@ -1301,7 +1301,7 @@
     "paper": "qeg1-2017",
     "ref": null,
     "stage": "precursor",
-    "text": "QEG I mapped pair-source experiments to graphs, where deciding the existence of a perfect matching is polynomial but counting them is #P-complete.",
+    "text": "QEG I mapped pair-source experiments to graphs, where deciding the existence of a perfect matching is polynomial but counting them is \\(\\#\\mathsf P\\)-complete.",
     "status": "open"
    },
    {
@@ -1309,7 +1309,7 @@
     "paper": "hypergraph2020",
     "ref": null,
     "stage": "origin",
-    "text": "The hypergraph paper mapped multi-photon sources to hyperedges and noted that deciding whether a k-uniform hypergraph (k >= 3) has a perfect matching is NP-complete, so deciding whether any N-fold coincidence occurs is NP-complete; computing outputs lies in #W[1]. It suggested this difficulty might support new quantum-advantage proposals.",
+    "text": "The hypergraph paper mapped multi-photon sources to hyperedges and noted that deciding whether a \\(k\\)-uniform hypergraph (\\(k \\ge 3\\)) has a perfect matching is NP-complete, so deciding whether any \\(N\\)-fold coincidence occurs is NP-complete; computing outputs lies in \\(\\#\\mathsf W[1]\\). It suggested this difficulty might support new quantum-advantage proposals.",
     "status": "established"
    }
   ],
@@ -1391,7 +1391,7 @@
     "status": "claimed"
    }
   ],
-  "outlook": "The reduction is settled. Its limits are computational: evaluating states is #P-hard in general, so scaling to large graphs depends on better search heuristics or structural theorems."
+  "outlook": "The reduction is settled. Its limits are computational: evaluating states is \\(\\#\\mathsf P\\)-hard in general, so scaling to large graphs depends on better search heuristics or structural theorems."
  },
  "cross-crystal-special-case": {
   "overview": "The common two-crystal source of polarization-entangled photon pairs, where one crystal makes HH pairs and the other VV pairs under a shared pump, is the simplest instance of path identity. This links a widely used lab source to the general technique for larger states.",
@@ -1465,7 +1465,7 @@
     "status": "established"
    }
   ],
-  "outlook": "The method is established and superseded for speed. Its legacy question is whether search spaces of 10^15 to 10^22 configurations can be explored with guarantees rather than heuristics."
+  "outlook": "The method is established and superseded for speed. Its legacy question is whether search spaces of \\(10^{15}\\) to \\(10^{22}\\) configurations can be explored with guarantees rather than heuristics."
  },
  "melvin-high-dim-ghz": {
   "overview": "The claim is that the MELVIN computer search found the first experimentally realisable scheme for a three-photon, three-dimensional GHZ state. GHZ states beyond qubits were a target for testing high-dimensional multipartite entanglement, and this design showed that automated search could find setups humans had not.",
@@ -1667,7 +1667,7 @@
     "paper": "melnikov2018",
     "ref": null,
     "stage": "origin",
-    "text": "A PS agent rewarded for target SRV classes converged to the shortest (length-4) setups for (3,3,2) states and, after that training, quickly learned (3,3,3) states. Without prior training it made no significant progress on (3,3,3) in 6x10^4 experiments.",
+    "text": "A PS agent rewarded for target SRV classes converged to the shortest (length-4) setups for (3,3,2) states and, after that training, quickly learned (3,3,3) states. Without prior training it made no significant progress on (3,3,3) in \\(6\\times10^4\\) experiments.",
     "status": "established"
    },
    {
@@ -1697,7 +1697,7 @@
     "paper": "melnikov2018",
     "ref": null,
     "stage": "origin",
-    "text": "For setup lengths L=6-12, the PS agent with composite clips found more new interesting experiments than random search with or without action composition. The authors attributed this to a maze-like, clustered structure of the space of setups.",
+    "text": "For setup lengths \\(L=6\\)–\\(12\\), the PS agent with composite clips found more new interesting experiments than random search with or without action composition. The authors attributed this to a maze-like, clustered structure of the space of setups.",
     "status": "established"
    },
    {
@@ -1857,7 +1857,7 @@
     "paper": "theseus2021",
     "ref": null,
     "stage": "origin",
-    "text": "THESEUS minimised a fidelity loss with L1 regularisation using BFGS and iteratively removed one small-weight edge at a time while fidelity stayed above a threshold, ending in a minimal topology. Adding count-rate and other experimental constraints to the loss was proposed but not demonstrated.",
+    "text": "THESEUS minimised a fidelity loss with \\(L_1\\) regularisation using BFGS and iteratively removed one small-weight edge at a time while fidelity stayed above a threshold, ending in a minimal topology. Adding count-rate and other experimental constraints to the loss was proposed but not demonstrated.",
     "status": "established"
    },
    {
@@ -1865,7 +1865,7 @@
     "paper": "pytheus2023",
     "ref": null,
     "stage": "development",
-    "text": "PyTheus reimplemented the approach as an open-source package, extended it to more targets, and reported it as almost five times faster than Theseus on SRV(8,5,3).",
+    "text": "PyTheus reimplemented the approach as an open-source package, extended it to more targets, and reported it as almost five times faster than Theseus on \\(\\mathrm{SRV}(8,5,3)\\).",
     "status": "established"
    },
    {
@@ -1888,7 +1888,7 @@
   "outlook": "The method is established. Remaining work is adding hardware constraints and efficiencies to the loss and obtaining guarantees of minimality."
  },
  "theseus-benchmark-speedup": {
-  "overview": "THESEUS was benchmarked against earlier design algorithms and found more solutions far faster, with speed-ups from about 600 to 10^8. This established gradient-based graph optimisation as the standard approach.",
+  "overview": "THESEUS was benchmarked against earlier design algorithms and found more solutions far faster, with speed-ups from about 600 to \\(10^8\\). This established gradient-based graph optimisation as the standard approach.",
   "steps": [
    {
     "year": 2016,
@@ -1911,7 +1911,7 @@
     "paper": "theseus2021",
     "ref": null,
     "stage": "origin",
-    "text": "On the 81 linear-optics SRV classes, THESEUS found 76 in 2 hours versus 51 in 150 CPU hours for topological search and 17 for RL. A high-dimensional CNOT was found in 1 CPU second versus 150,000 CPU hours before, a speed-up of about 10^8.",
+    "text": "On the 81 linear-optics SRV classes, THESEUS found 76 in 2 hours versus 51 in 150 CPU hours for topological search and 17 for RL. A high-dimensional CNOT was found in 1 CPU second versus 150,000 CPU hours before, a speed-up of about \\(10^8\\).",
     "status": "established"
    },
    {
@@ -1919,7 +1919,7 @@
     "paper": "pytheus2023",
     "ref": null,
     "stage": "current",
-    "text": "PyTheus reported a further factor of almost five on SRV(8,5,3), continuing the trend.",
+    "text": "PyTheus reported a further factor of almost five on \\(\\mathrm{SRV}(8,5,3)\\), continuing the trend.",
     "status": "established"
    }
   ],
@@ -1941,7 +1941,7 @@
     "paper": "theseus2021",
     "ref": null,
     "stage": "origin",
-    "text": "THESEUS found a graph where fidelity scales as 1 - O(omega^4) while the count rate scales as O(omega^2), described as the first example circumventing the no-go, and generalised it to more photons and dimensions.",
+    "text": "THESEUS found a graph where fidelity scales as \\(1 - O(\\omega^4)\\) while the count rate scales as \\(O(\\omega^2)\\), described as the first example circumventing the no-go, and generalised it to more photons and dimensions.",
     "status": "claimed"
    },
    {
@@ -1981,11 +1981,11 @@
     "paper": "rajasekaran-kg2026",
     "ref": null,
     "stage": "current",
-    "text": "A Lean 4 proof merged in November 2026, not human-reviewed, states that no monochromatic graph exists for even N>=6 and D>=3. Its N=6, D=3 case would rule out a perfect-fidelity ancilla-free graph, leaving the fidelity vs count-rate trade-off as the price of avoiding ancillas.",
+    "text": "A Lean 4 proof merged in November 2026, not human-reviewed, states that no monochromatic graph exists for even \\(N\\ge6\\) and \\(D\\ge3\\). Its \\(N=6\\), \\(D=3\\) case would rule out a perfect-fidelity ancilla-free graph, leaving the fidelity vs count-rate trade-off as the price of avoiding ancillas.",
     "status": "claimed"
    }
   ],
-  "outlook": "A human-reviewed proof of the N=6, D=3 case and an experimental test of the approximate scheme would settle what the trade-off costs in practice."
+  "outlook": "A human-reviewed proof of the \\(N=6\\), \\(D=3\\) case and an experimental test of the approximate scheme would settle what the trade-off costs in practice."
  },
  "theseus-heralded-states": {
   "overview": "The claim is that heralded high-dimensional Bell and GHZ states can be made by having two vacuum-heralding subgraphs with opposite sign cancel. Heralding removes the need to destroy the state by post-selection, which matters for using such states in further protocols.",
@@ -1995,7 +1995,7 @@
     "paper": "theseus2021",
     "ref": null,
     "stage": "origin",
-    "text": "THESEUS found the first heralded three-dimensional Bell state setup (8 photons, 4 pair events) using destructive interference of the triggered vacuum term, generalised it to arbitrary dimension, and gave a 10-photon heralded GHZ setup needing fewer resources than prior proposals. It estimated about 10 counts per second at fidelity above 2/3.",
+    "text": "THESEUS found the first heralded three-dimensional Bell state setup (8 photons, 4 pair events) using destructive interference of the triggered vacuum term, generalised it to arbitrary dimension, and gave a 10-photon heralded GHZ setup needing fewer resources than prior proposals. It estimated about 10 counts per second at fidelity above \\(2/3\\).",
     "status": "claimed"
    },
    {
@@ -2011,7 +2011,7 @@
     "paper": "kim-heralded2026",
     "ref": null,
     "stage": "development",
-    "text": "Kim et al. searched enumerated perfect-matching bigraphs in the linear quantum graph picture and found heralded schemes for a CCZ magic state (8 photons, success 1/128 against about 3.4e-3 before), the first heralded CCCZ scheme and [[2k,1,2]] code states. These are preprint proposals and the method is limited to few ancilla modes.",
+    "text": "Kim et al. searched enumerated perfect-matching bigraphs in the linear quantum graph picture and found heralded schemes for a CCZ magic state (8 photons, success \\(1/128\\) against about 3.4e-3 before), the first heralded CCCZ scheme and [[2k,1,2]] code states. These are preprint proposals and the method is limited to few ancilla modes.",
     "status": "claimed"
    },
    {
@@ -2041,7 +2041,7 @@
     "paper": "halo2022",
     "ref": null,
     "stage": "development",
-    "text": "Halo-based constructions gave a hand-built family of CNOT(2,2^k) gates using 4k ancillary photons, a clear rule though not resource-optimal.",
+    "text": "Halo-based constructions gave a hand-built family of \\(\\mathrm{CNOT}(2,2^k)\\) gates using 4k ancillary photons, a clear rule though not resource-optimal.",
     "status": "claimed"
    },
    {
@@ -2133,7 +2133,7 @@
     "paper": "halo2022",
     "ref": null,
     "stage": "development",
-    "text": "Halo building blocks were used to construct CNOT(2,2^k) gates and 2^k-dimensional entanglement swapping by hand, a step toward gate design within the graph picture, though still photonic.",
+    "text": "Halo building blocks were used to construct \\(\\mathrm{CNOT}(2,2^k)\\) gates and \\(2^k\\)-dimensional entanglement swapping by hand, a step toward gate design within the graph picture, though still photonic.",
     "status": "claimed"
    },
    {
@@ -2164,7 +2164,7 @@
   "outlook": "A worked example where the graph framework designs a non-photonic or hybrid circuit and is checked independently would move this node."
  },
  "krenn-gu-conjecture": {
-  "overview": "The Krenn-Gu conjecture states that no GHZ graph on more than four vertices has dimension above two, even with complex weights, bichromatic edges and multi-edges. Physically, no pair-source post-selected linear-optics experiment without extra resources could make a GHZ state with d > 2 and n > 4 at perfect fidelity. It is the central limit of the graph framework; an AI-assisted Lean proof appeared in November 2026 and awaits human review.",
+  "overview": "The Krenn-Gu conjecture states that no GHZ graph on more than four vertices has dimension above two, even with complex weights, bichromatic edges and multi-edges. Physically, no pair-source post-selected linear-optics experiment without extra resources could make a GHZ state with \\(d > 2\\) and \\(n > 4\\) at perfect fidelity. It is the central limit of the graph framework; an AI-assisted Lean proof appeared in November 2026 and awaits human review.",
   "steps": [
    {
     "year": 2017,
@@ -2201,7 +2201,7 @@
     "paper": "krenngu2024",
     "ref": null,
     "stage": "development",
-    "text": "The sparse-graph paper stated the conjecture as mu(G) <= 2 for |V(G)| > 4, noted K4 with dimension 3 is the only known graph of matching index at least 3 despite large searches, and proved it for connectivity at most two and maximum degree three.",
+    "text": "The sparse-graph paper stated the conjecture as \\(\\mu(G)\\le2\\) for \\(|V(G)|>4\\), noted \\(K_4\\) with dimension 3 is the only known graph of matching index at least 3 despite large searches, and proved it for connectivity at most two and maximum degree three.",
     "status": "conjectured"
    },
    {
@@ -2209,7 +2209,7 @@
     "paper": "krenn-nogo2026",
     "ref": null,
     "stage": "development",
-    "text": "An AI-assisted Lean proof search gave a no-go for complex-weighted GHZ graphs for all even N >= 4 with D >= N, plus a short human-readable 4-vertex proof, covering a large part of the parameter range.",
+    "text": "An AI-assisted Lean proof search gave a no-go for complex-weighted GHZ graphs for all even \\(N \\ge 4\\) with \\(D \\ge N\\), plus a short human-readable 4-vertex proof, covering a large part of the parameter range.",
     "status": "conjectured"
    },
    {
@@ -2225,7 +2225,7 @@
     "paper": "rajasekaran-kg2026",
     "ref": null,
     "stage": "current",
-    "text": "A machine-checked Lean 4 proof covering all even N >= 6 and D >= 3, the full conjecture, was merged into DeepMind's formal-conjectures repository on 30 Nov 2026. It has not been reviewed by a human expert or peer-reviewed, and no paper explains it.",
+    "text": "A machine-checked Lean 4 proof covering all even \\(N \\ge 6\\) and \\(D \\ge 3\\), the full conjecture, was merged into DeepMind's formal-conjectures repository on 30 Nov 2026. It has not been reviewed by a human expert or peer-reviewed, and no paper explains it.",
     "status": "claimed"
    }
   ],
@@ -2253,7 +2253,7 @@
     "paper": "chandran-gajjala-q2024",
     "ref": null,
     "stage": "development",
-    "text": "Using local sparsification, the GHZ dimension of simple n-vertex graphs was bounded below n/sqrt(2), even with bichromatic edges; this is a bound, not the conjectured value 2.",
+    "text": "Using local sparsification, the GHZ dimension of simple \\(n\\)-vertex graphs was bounded below \\(n/\\sqrt2\\), even with bichromatic edges; this is a bound, not the conjectured value 2.",
     "status": "partial"
    },
    {
@@ -2261,7 +2261,7 @@
     "paper": "krenngu2024",
     "ref": null,
     "stage": "development",
-    "text": "The sparse-graph paper surveyed restricted cases: with positive real weights the conjecture follows from Bogdanov's theorem; without bichromatic edges SAT solvers give maximum dimension 2 for 6 vertices and at most 3 for 8; Mantey's Groebner-basis proof gives mu <= 3 for 4 vertices, with no analytical proof known.",
+    "text": "The sparse-graph paper surveyed restricted cases: with positive real weights the conjecture follows from Bogdanov's theorem; without bichromatic edges SAT solvers give maximum dimension 2 for 6 vertices and at most 3 for 8; Mantey's Groebner-basis proof gives \\(\\mu\\le3\\) for 4 vertices, with no analytical proof known.",
     "status": "partial"
    },
    {
@@ -2269,7 +2269,7 @@
     "paper": "krenn-nogo2026",
     "ref": null,
     "stage": "development",
-    "text": "Krenn et al. gave a short human-readable proof for N = 4, D >= 4 in the unrestricted setting and recorded Lean results bounding D <= N-2 for even N >= 6 and D = 2 for integer weights.",
+    "text": "Krenn et al. gave a short human-readable proof for \\(N = 4\\), \\(D \\ge 4\\) in the unrestricted setting and recorded Lean results bounding \\(D \\le N-2\\) for even \\(N \\ge 6\\) and \\(D = 2\\) for integer weights.",
     "status": "partial"
    },
    {
@@ -2305,7 +2305,7 @@
     "paper": "krenngu2024",
     "ref": null,
     "stage": "origin",
-    "text": "Theorem 9 of the sparse-graph paper proves that vertex connectivity kappa(G) <= 2 implies mu(G) <= 2, the first result in the fully general setting.",
+    "text": "Theorem 9 of the sparse-graph paper proves that vertex connectivity \\(\\kappa(G)\\le2\\) implies \\(\\mu(G)\\le2\\), the first result in the fully general setting.",
     "status": "established"
    },
    {
@@ -2313,7 +2313,7 @@
     "paper": "connectivity-ghz2026",
     "ref": null,
     "stage": "development",
-    "text": "Connectivity Bounds for GHZ Graphs generalized the connectivity approach, bounding GHZ dimension for any vertex connectivity kappa by 2^(kappa-1)+C(kappa,2).",
+    "text": "Connectivity Bounds for GHZ Graphs generalized the connectivity approach, bounding GHZ dimension for any vertex connectivity \\(\\kappa\\) by \\(2^{\\kappa-1}+C(\\kappa,2)\\).",
     "status": "established"
    }
   ],
@@ -2327,7 +2327,7 @@
     "paper": "krenngu2024",
     "ref": null,
     "stage": "origin",
-    "text": "The sparse-graph paper showed that a graph with kappa <= 3 and more than four vertices can be replaced by one with at least two fewer vertices and no smaller matching index, so a minimal counterexample must be 4-connected. A scaling lemma shows equivalence with a generalized g-GHZ conjecture.",
+    "text": "The sparse-graph paper showed that a graph with \\(\\kappa\\le3\\) and more than four vertices can be replaced by one with at least two fewer vertices and no smaller matching index, so a minimal counterexample must be 4-connected. A scaling lemma shows equivalence with a generalized \\(g\\)-GHZ conjecture.",
     "status": "established"
    },
    {
@@ -2357,7 +2357,7 @@
     "paper": "krenngu2024",
     "ref": null,
     "stage": "origin",
-    "text": "Theorem 11 proves the conjecture for graphs of maximum degree 3, including cubic graphs. Theorem 12 shows minimum degree 3 implies mu(G) <= 3, via a reduction to K4 and Mantey's theorem.",
+    "text": "Theorem 11 proves the conjecture for graphs of maximum degree 3, including cubic graphs. Theorem 12 shows minimum degree 3 implies \\(\\mu(G)\\le3\\), via a reduction to \\(K_4\\) and Mantey's theorem.",
     "status": "established"
    },
    {
@@ -2365,7 +2365,7 @@
     "paper": "krenn-nogo2026",
     "ref": null,
     "stage": "development",
-    "text": "A short human-readable proof for 4 vertices with D >= 4 gave an analytical handle on the K4 case on which the minimum-degree bound rests, complementing Mantey's computer-algebra result.",
+    "text": "A short human-readable proof for 4 vertices with \\(D \\ge 4\\) gave an analytical handle on the \\(K_4\\) case on which the minimum-degree bound rests, complementing Mantey's computer-algebra result.",
     "status": "established"
    },
    {
@@ -2373,7 +2373,7 @@
     "paper": "rajasekaran-kg2026",
     "ref": null,
     "stage": "current",
-    "text": "The unreviewed Lean proof for all even N >= 6 and D >= 3 would, if correct, show that min-degree-3 graphs with an even number of vertices above four cannot reach dimension 3, the case this node leaves open.",
+    "text": "The unreviewed Lean proof for all even \\(N \\ge 6\\) and \\(D \\ge 3\\) would, if correct, show that min-degree-3 graphs with an even number of vertices above four cannot reach dimension 3, the case this node leaves open.",
     "status": "established"
    }
   ],
@@ -2411,7 +2411,7 @@
     "paper": "rajasekaran-kg2026",
     "ref": null,
     "stage": "current",
-    "text": "A machine-checked Lean 4 proof of the conjecture for even N>=6 and D>=3 was merged on 30 Nov 2026 but has not been reviewed by a human expert. If it holds, no 4-connected graph on more than 4 vertices exceeds dimension 2.",
+    "text": "A machine-checked Lean 4 proof of the conjecture for even \\(N\\ge6\\) and \\(D\\ge3\\) was merged on 30 Nov 2026 but has not been reviewed by a human expert. If it holds, no 4-connected graph on more than 4 vertices exceeds dimension 2.",
     "status": "claimed"
    }
   ],
@@ -2479,7 +2479,7 @@
     "paper": "halo2022",
     "ref": null,
     "stage": "origin",
-    "text": "The Halo paper stated that |GHZ>^4_4 cannot be created with linear optics without ancillary photons, since four vertices have at most three disjoint perfect matchings. With four ancillary photons, a pytheus solution with 12 perfect matchings lets the cross-terms cancel.",
+    "text": "The Halo paper stated that \\(|\\mathrm{GHZ}\\rangle^4_4\\) cannot be created with linear optics without ancillary photons, since four vertices have at most three disjoint perfect matchings. With four ancillary photons, a pytheus solution with 12 perfect matchings lets the cross-terms cancel.",
     "status": "refuted"
    },
    {
@@ -2495,7 +2495,7 @@
     "paper": "krenn-nogo2026",
     "ref": null,
     "stage": "evidence",
-    "text": "A 2026 proof showed that no complex-weighted GHZ graph exists for even N >= 4 with D >= N, including N = 4, D = 4, independently confirming the ancilla-free no-go even when weights interfere.",
+    "text": "A 2026 proof showed that no complex-weighted GHZ graph exists for even \\(N \\ge 4\\) with \\(D \\ge N\\), including \\(N = 4\\), \\(D = 4\\), independently confirming the ancilla-free no-go even when weights interfere.",
     "status": "refuted"
    },
    {
@@ -2517,7 +2517,7 @@
     "paper": "hypergraph2020",
     "ref": null,
     "stage": "precursor",
-    "text": "The hypergraph paper modelled genuine n-photon sources as hyperedges and showed they give GHZ dimensions beyond the pair-source limit.",
+    "text": "The hypergraph paper modelled genuine \\(n\\)-photon sources as hyperedges and showed they give GHZ dimensions beyond the pair-source limit.",
     "status": "open"
    },
    {
@@ -2533,14 +2533,14 @@
     "paper": "li-liu2026",
     "ref": null,
     "stage": "current",
-    "text": "Li and Liu showed that genuine fixed r>=3 sources reach unbounded GHZ dimension, sharpening what a hyperedge offers. Whether Halo-built hyperedges, with their ancillas and post-selection, reproduce such results has not been worked out.",
+    "text": "Li and Liu showed that genuine fixed \\(r\\ge3\\) sources reach unbounded GHZ dimension, sharpening what a hyperedge offers. Whether Halo-built hyperedges, with their ancillas and post-selection, reproduce such results has not been worked out.",
     "status": "claimed"
    }
   ],
   "outlook": "Systematically translating hypergraph results, such as unbounded GHZ dimension, into Halo-based setups with resource counts would test this claim."
  },
  "halo-ghz-arbitrary-dimension": {
-  "overview": "The claim is that repeated Halo building blocks give four-photon GHZ states of any dimension d with ancillas, and that a two-ancilla six-photon three-dimensional GHZ setup generalises to 6+2n photons. High-dimensional GHZ states from pair sources are otherwise blocked by graph-theoretic limits.",
+  "overview": "The claim is that repeated Halo building blocks give four-photon GHZ states of any dimension \\(d\\) with ancillas, and that a two-ancilla six-photon three-dimensional GHZ setup generalises to \\(6+2n\\) photons. High-dimensional GHZ states from pair sources are otherwise blocked by graph-theoretic limits.",
   "steps": [
    {
     "year": 2021,
@@ -2555,7 +2555,7 @@
     "paper": "halo2022",
     "ref": null,
     "stage": "origin",
-    "text": "Copies of the four-photon Halo add GHZ terms, giving four-photon GHZ states for any d, and a two-ancilla six-photon three-dimensional solution generalises to 6+2n photons. Resource efficiency and count rates were not analysed.",
+    "text": "Copies of the four-photon Halo add GHZ terms, giving four-photon GHZ states for any \\(d\\), and a two-ancilla six-photon three-dimensional solution generalises to \\(6+2n\\) photons. Resource efficiency and count rates were not analysed.",
     "status": "claimed"
    },
    {
@@ -2571,7 +2571,7 @@
     "paper": "ancilla-notes-2026",
     "ref": null,
     "stage": "development",
-    "text": "The project notes prove an exact construction for every even n and every d. How it relates to repeated Halos has not been worked out.",
+    "text": "The project notes prove an exact construction for every even \\(n\\) and every \\(d\\). How it relates to repeated Halos has not been worked out.",
     "status": "claimed"
    },
    {
@@ -2579,14 +2579,14 @@
     "paper": "krenn-nogo2026",
     "ref": null,
     "stage": "current",
-    "text": "A 2026 preprint proves that no complex-weighted monochromatic graph exists for even N>=4 when D>=N, so four-photon GHZ states with d>=4 need resources beyond such ancilla-free graphs, as the Halo constructions use. Resource and count-rate analyses are still missing.",
+    "text": "A 2026 preprint proves that no complex-weighted monochromatic graph exists for even \\(N\\ge4\\) when \\(D\\ge N\\), so four-photon GHZ states with \\(d\\ge4\\) need resources beyond such ancilla-free graphs, as the Halo constructions use. Resource and count-rate analyses are still missing.",
     "status": "claimed"
    }
   ],
-  "outlook": "A count-rate and resource analysis of the Halo constructions, or an experiment for d=4, would move this node."
+  "outlook": "A count-rate and resource analysis of the Halo constructions, or an experiment for \\(d=4\\), would move this node."
  },
  "halo-entanglement-swapping": {
-  "overview": "Using Halos, the authors constructed entanglement swapping in 2^k dimensions with 2^k ancillary photons. High-dimensional swapping is needed to distribute high-dimensional entanglement in networks.",
+  "overview": "Using Halos, the authors constructed entanglement swapping in \\(2^k\\) dimensions with \\(2^k\\) ancillary photons. High-dimensional swapping is needed to distribute high-dimensional entanglement in networks.",
   "steps": [
    {
     "year": 2019,
@@ -2601,7 +2601,7 @@
     "paper": "halo2022",
     "ref": null,
     "stage": "origin",
-    "text": "The ancilla subgraph of a 2-dimensional swapping solution from PyTheus was recognised as two emulated two-particle emitters; iterating it gives 2^k-dimensional swapping between particles without a common source. General constructions for multi-particle swapping were suggested but not given.",
+    "text": "The ancilla subgraph of a 2-dimensional swapping solution from PyTheus was recognised as two emulated two-particle emitters; iterating it gives \\(2^k\\)-dimensional swapping between particles without a common source. General constructions for multi-particle swapping were suggested but not given.",
     "status": "claimed"
    },
    {
@@ -2616,7 +2616,7 @@
   "outlook": "An experiment for 4-dimensional swapping with this scheme, or a multi-particle generalisation, would move the node."
  },
  "halo-cnot-gates": {
-  "overview": "Duplicating the ancilla graph of a qubit CNOT gives a CNOT where a qubit controls a 2^k-dimensional qudit, using 4k ancillary photons. This gives a clear design rule for high-dimensional photonic gates.",
+  "overview": "Duplicating the ancilla graph of a qubit CNOT gives a CNOT where a qubit controls a \\(2^k\\)-dimensional qudit, using 4k ancillary photons. This gives a clear design rule for high-dimensional photonic gates.",
   "steps": [
    {
     "year": 2021,
@@ -2631,7 +2631,7 @@
     "paper": "halo2022",
     "ref": null,
     "stage": "origin",
-    "text": "Iterating the CNOT(2,2) ancilla graph gave a general construction of CNOT(2,2^k) gates. The authors noted it is not resource-optimal and that the idea might give CNOT(3,D) gates, leaving that and general CNOT(D1,D2) open.",
+    "text": "Iterating the \\(\\mathrm{CNOT}(2,2)\\) ancilla graph gave a general construction of \\(\\mathrm{CNOT}(2,2^k)\\) gates. The authors noted it is not resource-optimal and that the idea might give \\(\\mathrm{CNOT}(3,D)\\) gates, leaving that and general \\(\\mathrm{CNOT}(D_1,D_2)\\) open.",
     "status": "claimed"
    },
    {
@@ -2647,11 +2647,11 @@
     "paper": "arlt-gates2025",
     "ref": null,
     "stage": "current",
-    "text": "Arlt, Krenn and Gu reported PyTheus-designed non-local gates built on path identity: CNOTs with a qubit control and 2-, 3- and 4-dimensional targets, a genuine 3-dimensional CNOT with four ancilla photons instead of a six-photon entangled ancilla, and Toffoli and Fredkin gates. This answers the CNOT(3,D) question for D=3 by example, but no general rule or experiment exists yet.",
+    "text": "Arlt, Krenn and Gu reported PyTheus-designed non-local gates built on path identity: CNOTs with a qubit control and 2-, 3- and 4-dimensional targets, a genuine 3-dimensional CNOT with four ancilla photons instead of a six-photon entangled ancilla, and Toffoli and Fredkin gates. This answers the \\(\\mathrm{CNOT}(3,D)\\) question for \\(D=3\\) by example, but no general rule or experiment exists yet.",
     "status": "claimed"
    }
   ],
-  "outlook": "A general construction for CNOT(D1,D2), a resource-optimality proof, or an experiment with one of the computer-found gates would move the node."
+  "outlook": "A general construction for \\(\\mathrm{CNOT}(D_1,D_2)\\), a resource-optimality proof, or an experiment with one of the computer-found gates would move the node."
  },
  "pytheus-graph-framework-generalized": {
   "overview": "The claim is that the graph and perfect-matching picture extends to deterministic single-photon sources, mixed states, photon-number entanglement, measurements, communication and multi-photon gates within one formalism. A shared formalism lets one optimiser design many kinds of photonic tasks.",
@@ -2707,7 +2707,7 @@
     "paper": "pytheus2023",
     "ref": null,
     "stage": "origin",
-    "text": "PyTheus implemented gradient descent plus topological optimisation starting from dense or complete graphs, released it as open source, and reported it almost five times faster than Theseus on SRV(8,5,3). It produced 100 interpretable designs; no guarantee of global optimality or minimality is given.",
+    "text": "PyTheus implemented gradient descent plus topological optimisation starting from dense or complete graphs, released it as open source, and reported it almost five times faster than Theseus on \\(\\mathrm{SRV}(8,5,3)\\). It produced 100 interpretable designs; no guarantee of global optimality or minimality is given.",
     "status": "established"
    },
    {
@@ -2738,7 +2738,7 @@
   "outlook": "Settled as a method. Guarantees of minimality or global optimality remain open."
  },
  "pytheus-hd-ghz-setups": {
-  "overview": "The claim is that PyTheus found computer-designed setups, with ancilla photons, for GHZ states in dimensions and particle numbers never realised: three particles in d=4,5,6, four particles in d=4 and five particles in d=3,4. These targets probe how far linear optics can go in high-dimensional multipartite entanglement.",
+  "overview": "The claim is that PyTheus found computer-designed setups, with ancilla photons, for GHZ states in dimensions and particle numbers never realised: three particles in \\(d=4,5,6\\), four particles in \\(d=4\\) and five particles in \\(d=3,4\\). These targets probe how far linear optics can go in high-dimensional multipartite entanglement.",
   "steps": [
    {
     "year": 2018,
@@ -2759,7 +2759,7 @@
     "paper": "pytheus2023",
     "ref": null,
     "stage": "origin",
-    "text": "PyTheus reported graphs, using ancilla photons, for three-particle GHZ in d=4,5,6, four-particle d=4 (asymptotic and exact) and five-particle GHZ in d=3,4. None was realised experimentally.",
+    "text": "PyTheus reported graphs, using ancilla photons, for three-particle GHZ in \\(d=4,5,6\\), four-particle \\(d=4\\) (asymptotic and exact) and five-particle GHZ in \\(d=3,4\\). None was realised experimentally.",
     "status": "claimed"
    },
    {
@@ -2783,7 +2783,7 @@
     "paper": "krenn-nogo2026",
     "ref": null,
     "stage": "development",
-    "text": "A 2026 preprint proved no complex-weighted monochromatic graph exists for even N>=4 when D>=N, consistent with ancillas being needed for targets such as four-particle d=4 GHZ.",
+    "text": "A 2026 preprint proved no complex-weighted monochromatic graph exists for even \\(N\\ge4\\) when \\(D\\ge N\\), consistent with ancillas being needed for targets such as four-particle \\(d=4\\) GHZ.",
     "status": "claimed"
    },
    {
@@ -2791,7 +2791,7 @@
     "paper": "ancilla-notes-2026",
     "ref": null,
     "stage": "development",
-    "text": "The project notes give a graph for every particle number and dimension, with N·d ancillas for even N. Computer-found designs can be smaller: four ancillas are enough for four particles in d=4, where the general construction uses 16.",
+    "text": "The project notes give a graph for every particle number and dimension, with \\(N\\cdot d\\) ancillas for even \\(N\\). Computer-found designs can be smaller: four ancillas are enough for four particles in \\(d=4\\), where the general construction uses 16.",
     "status": "claimed"
    },
    {
@@ -2799,11 +2799,11 @@
     "paper": "rajasekaran-kg2026",
     "ref": null,
     "stage": "current",
-    "text": "A machine-checked but not human-reviewed Lean 4 proof covers all even N>=6 and D>=3 for monochromatic graphs. These results bound ancilla-free designs; the PyTheus setups remain unrealised proposals.",
+    "text": "A machine-checked but not human-reviewed Lean 4 proof covers all even \\(N\\ge6\\) and \\(D\\ge3\\) for monochromatic graphs. These results bound ancilla-free designs; the PyTheus setups remain unrealised proposals.",
     "status": "claimed"
    }
   ],
-  "outlook": "An experiment for any of these setups, or a general construction with fewer than N·d ancillas, would move this node."
+  "outlook": "An experiment for any of these setups, or a general construction with fewer than \\(N\\cdot d\\) ancillas, would move this node."
  },
  "ghz-disjoint-pm-limit": {
   "overview": "A GHZ state from a graph requires all perfect matchings to be disjoint. This node is the graph-theory fact that no graph beyond four vertices has exactly three disjoint perfect matchings, which is why 3-dimensional GHZ fails beyond four photons without ancillas. It is the combinatorial core of the GHZ limits.",
@@ -2821,7 +2821,7 @@
     "paper": "theseus2021",
     "ref": null,
     "stage": "evidence",
-    "text": "THESEUS found only approximate 6-photon high-dimensional GHZ designs, suppressing the unwanted term with small weights, with fidelity 1 - O(w^4) at count rate O(w^2), consistent with the limit.",
+    "text": "THESEUS found only approximate 6-photon high-dimensional GHZ designs, suppressing the unwanted term with small weights, with fidelity \\(1 - O(w^4)\\) at count rate \\(O(w^2)\\), consistent with the limit.",
     "status": "established"
    },
    {
@@ -2829,7 +2829,7 @@
     "paper": "halo2022",
     "ref": null,
     "stage": "development",
-    "text": "Halo explained the ancilla solutions as effective multi-photon emitters, giving |GHZ>^3_6 with two ancillas and generalizing it to |GHZ>^3_(6+2n).",
+    "text": "Halo explained the ancilla solutions as effective multi-photon emitters, giving \\(|\\mathrm{GHZ}\\rangle^3_6\\) with two ancillas and generalizing it to \\(|\\mathrm{GHZ}\\rangle^3_{6+2n}\\).",
     "status": "established"
    },
    {
@@ -2881,7 +2881,7 @@
     "paper": "metadesign2026",
     "ref": null,
     "stage": "development",
-    "text": "Meta-design attempted general-N constructions for 20 state classes and solved 6, while Dicke-type and several condensed-matter classes were not solved.",
+    "text": "Meta-design attempted general-\\(N\\) constructions for 20 state classes and solved 6, while Dicke-type and several condensed-matter classes were not solved.",
     "status": "claimed"
    },
    {
@@ -2897,7 +2897,7 @@
     "paper": "arlt-neverint2025",
     "ref": null,
     "stage": "development",
-    "text": "PyTheus searches by Arlt, Krenn and Gu added multi-site states with photons that never interact, including an SRV(4,2,2) state across three locations, a logical Bell state in the [[4,1,2]] code and hybrid qutrit-code states.",
+    "text": "PyTheus searches by Arlt, Krenn and Gu added multi-site states with photons that never interact, including an \\(\\mathrm{SRV}(4,2,2)\\) state across three locations, a logical Bell state in the [[4,1,2]] code and hybrid qutrit-code states.",
     "status": "claimed"
    },
    {
@@ -2905,7 +2905,7 @@
     "paper": "mahmoudi-noon2026",
     "ref": null,
     "stage": "development",
-    "text": "Mahmoudi, Ahmadi and Nouroozi derived closed-form weight rules for PyTheus NOON graphs at any photon number, a general-N construction of the kind the catalogue lacked, checked against 43 stored PyTheus solutions.",
+    "text": "Mahmoudi, Ahmadi and Nouroozi derived closed-form weight rules for PyTheus NOON graphs at any photon number, a general-\\(N\\) construction of the kind the catalogue lacked, checked against 43 stored PyTheus solutions.",
     "status": "claimed"
    },
    {
@@ -2921,11 +2921,11 @@
     "paper": "dicke-graphs2026",
     "ref": null,
     "stage": "current",
-    "text": "Herrman gave provable graph families with auxiliary vertices producing Dicke states times spectator modes. General-N constructions for most other catalogue states, and experiments for any of them, are still missing.",
+    "text": "Herrman gave provable graph families with auxiliary vertices producing Dicke states times spectator modes. General-\\(N\\) constructions for most other catalogue states, and experiments for any of them, are still missing.",
     "status": "claimed"
    }
   ],
-  "outlook": "Experimental realisation of catalogue entries, or general-N rules for the code states and SLOCC representatives, would advance this node."
+  "outlook": "Experimental realisation of catalogue entries, or general-\\(N\\) rules for the code states and SLOCC representatives, would advance this node."
  },
  "complex-weights-resource": {
   "overview": "Edge weights in experiment graphs encode pump amplitudes and phases. This node claims that some simple 4-qubit states need golden-ratio real weights or complex weights, so weight choice is a design resource. It matters for which phases and amplitudes an experiment must control.",
@@ -2943,7 +2943,7 @@
     "paper": "pytheus2023",
     "ref": null,
     "stage": "origin",
-    "text": "Scanning all 65535 4-qubit states with coefficients in {0,1}, PyTheus found that +-1 weights suffice for most, but a family of 64 states such as |0011>+|0100>+|0111>+|1000> needs golden-ratio real weights or an alternative complex-weighted graph with fewer edges.",
+    "text": "Scanning all 65535 4-qubit states with coefficients in {0,1}, PyTheus found that +-1 weights suffice for most, but a family of 64 states such as \\(|0011\\rangle+|0100\\rangle+|0111\\rangle+|1000\\rangle\\) needs golden-ratio real weights or an alternative complex-weighted graph with fewer edges.",
     "status": "claimed"
    },
    {
@@ -2951,14 +2951,14 @@
     "paper": "krenn-nogo2026",
     "ref": null,
     "stage": "development",
-    "text": "For high-dimensional GHZ states the 2026 no-go showed that complex weights do not help for even N >= 4 with D >= N, marking a case where weights are not enough. No general characterization of weight requirements followed.",
+    "text": "For high-dimensional GHZ states the 2026 no-go showed that complex weights do not help for even \\(N \\ge 4\\) with \\(D \\ge N\\), marking a case where weights are not enough. No general characterization of weight requirements followed.",
     "status": "claimed"
    }
   ],
   "outlook": "A general characterization of which states require complex or irrational weights is still missing."
  },
  "pytheus-condensed-matter-states": {
-  "overview": "The claim is that photonic setups can prepare small instances of condensed-matter ground states such as Majumdar-Ghosh, AKLT, Fredkin/Dyck-word, Motzkin and spin-1/2 blockade states. Such setups would let photonic experiments simulate and study these many-body states.",
+  "overview": "The claim is that photonic setups can prepare small instances of condensed-matter ground states such as Majumdar-Ghosh, AKLT, Fredkin/Dyck-word, Motzkin and spin-\\(1/2\\) blockade states. Such setups would let photonic experiments simulate and study these many-body states.",
   "steps": [
    {
     "year": 1987,
@@ -2979,7 +2979,7 @@
     "paper": "pytheus2023",
     "ref": null,
     "stage": "origin",
-    "text": "PyTheus found graphs for small fixed sizes of spin-1/2 blockade, Majumdar-Ghosh, Fredkin/Dyck-word, Motzkin and AKLT ground states, leaving general sizes open.",
+    "text": "PyTheus found graphs for small fixed sizes of spin-\\(1/2\\) blockade, Majumdar-Ghosh, Fredkin/Dyck-word, Motzkin and AKLT ground states, leaving general sizes open.",
     "status": "claimed"
    },
    {
@@ -2987,7 +2987,7 @@
     "paper": "metadesign2026",
     "ref": null,
     "stage": "current",
-    "text": "Meta-design found general-N constructions for the spin-1/2 blockade and Majumdar-Ghosh states, verified numerically, but not for AKLT, Dyck or Motzkin.",
+    "text": "Meta-design found general-\\(N\\) constructions for the spin-\\(1/2\\) blockade and Majumdar-Ghosh states, verified numerically, but not for AKLT, Dyck or Motzkin.",
     "status": "claimed"
    }
   ],
@@ -3015,7 +3015,7 @@
     "paper": "pytheus2023",
     "ref": null,
     "stage": "origin",
-    "text": "PyTheus found a graph producing the MGHG-VB two-qutrit bound-entangled state and a Werner state with alpha = 0.69, inside the gap 0.683-0.697 where Bell-locality is mathematically open. Both are proposals without experimental realisation.",
+    "text": "PyTheus found a graph producing the MGHG-VB two-qutrit bound-entangled state and a Werner state with \\(\\alpha=0.69\\), inside the gap 0.683-0.697 where Bell-locality is mathematically open. Both are proposals without experimental realisation.",
     "status": "claimed"
    }
   ],
@@ -3037,7 +3037,7 @@
     "paper": "pytheus2023",
     "ref": null,
     "stage": "origin",
-    "text": "PyTheus showed a fidelity versus count-rate tradeoff, for example a heralded single-photon source at F=99% with P=0.08%, and listed maximising success probability, heralding efficiency and Bell-measurement efficiency as future work.",
+    "text": "PyTheus showed a fidelity versus count-rate tradeoff, for example a heralded single-photon source at \\(F=99\\%\\) with \\(P=0.08\\%\\), and listed maximising success probability, heralding efficiency and Bell-measurement efficiency as future work.",
     "status": "open"
    },
    {
@@ -3083,7 +3083,7 @@
     "paper": "dreaming2024",
     "ref": null,
     "stage": "origin",
-    "text": "Networks trained on 4-vertex, 2-dimensional graphs to predict GHZ or W fidelity, or tr(rho_M^2), were inverted; most dreamed graphs exceeded the upper bound of the training set, which contained only property values below 0.5. The result was shown only for 4-vertex qubit graphs.",
+    "text": "Networks trained on 4-vertex, 2-dimensional graphs to predict GHZ or W fidelity, or \\(\\operatorname{tr}(\\rho_M^2)\\), were inverted; most dreamed graphs exceeded the upper bound of the training set, which contained only property values below 0.5. The result was shown only for 4-vertex qubit graphs.",
     "status": "claimed"
    },
    {
@@ -3157,7 +3157,7 @@
     "paper": "dreaming2024",
     "ref": null,
     "stage": "origin",
-    "text": "The authors described their results as preliminary and proposed regularisation (alpha-norm, jitter), dreaming on input means, weight editing, larger and higher-dimensional graphs, and tasks beyond state creation.",
+    "text": "The authors described their results as preliminary and proposed regularisation (\\(\\alpha\\)-norm, jitter), dreaming on input means, weight editing, larger and higher-dimensional graphs, and tasks beyond state creation.",
     "status": "open"
    },
    {
@@ -3203,14 +3203,14 @@
     "paper": "metadesign2026",
     "ref": null,
     "stage": "origin",
-    "text": "A 133M-parameter transformer trained on 56M synthetic pairs (three states to a Python construct_setup(N) program) solved 6 of 20 target classes with correct extrapolation beyond N=0,1,2, without further optimisation: 4 rediscoveries (GHZ, W, 2d and 3d Bell pairs) and 2 new (spin-1/2 Rydberg-blockade and Majumdar-Ghosh states). Published in Nature Machine Intelligence.",
+    "text": "A 133M-parameter transformer trained on 56M synthetic pairs (three states to a Python construct_setup(N) program) solved 6 of 20 target classes with correct extrapolation beyond \\(N=0,1,2\\), without further optimisation: 4 rediscoveries (GHZ, W, 2d and 3d Bell pairs) and 2 new (spin-\\(1/2\\) Rydberg-blockade and Majumdar-Ghosh states). Published in Nature Machine Intelligence.",
     "status": "established"
    }
   ],
   "outlook": "Solving more of the 20 classes and handling continuous parameters would extend the result."
  },
  "metadesign-new-generalizations": {
-  "overview": "The claim is that a language model trained to write setup-generating programs found general-N constructions for spin-1/2 blockade states and Majumdar-Ghosh ground states, which were previously unknown. Rules for whole families, rather than single setups, are what experimental groups can scale.",
+  "overview": "The claim is that a language model trained to write setup-generating programs found general-\\(N\\) constructions for spin-\\(1/2\\) blockade states and Majumdar-Ghosh ground states, which were previously unknown. Rules for whole families, rather than single setups, are what experimental groups can scale.",
   "steps": [
    {
     "year": 2023,
@@ -3225,11 +3225,11 @@
     "paper": "metadesign2026",
     "ref": null,
     "stage": "current",
-    "text": "Arlt et al. trained a transformer on 56 million synthetic examples to write construct_setup(N) programs. It found general rules for spin-1/2 blockade and Majumdar-Ghosh states, rediscovered GHZ, W and Bell-pair rules, and verified the new ones numerically for larger N, without an analytic proof for all N.",
+    "text": "Arlt et al. trained a transformer on 56 million synthetic examples to write construct_setup(N) programs. It found general rules for spin-\\(1/2\\) blockade and Majumdar-Ghosh states, rediscovered GHZ, W and Bell-pair rules, and verified the new ones numerically for larger \\(N\\), without an analytic proof for all \\(N\\).",
     "status": "claimed"
    }
   ],
-  "outlook": "An analytic proof that the generated rules work for all N, or an experiment at a size beyond the training examples, would move this node."
+  "outlook": "An analytic proof that the generated rules work for all \\(N\\), or an experiment at a size beyond the training examples, would move this node."
  },
  "metadesign-unsolved-classes": {
   "overview": "The node tracks the photonic state families for which meta-design did not find verified general constructions, including Dicke, AKLT, Dyck and Motzkin states. It records whether the failures come from model limits or from physics, which matters for knowing which families can be built at all.",
@@ -3247,7 +3247,7 @@
     "paper": "metadesign2026",
     "ref": null,
     "stage": "origin",
-    "text": "Meta-design solved 6 of 20 classes; of the rest, 6 matched the first states but extrapolated differently and 8 failed even for small N. It noted that a GHZ3d x GHZ3d state is not achievable with six particles without ancillas, and that failures may reflect model limits or physics.",
+    "text": "Meta-design solved 6 of 20 classes; of the rest, 6 matched the first states but extrapolated differently and 8 failed even for small \\(N\\). It noted that a GHZ3d \\(\\times\\) GHZ3d state is not achievable with six particles without ancillas, and that failures may reflect model limits or physics.",
     "status": "open"
    },
    {
@@ -3255,7 +3255,7 @@
     "paper": "heralded-dicke2026",
     "ref": null,
     "stage": "development",
-    "text": "Kang et al. gave a heralded linear-optical scheme for arbitrary Dicke states, providing a general-N Dicke construction outside meta-design.",
+    "text": "Kang et al. gave a heralded linear-optical scheme for arbitrary Dicke states, providing a general-\\(N\\) Dicke construction outside meta-design.",
     "status": "partial"
    },
    {
@@ -3293,7 +3293,7 @@
     "paper": "qeg1-2017",
     "ref": null,
     "stage": "precursor",
-    "text": "QEG I showed that computing the output state of a crystal network is #P-complete, which sets the cost of each evaluation inside a design loop.",
+    "text": "QEG I showed that computing the output state of a crystal network is \\(\\#\\mathsf P\\)-complete, which sets the cost of each evaluation inside a design loop.",
     "status": "open"
    },
    {
@@ -3309,7 +3309,7 @@
     "paper": "metadesign2026",
     "ref": null,
     "stage": "origin",
-    "text": "The meta-design paper estimated one loss evaluation at about k^N (N/2)(N-1)!! FLOP, from 486 for N = 4 to about 2x10^19 for N = 20 with k = 3, with parameters growing as k^2 N(N-1)/2. Generated programs that output setups for whole state classes avoid re-optimizing for each size.",
+    "text": "The meta-design paper estimated one loss evaluation at about \\(k^N(N/2)(N-1)!!\\) FLOP, from 486 for \\(N = 4\\) to about \\(2\\times10^{19}\\) for \\(N = 20\\) with \\(k = 3\\), with parameters growing as \\(k^2 N(N-1)/2\\). Generated programs that output setups for whole state classes avoid re-optimizing for each size.",
     "status": "established"
    },
    {
@@ -3331,7 +3331,7 @@
     "paper": "metadesign2026",
     "ref": null,
     "stage": "origin",
-    "text": "Models trained for circuit codes found general circuits for Bell, GHZ, AKLT and Majumdar-Ghosh states, and graph-state codes for linear, ring and star families extrapolated to N=3.",
+    "text": "Models trained for circuit codes found general circuits for Bell, GHZ, AKLT and Majumdar-Ghosh states, and graph-state codes for linear, ring and star families extrapolated to \\(N=3\\).",
     "status": "claimed"
    },
    {
@@ -3343,7 +3343,7 @@
     "status": "claimed"
    }
   ],
-  "outlook": "Solving the remaining circuit classes or verifying extrapolation to larger N would move the node."
+  "outlook": "Solving the remaining circuit classes or verifying extrapolation to larger \\(N\\) would move the node."
  },
  "metadesign-open-questions": {
   "overview": "Meta-design works with special numbers and cheap synthetic data. How to handle arbitrary continuous parameters, how to train when examples are expensive, and how neural scaling laws apply to symbolic outputs are open.",
@@ -3375,7 +3375,7 @@
     "paper": "theseus2021",
     "ref": null,
     "stage": "precursor",
-    "text": "THESEUS already showed a low-gain version of the tradeoff: approximate 6-photon GHZ designs reach fidelity 1 - O(w^4) only at count rate O(w^2).",
+    "text": "THESEUS already showed a low-gain version of the tradeoff: approximate 6-photon GHZ designs reach fidelity \\(1 - O(w^4)\\) only at count rate \\(O(w^2)\\).",
     "status": "open"
    },
    {
@@ -3420,7 +3420,7 @@
   "outlook": "A graph-like formalism or rigorous design rules for non-commuting high-gain sources would move this node."
  },
  "highprob-improved-setups": {
-  "overview": "The claim is that optimising path-identity setups with high-gain source models gives designs that beat earlier proposals for a postselected 4-qubit W state, a heralded Bell state and N=3,4 N00N states on the fidelity vs success-probability front. Higher success probability is a main obstacle to scaling photonic entanglement.",
+  "overview": "The claim is that optimising path-identity setups with high-gain source models gives designs that beat earlier proposals for a postselected 4-qubit W state, a heralded Bell state and \\(N=3,4\\) N00N states on the fidelity vs success-probability front. Higher success probability is a main obstacle to scaling photonic entanglement.",
   "steps": [
    {
     "year": 2019,
@@ -3443,7 +3443,7 @@
     "paper": "highprob2026",
     "ref": null,
     "stage": "origin",
-    "text": "The high-gain optimiser found a postselected 4-qubit W state, a heralded Bell state with four ancilla detectors and N=3,4 N00N states that beat recomputed baselines, using extra sources and phases for destructive interference. Only small systems were studied, without losses or detector inefficiency.",
+    "text": "The high-gain optimiser found a postselected 4-qubit W state, a heralded Bell state with four ancilla detectors and \\(N=3,4\\) N00N states that beat recomputed baselines, using extra sources and phases for destructive interference. Only small systems were studied, without losses or detector inefficiency.",
     "status": "claimed"
    },
    {
@@ -3481,7 +3481,7 @@
     "paper": "highprob2026",
     "ref": null,
     "stage": "origin",
-    "text": "Modelling SPDC with full squeeze operators, the authors found that with ancilla paths higher photon-number events also project onto the target. For an N=4 N00N state at 90% fidelity, more than a fifth of the fidelity comes from high-photon-number emissions, though lower orders still dominate.",
+    "text": "Modelling SPDC with full squeeze operators, the authors found that with ancilla paths higher photon-number events also project onto the target. For an \\(N=4\\) N00N state at 90% fidelity, more than a fifth of the fidelity comes from high-photon-number emissions, though lower orders still dominate.",
     "status": "claimed"
    },
    {
@@ -3535,7 +3535,7 @@
     "paper": "mahmoudi-noon2026",
     "ref": null,
     "stage": "development",
-    "text": "An analysis of PyTheus NOON graphs showed path-identity fidelity falls at finite gain under fixed source settings, while an exact Gaussian (Takagi) circuit keeps unit fidelity and meets an N-2 herald-photon bound. It argued source parameters must be optimised at a target fidelity, a concrete rule for the high-gain regime.",
+    "text": "An analysis of PyTheus NOON graphs showed path-identity fidelity falls at finite gain under fixed source settings, while an exact Gaussian (Takagi) circuit keeps unit fidelity and meets an \\(N-2\\) herald-photon bound. It argued source parameters must be optimised at a target fidelity, a concrete rule for the high-gain regime.",
     "status": "claimed"
    },
    {
@@ -3550,7 +3550,7 @@
   "outlook": "A graph-like design principle for non-commuting high-gain sources, or a scalable simulation method, would move this node."
  },
  "ancilla-every-state": {
-  "overview": "Without ancillas many states are provably out of reach of quantum graphs, and computer searches add ancillas when they get stuck. The question is whether ancillas always solve this: is there, for each n, a number of ancillas that is enough for every state of n qubits?",
+  "overview": "Without ancillas many states are provably out of reach of quantum graphs, and computer searches add ancillas when they get stuck. The question is whether ancillas always solve this: is there, for each \\(n\\), a number of ancillas that is enough for every state of \\(n\\) qubits?",
   "steps": [
    {
     "year": 2019,
@@ -3573,21 +3573,21 @@
     "paper": "ancilla-notes-2026",
     "ref": null,
     "stage": "origin",
-    "text": "The project notes give an explicit graph for every n-qubit state, with one block of ancillas per product term, and prove that all unwanted matchings cancel.",
+    "text": "The project notes give an explicit graph for every \\(n\\)-qubit state, with one block of ancillas per product term, and prove that all unwanted matchings cancel.",
     "status": "claimed"
    }
   ],
   "outlook": "An independent check of the proof, and a fuller search of the literature for an earlier version of it, would settle this node."
  },
  "ancilla-count": {
-  "overview": "Once ancillas make every state reachable, the question is what this costs. A state of n qubits has 2^n amplitudes, and the least number of ancillas that is enough for all of them turns out to grow like the square root of that number.",
+  "overview": "Once ancillas make every state reachable, the question is what this costs. A state of \\(n\\) qubits has \\(2^n\\) amplitudes, and the least number of ancillas that is enough for all of them turns out to grow like the square root of that number.",
   "steps": [
    {
     "year": 2026,
     "paper": "ancilla-notes-2026",
     "ref": null,
     "stage": "origin",
-    "text": "A first construction used about n·2^(n-1) ancillas, far above the counting lower bound of about 1.4·2^(n/2).",
+    "text": "A first construction used about \\(n\\cdot2^{n-1}\\) ancillas, far above the counting lower bound of about \\(1.4\\cdot2^{n/2}\\).",
     "status": "open"
    },
    {
@@ -3603,21 +3603,21 @@
     "paper": "ancilla-notes-2026",
     "ref": null,
     "stage": "current",
-    "text": "A third construction, the core graph, lowered the upper bound from about 10·2^(n/2) to about 1.5·2^(n/2). It starts from a graph with state zero and shows that small changes of the weights reach every small state.",
+    "text": "A third construction, the core graph, lowered the upper bound from about \\(10\\cdot2^{n/2}\\) to about \\(1.5\\cdot2^{n/2}\\). It starts from a graph with state zero and shows that small changes of the weights reach every small state.",
     "status": "claimed"
    }
   ],
   "outlook": "A graph that uses all pairs of ancillas, or a lower bound that uses more than counting weights, would settle the constant."
  },
  "ancilla-qudits": {
-  "overview": "Path-identity experiments are often used for high-dimensional entanglement, so the ancilla results should not be limited to two levels. The question is how both change when every photon has d levels.",
+  "overview": "Path-identity experiments are often used for high-dimensional entanglement, so the ancilla results should not be limited to two levels. The question is how both change when every photon has \\(d\\) levels.",
   "steps": [
    {
     "year": 2026,
     "paper": "ancilla-notes-2026",
     "ref": null,
     "stage": "origin",
-    "text": "The project notes carry the construction, the reduction and the counting bound over to d levels, and add a splitter for an odd number of qudits.",
+    "text": "The project notes carry the construction, the reduction and the counting bound over to \\(d\\) levels, and add a splitter for an odd number of qudits.",
     "status": "claimed"
    },
    {
@@ -3629,7 +3629,7 @@
     "status": "claimed"
    }
   ],
-  "outlook": "An explanation of the extra redundancy for three qudits would sharpen the lower bound for small n."
+  "outlook": "An explanation of the extra redundancy for three qudits would sharpen the lower bound for small \\(n\\)."
  },
  "ancilla-constant": {
   "overview": "The lower and upper bounds on the number of ancillas agree in growth, and their constants now differ by about 6 per cent.",
@@ -3647,11 +3647,11 @@
     "paper": "ancilla-notes-2026",
     "ref": null,
     "stage": "current",
-    "text": "The core graph lowered the upper constant from about 10 to 1.5. The lower constant is √2, about 1.41.",
+    "text": "The core graph lowered the upper constant from about 10 to 1.5. The lower constant is \\(\\sqrt{2}\\), about 1.41.",
     "status": "open"
    }
   ],
-  "outlook": "If all pairs of ancillas in the core graph could be used, the constant would be √2."
+  "outlook": "If all pairs of ancillas in the core graph could be used, the constant would be \\(\\sqrt{2}\\)."
  },
  "ancilla-four-qubits": {
   "overview": "Four qubits is the first case where the exact number of ancillas is not known. Without ancillas, a four-qubit graph state is a sum of three terms, one for each way to pair up the qubits, so the question is whether every state has this form.",

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -23,7 +24,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Beyond individual families, the goal is a complete classification of which quantum states probabilistic pair sources with linear optics and post-selection can produce. Such a classification would tell experimenters in advance which targets are reachable. It remains open.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Many families are settled (GHZ, W, Dicke, SRV, some AME). Update (Dec 2026): Progress without a classification: the GHZ dimension of simple n-vertex graphs is below n/sqrt(2) (Chandran, Gajjala 2024), and vertex-connectivity bounds appeared in 2026. Update (Dec 2026, notes of this project, not peer reviewed): with enough ancillas every state of n qubits, or of n qudits, is producible. The number of ancillas needed for all n-qubit states grows like 2^(n/2), with a constant between about 1.41 and 1.5. The classification question is therefore about a limited number of ancillas. Update (28 Dec 2026): the W-state graphs without cancellation are fully characterised (Gajjala, Ray, Thilikos 2026). For four particles with three levels, the states reachable without ancillas form a set of dimension 51 out of 81, so almost all such states need ancillas (Pullagurla 2026).</p>
+<p>Many families are settled (GHZ, W, Dicke, SRV, some AME). Update (Dec 2026): Progress without a classification: the GHZ dimension of simple \(n\)-vertex graphs is below \(n/\sqrt2\) (Chandran, Gajjala 2024), and vertex-connectivity bounds appeared in 2026. Update (Dec 2026, notes of this project, not peer reviewed): with enough ancillas every state of \(n\) qubits, or of \(n\) qudits, is producible. The number of ancillas needed for all \(n\)-qubit states grows like \(2^{n/2}\), with a constant between about 1.41 and 1.5. The classification question is therefore about a limited number of ancillas. Update (28 Dec 2026): the W-state graphs without cancellation are fully characterised (Gajjala, Ray, Thilikos 2026). For four particles with three levels, the states reachable without ancillas form a set of dimension 51 out of 81, so almost all such states need ancillas (Pullagurla 2026).</p>
 <blockquote>&quot;An exciting extension of our work would be a full classification of which quantum states are achievable&quot; (Conclusion); &quot;Many related questions remain open, and are summarized elsewhere [44]&quot;</blockquote>
 <h3>How it got here</h3>
 <p class="path"><span class="st st-open"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg> Open</span> <span class="arr">→</span> <span class="st st-claimed"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg> Claimed</span></p>
@@ -49,7 +50,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
 <div class="body">
 <div class="stage">Development · Open</div>
-<p>Chandran and Gajjala introduced local sparsification and bounded the GHZ dimension of simple n-vertex graphs below n/sqrt(2), even with bichromatic edges, a general structural constraint rather than a family-by-family result.</p>
+<p>Chandran and Gajjala introduced local sparsification and bounded the GHZ dimension of simple \(n\)-vertex graphs below \(n/\sqrt2\), even with bichromatic edges, a general structural constraint rather than a family-by-family result.</p>
 <div class="src">Chandran, Gajjala (2024). <a href="https://doi.org/10.22331/q-2024-07-03-1396" target="_blank" rel="noopener"><i>Graph-theoretic insights on the constructability of complex entangled states</i></a>. Quantum 8, 1396 (2024)</div>
 </div></li>
 <li>
@@ -65,7 +66,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg></div>
 <div class="body">
 <div class="stage">Development · Open</div>
-<p>The same authors bounded GHZ dimension by vertex connectivity kappa, at most 2^(kappa-1)+C(kappa,2), plus bounds from edge connectivity and maximum degree. These remain GHZ-specific and do not classify general states.</p>
+<p>The same authors bounded GHZ dimension by vertex connectivity \(\kappa\), at most \(2^{\kappa-1}+C(\kappa,2)\), plus bounds from edge connectivity and maximum degree. These remain GHZ-specific and do not classify general states.</p>
 <div class="src">Chandran, Gajjala (2026). <a href="https://arxiv.org/abs/2610.22190" target="_blank" rel="noopener"><i>Connectivity Bounds for GHZ Graphs</i></a>. arXiv:2610.22190 (to appear in FSTTCS 2026)</div>
 </div></li>
 <li>
@@ -89,8 +90,8 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Development · Claimed</div>
-<p>Computed that the ancilla-free states of four three-level particles have dimension 51 of 81, and proved that AME(4,3) is not among them.</p>
-<div class="src">Pullagurla (2026). <a href="https://doi.org/10.5281/zenodo.24576893" target="_blank" rel="noopener"><i>Ancilla-free photonic pair sources cannot produce |AME(4,3)⟩, and complex weights do not raise the three-photon GHZ ceilings</i></a>. Zenodo, 27 Nov 2026 (preprint, partly checked in Lean 4)</div>
+<p>Computed that the ancilla-free states of four three-level particles have dimension 51 of 81, and proved that \(\mathrm{AME}(4,3)\) is not among them.</p>
+<div class="src">Pullagurla (2026). <a href="https://doi.org/10.5281/zenodo.24576893" target="_blank" rel="noopener"><i>Ancilla-free photonic pair sources cannot produce \(|\mathrm{AME}(4,3)\rangle\), and complex weights do not raise the three-photon GHZ ceilings</i></a>. Zenodo, 27 Nov 2026 (preprint, partly checked in Lean 4)</div>
 </div></li>
 </ol>
 </section>
@@ -138,7 +139,7 @@
 <li>Arlt, Krenn, Gu (2025). <a href="https://arxiv.org/abs/2510.10707" target="_blank" rel="noopener"><i>Automated discovery of high-dimensional multipartite entanglement with photons that never interacted</i></a>. arXiv:2510.10707 (preprint, v2 Jan 2026)</li>
 <li>Chandran, Gajjala (2026). <a href="https://arxiv.org/abs/2610.22190" target="_blank" rel="noopener"><i>Connectivity Bounds for GHZ Graphs</i></a>. arXiv:2610.22190 (to appear in FSTTCS 2026)</li>
 <li>Gajjala, Ray, Thilikos (2026). <a href="https://arxiv.org/abs/2605.04855" target="_blank" rel="noopener"><i>W-state graphs: Structure and Algorithms</i></a>. arXiv:2605.04855 (preprint)</li>
-<li>Pullagurla (2026). <a href="https://doi.org/10.5281/zenodo.24576893" target="_blank" rel="noopener"><i>Ancilla-free photonic pair sources cannot produce |AME(4,3)⟩, and complex weights do not raise the three-photon GHZ ceilings</i></a>. Zenodo, 27 Nov 2026 (preprint, partly checked in Lean 4)</li>
+<li>Pullagurla (2026). <a href="https://doi.org/10.5281/zenodo.24576893" target="_blank" rel="noopener"><i>Ancilla-free photonic pair sources cannot produce \(|\mathrm{AME}(4,3)\rangle\), and complex weights do not raise the three-photon GHZ ceilings</i></a>. Zenodo, 27 Nov 2026 (preprint, partly checked in Lean 4)</li>
 <li>Working notes of this project (2026). <a href="../../branches/ancilla/index.html" target="_blank" rel="noopener"><i>Ancillas in quantum graphs</i></a>. Unpublished, not peer reviewed</li>
 </ul></section>
 </main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>

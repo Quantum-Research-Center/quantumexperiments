@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -23,7 +24,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Instead of designing one experiment per state, a transformer writes a program that generates experiments for a whole family of states of any size. This addresses the cost of designing each instance separately and gives readable, generalisable solutions.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Trained on 56M synthetic pairs (three states -&gt; Python construct_setup(N)), a 133M-parameter transformer outputs readable code; 6 of 20 target classes are solved with correct extrapolation beyond N=0,1,2 without further optimization.</p>
+<p>Trained on 56M synthetic pairs (three states to Python construct_setup(N)), a 133M-parameter transformer outputs readable code; 6 of 20 target classes are solved with correct extrapolation beyond \(N=0,1,2\) without further optimization.</p>
 <blockquote>&quot;6 out of 20 cases&quot; (Fig. 3); &quot;generates entire families of experiments&quot; (Abstract)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -48,7 +49,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Origin · Established</div>
-<p>A 133M-parameter transformer trained on 56M synthetic pairs (three states to a Python construct_setup(N) program) solved 6 of 20 target classes with correct extrapolation beyond N=0,1,2, without further optimisation: 4 rediscoveries (GHZ, W, 2d and 3d Bell pairs) and 2 new (spin-1/2 Rydberg-blockade and Majumdar-Ghosh states). Published in Nature Machine Intelligence.</p>
+<p>A 133M-parameter transformer trained on 56M synthetic pairs (three states to a Python construct_setup(N) program) solved 6 of 20 target classes with correct extrapolation beyond \(N=0,1,2\), without further optimisation: 4 rediscoveries (GHZ, W, 2d and 3d Bell pairs) and 2 new (spin-\(1/2\) Rydberg-blockade and Majumdar-Ghosh states). Published in Nature Machine Intelligence.</p>
 <div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
 </div></li>
 </ol>
@@ -58,16 +59,16 @@
 <p class="note"><span class="lbl">What would move it</span> Solving more of the 20 classes and handling continuous parameters would extend the result.</p>
 </section>
 <section id="directions"><h2>Research directions</h2>
-<p class="lede">With 6 of 20 classes solved, the most promising effort is attacking the unsolved classes and proving the discovered programs correct for all N rather than only numerically.</p>
+<p class="lede">With 6 of 20 classes solved, the most promising effort is attacking the unsolved classes and proving the discovered programs correct for all \(N\) rather than only numerically.</p>
 <ol class="dirs">
 <li>
-<div class="dhead"><h3>Prove generated programs correct for all N</h3><span class=kind>Theory</span></div>
-<p>Take the two new constructions found by meta-design, for spin states without neighbouring spin-ups and Majumdar-Ghosh states, and prove by induction on N that the generated graphs produce the target state. Analytic proofs would upgrade numerically verified extrapolation to established results.</p>
+<div class="dhead"><h3>Prove generated programs correct for all \(N\)</h3><span class=kind>Theory</span></div>
+<p>Take the two new constructions found by meta-design, for spin states without neighbouring spin-ups and Majumdar-Ghosh states, and prove by induction on \(N\) that the generated graphs produce the target state. Analytic proofs would upgrade numerically verified extrapolation to established results.</p>
 <div class="src">Start from: <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026); <a href="https://arxiv.org/abs/2611.10685" target="_blank" rel="noopener">Analytic NOON families from PyTheus</a> (2026)</div>
 </li>
 <li>
 <div class="dhead"><h3>Add search-and-verify loops for unsolved classes</h3><span class=kind>Computation</span></div>
-<p>For the 14 unsolved classes, sample many candidate programs from the model, execute them for N up to 5 or 6, and keep those verified exactly, possibly with local refinement. Raising the solved count above 6 of 20 with this procedure would show the limitation is sampling rather than the model.</p>
+<p>For the 14 unsolved classes, sample many candidate programs from the model, execute them for \(N\) up to 5 or 6, and keep those verified exactly, possibly with local refinement. Raising the solved count above 6 of 20 with this procedure would show the limitation is sampling rather than the model.</p>
 <div class="src">Start from: <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
 </li>
 <li>

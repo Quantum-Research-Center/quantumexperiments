@@ -4,7 +4,7 @@
   "directions": [
    {
     "title": "Develop a temporal-coherence theory for multiphoton path identity",
-    "text": "Extend the induced-coherence analysis from two crystals to N crystals with finite pump coherence, spectral and timing mismatch between sources, and derive how the visibility of each perfect-matching term degrades. Progress would be closed-form or numerically validated tolerance budgets (delay, bandwidth, pump coherence length) for four- and six-photon setups, which the original proposal explicitly left open.",
+    "text": "Extend the induced-coherence analysis from two crystals to \\(N\\) crystals with finite pump coherence, spectral and timing mismatch between sources, and derive how the visibility of each perfect-matching term degrades. Progress would be closed-form or numerically validated tolerance budgets (delay, bandwidth, pump coherence length) for four- and six-photon setups, which the original proposal explicitly left open.",
     "kind": "theory",
     "builds_on": [
      "pathid2017",
@@ -41,11 +41,11 @@
   ]
  },
  "pathid-arbitrary-2photon-highdim": {
-  "summary": "The most useful next step is an experiment beyond d = 3 with a deliberately non-maximally entangled or mixed target, paired with a scaling analysis of the fidelity limits reported in 2025.",
+  "summary": "The most useful next step is an experiment beyond \\(d = 3\\) with a deliberately non-maximally entangled or mixed target, paired with a scaling analysis of the fidelity limits reported in 2025.",
   "directions": [
    {
     "title": "Demonstrate a four- or five-dimensional path-identity state",
-    "text": "Extend the coherently pumped, dimension-by-dimension OAM setup of Kysela et al. to d = 4 or 5 crystals with mode shifters between them, and certify the Schmidt number by state tomography or a dimension witness. A certified Schmidt number above 3 would show the sequential scheme scales beyond the only dimension demonstrated so far.",
+    "text": "Extend the coherently pumped, dimension-by-dimension OAM setup of Kysela et al. to \\(d = 4\\) or 5 crystals with mode shifters between them, and certify the Schmidt number by state tomography or a dimension witness. A certified Schmidt number above 3 would show the sequential scheme scales beyond the only dimension demonstrated so far.",
     "kind": "experiment",
     "builds_on": [
      "kysela2020",
@@ -54,7 +54,7 @@
    },
    {
     "title": "Prepare a tunable non-maximally entangled qutrit state",
-    "text": "Use unequal pump powers on the three crystals of a d = 3 setup to target a chosen Schmidt spectrum, for example (0.6, 0.3, 0.1), and compare the reconstructed Schmidt coefficients with the pump-power prediction of the 2017 scheme. Agreement within error bars would confirm the amplitude-tuning part of the claim, which has never been tested.",
+    "text": "Use unequal pump powers on the three crystals of a \\(d = 3\\) setup to target a chosen Schmidt spectrum, for example (0.6, 0.3, 0.1), and compare the reconstructed Schmidt coefficients with the pump-power prediction of the 2017 scheme. Agreement within error bars would confirm the amplitude-tuning part of the claim, which has never been tested.",
     "kind": "experiment",
     "builds_on": [
      "pathid2017",
@@ -63,7 +63,7 @@
    },
    {
     "title": "Derive how fidelity limits scale with dimension",
-    "text": "Model the d-crystal cascade with realistic mode overlap, pump-shaping and alignment errors, extending the analysis of Bernecker et al., and obtain fidelity as an explicit function of d and of per-layer error. A closed-form or tightly fitted scaling law would tell experimentalists the largest d worth attempting and whether the limits are technical or intrinsic to path identity.",
+    "text": "Model the \\(d\\)-crystal cascade with realistic mode overlap, pump-shaping and alignment errors, extending the analysis of Bernecker et al., and obtain fidelity as an explicit function of \\(d\\) and of per-layer error. A closed-form or tightly fitted scaling law would tell experimentalists the largest \\(d\\) worth attempting and whether the limits are technical or intrinsic to path identity.",
     "kind": "theory",
     "builds_on": [
      "bernecker2025",
@@ -95,7 +95,7 @@
    },
    {
     "title": "Scale on-chip path-identity GHZ to six photons",
-    "text": "Extend the four-source chip of Chen et al. to six coherently pumped sources and quantify how much of the result relies on parity sorting versus pure path identity. A six-photon GHZ fidelity above 0.5 would show the larger-n schemes are not just proposals.",
+    "text": "Extend the four-source chip of Chen et al. to six coherently pumped sources and quantify how much of the result relies on parity sorting versus pure path identity. A six-photon GHZ fidelity above 0.5 would show the larger-\\(n\\) schemes are not just proposals.",
     "kind": "experiment",
     "builds_on": [
      "chen2024ghzchip",
@@ -104,7 +104,7 @@
    },
    {
     "title": "Compare pure and hybrid path-identity GHZ schemes",
-    "text": "Simulate, with the same loss and multipair-emission model, the original 2017 n-photon GHZ scheme and the parity-sorter hybrid used on chip, and compute fidelity and rate versus n. This would clarify whether the hybrid is a necessary compromise or whether the pure scheme is competitive at larger n.",
+    "text": "Simulate, with the same loss and multipair-emission model, the original 2017 \\(n\\)-photon GHZ scheme and the parity-sorter hybrid used on chip, and compute fidelity and rate versus \\(n\\). This would clarify whether the hybrid is a necessary compromise or whether the pure scheme is competitive at larger \\(n\\).",
     "kind": "computation",
     "builds_on": [
      "pathid2017",
@@ -122,11 +122,11 @@
   ]
  },
  "pathid-highdim-multiphoton-overclaim": {
-  "summary": "The correction is settled; the useful work is mapping which modified layered constructions (with ancillas, multi-photon sources or approximate weights) recover the intended n-photon, d=n-1 scaling, and documenting the lesson for design intuition.",
+  "summary": "The correction is settled; the useful work is mapping which modified layered constructions (with ancillas, multi-photon sources or approximate weights) recover the intended \\(n\\)-photon, \\(d=n-1\\) scaling, and documenting the lesson for design intuition.",
   "directions": [
    {
-    "title": "Recover n-1 dimensional scaling with Halo-type ancillas",
-    "text": "Take the layered path-identity construction and replace the missing disjoint matchings with ancilla-based effective multi-photon emitters as in Halo, then count the ancillas needed per added photon and dimension. A closed-form ancilla cost for GHZ with n photons in d=n-1 dimensions would turn the retracted claim into a correct, resource-qualified statement.",
+    "title": "Recover \\(n-1\\) dimensional scaling with Halo-type ancillas",
+    "text": "Take the layered path-identity construction and replace the missing disjoint matchings with ancilla-based effective multi-photon emitters as in Halo, then count the ancillas needed per added photon and dimension. A closed-form ancilla cost for GHZ with \\(n\\) photons in \\(d=n-1\\) dimensions would turn the retracted claim into a correct, resource-qualified statement.",
     "kind": "theory",
     "builds_on": [
      "halo2022",
@@ -144,7 +144,7 @@
    },
    {
     "title": "Check the layered scheme with three-photon sources",
-    "text": "Re-express the layered construction as a hypergraph where some crystals emit photon triplets, and test whether disjoint perfect matchings with d=n-1 then exist for n=6 and 8. A positive construction would show which source type the original intuition implicitly assumed.",
+    "text": "Re-express the layered construction as a hypergraph where some crystals emit photon triplets, and test whether disjoint perfect matchings with \\(d=n-1\\) then exist for \\(n=6\\) and 8. A positive construction would show which source type the original intuition implicitly assumed.",
     "kind": "theory",
     "builds_on": [
      "hypergraph2020"
@@ -263,7 +263,7 @@
    },
    {
     "title": "Benchmark the map on a programmable graph chip with noise",
-    "text": "Use a large programmable chip of the kind that measured |hafnian|^2 distributions to test predictions for graphs with designed destructive interference, and include detector inefficiency and distinguishability in the model. Agreement on interference-heavy graphs, not only on permanent-like sampling, would strengthen the experimental basis of the bijection.",
+    "text": "Use a large programmable chip of the kind that measured \\(|\\operatorname{hafnian}|^2\\) distributions to test predictions for graphs with designed destructive interference, and include detector inefficiency and distinguishability in the model. Agreement on interference-heavy graphs, not only on permanent-like sampling, would strengthen the experimental basis of the bijection.",
     "kind": "experiment",
     "builds_on": [
      "bao2023boya",
@@ -286,7 +286,7 @@
   "directions": [
    {
     "title": "Derive minimal ancilla counts for 3-dim GHZ beyond four photons",
-    "text": "Use the Halo effective-emitter picture and PyTheus searches to find the smallest number of ancilla photons that gives exact 3-dimensional GHZ for n=6, 8, 10, and try to prove matching lower bounds from the disjoint-matching argument. Tight ancilla counts would turn the no-go into a quantitative resource statement.",
+    "text": "Use the Halo effective-emitter picture and PyTheus searches to find the smallest number of ancilla photons that gives exact 3-dimensional GHZ for \\(n=6\\), 8, 10, and try to prove matching lower bounds from the disjoint-matching argument. Tight ancilla counts would turn the no-go into a quantitative resource statement.",
     "kind": "theory",
     "builds_on": [
      "halo2022",
@@ -304,7 +304,7 @@
    },
    {
     "title": "Make the 4-photon 3-dimensional GHZ state on a chip",
-    "text": "The state was made in bulk optics in 2025. Implement its K4 graph on an integrated platform with programmable pump phases, and compare the fidelity and the size of unwanted terms with the bulk experiment.",
+    "text": "The state was made in bulk optics in 2025. Implement its \\(K_4\\) graph on an integrated platform with programmable pump phases, and compare the fidelity and the size of unwanted terms with the bulk experiment.",
     "kind": "experiment",
     "builds_on": [
      "hu-ghz2025",
@@ -327,7 +327,7 @@
    },
    {
     "title": "Bound residual Maverick weight for approximate designs",
-    "text": "Derive a lower bound on the total weight of uncancelled Maverick terms as a function of count rate for pair-source GHZ designs, generalising the F about 1 - O(w^4) trade-off seen in THESEUS. A tight bound would tell experimenters the best fidelity reachable at a given rate without ancillas.",
+    "text": "Derive a lower bound on the total weight of uncancelled Maverick terms as a function of count rate for pair-source GHZ designs, generalising the \\(F\\) about \\(1 - O(w^4)\\) trade-off seen in THESEUS. A tight bound would tell experimenters the best fidelity reachable at a given rate without ancillas.",
     "kind": "theory",
     "builds_on": [
      "theseus2021",
@@ -407,8 +407,8 @@
     ]
    },
    {
-    "title": "Develop n-factorisation descriptions for several photons per arm",
-    "text": "Replace perfect matchings by k-factors or degree-constrained subgraphs and test whether their weighted sum reproduces amplitudes of terms with k photons per path in simple crystal networks. Agreement with direct Fock-space calculation for small cases would open the n-factorisation route named in QEG I.",
+    "title": "Develop \\(n\\)-factorisation descriptions for several photons per arm",
+    "text": "Replace perfect matchings by \\(k\\)-factors or degree-constrained subgraphs and test whether their weighted sum reproduces amplitudes of terms with \\(k\\) photons per path in simple crystal networks. Agreement with direct Fock-space calculation for small cases would open the \\(n\\)-factorisation route named in QEG I.",
     "kind": "theory",
     "builds_on": [
      "qeg1-2017",
@@ -636,7 +636,7 @@
   "directions": [
    {
     "title": "Express multi-photon-per-path amplitudes as multigraph matching sums",
-    "text": "Starting from the Gaussian-state expansion, write the amplitude of a Fock outcome with n_i photons in path i as a weighted count of subgraphs where vertex i has degree n_i, relating it to the hafnian of a matrix with repeated rows and columns. Verifying the formula against direct simulation for small crystal networks would settle the core question of this node.",
+    "text": "Starting from the Gaussian-state expansion, write the amplitude of a Fock outcome with \\(n_i\\) photons in path \\(i\\) as a weighted count of subgraphs where vertex \\(i\\) has degree \\(n_i\\), relating it to the hafnian of a matrix with repeated rows and columns. Verifying the formula against direct simulation for small crystal networks would settle the core question of this node.",
     "kind": "theory",
     "builds_on": [
      "qeg2-2019",
@@ -645,7 +645,7 @@
    },
    {
     "title": "Derive N00N-state constructions from degree-constrained graphs",
-    "text": "Use the new matching description to find graphs whose only degree-N terms put all photons in one of two paths, and compare with the analytic N00N families recently extracted from machine-found graphs. Recovering known N00N schemes from the combinatorics would be a strong check; finding new ones would show the formalism is useful.",
+    "text": "Use the new matching description to find graphs whose only degree-\\(N\\) terms put all photons in one of two paths, and compare with the analytic N00N families recently extracted from machine-found graphs. Recovering known N00N schemes from the combinatorics would be a strong check; finding new ones would show the formalism is useful.",
     "kind": "theory",
     "builds_on": [
      "mahmoudi-noon2026",
@@ -668,7 +668,7 @@
   "directions": [
    {
     "title": "Draw high-dimensional Bell-state measurements as graph operations",
-    "text": "Write the linear-optics high-dimensional Bell-state measurements, including those using ancillary photons, as graph operations with virtual vertices and derive which outcome patterns survive. A general rule for which d-dimensional Bell outcomes can be heralded with a given number of ancillas would close the gap left in QEG II.",
+    "text": "Write the linear-optics high-dimensional Bell-state measurements, including those using ancillary photons, as graph operations with virtual vertices and derive which outcome patterns survive. A general rule for which \\(d\\)-dimensional Bell outcomes can be heralded with a given number of ancillas would close the gap left in QEG II.",
     "kind": "theory",
     "builds_on": [
      "qeg2-2019",
@@ -709,7 +709,7 @@
   "directions": [
    {
     "title": "Verify the book-graph and complete-graph families symbolically",
-    "text": "Compute the perfect-matching state of the Oliver_n book graphs and joined K_{n-m}, K_m graphs symbolically for general n, or numerically up to n around 10, including the pump-power weights claimed to equalise amplitudes. A clean proof or a counterexample would move the node from claimed to established or refuted.",
+    "text": "Compute the perfect-matching state of the Oliver\\(_n\\) book graphs and joined \\(K_{n-m}\\), \\(K_m\\) graphs symbolically for general \\(n\\), or numerically up to \\(n\\) around 10, including the pump-power weights claimed to equalise amplitudes. A clean proof or a counterexample would move the node from claimed to established or refuted.",
     "kind": "theory",
     "builds_on": [
      "qeg3-2019"
@@ -717,7 +717,7 @@
    },
    {
     "title": "Compare QEG III Dicke graphs with 2026 constructions",
-    "text": "Put the QEG III joined-complete-graph Dicke setups side by side with Herrman's auxiliary-vertex families and the heralded scheme of Kang et al., counting sources, photons, ancillas and success probability per n. The result would show which construction is cheapest for each n and whether QEG III's postselected recipes are superseded.",
+    "text": "Put the QEG III joined-complete-graph Dicke setups side by side with Herrman's auxiliary-vertex families and the heralded scheme of Kang et al., counting sources, photons, ancillas and success probability per \\(n\\). The result would show which construction is cheapest for each \\(n\\) and whether QEG III's postselected recipes are superseded.",
     "kind": "synthesis",
     "builds_on": [
      "dicke-graphs2026",
@@ -735,7 +735,7 @@
    },
    {
     "title": "Build a five- or six-photon Dicke state from a recipe",
-    "text": "Implement the smallest nontrivial complete-graph Dicke construction, for example D_4^2 or D_6^3, with coherently pumped sources and measure fidelity against the target Dicke state. Success would be the first experimental test of these graph recipes.",
+    "text": "Implement the smallest nontrivial complete-graph Dicke construction, for example \\(D_4^2\\) or \\(D_6^3\\), with coherently pumped sources and measure fidelity against the target Dicke state. Success would be the first experimental test of these graph recipes.",
     "kind": "experiment",
     "builds_on": [
      "qeg3-2019"
@@ -757,7 +757,7 @@
    },
    {
     "title": "Translate producible SRV graphs into linear-optics setups",
-    "text": "Convert the QEG III path-identity designs for borderline cases such as SRV(6,3,3) into beam-splitter and multiport setups via the QEG II mapping, and estimate count rates. This addresses the open question of realization outside path identity.",
+    "text": "Convert the QEG III path-identity designs for borderline cases such as \\(\\mathrm{SRV}(6,3,3)\\) into beam-splitter and multiport setups via the QEG II mapping, and estimate count rates. This addresses the open question of realization outside path identity.",
     "kind": "computation",
     "builds_on": [
      "qeg3-2019",
@@ -766,7 +766,7 @@
    },
    {
     "title": "Find the ancilla cost of non-producible SRV states",
-    "text": "For SRV classes excluded by the criterion, such as SRV(6,3,2), search with PyTheus for designs with ancilla photons and record the minimal number. This turns the no-go side of the criterion into a resource count.",
+    "text": "For SRV classes excluded by the criterion, such as \\(\\mathrm{SRV}(6,3,2)\\), search with PyTheus for designs with ancilla photons and record the minimal number. This turns the no-go side of the criterion into a resource count.",
     "kind": "computation",
     "builds_on": [
      "pytheus2023",
@@ -775,7 +775,7 @@
    },
    {
     "title": "Produce a borderline SRV state experimentally",
-    "text": "Build SRV(6,3,3) or a similar boundary case with OAM path-identity sources and verify its Schmidt ranks. An experiment would confirm the criterion at its edge.",
+    "text": "Build \\(\\mathrm{SRV}(6,3,3)\\) or a similar boundary case with OAM path-identity sources and verify its Schmidt ranks. An experiment would confirm the criterion at its edge.",
     "kind": "experiment",
     "builds_on": [
      "kysela2020",
@@ -785,10 +785,10 @@
   ]
  },
  "qeg3-ame-not-producible": {
-  "summary": "For AME(4,3) the ancilla-free no-go now covers complex weights, and four ancillas are enough. The next question is whether two ancillas already suffice; explicit designs for AME(3,3) and larger d, and an experiment, are also missing.",
+  "summary": "For \\(\\mathrm{AME}(4,3)\\) the ancilla-free no-go now covers complex weights, and four ancillas are enough. The next question is whether two ancillas already suffice; explicit designs for \\(\\mathrm{AME}(3,3)\\) and larger \\(d\\), and an experiment, are also missing.",
   "directions": [
    {
-    "title": "Decide whether AME(4,3) needs two or four ancillas",
+    "title": "Decide whether \\(\\mathrm{AME}(4,3)\\) needs two or four ancillas",
     "text": "A graph with four ancillas is known, zero ancillas are impossible, and the number must be even. Search for complex weights on six vertices, or prove that none exist. The closure of the six-vertex model has dimension 71 of 81, so a proof by exclusion looks possible.",
     "kind": "theory",
     "builds_on": [
@@ -797,8 +797,8 @@
     ]
    },
    {
-    "title": "Design AME(3,3) with Halo effective emitters",
-    "text": "Use the Halo construction and PyTheus to find a graph with ancilla photons that produces AME(3,3), then minimize the ancilla count. An exact design would show how much extra resource this no-go actually costs. The project notes give 13 ancillas as a starting value to improve on.",
+    "title": "Design \\(\\mathrm{AME}(3,3)\\) with Halo effective emitters",
+    "text": "Use the Halo construction and PyTheus to find a graph with ancilla photons that produces \\(\\mathrm{AME}(3,3)\\), then minimize the ancilla count. An exact design would show how much extra resource this no-go actually costs. The project notes give 13 ancillas as a starting value to improve on.",
     "kind": "computation",
     "builds_on": [
      "halo2022",
@@ -808,15 +808,15 @@
    },
    {
     "title": "Prove lower bounds on ancillas for AME states",
-    "text": "Extend the disjoint-matching counting argument to graphs with ancilla vertices and derive the minimum number of ancillas compatible with AME(3,3) and AME(4,d). Matching an explicit design would close this family.",
+    "text": "Extend the disjoint-matching counting argument to graphs with ancilla vertices and derive the minimum number of ancillas compatible with \\(\\mathrm{AME}(3,3)\\) and \\(\\mathrm{AME}(4,d)\\). Matching an explicit design would close this family.",
     "kind": "theory",
     "builds_on": [
      "qeg3-2019"
     ]
    },
    {
-    "title": "Realize heralded AME(3,2) with path identity",
-    "text": "Implement the four-vertex graph with trigger for AME(3,2) using SPDC crystals and measure the state's reduced density matrices across all bipartitions. This would be a first demonstration of the producible member of the family.",
+    "title": "Realize heralded \\(\\mathrm{AME}(3,2)\\) with path identity",
+    "text": "Implement the four-vertex graph with trigger for \\(\\mathrm{AME}(3,2)\\) using SPDC crystals and measure the state's reduced density matrices across all bipartitions. This would be a first demonstration of the producible member of the family.",
     "kind": "experiment",
     "builds_on": [
      "qeg3-2019",
@@ -879,7 +879,7 @@
    },
    {
     "title": "Relate non-producibility to tensor rank of the matching polynomial",
-    "text": "Study whether the tensor-algebraic no-go for high-dimensional GHZ can be read as a statement about the tensor rank or border rank of states reachable by perfect matchings. Linking producibility to a known algebraic invariant of the state would give a state-intrinsic explanation rather than a graph-specific one. The project notes give one direction: for even n, a sum of r product states needs at most n·r ancillas. Whether a large rank forces many ancillas is open.",
+    "text": "Study whether the tensor-algebraic no-go for high-dimensional GHZ can be read as a statement about the tensor rank or border rank of states reachable by perfect matchings. Linking producibility to a known algebraic invariant of the state would give a state-intrinsic explanation rather than a graph-specific one. The project notes give one direction: for even \\(n\\), a sum of \\(r\\) product states needs at most \\(n\\cdot r\\) ancillas. Whether a large rank forces many ancillas is open.",
     "kind": "theory",
     "builds_on": [
      "krenn-nogo2026",
@@ -920,7 +920,7 @@
    },
    {
     "title": "Clarify the relation to hypergraph states",
-    "text": "Compare hypergraph perfect-matching states with hypergraph states defined by multi-qubit controlled-Z gates, and determine which hypergraph states are producible by matching-based setups for small vertex numbers. A small classification table would settle whether the shared name reflects a real correspondence.",
+    "text": "Compare hypergraph perfect-matching states with hypergraph states defined by multi-qubit controlled-\\(Z\\) gates, and determine which hypergraph states are producible by matching-based setups for small vertex numbers. A small classification table would settle whether the shared name reflects a real correspondence.",
     "kind": "synthesis",
     "builds_on": [
      "hypergraph2020",
@@ -929,7 +929,7 @@
    },
    {
     "title": "Verify the unbounded GHZ-dimension construction independently",
-    "text": "Reimplement the 2026 preprint construction for fixed r>=3 sources, check the claimed disjoint perfect matchings by computer for growing sizes, and compute source counts per GHZ dimension. Since the result is an unrefereed preprint, an independent check, plus resource scaling, would make it usable for the hypergraph map.",
+    "text": "Reimplement the 2026 preprint construction for fixed \\(r\\ge3\\) sources, check the claimed disjoint perfect matchings by computer for growing sizes, and compute source counts per GHZ dimension. Since the result is an unrefereed preprint, an independent check, plus resource scaling, would make it usable for the hypergraph map.",
     "kind": "computation",
     "builds_on": [
      "li-liu2026",
@@ -959,7 +959,7 @@
    },
    {
     "title": "Independently check the unbounded-dimension preprint",
-    "text": "Reconstruct the Li and Liu argument that fixed r >= 3 sources reach arbitrarily large GHZ dimension and verify their explicit hypergraph families numerically at small sizes. Since it is an unrefereed preprint, an independent check, ideally a formalised one, would let the node rely on it.",
+    "text": "Reconstruct the Li and Liu argument that fixed \\(r \\ge 3\\) sources reach arbitrarily large GHZ dimension and verify their explicit hypergraph families numerically at small sizes. Since it is an unrefereed preprint, an independent check, ideally a formalised one, would let the node rely on it.",
     "kind": "theory",
     "builds_on": [
      "li-liu2026",
@@ -986,11 +986,11 @@
   ]
  },
  "hypergraph-w-ghz-odd": {
-  "summary": "The constructions are theoretical claims; the most useful step is an attenuated-laser plus SPDC experiment for a three-photon GHZ or W state that checks the predicted p1 p2 scaling and Maverick-term suppression.",
+  "summary": "The constructions are theoretical claims; the most useful step is an attenuated-laser plus SPDC experiment for a three-photon GHZ or W state that checks the predicted \\(p_1p_2\\) scaling and Maverick-term suppression.",
   "directions": [
    {
     "title": "Build a three-photon GHZ from laser and SPDC",
-    "text": "Combine an attenuated laser pulse as a single-photon hyperedge with one SPDC pair source following the hypergraph design, and measure three-fold coincidences and state fidelity while varying the laser attenuation. Observing a rate scaling with p1 p2 and fidelity that holds when p1^2 is much smaller than p2 would confirm the claim experimentally.",
+    "text": "Combine an attenuated laser pulse as a single-photon hyperedge with one SPDC pair source following the hypergraph design, and measure three-fold coincidences and state fidelity while varying the laser attenuation. Observing a rate scaling with \\(p_1p_2\\) and fidelity that holds when \\(p_1^2\\) is much smaller than \\(p_2\\) would confirm the claim experimentally.",
     "kind": "experiment",
     "builds_on": [
      "hypergraph2020"
@@ -998,7 +998,7 @@
    },
    {
     "title": "Model multi-photon noise from coherent and squeezed sources",
-    "text": "Replace the low-order probability picture with full coherent-state and squeeze-operator models and compute fidelity and success probability of the odd-photon GHZ, W and 3-dimensional GHZ designs as functions of mean photon numbers. This would give quantitative operating windows rather than the inequality conditions p1^2 << p2 and p1^3 << p1 p2.",
+    "text": "Replace the low-order probability picture with full coherent-state and squeeze-operator models and compute fidelity and success probability of the odd-photon GHZ, W and 3-dimensional GHZ designs as functions of mean photon numbers. This would give quantitative operating windows rather than the inequality conditions \\(p_1^2\\ll p_2\\) and \\(p_1^3\\ll p_1p_2\\).",
     "kind": "computation",
     "builds_on": [
      "hypergraph2020",
@@ -1038,7 +1038,7 @@
    },
    {
     "title": "Benchmark SAT solvers on hypergraph setup design",
-    "text": "Encode the existence of an N-fold coincidence and of target-state matchings as SAT instances and measure solver time against hypergraph size. This would show how far the NP-completeness limits practical design.",
+    "text": "Encode the existence of an \\(N\\)-fold coincidence and of target-state matchings as SAT instances and measure solver time against hypergraph size. This would show how far the NP-completeness limits practical design.",
     "kind": "computation",
     "builds_on": [
      "hypergraph2020"
@@ -1125,7 +1125,7 @@
    },
    {
     "title": "Map toolbox setups onto graphs for exact coverage",
-    "text": "Translate MELVIN-style bulk-optics setups into the graph picture and use graph symmetry reduction to count how many distinct output states the 10^15 to 10^22 configurations actually produce. Showing that the effective space is far smaller would explain why random search worked at all and suggest exhaustive enumeration for small cases.",
+    "text": "Translate MELVIN-style bulk-optics setups into the graph picture and use graph symmetry reduction to count how many distinct output states the \\(10^{15}\\) to \\(10^{22}\\) configurations actually produce. Showing that the effective space is far smaller would explain why random search worked at all and suggest exhaustive enumeration for small cases.",
     "kind": "theory",
     "builds_on": [
      "melvin2016",
@@ -1166,7 +1166,7 @@
    },
    {
     "title": "Extend the parity-sorter idea to higher dimensions",
-    "text": "Generalise the OAM parity sorter plus hologram shift motif to a d = 4 three-photon GHZ target and test it in simulation, checking against the 2026 no-go for ancilla-free graphs at D >= N. A working generalisation, or a clear reason it fails, would show how far MELVIN's toolbox reaches.",
+    "text": "Generalise the OAM parity sorter plus hologram shift motif to a \\(d = 4\\) three-photon GHZ target and test it in simulation, checking against the 2026 no-go for ancilla-free graphs at \\(D \\ge N\\). A working generalisation, or a clear reason it fails, would show how far MELVIN's toolbox reaches.",
     "kind": "theory",
     "builds_on": [
      "melvin2016",
@@ -1189,7 +1189,7 @@
    },
    {
     "title": "Demonstrate a (4,2,2) state across three sites",
-    "text": "Implement the PyTheus never-interacting SRV(4,2,2) design or a MELVIN setup for (4,2,2) and certify the Schmidt-rank vector with dimension witnesses for each bipartition. This would be the first experimental test beyond small symmetric classes.",
+    "text": "Implement the PyTheus never-interacting \\(\\mathrm{SRV}(4,2,2)\\) design or a MELVIN setup for (4,2,2) and certify the Schmidt-rank vector with dimension witnesses for each bipartition. This would be the first experimental test beyond small symmetric classes.",
     "kind": "experiment",
     "builds_on": [
      "arlt-neverint2025",
@@ -1507,11 +1507,11 @@
   ]
  },
  "theseus-approx-6photon-ghz": {
-  "summary": "The key steps are a human-reviewed proof of the N = 6, D = 3 no-go (currently only machine-checked in Lean) and an experimental test of the approximate scheme to see what the fidelity versus rate trade-off costs in practice.",
+  "summary": "The key steps are a human-reviewed proof of the \\(N = 6\\), \\(D = 3\\) no-go (currently only machine-checked in Lean) and an experimental test of the approximate scheme to see what the fidelity versus rate trade-off costs in practice.",
   "directions": [
    {
-    "title": "Write a human-readable proof for N = 6, D = 3",
-    "text": "Extract the N = 6, D = 3 case from the Lean 4 proof, which is machine-checked but not human-reviewed, and write a short self-contained argument, possibly adapting the tensor-algebraic 4-vertex proof. A refereed proof would confirm that approximation or ancillas are unavoidable here.",
+    "title": "Write a human-readable proof for \\(N = 6\\), \\(D = 3\\)",
+    "text": "Extract the \\(N = 6\\), \\(D = 3\\) case from the Lean 4 proof, which is machine-checked but not human-reviewed, and write a short self-contained argument, possibly adapting the tensor-algebraic 4-vertex proof. A refereed proof would confirm that approximation or ancillas are unavoidable here.",
     "kind": "theory",
     "builds_on": [
      "rajasekaran-kg2026",
@@ -1520,7 +1520,7 @@
    },
    {
     "title": "Bound the best fidelity-rate trade-off without ancillas",
-    "text": "Treat the six-photon three-dimensional GHZ problem as an optimisation over all ancilla-free graphs and derive or numerically map the Pareto front of fidelity versus count rate, checking whether 1 - O(omega^4) at rate O(omega^2) is optimal. A proven lower bound on the trade-off would turn an observation into a theorem.",
+    "text": "Treat the six-photon three-dimensional GHZ problem as an optimisation over all ancilla-free graphs and derive or numerically map the Pareto front of fidelity versus count rate, checking whether \\(1 - O(\\omega^4)\\) at rate \\(O(\\omega^2)\\) is optimal. A proven lower bound on the trade-off would turn an observation into a theorem.",
     "kind": "theory",
     "builds_on": [
      "theseus2021",
@@ -1551,7 +1551,7 @@
   "directions": [
    {
     "title": "Redesign heralded 3D Bell setups with losses included",
-    "text": "Re-optimise the THESEUS 8-photon heralded Bell setup with a high-gain, lossy model including detector inefficiency and non-number-resolving detectors, for example in esQueranto. A design whose heralded fidelity stays above 2/3 at realistic efficiencies would be ready to build.",
+    "text": "Re-optimise the THESEUS 8-photon heralded Bell setup with a high-gain, lossy model including detector inefficiency and non-number-resolving detectors, for example in esQueranto. A design whose heralded fidelity stays above \\(2/3\\) at realistic efficiencies would be ready to build.",
     "kind": "computation",
     "builds_on": [
      "theseus2021",
@@ -1641,7 +1641,7 @@
    },
    {
     "title": "Check whether minimality can hide better constructions",
-    "text": "Look for targets where the L1-pruned minimal graph generalises poorly but a slightly larger graph has a clear pattern, using fidelity and count rate as criteria. Such cases would clarify when minimality helps interpretability and when it misleads.",
+    "text": "Look for targets where the \\(L_1\\)-pruned minimal graph generalises poorly but a slightly larger graph has a clear pattern, using fidelity and count rate as criteria. Such cases would clarify when minimality helps interpretability and when it misleads.",
     "kind": "computation",
     "builds_on": [
      "theseus2021",
@@ -1699,7 +1699,7 @@
   ]
  },
  "krenn-gu-conjecture": {
-  "summary": "With a machine-checked but unreviewed Lean proof for even N>=6, D>=3 and a preprint covering D>=N, the main work is human review, a readable paper, checking the formal statement matches the physics, and extending to broader settings.",
+  "summary": "With a machine-checked but unreviewed Lean proof for even \\(N\\ge6\\), \\(D\\ge3\\) and a preprint covering \\(D\\ge N\\), the main work is human review, a readable paper, checking the formal statement matches the physics, and extending to broader settings.",
   "directions": [
    {
     "title": "Audit the Lean statement against the conjecture",
@@ -1712,7 +1712,7 @@
    },
    {
     "title": "Write a human-readable proof from the Lean argument",
-    "text": "Extract the main lemmas of the Lean 4 proof, compare them with the tensor-algebraic approach of the arXiv:2611.26300 preprint for D>=N, and write a paper-length argument that experts can referee. A refereed readable proof would move the node from claimed to established.",
+    "text": "Extract the main lemmas of the Lean 4 proof, compare them with the tensor-algebraic approach of the arXiv:2611.26300 preprint for \\(D\\ge N\\), and write a paper-length argument that experts can referee. A refereed readable proof would move the node from claimed to established.",
     "kind": "theory",
     "builds_on": [
      "rajasekaran-kg2026",
@@ -1721,7 +1721,7 @@
    },
    {
     "title": "Extend the no-go to approximate and ancilla settings",
-    "text": "State and attack quantitative versions: bound the best GHZ fidelity reachable at fixed count rate without ancillas, and the minimal ancilla count for exact GHZ with d>2, n>4. These cover the full linear-optics setting that the exact graph statement leaves open.",
+    "text": "State and attack quantitative versions: bound the best GHZ fidelity reachable at fixed count rate without ancillas, and the minimal ancilla count for exact GHZ with \\(d>2\\), \\(n>4\\). These cover the full linear-optics setting that the exact graph statement leaves open.",
     "kind": "theory",
     "builds_on": [
      "theseus2021",
@@ -1744,7 +1744,7 @@
   "directions": [
    {
     "title": "Find an analytical proof of Mantey's bound",
-    "text": "Use the short human-readable N=4, D>=4 argument as a template to prove mu<=3 for four vertices without Groebner bases. An analytical proof would remove the main computer-algebra dependency in the restricted results.",
+    "text": "Use the short human-readable \\(N=4\\), \\(D\\ge4\\) argument as a template to prove \\(\\mu\\le3\\) for four vertices without Groebner bases. An analytical proof would remove the main computer-algebra dependency in the restricted results.",
     "kind": "theory",
     "builds_on": [
      "krenn-nogo2026",
@@ -1760,8 +1760,8 @@
     ]
    },
    {
-    "title": "Tighten the n/sqrt(2) and connectivity bounds",
-    "text": "Combine local sparsification with the vertex-connectivity bound 2^(kappa-1)+C(kappa,2) to see whether a bound independent of n follows for the no-bichromatic-edge case. A constant bound would be a strong human-proved partial result toward the conjecture.",
+    "title": "Tighten the \\(n/\\sqrt2\\) and connectivity bounds",
+    "text": "Combine local sparsification with the vertex-connectivity bound \\(2^{\\kappa-1}+C(\\kappa,2)\\) to see whether a bound independent of \\(n\\) follows for the no-bichromatic-edge case. A constant bound would be a strong human-proved partial result toward the conjecture.",
     "kind": "theory",
     "builds_on": [
      "chandran-gajjala-q2024",
@@ -1770,7 +1770,7 @@
    },
    {
     "title": "Cross-check restricted cases against the Lean proof",
-    "text": "Specialize the unreviewed Lean 4 proof to integer weights and positive real weights and confirm it reproduces the known restricted results (Bogdanov case, D=2 for integer weights). Agreement on known cases is a cheap consistency check while human review is pending.",
+    "text": "Specialize the unreviewed Lean 4 proof to integer weights and positive real weights and confirm it reproduces the known restricted results (Bogdanov case, \\(D=2\\) for integer weights). Agreement on known cases is a cheap consistency check while human review is pending.",
     "kind": "computation",
     "builds_on": [
      "rajasekaran-kg2026",
@@ -1780,11 +1780,11 @@
   ]
  },
  "kg-connectivity-2": {
-  "summary": "The theorem is established; promising work is extending the connectivity approach to larger kappa toward the conjectured bound, and using it as a readable, human-checked special case against which to validate the Lean proof.",
+  "summary": "The theorem is established; promising work is extending the connectivity approach to larger \\(\\kappa\\) toward the conjectured bound, and using it as a readable, human-checked special case against which to validate the Lean proof.",
   "directions": [
    {
-    "title": "Push the connectivity argument to kappa equals three",
-    "text": "Attempt to sharpen the 2^(kappa-1)+C(kappa,2) bound at kappa=3 to the conjectured value 2 by combining the cut reduction with case analysis on 3-vertex separators. This would extend the human-proved territory of the conjecture.",
+    "title": "Push the connectivity argument to \\(\\kappa\\) equals three",
+    "text": "Attempt to sharpen the \\(2^{\\kappa-1}+C(\\kappa,2)\\) bound at \\(\\kappa=3\\) to the conjectured value 2 by combining the cut reduction with case analysis on 3-vertex separators. This would extend the human-proved territory of the conjecture.",
     "kind": "theory",
     "builds_on": [
      "krenngu2024",
@@ -1793,7 +1793,7 @@
    },
    {
     "title": "Formalize Theorem 9 in Lean",
-    "text": "Write a Lean 4 formalization of the kappa<=2 proof using the same definitions as the formal-conjectures statement. This provides an independent check that the formal definitions match the published theorem.",
+    "text": "Write a Lean 4 formalization of the \\(\\kappa\\le2\\) proof using the same definitions as the formal-conjectures statement. This provides an independent check that the formal definitions match the published theorem.",
     "kind": "computation",
     "builds_on": [
      "krenngu2024",
@@ -1802,7 +1802,7 @@
    },
    {
     "title": "Translate low connectivity into a setup design rule",
-    "text": "State in experimental terms what kappa<=2 means for crystal and multiport layouts, for example setups that separate into blocks sharing at most two photon paths, and list known designs affected. This gives experimenters a quick rule for ruling out high-dimensional GHZ designs.",
+    "text": "State in experimental terms what \\(\\kappa\\le2\\) means for crystal and multiport layouts, for example setups that separate into blocks sharing at most two photon paths, and list known designs affected. This gives experimenters a quick rule for ruling out high-dimensional GHZ designs.",
     "kind": "synthesis",
     "builds_on": [
      "krenngu2024",
@@ -1816,7 +1816,7 @@
   "directions": [
    {
     "title": "Bypass the 4-vertex-cut obstruction",
-    "text": "Design a reduction for 4-vertex cuts that tracks when new edges share a perfect matching, for example by allowing weighted multi-edges or using the g-GHZ generalization from the scaling lemma. Success would resolve the conjecture by a human-readable route.",
+    "text": "Design a reduction for 4-vertex cuts that tracks when new edges share a perfect matching, for example by allowing weighted multi-edges or using the \\(g\\)-GHZ generalization from the scaling lemma. Success would resolve the conjecture by a human-readable route.",
     "kind": "theory",
     "builds_on": [
      "krenngu2024"
@@ -1847,7 +1847,7 @@
   "directions": [
    {
     "title": "Prove dimension 2 for minimum degree three",
-    "text": "Attack Theorem 12's gap directly by refining the reduction to K4, using the new analytical 4-vertex argument instead of Mantey's theorem. A proof that minimum degree 3 implies mu<=2 on more than four vertices would close this node without relying on the Lean proof.",
+    "text": "Attack Theorem 12's gap directly by refining the reduction to \\(K_4\\), using the new analytical 4-vertex argument instead of Mantey's theorem. A proof that minimum degree 3 implies \\(\\mu\\le2\\) on more than four vertices would close this node without relying on the Lean proof.",
     "kind": "theory",
     "builds_on": [
      "krenngu2024",
@@ -1878,7 +1878,7 @@
   "directions": [
    {
     "title": "Review and audit the Lean Krenn-Gu proof",
-    "text": "Have graph theorists check that the Lean statement faithfully formalises the conjecture for even N >= 6 and D >= 3, and extract a human-readable proof outline. Confirmation would settle the node, since the machine-checked proof merged in November 2026 has not been reviewed by a human expert.",
+    "text": "Have graph theorists check that the Lean statement faithfully formalises the conjecture for even \\(N \\ge 6\\) and \\(D \\ge 3\\), and extract a human-readable proof outline. Confirmation would settle the node, since the machine-checked proof merged in November 2026 has not been reviewed by a human expert.",
     "kind": "theory",
     "builds_on": [
      "rajasekaran-kg2026",
@@ -1919,7 +1919,7 @@
    },
    {
     "title": "Catalogue the Halo zoo by systematic search",
-    "text": "Search for ancillary subgraphs that emulate n-photon emitters for n up to eight, with constraints on ancilla number, and classify them by structure and success probability. A complete small-n catalogue would characterise the zoo hinted at by the six- and eight-photon examples.",
+    "text": "Search for ancillary subgraphs that emulate \\(n\\)-photon emitters for \\(n\\) up to eight, with constraints on ancilla number, and classify them by structure and success probability. A complete small-\\(n\\) catalogue would characterise the zoo hinted at by the six- and eight-photon examples.",
     "kind": "computation",
     "builds_on": [
      "halo2022",
@@ -2001,7 +2001,7 @@
    },
    {
     "title": "Catalogue six- and eight-photon Halos as higher hyperedges",
-    "text": "Search with PyTheus for Halos emitting six and eight correlated photons, and classify them by ancilla count and effective hyperedge weight. A catalogue would let designers map r-uniform hypergraph results, including the unbounded-dimension preprint, onto pair-source setups.",
+    "text": "Search with PyTheus for Halos emitting six and eight correlated photons, and classify them by ancilla count and effective hyperedge weight. A catalogue would let designers map \\(r\\)-uniform hypergraph results, including the unbounded-dimension preprint, onto pair-source setups.",
     "kind": "computation",
     "builds_on": [
      "halo2022",
@@ -2011,19 +2011,19 @@
   ]
  },
  "halo-ghz-arbitrary-dimension": {
-  "summary": "The clear gap is a count-rate and resource analysis of the Halo constructions, followed by an experiment for the four-photon d = 4 case, which the 2026 no-go shows needs ancillas.",
+  "summary": "The clear gap is a count-rate and resource analysis of the Halo constructions, followed by an experiment for the four-photon \\(d = 4\\) case, which the 2026 no-go shows needs ancillas.",
   "directions": [
    {
     "title": "Analyse count rate and resources of Halo GHZ families",
-    "text": "Compute, for four-photon GHZ in dimension d built from d Halo copies, how the number of sources, ancillas and the postselected rate scale with d, and do the same for the 6+2n photon family. Explicit scaling laws are the missing piece flagged since 2022.",
+    "text": "Compute, for four-photon GHZ in dimension \\(d\\) built from \\(d\\) Halo copies, how the number of sources, ancillas and the postselected rate scale with \\(d\\), and do the same for the \\(6+2n\\) photon family. Explicit scaling laws are the missing piece flagged since 2022.",
     "kind": "computation",
     "builds_on": [
      "halo2022"
     ]
    },
    {
-    "title": "Prove ancilla lower bounds for four-photon d = 4 GHZ",
-    "text": "Starting from the 2026 no-go for D >= N without ancillas, determine the minimum number of ancilla photons needed for a four-photon d = 4 GHZ graph and check whether the Halo and PyTheus solutions meet it. A tight bound would show whether the Halo construction is optimal.",
+    "title": "Prove ancilla lower bounds for four-photon \\(d = 4\\) GHZ",
+    "text": "Starting from the 2026 no-go for \\(D \\ge N\\) without ancillas, determine the minimum number of ancilla photons needed for a four-photon \\(d = 4\\) GHZ graph and check whether the Halo and PyTheus solutions meet it. A tight bound would show whether the Halo construction is optimal.",
     "kind": "theory",
     "builds_on": [
      "krenn-nogo2026",
@@ -2040,8 +2040,8 @@
     ]
    },
    {
-    "title": "Check the AME(4,3) application concretely",
-    "text": "Construct an explicit graph for an AME(4,3) state using Halo subgraphs and verify it numerically, since the 2022 paper mentions the application without full detail. A verified setup would extend Halos from GHZ to absolutely maximally entangled states.",
+    "title": "Check the \\(\\mathrm{AME}(4,3)\\) application concretely",
+    "text": "Construct an explicit graph for an \\(\\mathrm{AME}(4,3)\\) state using Halo subgraphs and verify it numerically, since the 2022 paper mentions the application without full detail. A verified setup would extend Halos from GHZ to absolutely maximally entangled states.",
     "kind": "computation",
     "builds_on": [
      "halo2022"
@@ -2054,7 +2054,7 @@
   "directions": [
    {
     "title": "Propose a 4-dimensional Halo swapping experiment",
-    "text": "Work out the k=2 case with four ancillary photons as a concrete path- or OAM-encoded setup, including realistic SPDC multi-pair noise and detector efficiency, and estimate the expected six-fold or higher coincidence rate. A feasible blueprint would be the first step towards testing the scheme.",
+    "text": "Work out the \\(k=2\\) case with four ancillary photons as a concrete path- or OAM-encoded setup, including realistic SPDC multi-pair noise and detector efficiency, and estimate the expected six-fold or higher coincidence rate. A feasible blueprint would be the first step towards testing the scheme.",
     "kind": "experiment",
     "builds_on": [
      "halo2022",
@@ -2072,7 +2072,7 @@
    },
    {
     "title": "Search for cheaper non-power-of-two swapping",
-    "text": "Run PyTheus for 3- and 5-dimensional entanglement swapping and compare ancilla counts with the 2^k scheme. Designs using fewer ancillas would show whether the Halo construction is resource-optimal or only convenient.",
+    "text": "Run PyTheus for 3- and 5-dimensional entanglement swapping and compare ancilla counts with the \\(2^k\\) scheme. Designs using fewer ancillas would show whether the Halo construction is resource-optimal or only convenient.",
     "kind": "computation",
     "builds_on": [
      "halo2022",
@@ -2082,11 +2082,11 @@
   ]
  },
  "halo-cnot-gates": {
-  "summary": "The Halo rule covers only CNOT(2,2^k) and the 2026 CNOT(3,3) is one computer-found case; turning such cases into a general CNOT(D1,D2) construction is the most promising effort.",
+  "summary": "The Halo rule covers only \\(\\mathrm{CNOT}(2,2^k)\\) and the 2026 \\(\\mathrm{CNOT}(3,3)\\) is one computer-found case; turning such cases into a general \\(\\mathrm{CNOT}(D_1,D_2)\\) construction is the most promising effort.",
   "directions": [
    {
-    "title": "Generalise the computer-found CNOT(3,3) into a family",
-    "text": "Analyse the four-ancilla CNOT(3,3) and the 3- and 4-dimensional-target CNOTs to identify their ancilla building blocks, then try to compose them into CNOT(3,D) and CNOT(D1,D2) designs, checked numerically in PyTheus. A verified general rule would answer the main open question of the node.",
+    "title": "Generalise the computer-found \\(\\mathrm{CNOT}(3,3)\\) into a family",
+    "text": "Analyse the four-ancilla \\(\\mathrm{CNOT}(3,3)\\) and the 3- and 4-dimensional-target CNOTs to identify their ancilla building blocks, then try to compose them into \\(\\mathrm{CNOT}(3,D)\\) and \\(\\mathrm{CNOT}(D_1,D_2)\\) designs, checked numerically in PyTheus. A verified general rule would answer the main open question of the node.",
     "kind": "theory",
     "builds_on": [
      "arlt-gates2025",
@@ -2095,7 +2095,7 @@
    },
    {
     "title": "Use meta-design to find gate construction programs",
-    "text": "Train or prompt a code-generating model with small CNOT(2,D) and CNOT(3,D) graph solutions and ask it for a program constructing the gate for arbitrary D. A program whose outputs are verified for larger D would be an automated route to the general construction.",
+    "text": "Train or prompt a code-generating model with small \\(\\mathrm{CNOT}(2,D)\\) and \\(\\mathrm{CNOT}(3,D)\\) graph solutions and ask it for a program constructing the gate for arbitrary \\(D\\). A program whose outputs are verified for larger \\(D\\) would be an automated route to the general construction.",
     "kind": "computation",
     "builds_on": [
      "metadesign2026",
@@ -2103,8 +2103,8 @@
     ]
    },
    {
-    "title": "Bound ancilla counts for CNOT(2,2^k)",
-    "text": "Search for CNOT(2,4) and CNOT(2,8) designs with fewer than 4k ancillas, and try to prove lower bounds for small k from perfect-matching constraints. This would quantify how far the Halo rule is from resource-optimal.",
+    "title": "Bound ancilla counts for \\(\\mathrm{CNOT}(2,2^k)\\)",
+    "text": "Search for \\(\\mathrm{CNOT}(2,4)\\) and \\(\\mathrm{CNOT}(2,8)\\) designs with fewer than 4k ancillas, and try to prove lower bounds for small \\(k\\) from perfect-matching constraints. This would quantify how far the Halo rule is from resource-optimal.",
     "kind": "computation",
     "builds_on": [
      "halo2022",
@@ -2185,19 +2185,19 @@
   ]
  },
  "pytheus-hd-ghz-setups": {
-  "summary": "Effort should go to realising the smallest of these setups, such as three-particle d = 4 GHZ, and to a general high-dimensional GHZ construction with an explicit ancilla cost, now that ancilla-free graphs are largely ruled out.",
+  "summary": "Effort should go to realising the smallest of these setups, such as three-particle \\(d = 4\\) GHZ, and to a general high-dimensional GHZ construction with an explicit ancilla cost, now that ancilla-free graphs are largely ruled out.",
   "directions": [
    {
     "title": "Realise a three-particle four-dimensional GHZ state",
-    "text": "Build the PyTheus three-particle d = 4 setup with ancillas and certify the Schmidt-rank vector (4,4,4) with a fidelity-based witness. It is the smallest step beyond the only experimentally realised high-dimensional GHZ state and would validate the catalogue.",
+    "text": "Build the PyTheus three-particle \\(d = 4\\) setup with ancillas and certify the Schmidt-rank vector (4,4,4) with a fidelity-based witness. It is the smallest step beyond the only experimentally realised high-dimensional GHZ state and would validate the catalogue.",
     "kind": "experiment",
     "builds_on": [
      "pytheus2023"
     ]
    },
    {
-    "title": "Derive general-N, general-d GHZ graphs with ancilla cost",
-    "text": "Generalise the PyTheus solutions analytically, as was done for NOON graphs, into families for N particles in d dimensions and count ancillas as a function of N and d. A closed-form family would replace individual numerical proposals and connect to the Halo constructions. The project notes give one such family with N·d ancillas for even N. The next step is a family that comes closer to the smaller PyTheus and Halo designs.",
+    "title": "Derive general-\\(N\\), general-\\(d\\) GHZ graphs with ancilla cost",
+    "text": "Generalise the PyTheus solutions analytically, as was done for NOON graphs, into families for \\(N\\) particles in \\(d\\) dimensions and count ancillas as a function of \\(N\\) and \\(d\\). A closed-form family would replace individual numerical proposals and connect to the Halo constructions. The project notes give one such family with \\(N\\cdot d\\) ancillas for even \\(N\\). The next step is a family that comes closer to the smaller PyTheus and Halo designs.",
     "kind": "theory",
     "builds_on": [
      "pytheus2023",
@@ -2206,8 +2206,8 @@
     ]
    },
    {
-    "title": "Search for ancilla-free odd-N high-dimensional GHZ graphs",
-    "text": "The Lean and tensor-algebraic no-go results cover even N only; run exhaustive or surrogate-accelerated searches for odd N (with the usual vertex-addition reductions) to test whether any ancilla-free three- or five-particle d >= 3 graph exists. A found graph or a reduction to the even case would sharpen what PyTheus ancillas are needed for.",
+    "title": "Search for ancilla-free odd-\\(N\\) high-dimensional GHZ graphs",
+    "text": "The Lean and tensor-algebraic no-go results cover even \\(N\\) only; run exhaustive or surrogate-accelerated searches for odd \\(N\\) (with the usual vertex-addition reductions) to test whether any ancilla-free three- or five-particle \\(d \\ge 3\\) graph exists. A found graph or a reduction to the even case would sharpen what PyTheus ancillas are needed for.",
     "kind": "computation",
     "builds_on": [
      "krenn-nogo2026",
@@ -2229,8 +2229,8 @@
   "summary": "The combinatorial fact is settled; useful work is extending it to counting results (how many disjoint matchings graphs of given size can have) and quantifying the cost of asymptotic and ancilla workarounds.",
   "directions": [
    {
-    "title": "Characterize graphs with k disjoint perfect matchings",
-    "text": "Describe which graphs on n vertices have exactly k pairwise disjoint perfect matchings and no others, for k=2,3, extending the matching-index characterizations. This sharpens the combinatorial core of all GHZ limits.",
+    "title": "Characterize graphs with \\(k\\) disjoint perfect matchings",
+    "text": "Describe which graphs on \\(n\\) vertices have exactly \\(k\\) pairwise disjoint perfect matchings and no others, for \\(k=2,3\\), extending the matching-index characterizations. This sharpens the combinatorial core of all GHZ limits.",
     "kind": "theory",
     "builds_on": [
      "chandran-gajjala-q2024",
@@ -2239,7 +2239,7 @@
    },
    {
     "title": "Bound fidelity of asymptotic 6-photon 3-dimensional GHZ",
-    "text": "Prove that the fidelity 1-O(w^4) at count rate O(w^2) tradeoff found by THESEUS is optimal for ancilla-free graphs, or find a better scaling. This would make the approximate workaround quantitative.",
+    "text": "Prove that the fidelity \\(1-O(w^4)\\) at count rate \\(O(w^2)\\) tradeoff found by THESEUS is optimal for ancilla-free graphs, or find a better scaling. This would make the approximate workaround quantitative.",
     "kind": "theory",
     "builds_on": [
      "theseus2021"
@@ -2247,7 +2247,7 @@
    },
    {
     "title": "Compare ancilla families for 3-dimensional GHZ",
-    "text": "Compute count rates for the Halo family GHZ(3, 6+2n) and alternative PyTheus designs under realistic gain and loss. This identifies the most practical way around the limit for experiments.",
+    "text": "Compute count rates for the Halo family GHZ(3, \\(6+2n\\)) and alternative PyTheus designs under realistic gain and loss. This identifies the most practical way around the limit for experiments.",
     "kind": "computation",
     "builds_on": [
      "halo2022",
@@ -2257,10 +2257,10 @@
   ]
  },
  "pytheus-state-catalogue": {
-  "summary": "The most promising effort is turning numerical catalogue entries into general-N analytic families, as was done for NOON states, and experimentally realising a few small entries such as a code logical state.",
+  "summary": "The most promising effort is turning numerical catalogue entries into general-\\(N\\) analytic families, as was done for NOON states, and experimentally realising a few small entries such as a code logical state.",
   "directions": [
    {
-    "title": "Derive general-N rules for code logical states",
+    "title": "Derive general-\\(N\\) rules for code logical states",
     "text": "Study the PyTheus graphs for the 5-, 7- and 9-qubit logical zero states and the [[4,1,2]] logical Bell state to find structure that extends to code families, following the NOON analysis that recovered closed-form weights from stored solutions. A verified family for, say, Shor-type codes would add a scalable entry to the catalogue.",
     "kind": "theory",
     "builds_on": [
@@ -2330,8 +2330,8 @@
   "summary": "The most promising effort is finding general constructions for AKLT, Dyck and Motzkin ground states, or showing why they need ancillas, and demonstrating one small instance such as a Majumdar-Ghosh state.",
   "directions": [
    {
-    "title": "Find a general-N AKLT photonic construction",
-    "text": "Use the matrix-product structure of the AKLT state to design graph gadgets per site (spin-1 as a qutrit from two virtual qubits) and check numerically whether they compose for growing N. A verified construction, or an obstruction tied to perfect-matching rules, would resolve the AKLT case.",
+    "title": "Find a general-\\(N\\) AKLT photonic construction",
+    "text": "Use the matrix-product structure of the AKLT state to design graph gadgets per site (spin-1 as a qutrit from two virtual qubits) and check numerically whether they compose for growing \\(N\\). A verified construction, or an obstruction tied to perfect-matching rules, would resolve the AKLT case.",
     "kind": "theory",
     "builds_on": [
      "pytheus2023",
@@ -2396,7 +2396,7 @@
    },
    {
     "title": "Narrow the Werner-state locality gap",
-    "text": "Apply improved local-model constructions and Bell-inequality searches to two-qubit Werner states with alpha between 0.683 and 0.697. Shrinking or closing the gap would settle the mathematical question the PyTheus Werner proposal sits inside.",
+    "text": "Apply improved local-model constructions and Bell-inequality searches to two-qubit Werner states with \\(\\alpha\\) between 0.683 and 0.697. Shrinking or closing the gap would settle the mathematical question the PyTheus Werner proposal sits inside.",
     "kind": "theory",
     "builds_on": []
    }
@@ -2448,7 +2448,7 @@
    },
    {
     "title": "Test regularisation proposed for dreaming",
-    "text": "Compare plain inversion with the alpha-norm and jitter regularisation the authors suggest, measuring the fraction of dreamed graphs that exceed the training bound once checked exactly. This would show whether the proposed fixes are needed for larger graphs.",
+    "text": "Compare plain inversion with the \\(\\alpha\\)-norm and jitter regularisation the authors suggest, measuring the fraction of dreamed graphs that exceed the training bound once checked exactly. This would show whether the proposed fixes are needed for larger graphs.",
     "kind": "computation",
     "builds_on": [
      "dreaming2024"
@@ -2550,7 +2550,7 @@
    },
    {
     "title": "Test the proposed regularisers on dreaming quality",
-    "text": "Implement alpha-norm and jitter regularisation and dreaming on input means, as proposed in the original paper, and measure their effect on reaching out-of-distribution targets. A clear improvement would make dreaming more reliable before scaling.",
+    "text": "Implement \\(\\alpha\\)-norm and jitter regularisation and dreaming on input means, as proposed in the original paper, and measure their effect on reaching out-of-distribution targets. A clear improvement would make dreaming more reliable before scaling.",
     "kind": "computation",
     "builds_on": [
      "dreaming2024"
@@ -2568,11 +2568,11 @@
   ]
  },
  "metadesign-code-generalization": {
-  "summary": "With 6 of 20 classes solved, the most promising effort is attacking the unsolved classes and proving the discovered programs correct for all N rather than only numerically.",
+  "summary": "With 6 of 20 classes solved, the most promising effort is attacking the unsolved classes and proving the discovered programs correct for all \\(N\\) rather than only numerically.",
   "directions": [
    {
-    "title": "Prove generated programs correct for all N",
-    "text": "Take the two new constructions found by meta-design, for spin states without neighbouring spin-ups and Majumdar-Ghosh states, and prove by induction on N that the generated graphs produce the target state. Analytic proofs would upgrade numerically verified extrapolation to established results.",
+    "title": "Prove generated programs correct for all \\(N\\)",
+    "text": "Take the two new constructions found by meta-design, for spin states without neighbouring spin-ups and Majumdar-Ghosh states, and prove by induction on \\(N\\) that the generated graphs produce the target state. Analytic proofs would upgrade numerically verified extrapolation to established results.",
     "kind": "theory",
     "builds_on": [
      "metadesign2026",
@@ -2581,7 +2581,7 @@
    },
    {
     "title": "Add search-and-verify loops for unsolved classes",
-    "text": "For the 14 unsolved classes, sample many candidate programs from the model, execute them for N up to 5 or 6, and keep those verified exactly, possibly with local refinement. Raising the solved count above 6 of 20 with this procedure would show the limitation is sampling rather than the model.",
+    "text": "For the 14 unsolved classes, sample many candidate programs from the model, execute them for \\(N\\) up to 5 or 6, and keep those verified exactly, possibly with local refinement. Raising the solved count above 6 of 20 with this procedure would show the limitation is sampling rather than the model.",
     "kind": "computation",
     "builds_on": [
      "metadesign2026",
@@ -2600,11 +2600,11 @@
   ]
  },
  "metadesign-new-generalizations": {
-  "summary": "The priority is an analytic proof that the generated blockade and Majumdar-Ghosh rules work for all N, plus an experiment at a size beyond the training examples.",
+  "summary": "The priority is an analytic proof that the generated blockade and Majumdar-Ghosh rules work for all \\(N\\), plus an experiment at a size beyond the training examples.",
   "directions": [
    {
-    "title": "Prove the generated rules work for all N",
-    "text": "Take the construct_setup(N) programs for blockade and Majumdar-Ghosh states and prove by induction on N that the perfect-matching sum yields the target state with correct amplitudes. A proof would upgrade numerical verification into a theorem.",
+    "title": "Prove the generated rules work for all \\(N\\)",
+    "text": "Take the construct_setup(N) programs for blockade and Majumdar-Ghosh states and prove by induction on \\(N\\) that the perfect-matching sum yields the target state with correct amplitudes. A proof would upgrade numerical verification into a theorem.",
     "kind": "theory",
     "builds_on": [
      "metadesign2026"
@@ -2612,7 +2612,7 @@
    },
    {
     "title": "Verify generated rules at sizes beyond tested range",
-    "text": "Run the generated programs at the largest N where perfect-matching evaluation is feasible, using surrogates or optimised permanent-style algorithms, and confirm fidelity remains one. Failure at some N would show the rules extrapolate incorrectly; success adds confidence until a proof exists.",
+    "text": "Run the generated programs at the largest \\(N\\) where perfect-matching evaluation is feasible, using surrogates or optimised permanent-style algorithms, and confirm fidelity remains one. Failure at some \\(N\\) would show the rules extrapolate incorrectly; success adds confidence until a proof exists.",
     "kind": "computation",
     "builds_on": [
      "metadesign2026",
@@ -2621,15 +2621,15 @@
    },
    {
     "title": "Build a blockade state beyond training sizes",
-    "text": "Implement the generated setup for a spin-1/2 blockade state at an N larger than the examples the model saw and verify the absence of neighbouring up spins and the coherence across terms. This would test the rule physically.",
+    "text": "Implement the generated setup for a spin-\\(1/2\\) blockade state at an \\(N\\) larger than the examples the model saw and verify the absence of neighbouring up spins and the coherence across terms. This would test the rule physically.",
     "kind": "experiment",
     "builds_on": [
      "metadesign2026"
     ]
    },
    {
-    "title": "Compare resources against small-N PyTheus solutions",
-    "text": "For small N, compare the generated rules with the fixed-size PyTheus graphs in number of sources and photons. If the general rules are much costlier, that motivates searching for more efficient families.",
+    "title": "Compare resources against small-\\(N\\) PyTheus solutions",
+    "text": "For small \\(N\\), compare the generated rules with the fixed-size PyTheus graphs in number of sources and photons. If the general rules are much costlier, that motivates searching for more efficient families.",
     "kind": "computation",
     "builds_on": [
      "pytheus2023",
@@ -2643,7 +2643,7 @@
   "directions": [
    {
     "title": "Prove impossibility results for ancilla-free AKLT or Motzkin",
-    "text": "Adapt the perfect-matching counting arguments used for GHZ no-go results to Dyck, Motzkin or AKLT targets at small N to show no ancilla-free graph exists. A proof would show at least some meta-design failures reflect physics, not model limits.",
+    "text": "Adapt the perfect-matching counting arguments used for GHZ no-go results to Dyck, Motzkin or AKLT targets at small \\(N\\) to show no ancilla-free graph exists. A proof would show at least some meta-design failures reflect physics, not model limits.",
     "kind": "theory",
     "builds_on": [
      "metadesign2026",
@@ -2660,7 +2660,7 @@
    },
    {
     "title": "Search for ancilla-free Dicke constructions",
-    "text": "The 2026 Dicke families need auxiliary modes or heralding; search exhaustively at small n for ancilla-free Dicke graphs or try to prove none exist, noting that checking Dicke production is coNP-complete in general. Either outcome settles the remaining Dicke question.",
+    "text": "The 2026 Dicke families need auxiliary modes or heralding; search exhaustively at small \\(n\\) for ancilla-free Dicke graphs or try to prove none exist, noting that checking Dicke production is coNP-complete in general. Either outcome settles the remaining Dicke question.",
     "kind": "theory",
     "builds_on": [
      "dicke-graphs2026",
@@ -2668,8 +2668,8 @@
     ]
    },
    {
-    "title": "Explain the GHZ3d x GHZ3d six-particle failure",
-    "text": "Relate the reported impossibility of GHZ3d x GHZ3d at six particles without ancillas to the monochromatic-graph no-go results and determine the minimal ancilla count. This would give one unsolved class a definitive answer. The construction in the project notes gives an upper bound of 54 ancillas, since the state is a sum of 9 product states of six particles.",
+    "title": "Explain the GHZ3d \\(\\times\\) GHZ3d six-particle failure",
+    "text": "Relate the reported impossibility of GHZ3d \\(\\times\\) GHZ3d at six particles without ancillas to the monochromatic-graph no-go results and determine the minimal ancilla count. This would give one unsolved class a definitive answer. The construction in the project notes gives an upper bound of 54 ancillas, since the state is a sum of 9 product states of six particles.",
     "kind": "theory",
     "builds_on": [
      "metadesign2026",
@@ -2684,7 +2684,7 @@
   "directions": [
    {
     "title": "Benchmark surrogates against exact loss at scale",
-    "text": "Compare designs found with polynomial neural surrogates against exact optimization at N up to where exact evaluation remains possible, then test surrogate designs at larger N with sampled verification. This measures whether learned losses beat the cost growth.",
+    "text": "Compare designs found with polynomial neural surrogates against exact optimization at \\(N\\) up to where exact evaluation remains possible, then test surrogate designs at larger \\(N\\) with sampled verification. This measures whether learned losses beat the cost growth.",
     "kind": "computation",
     "builds_on": [
      "pnn-surrogate2026",
@@ -2692,8 +2692,8 @@
     ]
    },
    {
-    "title": "Verify meta-designed programs at large N",
-    "text": "Run programs from meta-design for families like GHZ and W at N beyond direct optimization and verify output by exploiting the structure of the generated graphs. Success would show meta-design actually escapes the cost scaling.",
+    "title": "Verify meta-designed programs at large \\(N\\)",
+    "text": "Run programs from meta-design for families like GHZ and W at \\(N\\) beyond direct optimization and verify output by exploiting the structure of the generated graphs. Success would show meta-design actually escapes the cost scaling.",
     "kind": "computation",
     "builds_on": [
      "metadesign2026"
@@ -2711,11 +2711,11 @@
   ]
  },
  "metadesign-circuits-graphstates": {
-  "summary": "The circuit and graph-state results are single-paper claims; verifying extrapolation at larger N and solving Dicke-type circuit classes are the clearest next steps.",
+  "summary": "The circuit and graph-state results are single-paper claims; verifying extrapolation at larger \\(N\\) and solving Dicke-type circuit classes are the clearest next steps.",
   "directions": [
    {
-    "title": "Verify graph-state codes beyond N=3",
-    "text": "Run the generated linear, ring and star graph-state programs for N up to 10 and check the output states exactly with a stabiliser simulator. Correctness at larger N would confirm the extrapolation reported only up to small sizes.",
+    "title": "Verify graph-state codes beyond \\(N=3\\)",
+    "text": "Run the generated linear, ring and star graph-state programs for \\(N\\) up to 10 and check the output states exactly with a stabiliser simulator. Correctness at larger \\(N\\) would confirm the extrapolation reported only up to small sizes.",
     "kind": "computation",
     "builds_on": [
      "metadesign2026"
@@ -2723,7 +2723,7 @@
    },
    {
     "title": "Solve Dicke circuits with known constructions as hints",
-    "text": "Add known Dicke-state preparation circuits for small N to training or prompts and test whether the model then outputs a general Dicke program. Success would show the unsolved classes need better data rather than a different method.",
+    "text": "Add known Dicke-state preparation circuits for small \\(N\\) to training or prompts and test whether the model then outputs a general Dicke program. Success would show the unsolved classes need better data rather than a different method.",
     "kind": "computation",
     "builds_on": [
      "metadesign2026",
@@ -2745,7 +2745,7 @@
   "directions": [
    {
     "title": "Output programs with free parameters fitted numerically",
-    "text": "Let the model emit construction programs with symbolic placeholders for weights, then fit those placeholders with PyTheus-style optimisation for small N and check whether the fitted values follow a pattern. This would give a route to arbitrary numbers without having the language model generate them directly.",
+    "text": "Let the model emit construction programs with symbolic placeholders for weights, then fit those placeholders with PyTheus-style optimisation for small \\(N\\) and check whether the fitted values follow a pattern. This would give a route to arbitrary numbers without having the language model generate them directly.",
     "kind": "computation",
     "builds_on": [
      "metadesign2026",
@@ -2784,7 +2784,7 @@
   "directions": [
    {
     "title": "Measure the fidelity-probability curve experimentally",
-    "text": "Build a small path-identity setup such as a 4-qubit W or N=3 NOON design and record fidelity and success rate as pump power varies. Agreement with the predicted curve would confirm the claim.",
+    "text": "Build a small path-identity setup such as a 4-qubit W or \\(N=3\\) NOON design and record fidelity and success rate as pump power varies. Agreement with the predicted curve would confirm the claim.",
     "kind": "experiment",
     "builds_on": [
      "highprob2026",
@@ -2864,7 +2864,7 @@
    },
    {
     "title": "Benchmark path-identity NOON against modular comb schemes",
-    "text": "Run the path-identity optimiser on NOON states at N = 5 to 9 and compare on the same footing with the gradient-found modular comb schemes and the Riemannian-optimised interferometers reported in 2026. This would show whether path identity can match the stronger NOON baselines.",
+    "text": "Run the path-identity optimiser on NOON states at \\(N = 5\\) to 9 and compare on the same footing with the gradient-found modular comb schemes and the Riemannian-optimised interferometers reported in 2026. This would show whether path identity can match the stronger NOON baselines.",
     "kind": "computation",
     "builds_on": [
      "armezzani-noon2026",
@@ -2894,8 +2894,8 @@
   "summary": "This is an unrefereed preprint claim; the priority is independent reproduction and an experiment that measures the fidelity contribution from higher photon-number emissions.",
   "directions": [
    {
-    "title": "Reproduce the N=4 NOON fidelity decomposition independently",
-    "text": "Re-simulate the published N=4 NOON design with an independent Gaussian-state code and decompose fidelity by photon-number order. Confirming that more than a fifth of the fidelity comes from higher orders would support the preprint claim before experiments.",
+    "title": "Reproduce the \\(N=4\\) NOON fidelity decomposition independently",
+    "text": "Re-simulate the published \\(N=4\\) NOON design with an independent Gaussian-state code and decompose fidelity by photon-number order. Confirming that more than a fifth of the fidelity comes from higher orders would support the preprint claim before experiments.",
     "kind": "computation",
     "builds_on": [
      "highprob2026",
@@ -2977,7 +2977,7 @@
   "directions": [
    {
     "title": "Compare with earlier constructions",
-    "text": "Check the Halo paper and the work on the Krenn-Gu conjecture with ancillas for the same construction, or for its GHZ special case with n·d ancillas.",
+    "text": "Check the Halo paper and the work on the Krenn-Gu conjecture with ancillas for the same construction, or for its GHZ special case with \\(n\\cdot d\\) ancillas.",
     "kind": "synthesis",
     "builds_on": [
      "halo2022"
@@ -3015,7 +3015,7 @@
   ]
  },
  "ancilla-qudits": {
-  "summary": "The general bounds are written out. Open points concern small n and joint detection.",
+  "summary": "The general bounds are written out. Open points concern small \\(n\\) and joint detection.",
   "directions": [
    {
     "title": "Explain the redundancy for three qudits",
@@ -3027,7 +3027,7 @@
    },
    {
     "title": "Compare with known GHZ designs",
-    "text": "The block construction makes the n-party, d-level GHZ state with n·d ancillas for even n. Compare this with Halo designs and find the least number.",
+    "text": "The block construction makes the \\(n\\)-party, \\(d\\)-level GHZ state with \\(n\\cdot d\\) ancillas for even \\(n\\). Compare this with Halo designs and find the least number.",
     "kind": "computation",
     "builds_on": [
      "ancilla-notes-2026",
@@ -3098,7 +3098,7 @@
    },
    {
     "title": "Find the W-cone with the fewest sources",
-    "text": "Use the characterisation to list W-cones for small n and compare the number of pair sources and the expected rate. This would give a concrete target for a first path-identity W-state experiment.",
+    "text": "Use the characterisation to list W-cones for small \\(n\\) and compare the number of pair sources and the expected rate. This would give a concrete target for a first path-identity W-state experiment.",
     "kind": "theory",
     "builds_on": [
      "wstate-graphs2026",

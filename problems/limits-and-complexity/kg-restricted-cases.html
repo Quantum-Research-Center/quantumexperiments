@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -23,7 +24,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">While the full Krenn-Gu conjecture was open, researchers proved it or bounded the dimension under extra restrictions such as no destructive interference or no bichromatic edges. This node collects those partial results. They show where the difficulty of the general case lies.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>With only positive real weights (no destructive interference) the conjecture follows from Bogdanov&#x27;s theorem. Without bichromatic edges, SAT solvers give max dimension 2 for 6 vertices and ≤3 for 8; Chandran-Gajjala bound dimension below n/√2. Mantey proved (Gröbner basis) µ ≤ 3 for 4 vertices, with no analytical proof known. Update (Dec 2026): Krenn et al. (2026) give a short human-readable proof for N=4, D&gt;=4 in the unrestricted setting (found with AlphaProof Nexus) and record Lean results bounding D&lt;=N-2 for even N&gt;=6 and D=2 for integer weights. Chandran and Gajjala bound GHZ dimension below n/sqrt(2) and by vertex connectivity.</p>
+<p>With only positive real weights (no destructive interference) the conjecture follows from Bogdanov&#x27;s theorem. Without bichromatic edges, SAT solvers give max dimension 2 for 6 vertices and \(\le3\) for 8; Chandran-Gajjala bound dimension below \(n/\sqrt{2}\). Mantey proved (Gröbner basis) \(\mu \le 3\) for 4 vertices, with no analytical proof known. Update (Dec 2026): Krenn et al. (2026) give a short human-readable proof for \(N=4\), \(D\ge4\) in the unrestricted setting (found with AlphaProof Nexus) and record Lean results bounding \(D\le N-2\) for even \(N\ge6\) and \(D=2\) for integer weights. Chandran and Gajjala bound GHZ dimension below \(n/\sqrt2\) and by vertex connectivity.</p>
 <blockquote>&quot;With this restriction, Krenn-Gu conjecture was resolved&quot;; &quot;there is no known analytical proof even for such small graphs&quot; (Sec. 1.2)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -40,7 +41,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Development · Partial</div>
-<p>Using local sparsification, the GHZ dimension of simple n-vertex graphs was bounded below n/sqrt(2), even with bichromatic edges; this is a bound, not the conjectured value 2.</p>
+<p>Using local sparsification, the GHZ dimension of simple \(n\)-vertex graphs was bounded below \(n/\sqrt2\), even with bichromatic edges; this is a bound, not the conjectured value 2.</p>
 <div class="src">Chandran, Gajjala (2024). <a href="https://doi.org/10.22331/q-2024-07-03-1396" target="_blank" rel="noopener"><i>Graph-theoretic insights on the constructability of complex entangled states</i></a>. Quantum 8, 1396 (2024)</div>
 </div></li>
 <li>
@@ -48,7 +49,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Development · Partial</div>
-<p>The sparse-graph paper surveyed restricted cases: with positive real weights the conjecture follows from Bogdanov&#x27;s theorem; without bichromatic edges SAT solvers give maximum dimension 2 for 6 vertices and at most 3 for 8; Mantey&#x27;s Groebner-basis proof gives mu &lt;= 3 for 4 vertices, with no analytical proof known.</p>
+<p>The sparse-graph paper surveyed restricted cases: with positive real weights the conjecture follows from Bogdanov&#x27;s theorem; without bichromatic edges SAT solvers give maximum dimension 2 for 6 vertices and at most 3 for 8; Mantey&#x27;s Groebner-basis proof gives \(\mu\le3\) for 4 vertices, with no analytical proof known.</p>
 <div class="src">Chandran, Gajjala, Illickan (2024). <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener"><i>Krenn-Gu conjecture for sparse graphs</i></a>. MFCS 2024, LIPIcs 306, 41 (2024) · arXiv:2407.00303</div>
 </div></li>
 <li>
@@ -56,7 +57,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--bg);stroke:var(--ink)" stroke-width="1.4"/><path d="M0,-5 A5,5 0 0 1 0,5 Z" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Development · Partial</div>
-<p>Krenn et al. gave a short human-readable proof for N = 4, D &gt;= 4 in the unrestricted setting and recorded Lean results bounding D &lt;= N-2 for even N &gt;= 6 and D = 2 for integer weights.</p>
+<p>Krenn et al. gave a short human-readable proof for \(N = 4\), \(D \ge 4\) in the unrestricted setting and recorded Lean results bounding \(D \le N-2\) for even \(N \ge 6\) and \(D = 2\) for integer weights.</p>
 <div class="src">Krenn, Firsching, Tsoukalas, Gajjala, Gu, Chaudhuri (2026). <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener"><i>A Tensor-Algebraic No-Go Theorem for High-Dimensional Photonic Greenberger-Horne-Zeilinger States Discovered with AlphaProof Nexus</i></a>. arXiv:2611.26300 (preprint)</div>
 </div></li>
 <li>
@@ -78,7 +79,7 @@
 <ol class="dirs">
 <li>
 <div class="dhead"><h3>Find an analytical proof of Mantey&#x27;s bound</h3><span class=kind>Theory</span></div>
-<p>Use the short human-readable N=4, D&gt;=4 argument as a template to prove mu&lt;=3 for four vertices without Groebner bases. An analytical proof would remove the main computer-algebra dependency in the restricted results.</p>
+<p>Use the short human-readable \(N=4\), \(D\ge4\) argument as a template to prove \(\mu\le3\) for four vertices without Groebner bases. An analytical proof would remove the main computer-algebra dependency in the restricted results.</p>
 <div class="src">Start from: <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener">AlphaProof no-go for GHZ graphs</a> (2026); <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener">Krenn–Gu conjecture, sparse graphs</a> (2024)</div>
 </li>
 <li>
@@ -87,13 +88,13 @@
 <div class="src">Start from: <a href="https://arxiv.org/abs/2407.00303" target="_blank" rel="noopener">Krenn–Gu conjecture, sparse graphs</a> (2024)</div>
 </li>
 <li>
-<div class="dhead"><h3>Tighten the n/sqrt(2) and connectivity bounds</h3><span class=kind>Theory</span></div>
-<p>Combine local sparsification with the vertex-connectivity bound 2^(kappa-1)+C(kappa,2) to see whether a bound independent of n follows for the no-bichromatic-edge case. A constant bound would be a strong human-proved partial result toward the conjecture.</p>
+<div class="dhead"><h3>Tighten the \(n/\sqrt2\) and connectivity bounds</h3><span class=kind>Theory</span></div>
+<p>Combine local sparsification with the vertex-connectivity bound \(2^{\kappa-1}+C(\kappa,2)\) to see whether a bound independent of \(n\) follows for the no-bichromatic-edge case. A constant bound would be a strong human-proved partial result toward the conjecture.</p>
 <div class="src">Start from: <a href="https://doi.org/10.22331/q-2024-07-03-1396" target="_blank" rel="noopener">Constructability bounds</a> (2024); <a href="https://arxiv.org/abs/2610.22190" target="_blank" rel="noopener">Connectivity bounds for GHZ graphs</a> (2026)</div>
 </li>
 <li>
 <div class="dhead"><h3>Cross-check restricted cases against the Lean proof</h3><span class=kind>Computation</span></div>
-<p>Specialize the unreviewed Lean 4 proof to integer weights and positive real weights and confirm it reproduces the known restricted results (Bogdanov case, D=2 for integer weights). Agreement on known cases is a cheap consistency check while human review is pending.</p>
+<p>Specialize the unreviewed Lean 4 proof to integer weights and positive real weights and confirm it reproduces the known restricted results (Bogdanov case, \(D=2\) for integer weights). Agreement on known cases is a cheap consistency check while human review is pending.</p>
 <div class="src">Start from: <a href="https://github.com/google-deepmind/formal-conjectures/pull/6627" target="_blank" rel="noopener">Lean proof of Krenn-Gu</a> (2026); <a href="https://arxiv.org/abs/2611.26300" target="_blank" rel="noopener">AlphaProof no-go for GHZ graphs</a> (2026)</div>
 </li>
 </ol>

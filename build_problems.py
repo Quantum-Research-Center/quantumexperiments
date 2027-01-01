@@ -1,15 +1,19 @@
 """Build one page per map node, grouped in a folder per branch, from claims.json,
-trajectories.json and directions.json.
+trajectories.json and directions.json, and refresh the data inside the map (index.html).
 
   problems/index.html                  all branches
   problems/<branch>/index.html         the nodes of one branch
   problems/<branch>/<node-id>.html     problem, what is known, what is open, research directions
   problems/<node-id>.html              redirect from the old flat address
 
+Maths in the JSON files is TeX between \\( and \\), set by MathJax on every page; plain() gives its text form for
+<title>. The build stops at maths outside TeX.
+
 Run from the repository root:  python3 build_problems.py
 """
 import html
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -64,8 +68,43 @@ STAGES = {
 }
 
 
+SIGNS = {"eta": "η", "pi": "π", "varepsilon": "ε", "psi": "ψ", "Psi": "Ψ", "phi": "φ", "Phi": "Φ", "rho": "ρ",
+         "sigma": "σ", "tau": "τ", "lambda": "λ", "mu": "μ", "kappa": "κ", "alpha": "α", "beta": "β", "hbar": "ℏ",
+         "ell": "ℓ", "le": "≤", "ge": "≥", "ne": "≠", "approx": "≈", "sim": "~", "times": "×", "cdot": "·", "pm": "±",
+         "otimes": "⊗", "to": "→", "langle": "⟨", "rangle": "⟩", "dagger": "†", "infty": "∞"}
+TEX = re.compile(r"\\\(.*?\\\)")
+# What must not stand outside TeX: mathematical symbols, Greek letters, raised and lowered digits, fractions, single-letter variables.
+BARE = re.compile(r"[√∑∏∫∇⊗⊕≤≥≠≈∈∞∂†±×°ℏħΑ-ω²³¹⁰-₟⟨⟩‖^]|[<>]=|->|\$|\b\d/\d|(?<![\w’'.-])[b-gj-ln-rt-z](?!\.?[\w’'-])")
+# The maths setting of quantumresearch.center.
+MATHJAX = ('<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script>'
+           '<script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>')
+
+
 def esc(s):
     return html.escape(str(s if s is not None else ""), quote=True)
+
+
+def plain(s):
+    """Text form of a string with TeX in it, where HTML cannot go: \\(1/\\sqrt2\\) -> 1/√2. index.html has the same function."""
+    def math(m):
+        t = re.sub(r"\\sqrt ?\{?(\w+)\}?", r"√\1", m[1])
+        t = re.sub(r"\\(?:mathrm|mathbb|mathcal|mathsf|operatorname) ?\{?([\w*]+)\}?", r"\1", t)
+        t = re.sub(r"\\([A-Za-z]+) ?", lambda n: SIGNS.get(n[1], n[1]), t).replace("^*", "*")
+        return re.sub(r"[\\{}_]", "", re.sub(r"\\[,;]", " ", t))
+    return re.sub(r"\\\((.*?)\\\)", math, str(s))
+
+
+def bare_maths(data, place=""):
+    """(where, the words around it) for each text with maths that MathJax would not set."""
+    if isinstance(data, str):
+        found = BARE.search(TEX.sub(lambda m: " " * len(m[0]), data))
+        if found:
+            yield place, data[max(0, found.start() - 25):found.end() + 25]
+    elif isinstance(data, (dict, list)):
+        for k, v in data.items() if isinstance(data, dict) else enumerate(data):
+            if k not in ("url", "venue", "authors", "key", "id", "paper"):
+                name = v.get("id") or v.get("key") or k if isinstance(v, dict) else k
+                yield from bare_maths(v, f"{place}/{name}")
 
 
 def mark(status, r=5):
@@ -122,6 +161,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="{css}">
 <link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}assets/logo.css">
+""" + MATHJAX + """
 </head>
 <body>
 """
@@ -132,7 +172,7 @@ def node_page(c, traj, dirs, papers, by_id):
     d = dirs.get(c["id"]) or {}
     folder = FOLDERS[c["category"]]
     cat = CATS.get(c["category"], c["category"])
-    out = [HEAD.format(title=esc(c["label"]) + " · Quantum experiments", css="../style.css", root="../../")]
+    out = [HEAD.format(title=esc(plain(c["label"])) + " · Quantum experiments", css="../style.css", root="../../")]
     out.append('<nav class="crumbs wrap">' + LOGO +
                f'<a href="../../index.html?node={esc(c["id"])}">← Show on the map</a>'
                '<a href="../index.html">All problems</a>'
@@ -268,7 +308,7 @@ def redirect_page(c):
     """Stub at the old flat address problems/<id>.html, so existing links reach the page in its folder."""
     url = esc(page_path(c))
     return (f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
-            f'<title>{esc(c["label"])} · Quantum experiments</title>'
+            f'<title>{esc(plain(c["label"]))} · Quantum experiments</title>'
             f'<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">'
             f'<link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url={url}">'
             f'<script>location.replace("{url}" + location.hash)</script></head>'
@@ -418,7 +458,19 @@ footer{padding-block:20px 36px;color:var(--muted);font-size:12px}
 .q .facts dt{font:600 13px/1.5 var(--f-body);text-transform:none;letter-spacing:0;color:var(--ink)}
 .q .facts dd{max-width:72ch}
 .q>.hint{margin:14px 0 0}
+/* A formula wider than a narrow screen scrolls in its own line (the class is set by the site's MathJax configuration) */
+.wide-inline{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden}
 """
+
+
+def refresh_map(d):
+    """Put claims.json into index.html, which holds its own copy so that it opens without a server."""
+    page = ROOT / "index.html"
+    line = "const DATA = " + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + ";"
+    text, n = re.subn(r"^const DATA = .*$", lambda m: line, page.read_text(), flags=re.M)
+    if n != 1:
+        raise SystemExit("could not find the data line in index.html")
+    page.write_text(text)
 
 
 def main():
@@ -426,6 +478,11 @@ def main():
     traj = json.loads((ROOT / "trajectories.json").read_text())
     dp = ROOT / "directions.json"
     dirs = json.loads(dp.read_text()) if dp.exists() else {}
+    road = json.loads((ROOT / "roadmap.json").read_text())
+    bad = [f"{name}{where}: maths outside \\( \\): {text!r}" for name, data in (("claims", d), ("trajectories", traj), ("directions", dirs), ("roadmap", road)) for where, text in bare_maths(data)]
+    if bad:
+        raise SystemExit("\n".join(bad))
+    refresh_map(d)
     papers = {p["key"]: p for p in d["papers"]}
     by_id = {c["id"]: c for c in d["claims"]}
 

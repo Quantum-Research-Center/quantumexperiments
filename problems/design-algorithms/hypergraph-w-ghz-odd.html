@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -23,8 +24,8 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Combining attenuated-laser single photons with SPDC pairs allows odd-photon GHZ and W states and a 3-dimensional 3-particle GHZ state. This matters because pair sources alone naturally give even photon numbers and lower success probabilities.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Attenuated-laser single photons plus SPDC pairs give odd m GHZ and W states with probability p1 p2 instead of p2^2, and SRV results carry over if p1^2 &lt;&lt; p2. A 3-dim 3-particle GHZ has a Maverick term suppressed if p1^3 &lt;&lt; p1 p2.</p>
-<blockquote>&quot;we can obtain the expected quantum state with probability p1 p2&quot;; &quot;one can make the Maverick term in a sufficiently low probability or negligible&quot; (Sec. III A)</blockquote>
+<p>Attenuated-laser single photons plus SPDC pairs give odd \(m\) GHZ and W states with probability \(p_1p_2\) instead of \(p_2^2\), and SRV results carry over if \(p_1^2\ll p_2\). A 3-dim 3-particle GHZ has a Maverick term suppressed if \(p_1^3\ll p_1p_2\).</p>
+<blockquote>&quot;we can obtain the expected quantum state with probability \(p_1p_2\)&quot;; &quot;one can make the Maverick term in a sufficiently low probability or negligible&quot; (Sec. III A)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
 <li>
@@ -40,7 +41,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
 <div class="stage">Origin · Claimed</div>
-<p>Treating each source as a hyperedge, the paper showed that one single photon plus pair sources give odd-m GHZ and W states with probability p1 p2 rather than p2^2, and that SRV results carry over if p1^2 &lt;&lt; p2. A 3-dimensional 3-particle GHZ design has a Maverick term that is suppressed when p1^3 &lt;&lt; p1 p2.</p>
+<p>Treating each source as a hyperedge, the paper showed that one single photon plus pair sources give odd-\(m\) GHZ and W states with probability \(p_1p_2\) rather than \(p_2^2\), and that SRV results carry over if \(p_1^2\ll p_2\). A 3-dimensional 3-particle GHZ design has a Maverick term that is suppressed when \(p_1^3\ll p_1p_2\).</p>
 <div class="src">Gu, Chen, Krenn (2020). <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener"><i>Quantum Experiments and Hypergraphs: Multi-Photon Sources for Quantum Interference, Quantum Computation and Quantum Entanglement</i></a>. Phys. Rev. A 101, 033816 (2020) · arXiv:2003.01910</div>
 </div></li>
 <li>
@@ -57,16 +58,16 @@
 <p class="note"><span class="lbl">What would move it</span> The constructions remain theoretical. An experiment combining an attenuated laser with SPDC to make an odd-photon GHZ or W state, with the predicted Maverick suppression, would move the node.</p>
 </section>
 <section id="directions"><h2>Research directions</h2>
-<p class="lede">The constructions are theoretical claims; the most useful step is an attenuated-laser plus SPDC experiment for a three-photon GHZ or W state that checks the predicted p1 p2 scaling and Maverick-term suppression.</p>
+<p class="lede">The constructions are theoretical claims; the most useful step is an attenuated-laser plus SPDC experiment for a three-photon GHZ or W state that checks the predicted \(p_1p_2\) scaling and Maverick-term suppression.</p>
 <ol class="dirs">
 <li>
 <div class="dhead"><h3>Build a three-photon GHZ from laser and SPDC</h3><span class=kind>Experiment</span></div>
-<p>Combine an attenuated laser pulse as a single-photon hyperedge with one SPDC pair source following the hypergraph design, and measure three-fold coincidences and state fidelity while varying the laser attenuation. Observing a rate scaling with p1 p2 and fidelity that holds when p1^2 is much smaller than p2 would confirm the claim experimentally.</p>
+<p>Combine an attenuated laser pulse as a single-photon hyperedge with one SPDC pair source following the hypergraph design, and measure three-fold coincidences and state fidelity while varying the laser attenuation. Observing a rate scaling with \(p_1p_2\) and fidelity that holds when \(p_1^2\) is much smaller than \(p_2\) would confirm the claim experimentally.</p>
 <div class="src">Start from: <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener">Quantum experiments &amp; hypergraphs</a> (2020)</div>
 </li>
 <li>
 <div class="dhead"><h3>Model multi-photon noise from coherent and squeezed sources</h3><span class=kind>Computation</span></div>
-<p>Replace the low-order probability picture with full coherent-state and squeeze-operator models and compute fidelity and success probability of the odd-photon GHZ, W and 3-dimensional GHZ designs as functions of mean photon numbers. This would give quantitative operating windows rather than the inequality conditions p1^2 &lt;&lt; p2 and p1^3 &lt;&lt; p1 p2.</p>
+<p>Replace the low-order probability picture with full coherent-state and squeeze-operator models and compute fidelity and success probability of the odd-photon GHZ, W and 3-dimensional GHZ designs as functions of mean photon numbers. This would give quantitative operating windows rather than the inequality conditions \(p_1^2\ll p_2\) and \(p_1^3\ll p_1p_2\).</p>
 <div class="src">Start from: <a href="https://arxiv.org/abs/2003.01910" target="_blank" rel="noopener">Quantum experiments &amp; hypergraphs</a> (2020); <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026)</div>
 </li>
 <li>

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/logo.css">
+<script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="https://quantumresearch.center/assets/vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 
@@ -23,8 +24,8 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Designing an experiment by optimizing graph weights for each target requires evaluating hafnian-like sums repeatedly. This node shows that the cost of one loss evaluation grows super-exponentially with photon number, which motivates design methods that generalize across sizes.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>Computing one loss evaluation scales ~ k^N (N/2)(N-1)!! FLOP (hafnian, #P-hard): 486 for N=4 to ~2x10^19 for N=20 (k=3); parameter count grows as k^2 N(N-1)/2. Meta-solutions avoid re-optimizing for each size.</p>
-<blockquote>&quot;computation of a Hafnian is #P-hard&quot; (Suppl. Sec. 1); &quot;N = 20 -&gt; 2*10^19&quot;</blockquote>
+<p>Computing one loss evaluation scales \(\sim k^N(N/2)(N-1)!!\) FLOP (hafnian, \(\#\mathsf P\)-hard): 486 for \(N=4\) to \(\sim2\times10^{19}\) for \(N=20\) (\(k=3\)); parameter count grows as \(k^2 N(N-1)/2\). Meta-solutions avoid re-optimizing for each size.</p>
+<blockquote>&quot;computation of a Hafnian is \(\#\mathsf P\)-hard&quot; (Suppl. Sec. 1); &quot;\(N = 20 \to 2\times10^{19}\)&quot;</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
 <li>
@@ -32,7 +33,7 @@
 <div class="dot"></div>
 <div class="body">
 <div class="stage">Precursor</div>
-<p>QEG I showed that computing the output state of a crystal network is #P-complete, which sets the cost of each evaluation inside a design loop.</p>
+<p>QEG I showed that computing the output state of a crystal network is \(\#\mathsf P\)-complete, which sets the cost of each evaluation inside a design loop.</p>
 <div class="src">Krenn, Gu, Zeilinger (2017). <a href="https://arxiv.org/abs/1705.06646" target="_blank" rel="noopener"><i>Quantum Experiments and Graphs: Multiparty States as coherent superpositions of Perfect Matchings</i></a>. Phys. Rev. Lett. 119, 240403 (2017) · arXiv:1705.06646</div>
 </div></li>
 <li>
@@ -48,7 +49,7 @@
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="5" style="fill:var(--ink)"/></svg></div>
 <div class="body">
 <div class="stage">Origin · Established</div>
-<p>The meta-design paper estimated one loss evaluation at about k^N (N/2)(N-1)!! FLOP, from 486 for N = 4 to about 2x10^19 for N = 20 with k = 3, with parameters growing as k^2 N(N-1)/2. Generated programs that output setups for whole state classes avoid re-optimizing for each size.</p>
+<p>The meta-design paper estimated one loss evaluation at about \(k^N(N/2)(N-1)!!\) FLOP, from 486 for \(N = 4\) to about \(2\times10^{19}\) for \(N = 20\) with \(k = 3\), with parameters growing as \(k^2 N(N-1)/2\). Generated programs that output setups for whole state classes avoid re-optimizing for each size.</p>
 <div class="src">Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</div>
 </div></li>
 <li>
@@ -69,12 +70,12 @@
 <ol class="dirs">
 <li>
 <div class="dhead"><h3>Benchmark surrogates against exact loss at scale</h3><span class=kind>Computation</span></div>
-<p>Compare designs found with polynomial neural surrogates against exact optimization at N up to where exact evaluation remains possible, then test surrogate designs at larger N with sampled verification. This measures whether learned losses beat the cost growth.</p>
+<p>Compare designs found with polynomial neural surrogates against exact optimization at \(N\) up to where exact evaluation remains possible, then test surrogate designs at larger \(N\) with sampled verification. This measures whether learned losses beat the cost growth.</p>
 <div class="src">Start from: <a href="https://arxiv.org/abs/2610.06032" target="_blank" rel="noopener">Polynomial neural surrogates</a> (2026); <a href="https://doi.org/10.1103/PhysRevX.11.031044" target="_blank" rel="noopener">THESEUS</a> (2021)</div>
 </li>
 <li>
-<div class="dhead"><h3>Verify meta-designed programs at large N</h3><span class=kind>Computation</span></div>
-<p>Run programs from meta-design for families like GHZ and W at N beyond direct optimization and verify output by exploiting the structure of the generated graphs. Success would show meta-design actually escapes the cost scaling.</p>
+<div class="dhead"><h3>Verify meta-designed programs at large \(N\)</h3><span class=kind>Computation</span></div>
+<p>Run programs from meta-design for families like GHZ and W at \(N\) beyond direct optimization and verify output by exploiting the structure of the generated graphs. Success would show meta-design actually escapes the cost scaling.</p>
 <div class="src">Start from: <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener">Meta-design with language models</a> (2026)</div>
 </li>
 <li>
@@ -88,7 +89,7 @@
 <li><a href="../design-algorithms/metadesign-code-generalization.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Meta-design via code</span><small>Design algorithms</small></a></li>
 <li><a href="../representations/graph-perfect-matching-map.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Experiment-graph bijection</span><small>Representations</small></a></li>
 <li><a href="../limits-and-complexity/highprob-open-design-rules.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--bg);stroke:var(--accent)" stroke-width="2.2"/></svg><span>High-gain scaling open</span><small>Limits &amp; complexity</small></a></li>
-<li><a href="../limits-and-complexity/qeg1-state-computation-sharp-p.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Output state is #P-complete</span><small>Limits &amp; complexity</small></a></li>
+<li><a href="../limits-and-complexity/qeg1-state-computation-sharp-p.html"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4" style="fill:var(--ink)"/></svg><span>Output state is \(\#\mathsf P\)-complete</span><small>Limits &amp; complexity</small></a></li>
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">
 <li>Arlt, Duan, Li, Xie, Wu, Krenn (2026). <a href="https://doi.org/10.1038/s42256-025-01153-0" target="_blank" rel="noopener"><i>Meta-designing quantum experiments with language models</i></a>. Nature Machine Intelligence 8, 148–157 (2026), with supplementary information</li>
