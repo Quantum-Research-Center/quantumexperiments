@@ -3,7 +3,7 @@
  "domain": "States made by photon-pair sources",
  "question": "Can a lower bound on the number of ancillas be proved for one explicit family of states?",
  "why": "Counting shows that almost every state is expensive to make. It does not name a single one.",
- "first": "Express the amplitudes across a cut as a matrix and bound its rank for a graph with k ancillas.",
+ "first": "Express the amplitudes across a cut as a matrix and bound its rank for a graph with \\(k\\) ancillas.",
  "done": "An explicit family with a lower bound that grows with the number of qubits, or a proof that the rank method cannot give one.",
  "stage": "question",
  "opened": "2026-12-31",

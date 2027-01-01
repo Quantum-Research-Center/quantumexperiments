@@ -14,7 +14,7 @@ Definitions, assumptions, and the form in which the question can be decided.
 
 ## Method
 
-First step: Express the amplitudes across a cut as a matrix and bound its rank for a graph with k ancillas.
+First step: Express the amplitudes across a cut as a matrix and bound its rank for a graph with \(k\) ancillas.
 
 ## Done when
 
