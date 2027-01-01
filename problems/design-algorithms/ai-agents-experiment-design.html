@@ -24,7 +24,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Earlier tools search for a setup once a person has chosen the target. This node follows systems in which language-model agents also choose the target, write the search or run the simulated experiment.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>AI-Mandel reads abstracts, proposes ideas and implements them with PyTheus: 184 of 187 ideas ran successfully, and the authors selected seven as most interesting. Anubuddhi turns a plain-language request into an optical layout and simulates it; it was tested on 13 known experiments. QuOptLab lets an agent improve measurements and a chip component in a simulated laboratory.</p>
+<p>AI-Mandel reads abstracts, proposes ideas and implements them with PyTheus: 184 of 187 ideas ran successfully, and the authors selected seven as most interesting. Anubuddhi turns a plain-language request into an optical layout and simulates it; it was tested on 13 known experiments. QuOptLab lets an agent improve measurements and a chip component in a simulated laboratory. Update (1 Jan 2027): in the eSPIRIT study agents worked on real optical hardware. They designed a receiver for eight light signals, and its measured error was 29% below that of the best conventional design.</p>
 <blockquote>&quot;numerical predictions require expert review&quot; (Abstract, Anubuddhi)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -56,18 +56,26 @@
 <div class="yr">2026</div>
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
-<div class="stage">Where it stands · Claimed</div>
+<div class="stage">Development · Claimed</div>
 <p>QuOptLab closed the loop in a simulated laboratory, where the agent measured, analysed and revised its method.</p>
 <div class="src">Li, Wu, Gan, Chen, Liu (2026). <a href="https://arxiv.org/abs/2611.32000" target="_blank" rel="noopener"><i>QuOptLab: Advancing Quantum Optics Experiments with an AI Agent</i></a>. arXiv:2611.32000 (preprint)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>In the eSPIRIT study agents designed a receiver for eight light signals, and the design was measured on real hardware. Agents that inherited the notes of earlier agents learned faster. The task does not involve entangled states.</p>
+<div class="src">Zhou, Al-Hallak, Sundaram, Yusuf, Gu, Hu, Chen, Dong, Zhang (2026). <a href="https://arxiv.org/abs/2612.48797" target="_blank" rel="noopener"><i>Self-evolving AI agents acquire and transfer experimental know-how</i></a>. arXiv:2612.48797 (preprint, 30 Dec 2026)</div>
 </div></li>
 </ol>
 </section>
 <section id="open"><h2>What is open</h2>
-<p>None of the three papers reports a design made by an agent and then built in a laboratory. Anubuddhi’s authors report serious numerical errors in several simulations. How to judge automatically whether an idea is new and worthwhile is open. All three are preprints.</p>
-<p class="note"><span class="lbl">What would move it</span> A design proposed by an agent and confirmed in a real experiment would move this node.</p>
+<p>No design by an agent for an entangled-state experiment has been built; the receiver of the eSPIRIT study is a different kind of task. Anubuddhi’s authors report serious numerical errors in several simulations. How to judge automatically whether an idea is new and worthwhile is open. All four papers are preprints.</p>
+<p class="note"><span class="lbl">What would move it</span> An entangled-state experiment proposed by an agent and confirmed in a laboratory would move this node.</p>
 </section>
 <section id="directions"><h2>Research directions</h2>
-<p class="lede">The systems produce designs that run, but their value is still judged by people and nothing has been built. The most useful next steps are reliable automatic checks and one real experiment.</p>
+<p class="lede">The systems produce designs that run, but their value is still judged by people and no entangled-state design has been built. The most useful next steps are reliable automatic checks and one real experiment of this kind.</p>
 <ol class="dirs">
 <li>
 <div class="dhead"><h3>Check agent designs with an exact simulator</h3><span class=kind>Computation</span></div>
@@ -77,7 +85,7 @@
 <li>
 <div class="dhead"><h3>Build one design proposed by an agent</h3><span class=kind>Experiment</span></div>
 <p>Choose one of the seven AI-Mandel ideas with the fewest photons, estimate its rate with realistic sources and carry it out. It would test whether the proposals survive contact with a laboratory.</p>
-<div class="src">Start from: <a href="https://arxiv.org/abs/2511.11752" target="_blank" rel="noopener">AI-Mandel research agent</a> (2025)</div>
+<div class="src">Start from: <a href="https://arxiv.org/abs/2511.11752" target="_blank" rel="noopener">AI-Mandel research agent</a> (2025); <a href="https://arxiv.org/abs/2612.48797" target="_blank" rel="noopener">Agents on real hardware (eSPIRIT)</a> (2026)</div>
 </li>
 </ol>
 </section>
@@ -91,6 +99,7 @@
 <li>Arlt, Gu, Krenn (2025). <a href="https://arxiv.org/abs/2511.11752" target="_blank" rel="noopener"><i>Towards autonomous quantum physics research using LLM agents with access to intelligent tools</i></a>. arXiv:2511.11752 (preprint)</li>
 <li>Rithvik (2025). <a href="https://arxiv.org/abs/2512.15736" target="_blank" rel="noopener"><i>Anubuddhi: A Multi-Agent AI System for Designing and Simulating Quantum Optics Experiments</i></a>. arXiv:2512.15736 (preprint)</li>
 <li>Li, Wu, Gan, Chen, Liu (2026). <a href="https://arxiv.org/abs/2611.32000" target="_blank" rel="noopener"><i>QuOptLab: Advancing Quantum Optics Experiments with an AI Agent</i></a>. arXiv:2611.32000 (preprint)</li>
+<li>Zhou, Al-Hallak, Sundaram, Yusuf, Gu, Hu, Chen, Dong, Zhang (2026). <a href="https://arxiv.org/abs/2612.48797" target="_blank" rel="noopener"><i>Self-evolving AI agents acquire and transfer experimental know-how</i></a>. arXiv:2612.48797 (preprint, 30 Dec 2026)</li>
 </ul></section>
 </main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
 </body>

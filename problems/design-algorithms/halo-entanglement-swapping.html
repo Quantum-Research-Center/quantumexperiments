@@ -24,7 +24,7 @@
 <section id="problem"><h2>The problem</h2>
 <p class="lede">Using Halos, the authors constructed entanglement swapping in \(2^k\) dimensions with \(2^k\) ancillary photons. High-dimensional swapping is needed to distribute high-dimensional entanglement in networks.</p></section>
 <section id="known"><h2>What is known</h2>
-<p>A pytheus 2-dim swapping solution&#x27;s ancilla subgraph emulates two two-particle emitters; iterating it yields \(2^k\)-dimensional swapping between particles without a common source.</p>
+<p>A pytheus 2-dim swapping solution&#x27;s ancilla subgraph emulates two two-particle emitters; iterating it yields \(2^k\)-dimensional swapping between particles without a common source. Update (1 Jan 2027): a related measurement, the fusion of two \(d\)-level photons with linear optics, needs at least \(d-2\) ancillary photons (Rimock and Oz 2025, arXiv:2510.16623), and with exactly that many it succeeds with probability at most \(1/d\) (Üstün and Gullans 2026). The Halo scheme uses \(d = 2^k\) ancillary photons, two more than this minimum.</p>
 <blockquote>&quot;we can construct a \(2^k\)-dimensional entanglement swapping experiment using \(2^k\) ancillary particles&quot; (HALO For Quantum Communication)</blockquote>
 <h3>How it got here</h3>
 <ol class="traj">
@@ -48,14 +48,30 @@
 <div class="yr">2023</div>
 <div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
 <div class="body">
-<div class="stage">Where it stands · Claimed</div>
+<div class="stage">Development · Claimed</div>
 <p>PyTheus includes communication tasks among its targets, but no experiment implementing the Halo swapping scheme has been reported.</p>
 <div class="src">Ruiz-Gonzalez, Arlt, Petermann, Sayyad, Jaouni, Karimi, Tischler, Gu, Krenn (2023). <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener"><i>Digital Discovery of 100 diverse Quantum Experiments with PyTheus</i></a>. Quantum 7, 1204 (2023) · arXiv:2210.09980</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Development · Claimed</div>
+<p>For the related task of fusing two \(d\)-level photons, Üstün and Gullans proved that the success probability is at most \(1/d\) when the smallest possible number of ancillary photons, \(d-2\), is used. The best known protocols reach \(2/d^2\) for even \(d\).</p>
+<div class="src">Üstün, Gullans (2026). <a href="https://arxiv.org/abs/2612.43102" target="_blank" rel="noopener"><i>Limits on Linear-Optical Qudit Fusion with Minimal Ancillas</i></a>. arXiv:2612.43102 (preprint, 27 Dec 2026)</div>
+</div></li>
+<li>
+<div class="yr">2026</div>
+<div class="dot"><svg width="16" height="16" viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4.0" y="-4.0" width="8.0" height="8.0" transform="rotate(45)" style="fill:var(--bg);stroke:var(--accent)" stroke-width="1.6"/></svg></div>
+<div class="body">
+<div class="stage">Where it stands · Claimed</div>
+<p>Baghdasaryan et al. showed that with ancillary photons the fidelity of high-dimensional swapping cannot be predicted from two-photon interference tests alone. It depends on how several photons interfere together, and on how the ancillary photons are made.</p>
+<div class="src">Baghdasaryan, Chaturvedi, Steinlechner (2026). <a href="https://arxiv.org/abs/2612.48520" target="_blank" rel="noopener"><i>From Hong–Ou–Mandel Interference to Entanglement Swapping</i></a>. arXiv:2612.48520 (preprint, 30 Dec 2026)</div>
 </div></li>
 </ol>
 </section>
 <section id="open"><h2>What is open</h2>
-<p>General constructions for multi-particle entanglement swapping are suggested, not given.</p>
+<p>General constructions for multi-particle entanglement swapping are suggested, not given. It has not been worked out whether the fusion bounds apply to the Halo setup, which selects events after detection.</p>
 <p class="note"><span class="lbl">What would move it</span> An experiment for 4-dimensional swapping with this scheme, or a multi-particle generalisation, would move the node.</p>
 </section>
 <section id="directions"><h2>Research directions</h2>
@@ -63,8 +79,8 @@
 <ol class="dirs">
 <li>
 <div class="dhead"><h3>Propose a 4-dimensional Halo swapping experiment</h3><span class=kind>Experiment</span></div>
-<p>Work out the \(k=2\) case with four ancillary photons as a concrete path- or OAM-encoded setup, including realistic SPDC multi-pair noise and detector efficiency, and estimate the expected six-fold or higher coincidence rate. A feasible blueprint would be the first step towards testing the scheme.</p>
-<div class="src">Start from: <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022); <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026)</div>
+<p>Work out the \(k=2\) case with four ancillary photons as a concrete path- or OAM-encoded setup, including realistic SPDC multi-pair noise and detector efficiency, and estimate the expected six-fold or higher coincidence rate. The fidelity formulas of Baghdasaryan et al. (2026) show how partly distinguishable ancillary photons enter. A feasible blueprint would be the first step towards testing the scheme.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022); <a href="https://arxiv.org/abs/2605.02721" target="_blank" rel="noopener">High-probability entanglement design</a> (2026); <a href="https://arxiv.org/abs/2612.48520" target="_blank" rel="noopener">Fidelity of swapping</a> (2026)</div>
 </li>
 <li>
 <div class="dhead"><h3>Construct multi-particle swapping from Halo emitters</h3><span class=kind>Theory</span></div>
@@ -73,8 +89,8 @@
 </li>
 <li>
 <div class="dhead"><h3>Search for cheaper non-power-of-two swapping</h3><span class=kind>Computation</span></div>
-<p>Run PyTheus for 3- and 5-dimensional entanglement swapping and compare ancilla counts with the \(2^k\) scheme. Designs using fewer ancillas would show whether the Halo construction is resource-optimal or only convenient.</p>
-<div class="src">Start from: <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023)</div>
+<p>Run PyTheus for 3- and 5-dimensional entanglement swapping and compare ancilla counts with the \(2^k\) scheme and with the minimum of \(d-2\) known for qudit fusion. Designs using fewer ancillas would show whether the Halo construction is resource-optimal or only convenient.</p>
+<div class="src">Start from: <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener">Halo</a> (2022); <a href="https://arxiv.org/abs/2210.09980" target="_blank" rel="noopener">PyTheus, 100 experiments</a> (2023); <a href="https://arxiv.org/abs/2612.43102" target="_blank" rel="noopener">Limits on qudit fusion</a> (2026)</div>
 </li>
 </ol>
 </section>
@@ -84,6 +100,8 @@
 </ul></section>
 <section><h2>Sources on the map</h2><ul class="srcs">
 <li>Arlt, Ruiz-Gonzalez, Krenn (2022). <a href="https://doi.org/10.1088/2058-9565/ad904f" target="_blank" rel="noopener"><i>Digital Discovery of a Scientific Concept at the Core of Experimental Quantum Optics</i></a>. Quantum Sci. Technol. 10, 015042 (2025) · arXiv:2210.09981</li>
+<li>Üstün, Gullans (2026). <a href="https://arxiv.org/abs/2612.43102" target="_blank" rel="noopener"><i>Limits on Linear-Optical Qudit Fusion with Minimal Ancillas</i></a>. arXiv:2612.43102 (preprint, 27 Dec 2026)</li>
+<li>Baghdasaryan, Chaturvedi, Steinlechner (2026). <a href="https://arxiv.org/abs/2612.48520" target="_blank" rel="noopener"><i>From Hong–Ou–Mandel Interference to Entanglement Swapping</i></a>. arXiv:2612.48520 (preprint, 30 Dec 2026)</li>
 </ul></section>
 </main><footer class="wrap">Written from each source's abstract, results and outlook, and from later work found up to December 2026. Research directions are suggestions drawn from those sources, not results. Nothing here re-derives proofs or re-runs simulations.</footer>
 </body>

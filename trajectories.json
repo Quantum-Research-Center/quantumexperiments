@@ -90,9 +90,17 @@
     "year": 2025,
     "paper": "bernecker2025",
     "ref": null,
-    "stage": "current",
+    "stage": "development",
     "text": "Bernecker, Baghdasaryan and Fritzsche combined pump shaping with path identity to engineer high-dimensional OAM states and found an optimal dimension and fidelity limits for high-dimensional targets. This shows practical limits beyond the idealised scheme, while arbitrary dimension and non-maximal targets remain undemonstrated.",
     "status": "partial"
+   },
+   {
+    "year": 2026,
+    "paper": "qpms2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Malekhosseini and Nouroozi proposed path identity for temporal modes, where the dimension equals the number of coherently pumped sources. In their simulations, which include only the limited efficiency of the mode shifter, the full dimension is certified for \\(d = 8\\) above an efficiency of about 94%.",
+    "status": "claimed"
    }
   ],
   "outlook": "An experiment with \\(d > 3\\) and a deliberately non-maximally entangled or mixed two-photon target would move the node toward established, as would a clear account of how the 2025 fidelity limits scale with \\(d\\)."
@@ -2188,7 +2196,7 @@
     "ref": {
      "title": "Edge-coloured graphs with only monochromatic perfect matchings and their connection to quantum physics",
      "authors": "L. S. Chandran, R. Gajjala",
-     "venue": "arXiv:2202.05562",
+     "venue": "Electron. J. Comb. 33(3), P3.21 (2026) · arXiv:2202.05562",
      "year": 2022,
      "url": "https://arxiv.org/abs/2202.05562"
     },
@@ -2240,7 +2248,7 @@
     "ref": {
      "title": "Edge-coloured graphs with only monochromatic perfect matchings and their connection to quantum physics",
      "authors": "L. S. Chandran, R. Gajjala",
-     "venue": "arXiv:2202.05562",
+     "venue": "Electron. J. Comb. 33(3), P3.21 (2026) · arXiv:2202.05562",
      "year": 2022,
      "url": "https://arxiv.org/abs/2202.05562"
     },
@@ -2292,7 +2300,7 @@
     "ref": {
      "title": "Edge-coloured graphs with only monochromatic perfect matchings and their connection to quantum physics",
      "authors": "L. S. Chandran, R. Gajjala",
-     "venue": "arXiv:2202.05562",
+     "venue": "Electron. J. Comb. 33(3), P3.21 (2026) · arXiv:2202.05562",
      "year": 2022,
      "url": "https://arxiv.org/abs/2202.05562"
     },
@@ -2608,8 +2616,24 @@
     "year": 2023,
     "paper": "pytheus2023",
     "ref": null,
-    "stage": "current",
+    "stage": "development",
     "text": "PyTheus includes communication tasks among its targets, but no experiment implementing the Halo swapping scheme has been reported.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "fusion-limit2026",
+    "ref": null,
+    "stage": "development",
+    "text": "For the related task of fusing two \\(d\\)-level photons, Üstün and Gullans proved that the success probability is at most \\(1/d\\) when the smallest possible number of ancillary photons, \\(d-2\\), is used. The best known protocols reach \\(2/d^2\\) for even \\(d\\).",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "swap-fidelity2026",
+    "ref": null,
+    "stage": "current",
+    "text": "Baghdasaryan et al. showed that with ancillary photons the fidelity of high-dimensional swapping cannot be predicted from two-photon interference tests alone. It depends on how several photons interfere together, and on how the ancillary photons are made.",
     "status": "claimed"
    }
   ],
@@ -3758,11 +3782,19 @@
     "year": 2026,
     "paper": "quoptlab2026",
     "ref": null,
-    "stage": "current",
+    "stage": "development",
     "text": "QuOptLab closed the loop in a simulated laboratory, where the agent measured, analysed and revised its method.",
+    "status": "claimed"
+   },
+   {
+    "year": 2026,
+    "paper": "espirit2026",
+    "ref": null,
+    "stage": "current",
+    "text": "In the eSPIRIT study agents designed a receiver for eight light signals, and the design was measured on real hardware. Agents that inherited the notes of earlier agents learned faster. The task does not involve entangled states.",
     "status": "claimed"
    }
   ],
-  "outlook": "A design proposed by an agent and confirmed in a real experiment would move this node."
+  "outlook": "An entangled-state experiment proposed by an agent and confirmed in a laboratory would move this node."
  }
 }

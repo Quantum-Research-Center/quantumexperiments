@@ -481,6 +481,46 @@
    "short": "\\(\\mathrm{AME}(4,3)\\) with four ancillas"
   },
   {
+   "key": "fusion-limit2026",
+   "title": "Limits on Linear-Optical Qudit Fusion with Minimal Ancillas",
+   "authors": "Üstün, Gullans",
+   "year": 2026,
+   "venue": "arXiv:2612.43102 (preprint, 27 Dec 2026)",
+   "url": "https://arxiv.org/abs/2612.43102",
+   "summary": "Proves that fusing two \\(d\\)-level photonic qudits with linear optics and only \\(d-2\\) ancillary photons, the smallest possible number, succeeds with probability at most \\(1/d\\). Whether this value can be reached is open.",
+   "short": "Limits on qudit fusion"
+  },
+  {
+   "key": "swap-fidelity2026",
+   "title": "From Hong–Ou–Mandel Interference to Entanglement Swapping",
+   "authors": "Baghdasaryan, Chaturvedi, Steinlechner",
+   "year": 2026,
+   "venue": "arXiv:2612.48520 (preprint, 30 Dec 2026)",
+   "url": "https://arxiv.org/abs/2612.48520",
+   "summary": "Computes how partly distinguishable photons lower the fidelity of entanglement swapping. For qubits the two-photon interference visibility is enough to predict it. For high-dimensional swapping with ancillary photons it is not, because several photons interfere at once.",
+   "short": "Fidelity of swapping"
+  },
+  {
+   "key": "espirit2026",
+   "title": "Self-evolving AI agents acquire and transfer experimental know-how",
+   "authors": "Zhou, Al-Hallak, Sundaram, Yusuf, Gu, Hu, Chen, Dong, Zhang",
+   "year": 2026,
+   "venue": "arXiv:2612.48797 (preprint, 30 Dec 2026)",
+   "url": "https://arxiv.org/abs/2612.48797",
+   "summary": "AI agents design and run experiments on real optical hardware and pass on what they learn. A receiver that distinguishes eight light signals, designed by the agents, had an error 29% below the best conventional design when measured. It does not concern entangled states.",
+   "short": "Agents on real hardware (eSPIRIT)"
+  },
+  {
+   "key": "qpms2026",
+   "title": "Quantum Pulse Mode Shifter for Programmable Temporal-Mode Control and High-Dimensional Photonic Entanglement",
+   "authors": "Malekhosseini, Nouroozi",
+   "year": 2026,
+   "venue": "arXiv:2612.18107 (preprint, 11 Dec 2026)",
+   "url": "https://arxiv.org/abs/2612.18107",
+   "summary": "Proposes a device that shifts the temporal shape of photons, and uses it to carry path identity over to temporal modes. Simulations for \\(d = 4\\) and \\(d = 8\\) certify the full dimension at efficiencies of 95% and above, which is more than current devices reach.",
+   "short": "Path identity in temporal modes"
+  },
+  {
    "key": "ancilla-notes-2026",
    "title": "Ancillas in quantum graphs",
    "authors": "Working notes of this project",
@@ -520,12 +560,13 @@
    "label": "Arbitrary 2-photon qudits",
    "status": "partial",
    "category": "states",
-   "known": "\\(d\\) crystals in sequence with mode and phase shifters between them give any \\(d\\)-dimensional two-photon state from Gaussian pairs; at least \\(d\\) layers are needed. Pump power tunes amplitudes (non-maximal states), partial pump coherence gives mixed states. Update (Dec 2026): Demonstrated experimentally for three-dimensional OAM entanglement (Kysela et al. 2020); a 2025 analysis finds fidelity limits for high-dimensional OAM targets.",
+   "known": "\\(d\\) crystals in sequence with mode and phase shifters between them give any \\(d\\)-dimensional two-photon state from Gaussian pairs; at least \\(d\\) layers are needed. Pump power tunes amplitudes (non-maximal states), partial pump coherence gives mixed states. Update (Dec 2026): Demonstrated experimentally for three-dimensional OAM entanglement (Kysela et al. 2020); a 2025 analysis finds fidelity limits for high-dimensional OAM targets. Update (1 Jan 2027): a proposal carries the scheme over to temporal modes, with simulations for \\(d = 4\\) and \\(d = 8\\) (Malekhosseini and Nouroozi 2026). It assumes devices that are more efficient than those available now, and it has not been tested in an experiment.",
    "unknown": "Arbitrary dimension and non-maximally entangled targets have not been demonstrated.",
    "papers": [
     "pathid2017",
     "kysela2020",
-    "bernecker2025"
+    "bernecker2025",
+    "qpms2026"
    ],
    "evidence": "\"For two photons, arbitrary high-dimensional entanglement can be created\" (Abstract); \"the minimum number of layers for creating a \\(d\\)-dimensional entangled state is \\(d\\)\" (main text)",
    "related": [
@@ -1665,10 +1706,12 @@
    "label": "High-dim swapping",
    "status": "claimed",
    "category": "design",
-   "known": "A pytheus 2-dim swapping solution's ancilla subgraph emulates two two-particle emitters; iterating it yields \\(2^k\\)-dimensional swapping between particles without a common source.",
-   "unknown": "General constructions for multi-particle entanglement swapping are suggested, not given.",
+   "known": "A pytheus 2-dim swapping solution's ancilla subgraph emulates two two-particle emitters; iterating it yields \\(2^k\\)-dimensional swapping between particles without a common source. Update (1 Jan 2027): a related measurement, the fusion of two \\(d\\)-level photons with linear optics, needs at least \\(d-2\\) ancillary photons (Rimock and Oz 2025, arXiv:2510.16623), and with exactly that many it succeeds with probability at most \\(1/d\\) (Üstün and Gullans 2026). The Halo scheme uses \\(d = 2^k\\) ancillary photons, two more than this minimum.",
+   "unknown": "General constructions for multi-particle entanglement swapping are suggested, not given. It has not been worked out whether the fusion bounds apply to the Halo setup, which selects events after detection.",
    "papers": [
-    "halo2022"
+    "halo2022",
+    "fusion-limit2026",
+    "swap-fidelity2026"
    ],
    "evidence": "\"we can construct a \\(2^k\\)-dimensional entanglement swapping experiment using \\(2^k\\) ancillary particles\" (HALO For Quantum Communication)",
    "related": [
@@ -2052,12 +2095,13 @@
    "label": "AI agents as designers",
    "status": "claimed",
    "category": "design",
-   "known": "AI-Mandel reads abstracts, proposes ideas and implements them with PyTheus: 184 of 187 ideas ran successfully, and the authors selected seven as most interesting. Anubuddhi turns a plain-language request into an optical layout and simulates it; it was tested on 13 known experiments. QuOptLab lets an agent improve measurements and a chip component in a simulated laboratory.",
-   "unknown": "None of the three papers reports a design made by an agent and then built in a laboratory. Anubuddhi’s authors report serious numerical errors in several simulations. How to judge automatically whether an idea is new and worthwhile is open. All three are preprints.",
+   "known": "AI-Mandel reads abstracts, proposes ideas and implements them with PyTheus: 184 of 187 ideas ran successfully, and the authors selected seven as most interesting. Anubuddhi turns a plain-language request into an optical layout and simulates it; it was tested on 13 known experiments. QuOptLab lets an agent improve measurements and a chip component in a simulated laboratory. Update (1 Jan 2027): in the eSPIRIT study agents worked on real optical hardware. They designed a receiver for eight light signals, and its measured error was 29% below that of the best conventional design.",
+   "unknown": "No design by an agent for an entangled-state experiment has been built; the receiver of the eSPIRIT study is a different kind of task. Anubuddhi’s authors report serious numerical errors in several simulations. How to judge automatically whether an idea is new and worthwhile is open. All four papers are preprints.",
    "papers": [
     "aimandel2025",
     "anubuddhi2025",
-    "quoptlab2026"
+    "quoptlab2026",
+    "espirit2026"
    ],
    "evidence": "\"numerical predictions require expert review\" (Abstract, Anubuddhi)",
    "related": [

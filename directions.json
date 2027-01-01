@@ -2054,11 +2054,12 @@
   "directions": [
    {
     "title": "Propose a 4-dimensional Halo swapping experiment",
-    "text": "Work out the \\(k=2\\) case with four ancillary photons as a concrete path- or OAM-encoded setup, including realistic SPDC multi-pair noise and detector efficiency, and estimate the expected six-fold or higher coincidence rate. A feasible blueprint would be the first step towards testing the scheme.",
+    "text": "Work out the \\(k=2\\) case with four ancillary photons as a concrete path- or OAM-encoded setup, including realistic SPDC multi-pair noise and detector efficiency, and estimate the expected six-fold or higher coincidence rate. The fidelity formulas of Baghdasaryan et al. (2026) show how partly distinguishable ancillary photons enter. A feasible blueprint would be the first step towards testing the scheme.",
     "kind": "experiment",
     "builds_on": [
      "halo2022",
-     "highprob2026"
+     "highprob2026",
+     "swap-fidelity2026"
     ]
    },
    {
@@ -2072,11 +2073,12 @@
    },
    {
     "title": "Search for cheaper non-power-of-two swapping",
-    "text": "Run PyTheus for 3- and 5-dimensional entanglement swapping and compare ancilla counts with the \\(2^k\\) scheme. Designs using fewer ancillas would show whether the Halo construction is resource-optimal or only convenient.",
+    "text": "Run PyTheus for 3- and 5-dimensional entanglement swapping and compare ancilla counts with the \\(2^k\\) scheme and with the minimum of \\(d-2\\) known for qudit fusion. Designs using fewer ancillas would show whether the Halo construction is resource-optimal or only convenient.",
     "kind": "computation",
     "builds_on": [
      "halo2022",
-     "pytheus2023"
+     "pytheus2023",
+     "fusion-limit2026"
     ]
    }
   ]
@@ -3108,7 +3110,7 @@
   ]
  },
  "ai-agents-experiment-design": {
-  "summary": "The systems produce designs that run, but their value is still judged by people and nothing has been built. The most useful next steps are reliable automatic checks and one real experiment.",
+  "summary": "The systems produce designs that run, but their value is still judged by people and no entangled-state design has been built. The most useful next steps are reliable automatic checks and one real experiment of this kind.",
   "directions": [
    {
     "title": "Check agent designs with an exact simulator",
@@ -3124,7 +3126,8 @@
     "text": "Choose one of the seven AI-Mandel ideas with the fewest photons, estimate its rate with realistic sources and carry it out. It would test whether the proposals survive contact with a laboratory.",
     "kind": "experiment",
     "builds_on": [
-     "aimandel2025"
+     "aimandel2025",
+     "espirit2026"
     ]
    }
   ]
