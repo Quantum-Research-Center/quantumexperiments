@@ -19,7 +19,7 @@ known, what is open, how the question got where it is, and research directions t
 | **Target states** | GHZ, W and Dicke states, high-dimensional and asymmetric Schmidt-rank-vector states, heralded Bell and GHZ states, states for quantum simulation, state families still unsolved |
 | **Limits & complexity** | Which states graphs can and cannot produce, the Krenn–Gu conjecture and the cases proved so far, \#P- and NP-hardness results, the GHZ limit in linear optics, design cost and fidelity–probability trade-offs |
 | **Design algorithms** | MELVIN and random search, reinforcement-learning and projective-simulation agents, THESEUS and topological optimisation, deep dreaming, meta-design through code, AI agents as designers |
-| **Extracted concepts** | Concepts a computer found first: multiphoton frustrated creation, the Halo, gadgets rediscovered in minimal graphs, and why some states cannot be produced |
+| **Extracted concepts** | Ideas drawn from computer-designed experiments: multiphoton frustrated creation, the Halo, known gadgets rediscovered in minimal graphs, and why some states cannot be produced |
 | **Ancilla project** | Whether every state can be made with enough ancillas, how many are needed, qudits, and the four-qubit case |
 
 ## Statuses
