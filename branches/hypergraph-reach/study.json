@@ -1,0 +1,20 @@
+{
+ "title": "What hypergraphs reach that graphs cannot",
+ "domain": "Representations",
+ "question": "Which states can experiments with multi-photon sources, drawn as hypergraphs, create that pair-source experiments drawn as graphs cannot, and where does the hypergraph picture itself stop?",
+ "why": "The graph picture treats each source as a photon pair. Hypergraphs let one source emit three or more photons, which this repository's map records as changing which states are reachable. Knowing exactly how far each picture reaches fixes the framework the later problems use.",
+ "first": "State the hypergraph picture from the repository's representations pages (Gu, Chen and Krenn, 2020), and list the states with a proof that no graph reaches them but some hypergraph does.",
+ "done": "A characterisation of the states reachable with hypergraphs but not graphs, and at least one state shown out of reach of hypergraphs too, or a proof that none exists.",
+ "fixes": "Hypergraph, hyperedge as an n-photon source, and perfect matching as an n-fold coincidence, with probabilistic sources, linear optics and post-selection as the assumptions.",
+ "stage": "question",
+ "opened": "2027-01-02",
+ "updated": "2027-01-02",
+ "results": [],
+ "open": [],
+ "log": [
+  {
+   "date": "2027-01-02",
+   "text": "The question was chosen and the branch opened."
+  }
+ ]
+}
