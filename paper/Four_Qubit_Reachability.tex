@@ -1,0 +1,519 @@
+% Standalone source. Compile with pdfLaTeX twice. No external files or BibTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,top=26mm,bottom=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs,array}
+\usepackage{xcolor,tikz}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{173F5E}
+\definecolor{edge}{HTML}{116A76}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=edge,urlcolor=ink,
+  pdftitle={Exact preparation of four-qubit pure states with photonic pair sources},
+  pdfauthor={Rithish MR, Sivakumar Srinivasan, Mithilesh Kumar, Ramadas N},
+  pdfsubject={Exact reachability in the weighted perfect-matching model},
+  pdfkeywords={four qubits, perfect matchings, quantum optics, SLOCC}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\trp}{\mathsf T}
+\newcommand{\mtx}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\Ad}[2]{H(#1,#2)}
+\newcommand{\Lab}{L_{ab_3}}
+\newcommand{\Lax}{L_{a_2 0_{3\oplus\bar 1}}}
+\newcommand{\Lf}{L_{0_{5\oplus\bar 3}}}
+\newcommand{\Lg}{L_{0_{7\oplus\bar 1}}}
+\newcommand{\Lh}{L_{0_{3\oplus\bar 1}0_{3\oplus\bar 1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\printauthors}{Rithish MR\qquad Sivakumar Srinivasan\qquad
+                           Mithilesh Kumar\qquad Ramadas N}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Exact preparation of four-qubit pure states}
+\fancyhead[R]{\small Rithish MR et al.\enspace\textperiodcentered\enspace\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{0pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Exact preparation of four-qubit pure states\\[3pt]
+   with photonic pair sources\par}
+  \vspace{11pt}
+  {\large\printauthors\par}
+  \vspace{5pt}
+  {2 January 2027\par}
+\end{center}
+\begin{abstract}
+We prove that six photonic pair sources on four paths can prepare every
+pure four-qubit state exactly, with no ancillary photons, when each source
+has four independently adjustable complex amplitudes. Postselection on one
+photon per path gives a sum of three products, one for each perfect matching.
+Using the corrected classification of four-qubit states under invertible local
+operations and permutations, we construct source matrices for every
+parameter value in all nine families. For the four-parameter family, even parity
+reduces the problem to two rank-one factorisations and a quadratic equation.
+Explicit sparse matrices cover the remaining families. Local changes of
+basis and permutations of the paths then give the desired state.
+\end{abstract}
+
+\section{The four-path problem}\label{sec:model}
+In the graph model of photonic experiments~\cite{KGZ,GCZK}, the vertices
+of \(K_4\) label four paths. Each edge \(uv\) represents a source that
+emits one photon into each of its two paths. Its matrix
+\(W_{uv}\in\C^{2\times2}\) assigns an amplitude to each pair of binary
+labels. We allow all 24 complex entries to vary independently, including
+zero. Postselecting one photon per path retains exactly the three perfect
+matchings in Fig.~\ref{fig:matchings}. We assume that these alternatives
+interfere coherently.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  vertex/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=14pt,
+                 font=\small,line width=0.65pt},
+  link/.style={draw=edge,line width=1.45pt,line cap=round}]
+  \foreach \dx/\j/\term in {0/1/{A_{ij}B_{kl}},4.65/2/{C_{ik}D_{jl}},9.3/3/{E_{il}F_{jk}}}{
+    \begin{scope}[xshift=\dx cm]
+     \coordinate (a) at (0,1.12); \coordinate (b) at (2.12,1.12);
+     \coordinate (c) at (0,0); \coordinate (d) at (2.12,0);
+     \ifnum\j=1
+       \draw[link] (a)--(b); \draw[link] (c)--(d);
+     \fi
+     \ifnum\j=2
+       \draw[link] (a)--(c); \draw[link] (b)--(d);
+     \fi
+     \ifnum\j=3
+       \draw[link] (a)--(d);
+       \draw[link,preaction={draw=white,line width=4.8pt}] (c)--(b);
+     \fi
+     \foreach \pt/\n in {a/1,b/2,c/3,d/4}{\node[vertex] at (\pt) {\n};}
+     \node at (1.06,-0.62) {\(\term\)};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{The three ways to pair four paths. Each line represents a two-qubit
+source. The two lines in the last matching cross without meeting.}
+\label{fig:matchings}
+\end{figure}
+
+\noindent
+Write \((A,B,C,D,E,F)=(W_{12},W_{34},W_{13},W_{24},W_{14},W_{23})\),
+with the first index referring to the lower-numbered path. The postselected
+amplitude of \(\ket{ijkl}\) is
+\begin{equation}\label{eq:map}
+   \Phi(W)_{ijkl}=A_{ij}B_{kl}+C_{ik}D_{jl}+E_{il}F_{jk},
+   \qquad i,j,k,l\in\{0,1\}.
+\end{equation}
+\begin{theorem}[Exact four-qubit reachability]\label{thm:main}
+For every \(T\in(\C^2)^{\otimes4}\) there are six finite complex
+\(2\times2\) matrices satisfying \(\Phi(W)=T\). In particular, the minimum
+number of ancillary photons sufficient for every pure four-qubit state is
+\(\kappa_2(4)=0\).
+\end{theorem}
+
+The theorem fixes even the overall scale. Multiplying the three matrices
+incident on path~1 by a common scalar multiplies every summand
+of~\eqref{eq:map} by that scalar. Thus any nonzero output can be normalised
+by changing the source weights.
+
+A full-rank Jacobian at one point would establish generic reachability,
+leaving exceptional targets undecided. Even \((x,y)\mapsto(x,xy)\) has
+full rank for \(x\ne0\) and misses \((0,1)\).
+Wang and GPT-6.3 Astra~\cite[Secs.~1 and 3]{Wang} report the generic
+four-qubit result of Kumar et al.~\cite{KSRR} and give a proof of exact
+reachability by separating simple and repeated eigenvalues. Here we specify
+the six source matrices for each normal form. Both approaches use
+rank-one factorisations for the even-parity normal form.
+
+\newpage
+\section{Reduction to nine normal-form families}\label{sec:reduce}
+A change of basis at a vertex acts on every edge meeting it. Each
+matching meets the vertex once, so the change acts once on the output.
+
+\begin{lemma}[Local maps and permutations]\label{lem:cov}
+Adopt the convention \(W_{vu}=W_{uv}^{\trp}\).
+Let \(\mathcal P_\pi\) move the qubit in slot \(u\) to slot \(\pi(u)\).
+For any permutation \(\pi\) and matrices \(M_1,\ldots,M_4\in\C^{2\times2}\),
+set
+\begin{equation}\label{eq:lift}
+ W'_{uv}=M_u W_{\pi^{-1}(u),\,\pi^{-1}(v)}M_v^{\trp}\qquad (u<v).
+\end{equation}
+Then \(\Phi(W')=(M_1\otimes M_2\otimes M_3\otimes M_4)\mathcal P_\pi\Phi(W)\).
+\end{lemma}
+\begin{proof}
+Relabelling permutes the three matchings and transposes any matrix
+whose endpoint order reverses. It suffices to check the local maps with
+\(\pi=\mathrm{id}\). The first summand becomes
+\[
+ (M_1 A M_2^{\trp})_{ij}(M_3 B M_4^{\trp})_{kl}
+ =\sum_{\alpha,\beta,\gamma,\delta}
+ (M_1)_{i\alpha}(M_2)_{j\beta}(M_3)_{k\gamma}(M_4)_{l\delta}
+ A_{\alpha\beta}B_{\gamma\delta}.
+\]
+The same factors multiply \(C_{\alpha\gamma}D_{\beta\delta}\) and
+\(E_{\alpha\delta}F_{\beta\gamma}\) in the other terms. Summing proves the claim.
+\end{proof}
+
+\noindent\textbf{Classification input.}
+We use the four-qubit normal forms of
+Verstraete et al.~\cite[Theorem~2]{VDDV} with the correction of
+Chterental and \DJ okovi\'c~\cite[Remark~3.5, Theorem~3.6 and Table~3]{CD}.
+For every nonzero \(T\), this classification gives
+\begin{equation}\label{eq:classification}
+ T=(M_1\otimes M_2\otimes M_3\otimes M_4)\mathcal P_\pi N,
+ \qquad M_u\in\mathrm{GL}_2(\C),
+\end{equation}
+where \(N\) belongs to Table~\ref{tab:families}. Invertible local maps
+define equivalence under stochastic local operations and classical
+communication (SLOCC). The nine families cover infinitely many orbits
+even after allowing permutations. A global factor can be absorbed into \(M_1\).
+
+Write \(e_w=\ket{w}\) for a binary word of length four. Define
+\begin{align*}
+ P_0&=e_{0000}+e_{1111}, &P_1&=e_{0011}+e_{1100},\\
+ P_2&=e_{0101}+e_{1010}, &P_3&=e_{0110}+e_{1001}.
+\end{align*}
+For the corrected \(\Lab\) family, use
+\begin{equation}\label{eq:signs}
+ h=\ii/\sqrt{2},\qquad \Omega=e_{0001}+e_{0010}-e_{0111}-e_{1011}.
+\end{equation}
+Section~\ref{sec:lab} checks the signs in~\eqref{eq:signs} against the classification.
+
+\begin{table}[!ht]
+\centering
+\caption{Normal forms. In the first row \((p,q,r,s)=\tfrac12(a+d,a-d,b+c,b-c)\).}
+\label{tab:families}
+\small
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{0.96\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Family & Representative \(N\) & Construction \\
+\midrule
+\(G_{abcd}\) & \(pP_0+qP_1+rP_2+sP_3\) & \S\ref{sec:g}\\
+\(L_{abc_2}\) & \(\tfrac{a+b}{2}P_0+\tfrac{a-b}{2}P_1+cP_2+e_{0110}\) & \S\ref{sec:seven}\\
+\(L_{a_2b_2}\) & \(aP_0+bP_2+e_{0011}+e_{0110}\) & \S\ref{sec:seven}\\
+\(\Lab\) & \(aP_0+\tfrac{a+b}{2}P_2+\tfrac{a-b}{2}P_3+h\Omega\) & \S\ref{sec:lab}\\
+\(L_{a_4}\) & \(a(P_0+P_2)+\ii e_{0001}+e_{0110}-\ii e_{1011}\) & \S\ref{sec:a4}\\
+\(\Lax\) & \(aP_0+e_{0011}+e_{0101}+e_{0110}\) & \S\ref{sec:seven}\\
+\(\Lf\) & \(e_{0000}+e_{0101}+e_{1000}+e_{1110}\) & \S\ref{sec:fixed}\\
+\(\Lg\) & \(e_{0000}+e_{1011}+e_{1101}+e_{1110}\) & \S\ref{sec:fixed}\\
+\(\Lh\) & \(e_{0000}+e_{0111}\) & \S\ref{sec:fixed}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\newpage
+\section{The four-parameter family}\label{sec:g}
+Let \(G(p,q,r,s)=pP_0+qP_1+rP_2+sP_3\). All eight allowed words have even parity,
+meaning that they contain an even number of ones. A diagonal source forces equal bits on
+its two paths, whereas an anti-diagonal source forces opposite bits.
+Thus a matching with two diagonal sources or two anti-diagonal sources
+contributes only to even words. Write
+\[
+ \Delta(u,v)=\mtx{u}{0}{0}{v},\qquad
+ \Ad{u}{v}=\mtx{0}{u}{v}{0},\qquad H(\mathbf c)=\Ad{c_0}{c_1}
+ \quad (\mathbf c\in\C^2).
+\]
+
+\noindent\textbf{When \(q\ne p\).}
+Set \(Q=q-p\), and choose
+\begin{equation}\label{eq:ansatz}
+ A=I,\quad B=pI,\quad C=H(\mathbf c),\quad D=H(\mathbf d),\quad E=H(\mathbf e),\quad F=H(\mathbf f).
+\end{equation}
+For the four column vectors in~\eqref{eq:ansatz}, put
+\(X=\mathbf c\mathbf d^{\trp}\) and \(Y=\mathbf e\mathbf f^{\trp}\).
+The second matching contributes \(X_{ij}\) at \((i,j,1-i,1-j)\).
+The third contributes \(Y_{ij}\) at \((i,j,1-j,1-i)\).
+The two sets of allowed words intersect only at \(0011\) and \(1100\), as shown below.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{0.97\linewidth}{@{\extracolsep{\fill}}l*{8}{c}@{}}
+\toprule
+Word & \(0000\) & \(1111\) & \(0011\) & \(1100\) & \(0101\) & \(1010\) & \(0110\) & \(1001\)\\
+\midrule
+\(12|34\) & \(p\)&\(p\)&\(p\)&\(p\)&0&0&0&0\\
+\(13|24\) & 0&0&\(X_{00}\)&\(X_{11}\)&0&0&\(X_{01}\)&\(X_{10}\)\\
+\(14|23\) & 0&0&\(Y_{00}\)&\(Y_{11}\)&\(Y_{01}\)&\(Y_{10}\)&0&0\\
+\midrule
+Target & \(p\)&\(p\)&\(q\)&\(q\)&\(r\)&\(r\)&\(s\)&\(s\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent
+Splitting the missing amplitude \(Q\) at each overlap leaves two unknowns
+\(x,z\). The two outer products must be
+\begin{equation}\label{eq:XY}
+  X=\mtx{x}{s}{s}{z},\qquad
+  Y=\mtx{Q-x}{r}{r}{Q-z}.
+\end{equation}
+Both factor if and only if both determinants vanish. Equivalently,
+\[
+ xz=s^2,\qquad (Q-x)(Q-z)=r^2
+ \quad\Longleftrightarrow\quad
+ xz=s^2,\qquad Q(x+z)=Q^2+s^2-r^2 .
+\]
+Choose \(x,z\) to be the two roots, counted with multiplicity, of
+\begin{equation}\label{eq:quadratic}
+ Qt^2-(Q^2+s^2-r^2)t+Qs^2=0.
+\end{equation}
+Since \(Q\ne0\), both roots exist over \(\C\). Their sum and product
+give precisely the two required identities, even for a double root.
+To factor either nonzero matrix
+\(R\) in~\eqref{eq:XY}, take any nonzero entry \(R_{mn}\). The vanishing
+determinant gives \(R_{ij}=R_{in}R_{mj}/R_{mn}\) for all \(i,j\). This
+supplies a column times a row. For \(R=0\) use two zero vectors.
+Substituting these factors into~\eqref{eq:ansatz} gives every entry in the
+target row, and the odd entries vanish by construction.
+
+\medskip
+\noindent\textbf{When \(q=p\).}
+Swapping paths \(2,3\) interchanges \(q,r\), and swapping \(2,4\)
+interchanges \(q,s\). If either \(r\) or \(s\) differs from \(p\), apply
+the preceding construction after the corresponding swap and undo it by
+Lemma~\ref{lem:cov}. This leaves only \(p=q=r=s\).
+Set \(J_{ij}=1\) and \(K_{ij}=(-1)^{i+j}\). The choice
+\[
+  (A,B,C,D,E,F)=(pJ,J/2,pK,K/2,0,0)
+\]
+gives \(\Phi(W)_{ijkl}=\tfrac p2(1+(-1)^{i+j+k+l})\).
+This is \(p\) on every even word and zero on every odd word, including
+the case \(p=0\).
+
+\newpage
+\section{Constructions for the other eight families}\label{sec:other}
+For each choice of weights, write \(\Phi_1,\Phi_2,\Phi_3\) for the three
+tensors contributed by \(12|34,13|24,14|23\), respectively, in~\eqref{eq:map}.
+Let \(U_{ij}\) be the \(2\times2\) matrix unit with a single 1 in row \(i\),
+column \(j\). The following expansions list all contributions, so each
+unlisted coefficient vanishes.
+
+\subsection{One construction for three families}\label{sec:seven}
+Consider the seven-term tensor
+\begin{equation}\label{eq:seven}
+ S=p_0e_{0000}+p_1e_{1111}+ue_{0011}+ve_{1100}
+       +re_{0101}+se_{1010}+e_{0110}.
+\end{equation}
+The six coefficients are arbitrary. Split \(u=x+k\) with \(x,k\ne0\).
+For example, take \(x=1\) if \(u\ne1\) and \(x=2\) otherwise. Set
+\(\tau=v-p_0p_1/x-rs/k\) and use
+\begin{equation}\label{eq:Sw}
+\begin{aligned}
+ A&=\Delta(x,p_1), & C&=\Ad{1}{\tau}, & E&=\Ad{k}{s},\\
+ B&=\Delta(p_0/x,1), & D&=U_{10}, & F&=\Ad{1}{r/k}.
+\end{aligned}
+\end{equation}
+The first and third matchings split the amplitude at \(0011\). The second
+corrects the resulting amplitude at \(1100\) while supplying \(e_{0110}\).
+Indeed,
+\begin{align*}
+ \Phi_1 &= p_0e_{0000}+xe_{0011}+(p_0p_1/x)e_{1100}+p_1e_{1111},\\
+ \Phi_2 &= e_{0110}+\tau e_{1100},\\
+ \Phi_3 &= ke_{0011}+re_{0101}+se_{1010}+(rs/k)e_{1100}.
+\end{align*}
+Their sum is \(S\). Let \(S_*(p,u,v,r,s)=S\) with \(p_0=p_1=p\).
+Substitution gives
+\begin{align*}
+ L_{abc_2}&=S_*\bigl((a+b)/2,(a-b)/2,(a-b)/2,c,c\bigr),\\
+ L_{a_2b_2}&=S_*(a,1,0,b,b),\qquad
+ \Lax=S_*(a,1,0,1,0).
+\end{align*}
+
+\subsection{The corrected two-parameter family}\label{sec:lab}
+Put \(r=(a+b)/2,\ s=(a-b)/2\) and denote \(\Lab\) by
+\(L(r,s)=(r+s)P_0+rP_2+sP_3+h\Omega\).
+Set \(\delta=2r+s\). If \(r(2r+s)\ne0\), use
+\begin{equation}\label{eq:lab}
+\begin{aligned}
+ A&=\Delta\bigl(h^2/r,\delta-s^2/\delta\bigr),&
+ C&=\mtx{1}{-h/r}{0}{-1},&
+ E&=\Delta(\delta,s),\\
+ B&=U_{11},&
+ D&=\mtx{-r}{h}{0}{r},&
+ F&=\Delta(1,s/\delta).
+\end{aligned}
+\end{equation}
+The triangular matrices produce all four odd terms with their required
+signs. They also produce a term at \(0011\), which the first matching
+cancels. Explicitly,
+\begin{align*}
+ \Phi_1&=(h^2/r)e_{0011}+(\delta-s^2/\delta)e_{1111},\\
+ \Phi_2&=-rP_0+rP_2+h\Omega-(h^2/r)e_{0011},\\
+ \Phi_3&=\delta e_{0000}+sP_3+(s^2/\delta)e_{1111}.
+\end{align*}
+Their sum is \(L(r,s)\) since \(\delta-r=r+s\).
+If \(s(r+2s)\ne0\), we can also construct \(L(s,r)\) by~\eqref{eq:lab}
+and swap paths 1 and 2. This exchanges \(P_2,P_3\) and fixes \(P_0,\Omega\).
+
+
+\newpage
+\noindent\textbf{The remaining parameter value.}
+The two conditions fail together only at \(r=s=0\). Indeed, if both products vanish and one variable is zero, then so is the other.
+If neither is zero, \(2r+s=r+2s=0\), which
+again forces \(r=s=0\). At this point take
+\[
+ (A,B,C,D,E,F)=(-hH(1,1),U_{11},hU_{01},U_{00},hU_{01},U_{00}).
+\]
+The three contributions are \(-h(e_{0111}+e_{1011})\), \(he_{0010}\)
+and \(he_{0001}\), giving \(h\Omega\).
+
+\medskip
+\noindent\textit{Check of the sign convention.}
+Let \(\psi_6(\alpha,\beta)\) be the representative labelled 6
+in~\cite[Table~7]{CD}. For \(X=H(1,1)\) and \(Z=\Delta(1,-1)\), define
+\[
+ R=\mtx{1}{1/\sqrt2}{-\ii}{\ii/\sqrt2},\qquad V=RZ .
+\]
+Multiplying out the four factors gives the identity
+\begin{equation}\label{eq:dictionary}
+ -\tfrac12(R\otimes V\otimes RX\otimes VX)\Lab=\psi_6(b,a).
+\end{equation}
+In particular, the contribution of \(h\Omega\) on the left is
+\[
+ \ii(e_{1001}-e_{0110})
+ +\tfrac12(e_{0010}+e_{0100}+e_{1011}+e_{1101}
+           -e_{0001}-e_{0111}-e_{1000}-e_{1110}).
+\]
+The other terms give \(rP_0-sP_1+aP_2\). All four matrices are invertible
+and independent of \(a,b\), so the identity also holds at degenerate
+values.
+
+\subsection{The one-parameter family \texorpdfstring{\(L_{a_4}\)}{L(a4)}}\label{sec:a4}
+For every \(a\in\C\), set
+\begin{equation}\label{eq:a4}
+ A=\Ad{1}{2a},\quad B=U_{10},\quad C=\Delta(1,-1),\quad
+ D=\mtx{a}{\ii}{0}{a},\quad E=U_{11},\quad F=2aU_{11}.
+\end{equation}
+Direct multiplication gives
+\begin{align*}
+ \Phi_1&=e_{0110}+2ae_{1010},\\
+ \Phi_2&=a(e_{0000}+e_{0101}-e_{1010}-e_{1111})+\ii(e_{0001}-e_{1011}),\\
+ \Phi_3&=2ae_{1111}.
+\end{align*}
+The coefficients at \(1010\) and \(1111\) both become \(2a-a=a\).
+This gives \(L_{a_4}\) without division, including \(a=0\).
+
+\subsection{The three fixed representatives}\label{sec:fixed}
+For each row below set the indicated matrix entries equal to one and
+all others to zero. The last three columns list the words contributed
+by each matching with unit coefficient.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccc@{}}
+\toprule
+Family & Nonzero entries & \(12|34\) & \(13|24\) & \(14|23\)\\
+\midrule
+\(\Lf\) & \(A_{00},A_{10},B_{00},C_{00},D_{11},E_{10},F_{11}\)
+& \(0000,1000\)&\(0101\)&\(1110\)\\
+\(\Lg\) & \(A_{00},B_{00},C_{11},D_{10},E_{11},F_{01},F_{10}\)
+& \(0000\)&\(1110\)&\(1011,1101\)\\
+\(\Lh\) & \(A_{00},B_{00},C_{01},D_{11}\)
+& \(0000\)&\(0111\)&\(\varnothing\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The listed words are distinct within each row and give precisely the three
+remaining representatives in Table~\ref{tab:families}.
+
+\newpage
+\section{Returning to the target state}\label{sec:finish}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose all weights zero if \(T=0\). For \(T\ne0\), take a decomposition
+\eqref{eq:classification}. Section~\ref{sec:g} constructs \(G_{abcd}\)
+for every value of its four parameters. Section~\ref{sec:seven} covers
+three further families, Sections~\ref{sec:lab} and~\ref{sec:a4} cover
+two, and Section~\ref{sec:fixed} covers the last three. Hence there are
+finite source matrices \(W\) with \(\Phi(W)=N\) in every case.
+Relabel the endpoints of every edge by \(\pi\), transposing the
+matrix if their order is reversed. Apply \(M_u\) to the end of each
+edge at vertex \(u\). By Lemma~\ref{lem:cov}, the resulting matrices
+\(W'\) in~\eqref{eq:lift} satisfy
+\[
+ \Phi(W')=(M_1\otimes M_2\otimes M_3\otimes M_4)\mathcal P_\pi N=T.
+\]
+The construction uses only the four original paths. This proves
+surjectivity and \(\kappa_2(4)=0\).
+\end{proof}
+
+\noindent\textbf{Example with two excitations.}
+The four-qubit Dicke state with two excitations has the six weight-two
+words as its support. Its unnormalised tensor is \(G(0,1,1,1)\). In~\eqref{eq:quadratic} the polynomial is
+\(t^2-t+1\), with roots \(\omega=\exp(\ii\pi/3)\) and
+\(\bar\omega\). One factorisation of~\eqref{eq:XY} gives
+\[
+ A=I,\quad B=0,\quad C=H(\omega,1),\quad D=H(1,\bar\omega),\quad
+ E=H(\bar\omega,1),\quad F=H(1,\omega).
+\]
+At \(0011\) and \(1100\), the two contributions add to
+\(\omega+\bar\omega=1\). The other four weight-two words each receive
+unit amplitude. All other coefficients vanish. Scaling the three
+matrices at path 1 by \(1/\sqrt6\) gives the normalised state
+\[
+ \ket{D_4^{(2)}}=\frac{\ket{0011}+\ket{0101}+\ket{0110}
+ +\ket{1001}+\ket{1010}+\ket{1100}}{\sqrt6}.
+\]
+
+\medskip
+\noindent\textbf{Scope.}
+Once a normal-form decomposition is available, the formulas give the
+weights by arithmetic and at most one quadratic equation. Computing that
+decomposition from an arbitrary input tensor is a separate step.
+The matrices \(M_u\) enter the source weights themselves, so they need
+no implementation as optical filters. The conclusion assumes
+independently adjustable complex amplitudes. It gives no lower bound on
+the postselection probability and imposes no prescribed pattern of
+vanishing source entries.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{5pt}
+\bibitem{KGZ}
+M.~Krenn, X.~Gu and A.~Zeilinger,
+Quantum experiments and graphs\textup{:} Multiparty states as coherent
+superpositions of perfect matchings,
+\href{https://doi.org/10.1103/PhysRevLett.119.240403}{Phys. Rev. Lett.
+\textbf{119}, 240403 (2017)}. \arx{1705.06646}.
+
+\bibitem{GCZK}
+X.~Gu, L.~Chen, A.~Zeilinger and M.~Krenn,
+Quantum experiments and graphs III\textup{:} High-dimensional and
+multi-particle entanglement,
+\href{https://doi.org/10.1103/PhysRevA.99.032338}{Phys. Rev. A
+\textbf{99}, 032338 (2019)}. \arx{1812.09558}.
+
+\bibitem{Wang}
+K.~Wang and GPT-6.3 Astra (AI system),
+\emph{Four-qubit universality and the sharp ancilla count for photonic
+pair sources}, preprint, 31 December 2026, Theorem~1 and Section~3.
+\href{https://github.com/Patr1ck2005/photonic-pair-sources/tree/v1.0.0}{Source release v1.0.0}.
+
+\bibitem{KSRR}
+M.~Kumar, S.~Srinivasan, Rithish MR and Ramadas N,
+\emph{Universality of quantum graphs with ancillas},
+\href{https://github.com/Quantum-Research-Center/quantumexperiments/blob/4511b306936d345babe1363aa0d7850719d12ec3/paper/ancilla.pdf}{manuscript, revision 4511b306},
+30 December 2026, as cited in~\cite{Wang}.
+
+\bibitem{VDDV}
+F.~Verstraete, J.~Dehaene, B.~De~Moor and H.~Verschelde,
+Four qubits can be entangled in nine different ways,
+\href{https://doi.org/10.1103/PhysRevA.65.052112}{Phys. Rev. A
+\textbf{65}, 052112 (2002)}. \arx{quant-ph/0109033}.
+
+\bibitem{CD}
+O.~Chterental and D.~\v{Z}.~\DJ okovi\'c,
+\emph{Normal forms and tensor ranks of pure states of four qubits},
+\arx{quant-ph/0612184} (2006), Remark~3.5, Theorem~3.6 and Tables~3 and~7.
+\end{thebibliography}
+\end{document}
